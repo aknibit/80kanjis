@@ -28,6 +28,11 @@
       "id": "class-handouts",
       "label": "Hojas de vocabulario de clase, temas 1–9",
       "type": "attachment"
+    },
+    {
+      "id": "course-spreadsheet",
+      "label": "Hoja de cálculo de vocabulario propia, diciembre de 2026",
+      "type": "attachment"
     }
   ],
   "groups": [
@@ -1899,6 +1904,42 @@
       ]
     },
     {
+      "id": "verb-kotaemasu",
+      "written": "こたえます",
+      "reading": "こたえます",
+      "romaji": "kotaemasu",
+      "meaning": "responder",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "もんだいに こたえます。",
+          "reading": "もんだいに こたえます。",
+          "meaning": "Respondo a la pregunta.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう もんだいに こたえました。",
+          "reading": "きのう もんだいに こたえました。",
+          "meaning": "Ayer respondí a la pregunta.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "もんだいに こたえません。",
+          "reading": "もんだいに こたえません。",
+          "meaning": "No respondo a la pregunta.",
+          "form": "present-negative"
+        },
+        {
+          "written": "きのう もんだいに こたえませんでした。",
+          "reading": "きのう もんだいに こたえませんでした。",
+          "meaning": "No respondí a la pregunta.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
       "id": "verb-wakarimasu",
       "written": "分かります",
       "reading": "わかります",
@@ -2219,6 +2260,42 @@
           "written": "きのうは ははに でんわを かけませんでした。",
           "reading": "きのうは ははに でんわを かけませんでした。",
           "meaning": "Ayer no llamé a mi madre.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-oto-wo-tatemasu",
+      "written": "音をたてます",
+      "reading": "おとを たてます",
+      "romaji": "oto o tatemasu",
+      "meaning": "hacer ruido",
+      "group": "expressions",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "たいこで 音を たてます。",
+          "reading": "たいこで おとを たてます。",
+          "meaning": "Hago ruido con el tambor.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "子どもは たいこで 音を たてました。",
+          "reading": "こどもは たいこで おとを たてました。",
+          "meaning": "El niño hizo ruido con el tambor.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "たいこで 音を たてません。",
+          "reading": "たいこで おとを たてません。",
+          "meaning": "No hago ruido con el tambor.",
+          "form": "present-negative"
+        },
+        {
+          "written": "教室で 音を たてませんでした。",
+          "reading": "きょうしつで おとを たてませんでした。",
+          "meaning": "No hice ruido en el aula.",
           "form": "past-negative"
         }
       ]

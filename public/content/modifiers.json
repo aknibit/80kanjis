@@ -23,6 +23,11 @@
       "id": "class-handouts",
       "label": "Hojas de vocabulario de clase, temas 1–9",
       "type": "attachment"
+    },
+    {
+      "id": "course-spreadsheet",
+      "label": "Hoja de cálculo de vocabulario propia, diciembre de 2026",
+      "type": "attachment"
     }
   ],
   "groups": [
@@ -1395,6 +1400,582 @@
       ]
     },
     {
+      "id": "modifier-tooi",
+      "written": "とおい",
+      "reading": "とおい",
+      "romaji": "tooi",
+      "meaning": "lejos",
+      "group": "i",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "えきは とおいです。",
+          "reading": "えきは とおいです。",
+          "meaning": "La estación está lejos.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "学校は とおかったです。",
+          "reading": "がっこうは とおかったです。",
+          "meaning": "La escuela estaba lejos.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "こうえんは とおくないです。",
+          "reading": "こうえんは とおくないです。",
+          "meaning": "El parque no está lejos.",
+          "form": "present-negative"
+        },
+        {
+          "written": "びょういんは とおくなかったです。",
+          "reading": "びょういんは とおくなかったです。",
+          "meaning": "El hospital no estaba lejos.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-chikai",
+      "written": "ちかい",
+      "reading": "ちかい",
+      "romaji": "chikai",
+      "meaning": "cerca",
+      "group": "i",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "えきは ちかいです。",
+          "reading": "えきは ちかいです。",
+          "meaning": "La estación está cerca.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "こうえんは ちかかったです。",
+          "reading": "こうえんは ちかかったです。",
+          "meaning": "El parque estaba cerca.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "学校は ちかくないです。",
+          "reading": "がっこうは ちかくないです。",
+          "meaning": "La escuela no está cerca.",
+          "form": "present-negative"
+        },
+        {
+          "written": "びょういんは ちかくなかったです。",
+          "reading": "びょういんは ちかくなかったです。",
+          "meaning": "El hospital no estaba cerca.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-mijikai",
+      "written": "みじかい",
+      "reading": "みじかい",
+      "romaji": "mijikai",
+      "meaning": "corto",
+      "group": "i",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "えいがは みじかいです。",
+          "reading": "えいがは みじかいです。",
+          "meaning": "La película es corta.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "鉛筆は みじかかったです。",
+          "reading": "えんぴつは みじかかったです。",
+          "meaning": "El lápiz era corto.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "休みは みじかくないです。",
+          "reading": "やすみは みじかくないです。",
+          "meaning": "El descanso no es corto.",
+          "form": "present-negative"
+        },
+        {
+          "written": "えいがは みじかくなかったです。",
+          "reading": "えいがは みじかくなかったです。",
+          "meaning": "La película no era corta.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-akarui",
+      "written": "あかるい",
+      "reading": "あかるい",
+      "romaji": "akarui",
+      "meaning": "alegre; luminoso",
+      "group": "i",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "ともだちは あかるいです。",
+          "reading": "ともだちは あかるいです。",
+          "meaning": "Mi amigo es alegre.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "教室は あかるかったです。",
+          "reading": "きょうしつは あかるかったです。",
+          "meaning": "El aula era luminosa.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "へやは あかるくないです。",
+          "reading": "へやは あかるくないです。",
+          "meaning": "La habitación no es luminosa.",
+          "form": "present-negative"
+        },
+        {
+          "written": "ともだちは あかるくなかったです。",
+          "reading": "ともだちは あかるくなかったです。",
+          "meaning": "Mi amigo no era alegre.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-hidoi",
+      "written": "ひどい",
+      "reading": "ひどい",
+      "romaji": "hidoi",
+      "meaning": "terrible",
+      "group": "i",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "天気は ひどいです。",
+          "reading": "てんきは ひどいです。",
+          "meaning": "El tiempo es terrible.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "試験は ひどかったです。",
+          "reading": "しけんは ひどかったです。",
+          "meaning": "El examen fue terrible.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "天気は ひどくないです。",
+          "reading": "てんきは ひどくないです。",
+          "meaning": "El tiempo no es terrible.",
+          "form": "present-negative"
+        },
+        {
+          "written": "試験は ひどくなかったです。",
+          "reading": "しけんは ひどくなかったです。",
+          "meaning": "El examen no fue terrible.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-kibishii",
+      "written": "きびしい",
+      "reading": "きびしい",
+      "romaji": "kibishii",
+      "meaning": "estricto",
+      "group": "i",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "先生は きびしいです。",
+          "reading": "せんせいは きびしいです。",
+          "meaning": "El profesor es estricto.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "ちちは きびしかったです。",
+          "reading": "ちちは きびしかったです。",
+          "meaning": "Mi padre era estricto.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "先生は きびしくないです。",
+          "reading": "せんせいは きびしくないです。",
+          "meaning": "El profesor no es estricto.",
+          "form": "present-negative"
+        },
+        {
+          "written": "ちちは きびしくなかったです。",
+          "reading": "ちちは きびしくなかったです。",
+          "meaning": "Mi padre no era estricto.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-sugoi",
+      "written": "すごい",
+      "reading": "すごい",
+      "romaji": "sugoi",
+      "meaning": "increíble",
+      "group": "i",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "えいがは すごいです。",
+          "reading": "えいがは すごいです。",
+          "meaning": "La película es increíble.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "カメラは すごかったです。",
+          "reading": "かめらは すごかったです。",
+          "meaning": "La cámara era increíble.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "わたしの パソコンは すごくないです。",
+          "reading": "わたしの パソコンは すごくないです。",
+          "meaning": "Mi ordenador no es nada del otro mundo.",
+          "form": "present-negative"
+        },
+        {
+          "written": "えいがは すごくなかったです。",
+          "reading": "えいがは すごくなかったです。",
+          "meaning": "La película no era increíble.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-shitsukoi",
+      "written": "しつこい",
+      "reading": "しつこい",
+      "romaji": "shitsukoi",
+      "meaning": "pesado, insistente",
+      "group": "i",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "その 人は しつこいです。",
+          "reading": "その ひとは しつこいです。",
+          "meaning": "Esa persona es pesada.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "ともだちは しつこかったです。",
+          "reading": "ともだちは しつこかったです。",
+          "meaning": "Mi amigo era pesado.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "その 人は しつこくないです。",
+          "reading": "その ひとは しつこくないです。",
+          "meaning": "Esa persona no es pesada.",
+          "form": "present-negative"
+        },
+        {
+          "written": "ともだちは しつこくなかったです。",
+          "reading": "ともだちは しつこくなかったです。",
+          "meaning": "Mi amigo no era pesado.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-urusai",
+      "written": "うるさい",
+      "reading": "うるさい",
+      "romaji": "urusai",
+      "meaning": "ruidoso",
+      "group": "i",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "犬は うるさいです。",
+          "reading": "いぬは うるさいです。",
+          "meaning": "El perro es ruidoso.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "子どもは うるさかったです。",
+          "reading": "こどもは うるさかったです。",
+          "meaning": "Los niños eran ruidosos.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "犬は うるさくないです。",
+          "reading": "いぬは うるさくないです。",
+          "meaning": "El perro no es ruidoso.",
+          "form": "present-negative"
+        },
+        {
+          "written": "教室は うるさくなかったです。",
+          "reading": "きょうしつは うるさくなかったです。",
+          "meaning": "El aula no era ruidosa.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-kimochiwarui",
+      "written": "気もちわるい",
+      "reading": "きもちわるい",
+      "romaji": "kimochiwarui",
+      "meaning": "desagradable",
+      "group": "i",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "その さかなは 気もちわるいです。",
+          "reading": "その さかなは きもちわるいです。",
+          "meaning": "Ese pescado es desagradable.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "たべものは 気もちわるかったです。",
+          "reading": "たべものは きもちわるかったです。",
+          "meaning": "La comida era desagradable.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "その さかなは 気もちわるくないです。",
+          "reading": "その さかなは きもちわるくないです。",
+          "meaning": "Ese pescado no es desagradable.",
+          "form": "present-negative"
+        },
+        {
+          "written": "たべものは 気もちわるくなかったです。",
+          "reading": "たべものは きもちわるくなかったです。",
+          "meaning": "La comida no era desagradable.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-itai",
+      "written": "いたい",
+      "reading": "いたい",
+      "romaji": "itai",
+      "meaning": "doloroso",
+      "group": "i",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "この 靴は いたいです。",
+          "reading": "この くつは いたいです。",
+          "meaning": "Estos zapatos hacen daño.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "あたらしい 靴は いたかったです。",
+          "reading": "あたらしい くつは いたかったです。",
+          "meaning": "Los zapatos nuevos hacían daño.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "あの 靴は いたくないです。",
+          "reading": "あの くつは いたくないです。",
+          "meaning": "Aquellos zapatos no hacen daño.",
+          "form": "present-negative"
+        },
+        {
+          "written": "その 靴は いたくなかったです。",
+          "reading": "その くつは いたくなかったです。",
+          "meaning": "Esos zapatos no hacían daño.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-kanashii",
+      "written": "かなしい",
+      "reading": "かなしい",
+      "romaji": "kanashii",
+      "meaning": "triste",
+      "group": "i",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "えいがは かなしいです。",
+          "reading": "えいがは かなしいです。",
+          "meaning": "La película es triste.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "その てがみは かなしかったです。",
+          "reading": "その てがみは かなしかったです。",
+          "meaning": "Esa carta era triste.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "えいがは かなしくないです。",
+          "reading": "えいがは かなしくないです。",
+          "meaning": "La película no es triste.",
+          "form": "present-negative"
+        },
+        {
+          "written": "てがみは かなしくなかったです。",
+          "reading": "てがみは かなしくなかったです。",
+          "meaning": "La carta no era triste.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-kowai",
+      "written": "こわい",
+      "reading": "こわい",
+      "romaji": "kowai",
+      "meaning": "que da miedo",
+      "group": "i",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "犬は こわいです。",
+          "reading": "いぬは こわいです。",
+          "meaning": "El perro da miedo.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "えいがは こわかったです。",
+          "reading": "えいがは こわかったです。",
+          "meaning": "La película daba miedo.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "その 犬は こわくないです。",
+          "reading": "その いぬは こわくないです。",
+          "meaning": "Ese perro no da miedo.",
+          "form": "present-negative"
+        },
+        {
+          "written": "えいがは こわくなかったです。",
+          "reading": "えいがは こわくなかったです。",
+          "meaning": "La película no daba miedo.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-okashii",
+      "written": "おかしい",
+      "reading": "おかしい",
+      "romaji": "okashii",
+      "meaning": "extraño",
+      "group": "i",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "その 人は おかしいです。",
+          "reading": "その ひとは おかしいです。",
+          "meaning": "Esa persona es extraña.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "音は おかしかったです。",
+          "reading": "おとは おかしかったです。",
+          "meaning": "El sonido era extraño.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "音は おかしくないです。",
+          "reading": "おとは おかしくないです。",
+          "meaning": "El sonido no es extraño.",
+          "form": "present-negative"
+        },
+        {
+          "written": "その 人は おかしくなかったです。",
+          "reading": "その ひとは おかしくなかったです。",
+          "meaning": "Esa persona no era extraña.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-kitanai",
+      "written": "きたない",
+      "reading": "きたない",
+      "romaji": "kitanai",
+      "meaning": "sucio",
+      "group": "i",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "かばんは きたないです。",
+          "reading": "かばんは きたないです。",
+          "meaning": "El bolso está sucio.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "へやは きたなかったです。",
+          "reading": "へやは きたなかったです。",
+          "meaning": "La habitación estaba sucia.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "靴は きたなくないです。",
+          "reading": "くつは きたなくないです。",
+          "meaning": "Los zapatos no están sucios.",
+          "form": "present-negative"
+        },
+        {
+          "written": "かばんは きたなくなかったです。",
+          "reading": "かばんは きたなくなかったです。",
+          "meaning": "El bolso no estaba sucio.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-karai",
+      "written": "からい",
+      "reading": "からい",
+      "romaji": "karai",
+      "meaning": "picante",
+      "group": "i",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "晩ご飯は からいです。",
+          "reading": "ばんごはんは からいです。",
+          "meaning": "La cena es picante.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "たべものは からかったです。",
+          "reading": "たべものは からかったです。",
+          "meaning": "La comida era picante.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "晩ご飯は からくないです。",
+          "reading": "ばんごはんは からくないです。",
+          "meaning": "La cena no es picante.",
+          "form": "present-negative"
+        },
+        {
+          "written": "たべものは からくなかったです。",
+          "reading": "たべものは からくなかったです。",
+          "meaning": "La comida no era picante.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
       "id": "modifier-benri",
       "written": "便利",
       "reading": "べんり",
@@ -2041,6 +2622,259 @@
           "written": "ともだちは 書き取りが にがてでは ありませんでした。",
           "reading": "ともだちは かきとりが にがてでは ありませんでした。",
           "meaning": "A mi amigo no se le daban mal los dictados.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-daikirai",
+      "written": "大きらい",
+      "reading": "だいきらい",
+      "romaji": "daikirai",
+      "meaning": "odiar mucho",
+      "group": "na",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "さかなが 大きらいです。",
+          "reading": "さかなが だいきらいです。",
+          "meaning": "Odio el pescado.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "その えいがが 大きらいでした。",
+          "reading": "その えいがが だいきらいでした。",
+          "meaning": "Odiaba esa película.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "さかなが 大きらいでは ありません。",
+          "reading": "さかなが だいきらいでは ありません。",
+          "meaning": "No odio el pescado.",
+          "form": "present-negative"
+        },
+        {
+          "written": "その えいがが 大きらいでは ありませんでした。",
+          "reading": "その えいがが だいきらいでは ありませんでした。",
+          "meaning": "No odiaba esa película.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-fukuzatsu",
+      "written": "ふくざつ",
+      "reading": "ふくざつ",
+      "romaji": "fukuzatsu",
+      "meaning": "complicado",
+      "group": "na",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "文ぽうは ふくざつです。",
+          "reading": "ぶんぽうは ふくざつです。",
+          "meaning": "La gramática es complicada.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "文は ふくざつでした。",
+          "reading": "ぶんは ふくざつでした。",
+          "meaning": "La frase era complicada.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "文ぽうは ふくざつでは ありません。",
+          "reading": "ぶんぽうは ふくざつでは ありません。",
+          "meaning": "La gramática no es complicada.",
+          "form": "present-negative"
+        },
+        {
+          "written": "文は ふくざつでは ありませんでした。",
+          "reading": "ぶんは ふくざつでは ありませんでした。",
+          "meaning": "La frase no era complicada.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-taisetsu",
+      "written": "大せつ",
+      "reading": "たいせつ",
+      "romaji": "taisetsu",
+      "meaning": "importante",
+      "group": "na",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "家族は 大せつです。",
+          "reading": "かぞくは たいせつです。",
+          "meaning": "La familia es importante.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "時間は 大せつでした。",
+          "reading": "じかんは たいせつでした。",
+          "meaning": "El tiempo era importante.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "とけいは 大せつでは ありません。",
+          "reading": "とけいは たいせつでは ありません。",
+          "meaning": "El reloj no es importante.",
+          "form": "present-negative"
+        },
+        {
+          "written": "てがみは 大せつでは ありませんでした。",
+          "reading": "てがみは たいせつでは ありませんでした。",
+          "meaning": "La carta no era importante.",
+          "form": "past-negative"
+        }
+      ],
+      "note": "con に: importante para"
+    },
+    {
+      "id": "modifier-hen",
+      "written": "へん",
+      "reading": "へん",
+      "romaji": "hen",
+      "meaning": "raro, extraño",
+      "group": "na",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "その 人は へんです。",
+          "reading": "その ひとは へんです。",
+          "meaning": "Esa persona es rara.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "犬は へんでした。",
+          "reading": "いぬは へんでした。",
+          "meaning": "El perro era raro.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "へやは へんでは ありません。",
+          "reading": "へやは へんでは ありません。",
+          "meaning": "La habitación no es rara.",
+          "form": "present-negative"
+        },
+        {
+          "written": "カメラは へんでは ありませんでした。",
+          "reading": "かめらは へんでは ありませんでした。",
+          "meaning": "La cámara no era rara.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-kaiteki",
+      "written": "かいてき",
+      "reading": "かいてき",
+      "romaji": "kaiteki",
+      "meaning": "cómodo, agradable",
+      "group": "na",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "へやは かいてきです。",
+          "reading": "へやは かいてきです。",
+          "meaning": "La habitación es cómoda.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "いすは かいてきでした。",
+          "reading": "いすは かいてきでした。",
+          "meaning": "La silla era cómoda.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "バスは かいてきでは ありません。",
+          "reading": "ばすは かいてきでは ありません。",
+          "meaning": "El autobús no es cómodo.",
+          "form": "present-negative"
+        },
+        {
+          "written": "いすは かいてきでは ありませんでした。",
+          "reading": "いすは かいてきでは ありませんでした。",
+          "meaning": "La silla no era cómoda.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-byouki",
+      "written": "びょう気",
+      "reading": "びょうき",
+      "romaji": "byouki",
+      "meaning": "enfermo",
+      "group": "na",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "子どもは びょう気です。",
+          "reading": "こどもは びょうきです。",
+          "meaning": "El niño está enfermo.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "おとうとは びょう気でした。",
+          "reading": "おとうとは びょうきでした。",
+          "meaning": "Mi hermano menor estaba enfermo.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "ははは びょう気では ありません。",
+          "reading": "ははは びょうきでは ありません。",
+          "meaning": "Mi madre no está enferma.",
+          "form": "present-negative"
+        },
+        {
+          "written": "きのう わたしは びょう気では ありませんでした。",
+          "reading": "きのう わたしは びょうきでは ありませんでした。",
+          "meaning": "Ayer no estaba enfermo.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "modifier-hontou",
+      "written": "ほんとう",
+      "reading": "ほんとう",
+      "romaji": "hontou",
+      "meaning": "verdad",
+      "group": "na",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "その はなしは ほんとうです。",
+          "reading": "その はなしは ほんとうです。",
+          "meaning": "Esa historia es verdad.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "ともだちの はなしは ほんとうでした。",
+          "reading": "ともだちの はなしは ほんとうでした。",
+          "meaning": "Lo que contaba mi amigo era verdad.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "その はなしは ほんとうでは ありません。",
+          "reading": "その はなしは ほんとうでは ありません。",
+          "meaning": "Esa historia no es verdad.",
+          "form": "present-negative"
+        },
+        {
+          "written": "ははの はなしは ほんとうでは ありませんでした。",
+          "reading": "ははの はなしは ほんとうでは ありませんでした。",
+          "meaning": "Lo que contaba mi madre no era verdad.",
           "form": "past-negative"
         }
       ]
