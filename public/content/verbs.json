@@ -2299,6 +2299,78 @@
           "form": "past-negative"
         }
       ]
+    },
+    {
+      "id": "verb-goukaku-shimasu",
+      "written": "ごうかくします",
+      "reading": "ごうかくします",
+      "romaji": "goukaku shimasu",
+      "meaning": "aprobar (un examen)",
+      "group": "expressions",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "試験に ごうかくします。",
+          "reading": "しけんに ごうかくします。",
+          "meaning": "Apruebo el examen.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "あには 試験に ごうかくしました。",
+          "reading": "あには しけんに ごうかくしました。",
+          "meaning": "Mi hermano mayor aprobó el examen.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "試験に ごうかくしません。",
+          "reading": "しけんに ごうかくしません。",
+          "meaning": "No apruebo el examen.",
+          "form": "present-negative"
+        },
+        {
+          "written": "きのうの 試験に ごうかくしませんでした。",
+          "reading": "きのうの しけんに ごうかくしませんでした。",
+          "meaning": "Ayer no aprobé el examen.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-fugoukaku-shimasu",
+      "written": "ふごうかくします",
+      "reading": "ふごうかくします",
+      "romaji": "fugoukaku shimasu",
+      "meaning": "suspender (un examen)",
+      "group": "expressions",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "その 生とは 試験に ふごうかくします。",
+          "reading": "その せいとは しけんに ふごうかくします。",
+          "meaning": "Ese alumno suspende el examen.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "あには 試験に ふごうかくしました。",
+          "reading": "あには しけんに ふごうかくしました。",
+          "meaning": "Mi hermano mayor suspendió el examen.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "試験に ふごうかくしません。",
+          "reading": "しけんに ふごうかくしません。",
+          "meaning": "No suspendo el examen.",
+          "form": "present-negative"
+        },
+        {
+          "written": "きのうの 試験に ふごうかくしませんでした。",
+          "reading": "きのうの しけんに ふごうかくしませんでした。",
+          "meaning": "Ayer no suspendí el examen.",
+          "form": "past-negative"
+        }
+      ]
     }
   ]
 }
