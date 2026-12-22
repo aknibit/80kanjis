@@ -610,6 +610,7 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
     render(); clearTimeout(urlTimer); urlTimer = setTimeout(updateUrl, 200);
   });
   input.addEventListener('compositionend', () => { render(); updateUrl(); });
+  input.addEventListener('blur', updateUrl);
   input.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !event.isComposing) { event.preventDefault(); clearSearch(); } });
   document.addEventListener('keydown', (event) => {
     const target = event.target as HTMLElement;

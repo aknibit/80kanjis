@@ -42,10 +42,9 @@ export function setupPronunciation(status: HTMLElement) {
     const previous = active;
     active = undefined;
     player.pause();
+    // Back to the start, also when the system's player plays it again: paused there, the element has not ended.
+    player.currentTime = 0;
     previous.reset();
-    // The system's player stays with what played last, cover included, as a paused podcast: without its metadata, the
-    // iPhone would go back to the page title and the apple-touch-icon.
-    if (mediaSession) mediaSession.playbackState = 'paused';
   }
 
   function start(recording: Recording) {
@@ -55,12 +54,12 @@ export function setupPronunciation(status: HTMLElement) {
     recording.showPlaying();
     const url = new URL(`audio/${recording.file}`, document.baseURI).href;
     // The same recording again starts over without downloading it again, unless it failed.
-    if (player.src === url && !player.error) player.currentTime = 0;
-    else player.src = url;
+    if (player.src !== url || player.error) player.src = url;
+    // The system's player keeps this after it stops, cover included, as a paused podcast: without it, the iPhone would
+    // go back to the page title and the apple-touch-icon.
     if (mediaSession) {
       mediaSession.metadata = new MediaMetadata({ title: recording.written, artist: '80kanjis audios',
         artwork: [{ src: artwork, sizes: '1024x1024', type: 'image/png' }] });
-      mediaSession.playbackState = 'playing';
     }
     const current = ++attempt;
     void player.play().catch(() => { if (current === attempt) fail(); });
@@ -74,14 +73,18 @@ export function setupPronunciation(status: HTMLElement) {
     failed.report.textContent = `No se pudo reproducir «${failed.written}». Pulsa el botón para volver a intentarlo.`;
   }
 
-  player.addEventListener('ended', stop);
+  // The system's player plays and pauses the element by itself, with no Media Session handlers: behind the lock screen
+  // iOS puts the page to sleep while nothing plays, and a handler of its own would never run. The buttons catch up from
+  // the element's events. A stale event, from what start() stopped, finds the element already playing again.
+  player.addEventListener('play', () => {
+    if (active || player.paused || !last) return;
+    active = last;
+    last.report.textContent = '';
+    last.showPlaying();
+  });
+  // Also at the end, which pauses the element before `ended`.
+  player.addEventListener('pause', () => { if (player.paused) stop(); });
   player.addEventListener('error', fail);
-  // Pausing or stopping from the system's player stops it as Parar does, so the button does not stay on Parar; its play
-  // button plays the last recording again, also when its own button has left the page.
-  const actions: [MediaSessionAction, () => void][] = [['pause', stop], ['stop', stop], ['play', () => { if (last) start(last); }]];
-  for (const [action, handler] of actions) {
-    try { mediaSession?.setActionHandler(action, handler); } catch { /* An action this browser does not offer. */ }
-  }
 
   /**
    * Every word of the vocabulary and every kanji sentence has a generated recording; npm run check:content makes sure

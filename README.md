@@ -1,6 +1,6 @@
 # 80 kanjis
 
-A Spanish-language Japanese study tool built with **TypeScript + Vite**, without a UI framework, database, server, or runtime API. The landing page remains the collection of 80 kanji and 232 unique words (240 examples), whose source of truth is **public/collection.json**. Counters, kana, verbs, thematic vocabulary, adjectives, and adverbs each load their own versioned JSON from **public/content/**. See [CONTENIDO.md](CONTENIDO.md) for the content format, provenance, and PR review workflow.
+A Spanish-language Japanese study tool built with **TypeScript + Vite**, without a UI framework. Study content is public and static; the optional Google account uses Cognito through Simpleback. Login remains disabled until the backend checklist in [docs/LOGIN.md](docs/LOGIN.md) is verified. The landing page remains the collection of 80 kanji and 232 unique words (240 examples), whose source of truth is **public/collection.json**. Counters, kana, verbs, thematic vocabulary, adjectives, and adverbs each load their own versioned JSON from **public/content/**. See [CONTENIDO.md](CONTENIDO.md) for the content format, provenance, and PR review workflow.
 
 ## Run locally
 
@@ -13,15 +13,24 @@ npm run dev
 
 ## Build and preview
 
-The project has a single static application. Difficulty classifications are displayed as icons and are always read from `public/collection.json`.
+The project has a static study application and a static OAuth callback entry (`auth-callback.html`). Difficulty classifications are displayed as icons and are always read from `public/collection.json`.
 
 | Command | Behavior |
 | --- | --- |
-| `npm run dev` | Local development server with live reload |
+| `npm run dev` | HTTPS development server at `https://127.0.0.1:5173/`, with live reload and an automatically generated local certificate |
+| `npm run dev:cert` | Create/reuse the local certificate; print its path and trust instructions |
 | `npm run build` | Type-check and build the application into `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run check:content` | Validate canonical content, IDs, groups, sources, section references, and font coverage |
+| `npm run test:ui` | Build and test account/study behavior in Chrome, including touch layouts and production CSP |
 | `npm run fonts` | Rebuild the font subsets in `src/fonts/` (requires `python3 -m pip install fonttools brotli`) |
+
+Local HTTPS requires OpenSSL (no additional npm dependency). The certificate and
+private key stay in the ignored `.local-https/` directory, which Vite refuses to
+serve and the production build excludes. Trust your own development certificate
+in the browser/keychain before testing Google login; details and the local-only
+`LOCAL_LOGIN_ENABLED=true npm run dev` opt-in are in [docs/LOGIN.md](docs/LOGIN.md).
+The production login flag remains controlled by `src/auth/public-config.json`.
 
 Validate the collection and build:
 
@@ -61,7 +70,8 @@ To publish later changes, push to `main`. You can also select **Run workflow** f
 - Counter reference with 22 expandable groups whose headers show the title with its description, plus the most common endings as chips in their own column (for example 〜ほん, 〜ぽん, 〜ぼん), each form's writing and reading shown as one pair (writing right-aligned, reading left-aligned) followed by a real use in Japanese and a complete everyday sentence, each with its kana reading and Spanish translation (一本の 鉛筆, un lápiz; 鉛筆を 一本 ください。, Un lápiz, por favor.). Below 900 px the example and the sentence move under the reading, side by side on tablets and stacked on phones, explicit pronunciation variants and sound changes, questions, calendar dates through the 31st, and a distinction between counters and number units. The 80 kanji (blue) and the support kanji (red) in its writings, examples, sentences and notes are buttons that open their modal, as in the kanji page's vocabulary; the page requests the preloaded `collection.json` alongside the navigation. The translations of the examples and sentences are hidden as sand until their «Significado» button shows them, with the effect and the yellow of the kanji modal, and each sentence has an Audio button (266 generated recordings in `public/audio/counters/`). Each counter has a study difficulty, shown with the dots of the kanji cards; the shared difficulty drop-down combines with the group filter and is bookmarkable via `?section=counters&group=objects&difficulty=easy`. Kana compares hiragana and katakana for 104 basic, voiced, and contracted sounds. The curated vault supplies 53 verbs, 132 vocabulary entries, and 42 adjectives/adverbs; the class handouts for lessons 1–9 add 6 verbs, 174 vocabulary entries, 30 adjectives/adverbs (one of them, あつい, has since merged with 暑い into 暑い／熱い), and the 〜時 and 〜分 counters.
 - Typed runtime content validation, JSON Schema editing support, and a read-only PR workflow that tests and builds every proposed change. The build never depends on an accessible Obsidian vault.
 - The collection is a stack of white cards, one per row, each with four study columns: one headed by its “Info kanji 01” button and three labeled Vocabulario. Fine vertical rules separate the columns, and an 8 px gap of page background separates the rows; individual entries have no borders of their own. Tablets use a grouped 2×2 layout with a fine rule between the two pairs of each row. On phones each card becomes a list: the kanji and its meanings form the header, and the three words follow underneath, each with its reading on the same line, its meaning below, and Audio and difficulty aligned to the right.
-- Light and dark themes. The page follows the system setting until the header toggle (next to “?”) overrides it; the choice is remembered in `localStorage`, and choosing the system theme again clears it. The theme, the chosen difficulty and the vocabulary's flashcard mode are the only things the site stores in the browser. All colors are tokens in `src/style.css`, with dark text at WCAG AA contrast or better.
+- Light and dark themes. The page follows the system setting until the header toggle (next to “?”) overrides it; the choice is remembered in `localStorage`, and choosing the system theme again clears it. The theme, the chosen difficulty and the vocabulary's flashcard mode are the public study preferences stored in the browser. All colors are tokens in `src/style.css`, with dark text at WCAG AA contrast or better.
+- Optional Google-only signup/login and read-only account profile at `?view=account`. Authentication uses Code + PKCE, a public Cognito client and dynamically loaded `oidc-client-ts` 3.5.0. Account sessions can persist for up to seven days in the dedicated `80kanjis.auth.*` keys, with temporary PKCE state in `sessionStorage`. The study preferences remain separate. Google secrets never enter the frontend; activation and remaining backend requirements are documented in [docs/LOGIN.md](docs/LOGIN.md).
 - On phones the menu wraps onto two lines so every section stays visible, group filters span the full width and scroll to the screen edge with the result count below them, the difficulty drop-down stays beside the title, and search hints switch to a shorter text whenever the full one would be cut off.
 - Search across kanji, written words, kana readings, and Spanish meanings.
 - Case-insensitive and accent-insensitive Spanish matching; hiragana, katakana, and half-width kana matching that preserves dakuten/handakuten.
@@ -175,4 +185,4 @@ The KANJIDIC2-derived reading lists and enriched meanings are credited to EDRDG 
 
 The vocabulary's Spanish translations were subsequently reviewed: 30 approved wording, accent, and capitalization corrections were applied, retaining all other translations. Japanese spellings, readings, difficulties, and audio were preserved.
 
-Tests read the same canonical JSON and verify its schema, source sequence, vocabulary references, shared definitions, search, row grouping/filtering, stable identities, read-only classifications, and audio coverage. `check:build` verifies the deployed collection, audio files, relative asset URLs, visible readings, the absence of editing controls, and that browser storage is limited to the theme preference. Spanish interface text lives in `src/main.ts` and `src/kanji-ui.ts`; visual styles live in `src/style.css`. `src/lib/kanji-reference.ts` resolves both kinds of kanji and classifies every character without duplicating study content.
+Tests read the same canonical JSON and verify its schema, source sequence, vocabulary references, shared definitions, search, row grouping/filtering, stable identities, read-only classifications, and audio coverage. `check:build` verifies the deployed collection, audio files, relative asset URLs, visible readings, the absence of editing controls, and restricted study/auth storage, public-only identity configuration and the production CSP. Spanish interface text lives in `src/main.ts` and `src/kanji-ui.ts`; visual styles live in `src/style.css`. `src/lib/kanji-reference.ts` resolves both kinds of kanji and classifies every character without duplicating study content.

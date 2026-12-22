@@ -232,6 +232,7 @@ button svg { width: 20px; height: 20px; }
 :root[data-theme='dark'] ::selection { background: #295442; color: #f0eee6; }
 .shell { width: min(1232px, calc(100% - 96px)); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.meaning-filter { position: absolute; }
 .skip-link { position: fixed; z-index: 10; left: 16px; top: -80px; padding: 14px 20px; background: var(--surface); }
 .skip-link:focus { top: 16px; }
 
@@ -245,6 +246,33 @@ button svg { width: 20px; height: 20px; }
 .language-pair [lang='ja'] { letter-spacing: 2px; font-size: 14px; }
 .language-line { width: 24px; height: 1px; background: var(--line-strong); }
 .header-actions { display: flex; align-items: center; gap: 10px; }
+.account-nav { display: flex; align-items: center; }
+.account-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--control-border); border-radius: 6px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.account-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+.account-intro, .account-card, .account-back { max-width: 640px; }
+.account-card { padding: 28px; background: var(--surface); border-radius: 10px; box-shadow: var(--card-shadow); }
+.account-card h2 { margin: 0 0 12px; font-size: 23px; color: var(--text); overflow-wrap: anywhere; }
+.account-card p { line-height: 1.65; }
+.account-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.account-tab { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 10px 12px; min-height: 44px; color: var(--text-soft); font: inherit; }
+.account-tab[aria-selected='true'] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+.account-button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 18px; border: 1px solid var(--accent-fill); border-radius: 6px; background: var(--accent-fill); color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer; }
+.account-button:hover { background: var(--accent-strong); }
+.account-button:disabled { background: var(--hover); border-color: var(--control-border); color: var(--text-soft); cursor: default; }
+.account-button--secondary { background: var(--surface); border-color: var(--control-border); color: var(--text); }
+.account-button--secondary:hover { background: var(--hover); }
+.account-note { margin: 22px 0 0; color: var(--text-soft); font-size: 13px; }
+.account-status { color: var(--text-soft); margin: 18px 0; }
+.account-status:empty { display: none; }
+.account-identity { display: flex; align-items: center; gap: 20px; }
+.account-avatar { width: 64px; height: 64px; flex-shrink: 0; display: grid; place-items: center; position: relative; overflow: hidden; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 24px; font-weight: 600; }
+.account-picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.account-details { min-width: 0; }
+.account-email { color: var(--text); overflow-wrap: anywhere; margin: 0; }
+.account-provider { color: var(--text-soft); font-size: 13px; margin: 4px 0 0; }
+.account-identity + .account-note { margin-bottom: 20px; }
+.account-back { display: block; width: fit-content; margin-block: 24px 40px; color: var(--accent); }
+.account-callback { max-width: 640px; padding-block: 48px; }
 .about-button, .theme-button { background: transparent; border: 1px solid var(--control-border); width: 44px; height: 44px; border-radius: 50%; font-size: 17px; color: var(--muted); }
 .about-button:hover, .theme-button:hover { color: var(--accent); border-color: var(--accent); }
 .theme-button { display: inline-grid; place-items: center; padding: 0; }
@@ -981,3 +1009,16 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 /* No focus ring after a click or a tap, also when a script moves the focus (src/input-modality.ts). The rings that are
    not an outline of the focused control check the same attribute in their own rule. */
 :root[data-input='pointer'] :focus-visible { outline: none; }
+
+@media (max-width: 600px) {
+  .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; height: auto; min-height: 68px; padding-block: 14px 10px; }
+  .site-header .brand { grid-column: 1; grid-row: 1; }
+  .site-header .header-right { display: contents; }
+  .site-header .header-actions { grid-column: 2; grid-row: 1; }
+  .site-header .language-pair { display: none; }
+  .site-header .account-nav { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+  .account-card { padding: 20px 16px; }
+  .account-card h2 { font-size: 21px; }
+  .account-tab { padding-inline: 8px; }
+  .account-identity { align-items: flex-start; gap: 14px; }
+}

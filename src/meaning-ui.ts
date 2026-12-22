@@ -20,7 +20,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
  * into grains with crisp edges, and a second channel of the same noise gives each grain its own shade. The colour is
  * the text's own yellow, so it works in both themes.
  */
-const gravelFilter = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'
+const gravelFilter = '<svg width="0" height="0" class="meaning-filter" aria-hidden="true" focusable="false">'
   + '<filter id="meaning-gravel" x="-4%" y="-35%" width="108%" height="170%" color-interpolation-filters="sRGB">'
   + '<feGaussianBlur in="SourceGraphic" stdDeviation="2" result="soft"/>'
   + '<feComponentTransfer in="soft" result="shape"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1 1 1"/></feComponentTransfer>'

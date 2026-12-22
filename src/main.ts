@@ -13,6 +13,7 @@ import { renderStudyPage } from './content-ui.ts';
 import { setupThemeToggle } from './theme.ts';
 import { fitPlaceholder } from './search-placeholder.ts';
 import { trackInputModality } from './input-modality.ts';
+import { setupAccount } from './account-ui.ts';
 import { version } from '../package.json';
 import './style.css';
 
@@ -76,6 +77,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </section>
     </div>
     <div id="study-page" hidden><p class="collection-status" role="status">Cargando la sección…</p></div>
+    <div id="account-page" hidden></div>
   </main>
   <footer class="site-footer shell"><span><strong>80kanjis.</strong> Una pequeña colección, un gran comienzo. <span class="site-version">v${version}</span></span><a href="#top">Volver arriba <span aria-hidden="true">↑</span></a></footer>
 
@@ -99,15 +101,19 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 `;
 
 const requestedSection = new URL(window.location.href).searchParams.get('section') || 'kanji';
-const isKanjiPage = requestedSection === 'kanji';
+const isAccountPage = new URL(window.location.href).searchParams.get('view') === 'account';
+const isKanjiPage = !isAccountPage && requestedSection === 'kanji';
 // The sections whose sentences have audio, with its folder in public/audio/. Their translations are sand, as in the
 // kanji dialog, and their kanji open that dialog, so they also need the collection, which index.html preloads.
 const sentenceAudio: ReadonlyMap<string, string> = new Map([
   ['counters', counterAudioDirectory], ['verbs', verbAudioDirectory], ['modifiers', modifierAudioDirectory],
 ]);
-const linksKanji = isKanjiPage || sentenceAudio.has(requestedSection);
+const linksKanji = !isAccountPage && (isKanjiPage || sentenceAudio.has(requestedSection));
 document.querySelector<HTMLElement>('#kanji-page')!.hidden = !isKanjiPage;
-document.querySelector<HTMLElement>('#study-page')!.hidden = isKanjiPage;
+document.querySelector<HTMLElement>('#study-page')!.hidden = isKanjiPage || isAccountPage;
+document.querySelector<HTMLElement>('#account-page')!.hidden = !isAccountPage;
+if (isAccountPage) document.title = 'Tu cuenta · 80kanjis';
+setupAccount(document.querySelector<HTMLElement>('.site-header')!, document.querySelector<HTMLElement>('#account-page')!, isAccountPage);
 setupThemeToggle(document.querySelector<HTMLButtonElement>('#theme-toggle')!);
 const difficulty = setupDifficultySelector(document.querySelector<HTMLElement>('#difficulty-selector')!);
 fitPlaceholder(document.querySelector<HTMLInputElement>('#search')!, 'Busca en japonés o español: kanji, lectura o significado…', 'Kanji, lectura o significado…');
@@ -261,6 +267,7 @@ function start(source: CollectionDocument, difficulty: DifficultySelector) {
     if (!(event instanceof InputEvent) || !event.isComposing) updateSearch();
   });
   input.addEventListener('compositionend', updateSearch);
+  input.addEventListener('blur', updateUrl);
   input.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !event.isComposing) {
       event.preventDefault();
@@ -310,11 +317,12 @@ async function boot() {
   for (const item of navigation.sections) {
     const link = element('a', 'section-link', item.label);
     link.href = sectionHref(item, document.baseURI);
-    if (item.id === section.id) link.setAttribute('aria-current', 'page');
+    if (!isAccountPage && item.id === section.id) link.setAttribute('aria-current', 'page');
     (item.placement === 'support' ? support : primary).append(link);
   }
   menu.append(primary);
   if (support.children.length > 0) menu.append(support);
+  if (isAccountPage) return;
   if (section.kind === 'kanji') start(collection ?? await loadCollection(), difficulty);
   else {
     const content = await loadStudyDocument(section);

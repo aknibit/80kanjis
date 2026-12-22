@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
+import { checkStorageSources } from './check-storage.mjs';
+import { contentSecurityPolicy } from './security-policy.mjs';
 
 const files = (await readdir('dist/assets')).filter((file) => file.endsWith('.js'));
 assert.ok(files.length > 0, 'Run npm run build first.');
@@ -31,13 +33,27 @@ for (const file of await readdir('public/content')) {
     `Missing or changed canonical section content: ${file}`);
 }
 const html = await readFile('dist/index.html', 'utf8');
-// The theme, the shared difficulty and the flashcard mode are the only browser storage allowed (AGENTS.md).
-for (const [name, code] of [['Bundle', script], ['index.html', html]]) {
-  assert.doesNotMatch(code, /sessionStorage|indexedDB|document\.cookie/, `${name} must not use browser storage.`);
-  const uses = code.match(/localStorage/g)?.length ?? 0;
-  const allowedUses = code.match(/localStorage\.(?:getItem|setItem|removeItem)\(["']80kanjis-(?:theme|difficulty|flashcards)["']/g)?.length ?? 0;
-  assert.equal(uses, allowedUses, `${name} may only use localStorage for the 80kanjis-theme, 80kanjis-difficulty and 80kanjis-flashcards preferences.`);
+const publicAuth = JSON.parse(await readFile('src/auth/public-config.json', 'utf8'));
+assert.deepEqual(Object.keys(publicAuth).sort(), ['clientId', 'cognitoDomain', 'enabled', 'issuer', 'siteUrl'].sort(),
+  'Only the reviewed public authentication fields may be bundled.');
+for (const name of ['index.html', 'auth-callback.html']) {
+  const page = await readFile('dist/' + name, 'utf8');
+  const policy = page.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"\s*\/?>/)?.[1];
+  assert.equal(policy, contentSecurityPolicy(page, publicAuth), name + ' must enforce the exact production CSP, including inline hashes.');
+  assert.ok(page.includes('<meta name="referrer" content="no-referrer"'), name + ' must prevent OAuth response referrers.');
+  assert.doesNotMatch(page, /unsafe-inline|unsafe-eval|style="/, name + ' must not allow inline handlers or unsafe styles.');
 }
+assert.ok(!(html.match(/<link rel="modulepreload"[^>]+runtime-/g)?.length), 'The public page must not preload authentication code.');
+// Auth has one audited storage adapter. Preference code retains its exact three permitted keys.
+await checkStorageSources();
+assert.doesNotMatch(script, /indexedDB|document\.cookie/, 'The bundle must not use IndexedDB or application cookies.');
+assert.doesNotMatch(script, /GOOGLE_CLIENT_SECRET|FCM_SERVICE_ACCOUNT_JSON|\/admin\/workspaces|AKIA[A-Z0-9]{16}|BEGIN (?:RSA )?PRIVATE KEY/,
+  'Backend settings, credentials and control-plane access must never enter the frontend.');
+assert.doesNotMatch(script, /127\.0\.0\.1:5173|LOCAL_LOGIN_ENABLED|\.local-https/,
+  'Local login overrides and TLS material must not enter the production build.');
+assert.ok(!(await readdir('dist', { recursive: true })).some((path) => /(?:\.pem|\.key|\.crt)$|\.local-https/.test(path)),
+  'Development certificates and private keys must stay outside dist.');
+assert.doesNotMatch(html, /sessionStorage|indexedDB|document\.cookie/, 'The inline theme script must not gain additional storage.');
 assert.match(html, /<script>[\s\S]*localStorage\.getItem\('80kanjis-theme'\)[\s\S]*<\/script>[\s\S]*<script type="module"/,
   'index.html must apply the theme in an inline script before the app bundle.');
 assert.match(html, /<script\b[^>]*\bsrc="\.\/assets\/index-[^"]+\.js"/);
@@ -55,4 +71,4 @@ assert.equal(fonts.length, 3, 'Expected DM Sans, Noto Sans JP and Noto Serif JP.
 for (const font of fonts) assert.ok(assets.includes(font), `Missing font: ${font}`);
 const preloadedFont = html.match(/<link rel="preload" href="\.\/assets\/([^"]+\.woff2)" as="font" type="font\/woff2" crossorigin/)?.[1];
 assert.ok(preloadedFont && fonts.includes(preloadedFont), 'The preloaded font must be the file the stylesheet uses.');
-console.log('Static build verified: canonical collection and sections, audio, visible readings, read-only difficulties, theme, difficulty and flashcard storage only, preloads, and self-hosted fonts.');
+console.log('Static build verified: canonical content and audio, read-only difficulties, restricted preferences and auth storage, public auth configuration, CSP, preloads, and self-hosted fonts.');
