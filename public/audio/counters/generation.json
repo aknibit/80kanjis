@@ -400,6 +400,11 @@
       "reason": "El motor lee 今 como いま (いま しゅう). 今週 suena igual: こんしゅう."
     },
     {
+      "from": "きたなく",
+      "to": "汚く",
+      "reason": "En las negativas de きたない, el motor separa きた / なく. 汚く conserva la palabra y su lectura."
+    },
+    {
       "from": "十まで",
       "to": "とおまで",
       "reason": "Contando con つ, diez es とお; el motor dice じゅうまで."
@@ -1892,19 +1897,19 @@
     },
     {
       "file": "age-9.mp3",
-      "written": "むすこは 今年 九歳です。",
-      "reading": "むすこは ことし きゅうさいです。",
-      "sourceText": "むすこは 今年 九歳です。",
-      "kana": "ムスコワ'/コトシキュ'ウサイデス",
-      "sha256": "5a8a3238fda8a3a5394ce8497b5cc06e28e5bde5e28d89ced0b746675cbad51e"
+      "written": "おとうとは 今年 九歳です。",
+      "reading": "おとうとは ことし きゅうさいです。",
+      "sourceText": "おとうとは 今年 九歳です。",
+      "kana": "オトオトワ'/コトシキュ'ウサイデス",
+      "sha256": "029a8ff6a64d2e624c52fa8ade0568e2b7a459c227e7b6c8c8707a0acff5764b"
     },
     {
       "file": "age-10.mp3",
-      "written": "わたしの むすめは 十歳です。",
-      "reading": "わたしの むすめは じゅっさいです。",
-      "sourceText": "わたしの むすめは 十歳です。",
-      "kana": "ワタシノ'/ムスメ'ワ/ジュ'ッサイデス",
-      "sha256": "a2be0f12fa34e089d8a29e144961009710d19ee7ce581a3db85a750b8513fae2"
+      "written": "わたしの いもうとは 十歳です。",
+      "reading": "わたしの いもうとは じゅっさいです。",
+      "sourceText": "わたしの いもうとは 十歳です。",
+      "kana": "ワタシノ'/イモ'オトワ/ジュ'ッサイデス",
+      "sha256": "7aa43661799107d78f763caf617070db0e8099b97af35fbc5703fc0ad0afe8e3"
     },
     {
       "file": "age-q.mp3",

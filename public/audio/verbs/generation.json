@@ -400,6 +400,11 @@
       "reason": "El motor lee 今 como いま (いま しゅう). 今週 suena igual: こんしゅう."
     },
     {
+      "from": "きたなく",
+      "to": "汚く",
+      "reason": "En las negativas de きたない, el motor separa きた / なく. 汚く conserva la palabra y su lectura."
+    },
+    {
       "from": "十まで",
       "to": "とおまで",
       "reason": "Contando con つ, diez es とお; el motor dice じゅうまで."
@@ -2107,6 +2112,38 @@
       "sha256": "d96bbf4c1b95dca7a23cc9ae2b29925dc50d2d6f8377ab937abf37dcf5ac41cd"
     },
     {
+      "file": "verb-kotaemasu-present-affirmative.mp3",
+      "written": "もんだいに こたえます。",
+      "reading": "もんだいに こたえます。",
+      "sourceText": "もんだいに こたえます。",
+      "kana": "モンダイニ'/コタエマ'ス",
+      "sha256": "1acebb6f14e54f5389aca0ec010f16e52e06fd0978340c080afe679f383c3011"
+    },
+    {
+      "file": "verb-kotaemasu-past-affirmative.mp3",
+      "written": "きのう もんだいに こたえました。",
+      "reading": "きのう もんだいに こたえました。",
+      "sourceText": "きのう もんだいに こたえました。",
+      "kana": "キノオ'/モンダイニ'/コタエマ'シタ",
+      "sha256": "9b5fb85bf0c1cfc6b46da12ae94b21a08d9aa057325ffb04717df9c5fc420933"
+    },
+    {
+      "file": "verb-kotaemasu-present-negative.mp3",
+      "written": "もんだいに こたえません。",
+      "reading": "もんだいに こたえません。",
+      "sourceText": "もんだいに こたえません。",
+      "kana": "モンダイニ'/コタエマセ'ン",
+      "sha256": "8d70b3a53cc06d5799cc3798a2aa18276817c007c91033331155010440655911"
+    },
+    {
+      "file": "verb-kotaemasu-past-negative.mp3",
+      "written": "きのう もんだいに こたえませんでした。",
+      "reading": "きのう もんだいに こたえませんでした。",
+      "sourceText": "きのう もんだいに こたえませんでした。",
+      "kana": "キノオ'/モンダイニ'/コタエマセ'ンデシタ",
+      "sha256": "e6e80f80a40305faa68816d11676424e82f6a135242f91f649b821f8111203a8"
+    },
+    {
       "file": "verb-wakarimasu-present-affirmative.mp3",
       "written": "ちちは えいごが すこし 分かります。",
       "reading": "ちちは えいごが すこし わかります。",
@@ -2393,6 +2430,70 @@
       "sourceText": "きのうは ははに でんわを かけませんでした。",
       "kana": "キノオワハ'ハニ/デンワオ'/カケマセ'ンデシタ",
       "sha256": "fef45c30c53628e2c6afc6148a82c7d9212a129cdc7605ba5957160f8cb4063f"
+    },
+    {
+      "file": "verb-oto-wo-tatemasu-present-affirmative.mp3",
+      "written": "教室で 音を たてます。",
+      "reading": "きょうしつで おとを たてます。",
+      "sourceText": "教室で 音を たてます。",
+      "kana": "キョオシツデ'/オト'オ/タテマ'ス",
+      "sha256": "80a76d81f58760986adca703fe5080ec5b54237a8785dafeaef53572be9c4b17"
+    },
+    {
+      "file": "verb-oto-wo-tatemasu-past-affirmative.mp3",
+      "written": "子どもは 教室で 音を たてました。",
+      "reading": "こどもは きょうしつで おとを たてました。",
+      "sourceText": "子どもは 教室で 音を たてました。",
+      "kana": "コドモワ'/キョオシツデ'/オト'オ/タテマ'シタ",
+      "sha256": "511212174768d28355e32fd0a8260a5cde93ad12684dc569b01ba08165629d96"
+    },
+    {
+      "file": "verb-oto-wo-tatemasu-present-negative.mp3",
+      "written": "教室で 音を たてません。",
+      "reading": "きょうしつで おとを たてません。",
+      "sourceText": "教室で 音を たてません。",
+      "kana": "キョオシツデ'/オト'オ/タテマセ'ン",
+      "sha256": "10b205458d2820f8028bd512f633dd00c45d7d7b1408f7c4ea759fa307fe23f0"
+    },
+    {
+      "file": "verb-oto-wo-tatemasu-past-negative.mp3",
+      "written": "教室で 音を たてませんでした。",
+      "reading": "きょうしつで おとを たてませんでした。",
+      "sourceText": "教室で 音を たてませんでした。",
+      "kana": "キョオシツデ'/オト'オ/タテマセ'ンデシタ",
+      "sha256": "8420cfd8693da0fd24936189ea01d6d3ec4bb386345fb48c5330585dbd2faa59"
+    },
+    {
+      "file": "verb-goukaku-shimasu-present-affirmative.mp3",
+      "written": "試験に ごうかくします。",
+      "reading": "しけんに ごうかくします。",
+      "sourceText": "試験に ごうかくします。",
+      "kana": "シケ'ンニ/ゴオカクシマ'ス",
+      "sha256": "81f66c3b47a16401f31f37f164bbeba6ed7b966676d14a5ce3222deeb730189a"
+    },
+    {
+      "file": "verb-goukaku-shimasu-past-affirmative.mp3",
+      "written": "あには 試験に ごうかくしました。",
+      "reading": "あには しけんに ごうかくしました。",
+      "sourceText": "あには 試験に ごうかくしました。",
+      "kana": "ア'ニワ/シケ'ンニ/ゴオカクシマ'シタ",
+      "sha256": "40746d0edac0d2fc93b3aa9d0d0a33dd98c468c6b1d78bb540de9d8ec8014fa7"
+    },
+    {
+      "file": "verb-goukaku-shimasu-present-negative.mp3",
+      "written": "試験に ごうかくしません。",
+      "reading": "しけんに ごうかくしません。",
+      "sourceText": "試験に ごうかくしません。",
+      "kana": "シケ'ンニ/ゴオカクシマセ'ン",
+      "sha256": "eca1557cd2e06104de7e8979ca4c5c03cdef2846152a8098307d64d509faafcb"
+    },
+    {
+      "file": "verb-goukaku-shimasu-past-negative.mp3",
+      "written": "きのう 試験に ごうかくしませんでした。",
+      "reading": "きのう しけんに ごうかくしませんでした。",
+      "sourceText": "きのう 試験に ごうかくしませんでした。",
+      "kana": "キノオ'/シケ'ンニ/ゴオカクシマセ'ンデシタ",
+      "sha256": "3d7662a40bc02c2532189367a4e4ad46bcf8c449a583353c58dfc6611cb91983"
     }
   ]
 }

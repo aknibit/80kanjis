@@ -1694,7 +1694,7 @@
       "romaji": "urusai",
       "meaning": "ruidoso",
       "group": "i",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "sourceId": "course-spreadsheet",
       "examples": [
         {
@@ -1734,26 +1734,26 @@
       "sourceId": "course-spreadsheet",
       "examples": [
         {
-          "written": "その さかなは 気もちわるいです。",
-          "reading": "その さかなは きもちわるいです。",
+          "written": "その さかなは 気もち わるいです。",
+          "reading": "その さかなは きもち わるいです。",
           "meaning": "Ese pescado es desagradable.",
           "form": "present-affirmative"
         },
         {
-          "written": "たべものは 気もちわるかったです。",
-          "reading": "たべものは きもちわるかったです。",
+          "written": "たべものは 気もち わるかったです。",
+          "reading": "たべものは きもち わるかったです。",
           "meaning": "La comida era desagradable.",
           "form": "past-affirmative"
         },
         {
-          "written": "その さかなは 気もちわるくないです。",
-          "reading": "その さかなは きもちわるくないです。",
+          "written": "その さかなは 気もち わるくないです。",
+          "reading": "その さかなは きもち わるくないです。",
           "meaning": "Ese pescado no es desagradable.",
           "form": "present-negative"
         },
         {
-          "written": "たべものは 気もちわるくなかったです。",
-          "reading": "たべものは きもちわるくなかったです。",
+          "written": "たべものは 気もち わるくなかったです。",
+          "reading": "たべものは きもち わるくなかったです。",
           "meaning": "La comida no era desagradable.",
           "form": "past-negative"
         }
@@ -1770,27 +1770,27 @@
       "sourceId": "course-spreadsheet",
       "examples": [
         {
-          "written": "この 靴は いたいです。",
-          "reading": "この くつは いたいです。",
-          "meaning": "Estos zapatos hacen daño.",
+          "written": "手は いたいです。",
+          "reading": "ては いたいです。",
+          "meaning": "Me duele la mano.",
           "form": "present-affirmative"
         },
         {
-          "written": "あたらしい 靴は いたかったです。",
-          "reading": "あたらしい くつは いたかったです。",
-          "meaning": "Los zapatos nuevos hacían daño.",
+          "written": "きのう 右手は いたかったです。",
+          "reading": "きのう みぎては いたかったです。",
+          "meaning": "Ayer me dolía la mano derecha.",
           "form": "past-affirmative"
         },
         {
-          "written": "あの 靴は いたくないです。",
-          "reading": "あの くつは いたくないです。",
-          "meaning": "Aquellos zapatos no hacen daño.",
+          "written": "手は いたくないです。",
+          "reading": "ては いたくないです。",
+          "meaning": "No me duele la mano.",
           "form": "present-negative"
         },
         {
-          "written": "その 靴は いたくなかったです。",
-          "reading": "その くつは いたくなかったです。",
-          "meaning": "Esos zapatos no hacían daño.",
+          "written": "きのう 右手は いたくなかったです。",
+          "reading": "きのう みぎては いたくなかったです。",
+          "meaning": "Ayer no me dolía la mano derecha.",
           "form": "past-negative"
         }
       ]
@@ -1838,7 +1838,7 @@
       "romaji": "kowai",
       "meaning": "que da miedo",
       "group": "i",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet",
       "examples": [
         {
@@ -2705,7 +2705,7 @@
       "romaji": "taisetsu",
       "meaning": "importante",
       "group": "na",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "sourceId": "course-spreadsheet",
       "examples": [
         {
@@ -2715,9 +2715,9 @@
           "form": "present-affirmative"
         },
         {
-          "written": "時間は 大せつでした。",
-          "reading": "じかんは たいせつでした。",
-          "meaning": "El tiempo era importante.",
+          "written": "学校は 大せつでした。",
+          "reading": "がっこうは たいせつでした。",
+          "meaning": "La escuela era importante.",
           "form": "past-affirmative"
         },
         {
@@ -2808,42 +2808,6 @@
       ]
     },
     {
-      "id": "modifier-byouki",
-      "written": "びょう気",
-      "reading": "びょうき",
-      "romaji": "byouki",
-      "meaning": "enfermo",
-      "group": "na",
-      "difficulty": "easy",
-      "sourceId": "course-spreadsheet",
-      "examples": [
-        {
-          "written": "子どもは びょう気です。",
-          "reading": "こどもは びょうきです。",
-          "meaning": "El niño está enfermo.",
-          "form": "present-affirmative"
-        },
-        {
-          "written": "おとうとは びょう気でした。",
-          "reading": "おとうとは びょうきでした。",
-          "meaning": "Mi hermano menor estaba enfermo.",
-          "form": "past-affirmative"
-        },
-        {
-          "written": "ははは びょう気では ありません。",
-          "reading": "ははは びょうきでは ありません。",
-          "meaning": "Mi madre no está enferma.",
-          "form": "present-negative"
-        },
-        {
-          "written": "きのう わたしは びょう気では ありませんでした。",
-          "reading": "きのう わたしは びょうきでは ありませんでした。",
-          "meaning": "Ayer no estaba enfermo.",
-          "form": "past-negative"
-        }
-      ]
-    },
-    {
       "id": "modifier-hontou",
       "written": "ほんとう",
       "reading": "ほんとう",
@@ -2877,7 +2841,8 @@
           "meaning": "Lo que contaba mi madre no era verdad.",
           "form": "past-negative"
         }
-      ]
+      ],
+      "note": "Delante de un nombre se usa ほんとうの: ほんとうの はなし."
     },
     {
       "id": "adverb-totemo",

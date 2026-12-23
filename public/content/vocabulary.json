@@ -594,7 +594,7 @@
       "romaji": "oji",
       "meaning": "tío",
       "group": "topic-1",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -604,7 +604,7 @@
       "romaji": "oba",
       "meaning": "tía",
       "group": "topic-1",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -614,7 +614,7 @@
       "romaji": "sofu",
       "meaning": "abuelo (propio)",
       "group": "topic-1",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -624,7 +624,7 @@
       "romaji": "sobo",
       "meaning": "abuela (propia)",
       "group": "topic-1",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -674,7 +674,7 @@
       "romaji": "musuko",
       "meaning": "hijo (varón)",
       "group": "topic-1",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -684,7 +684,7 @@
       "romaji": "musume",
       "meaning": "hija",
       "group": "topic-1",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -705,7 +705,7 @@
       "romaji": "kenkyuusha",
       "meaning": "investigador",
       "group": "topic-1",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -1187,6 +1187,17 @@
       "sourceId": "course-spreadsheet"
     },
     {
+      "id": "verb-fugoukaku-shimasu",
+      "written": "ふごうかく",
+      "reading": "ふごうかく",
+      "romaji": "fugoukaku",
+      "meaning": "suspenso (resultado de un examen)",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Es un nombre; no se usa como ごうかくします. Con です: ふごうかくです."
+    },
+    {
       "id": "vocab-shokudou",
       "written": "食堂",
       "reading": "しょくどう",
@@ -1635,7 +1646,7 @@
       "romaji": "jikokuhyou",
       "meaning": "horario (de transporte)",
       "group": "topic-3",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -2308,7 +2319,7 @@
       "romaji": "taiko",
       "meaning": "tambor",
       "group": "topic-4",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -2349,7 +2360,7 @@
       "romaji": "houki",
       "meaning": "escoba",
       "group": "topic-4",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -3197,7 +3208,7 @@
       "romaji": "yubi",
       "meaning": "dedo",
       "group": "topic-7",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -3207,7 +3218,7 @@
       "romaji": "ude",
       "meaning": "brazo",
       "group": "topic-7",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -3261,6 +3272,17 @@
       "group": "topic-7",
       "difficulty": "easy",
       "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "modifier-byouki",
+      "written": "びょう気",
+      "reading": "びょうき",
+      "romaji": "byouki",
+      "meaning": "enfermedad",
+      "group": "topic-7",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "note": "Es un nombre: びょう気です significa «estar enfermo»; delante de un nombre lleva の, no な."
     },
     {
       "id": "vocab-shikaku",
@@ -3785,7 +3807,7 @@
       "written": "じっくり",
       "reading": "じっくり",
       "romaji": "jikkuri",
-      "meaning": "poco a poco, con calma",
+      "meaning": "detenidamente, con calma",
       "group": "topic-9",
       "difficulty": "hard",
       "sourceId": "course-spreadsheet"
@@ -4371,7 +4393,7 @@
       "romaji": "mousugu",
       "meaning": "dentro de poco",
       "group": "topic-10",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4492,7 +4514,7 @@
       "romaji": "hirune",
       "meaning": "siesta",
       "group": "topic-10",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4573,7 +4595,7 @@
       "romaji": "sakiototoi",
       "meaning": "hace tres días",
       "group": "topic-10",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     }
   ]

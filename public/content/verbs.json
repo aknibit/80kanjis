@@ -2275,21 +2275,21 @@
       "sourceId": "course-spreadsheet",
       "examples": [
         {
-          "written": "たいこで 音を たてます。",
-          "reading": "たいこで おとを たてます。",
-          "meaning": "Hago ruido con el tambor.",
+          "written": "教室で 音を たてます。",
+          "reading": "きょうしつで おとを たてます。",
+          "meaning": "Hago ruido en el aula.",
           "form": "present-affirmative"
         },
         {
-          "written": "子どもは たいこで 音を たてました。",
-          "reading": "こどもは たいこで おとを たてました。",
-          "meaning": "El niño hizo ruido con el tambor.",
+          "written": "子どもは 教室で 音を たてました。",
+          "reading": "こどもは きょうしつで おとを たてました。",
+          "meaning": "El niño hizo ruido en el aula.",
           "form": "past-affirmative"
         },
         {
-          "written": "たいこで 音を たてません。",
-          "reading": "たいこで おとを たてません。",
-          "meaning": "No hago ruido con el tambor.",
+          "written": "教室で 音を たてません。",
+          "reading": "きょうしつで おとを たてません。",
+          "meaning": "No hago ruido en el aula.",
           "form": "present-negative"
         },
         {
@@ -2329,45 +2329,9 @@
           "form": "present-negative"
         },
         {
-          "written": "きのうの 試験に ごうかくしませんでした。",
-          "reading": "きのうの しけんに ごうかくしませんでした。",
+          "written": "きのう 試験に ごうかくしませんでした。",
+          "reading": "きのう しけんに ごうかくしませんでした。",
           "meaning": "Ayer no aprobé el examen.",
-          "form": "past-negative"
-        }
-      ]
-    },
-    {
-      "id": "verb-fugoukaku-shimasu",
-      "written": "ふごうかくします",
-      "reading": "ふごうかくします",
-      "romaji": "fugoukaku shimasu",
-      "meaning": "suspender (un examen)",
-      "group": "expressions",
-      "difficulty": "medium",
-      "sourceId": "course-spreadsheet",
-      "examples": [
-        {
-          "written": "その 生とは 試験に ふごうかくします。",
-          "reading": "その せいとは しけんに ふごうかくします。",
-          "meaning": "Ese alumno suspende el examen.",
-          "form": "present-affirmative"
-        },
-        {
-          "written": "あには 試験に ふごうかくしました。",
-          "reading": "あには しけんに ふごうかくしました。",
-          "meaning": "Mi hermano mayor suspendió el examen.",
-          "form": "past-affirmative"
-        },
-        {
-          "written": "試験に ふごうかくしません。",
-          "reading": "しけんに ふごうかくしません。",
-          "meaning": "No suspendo el examen.",
-          "form": "present-negative"
-        },
-        {
-          "written": "きのうの 試験に ふごうかくしませんでした。",
-          "reading": "きのうの しけんに ふごうかくしませんでした。",
-          "meaning": "Ayer no suspendí el examen.",
           "form": "past-negative"
         }
       ]

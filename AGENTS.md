@@ -124,7 +124,7 @@ Revisa cualquier cambio de interfaz entre 320 y 430 px de ancho, con emulación 
 
 ## Audio
 
-Todo el audio de la web es voz generada con AivisSpeech, con la voz morioki: un MP3 por cada una de las 232 palabras del vocabulario (`public/audio/words/`), otro por cada una de las 480 frases de las ventanas de los kanji (`public/audio/sentences/`) otro por cada una de las 266 frases de los contadores, su última columna (`public/audio/counters/`; los ejemplos no tienen audio, pedido así en noviembre de 2026), otro por cada una de las 252 frases de los verbos, las cuatro formas de cada uno (`public/audio/verbs/`), y otro por cada una de las 342 de los adjetivos y los adverbios: las cuatro formas de cada adjetivo y los dos ejemplos de cada adverbio (`public/audio/modifiers/`). Los genera `scripts/generate-audio.py`:
+Todo el audio de la web es voz generada con AivisSpeech, con la voz morioki: un MP3 por cada una de las 232 palabras del vocabulario (`public/audio/words/`), otro por cada una de las 480 frases de las ventanas de los kanji (`public/audio/sentences/`) otro por cada una de las 266 frases de los contadores, su última columna (`public/audio/counters/`; los ejemplos no tienen audio, pedido así en noviembre de 2026), otro por cada una de las 248 frases de los verbos, las cuatro formas de cada uno (`public/audio/verbs/`), y otro por cada una de las 338 de los adjetivos y los adverbios: las cuatro formas de cada adjetivo y los dos ejemplos de cada adverbio (`public/audio/modifiers/`). Los genera `scripts/generate-audio.py`:
 
 ```sh
 python3 -m pip install lameenc   # una vez; si pip no deja (Python de Homebrew), en un entorno virtual

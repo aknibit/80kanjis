@@ -113,6 +113,8 @@ REPLACEMENTS = [
      'reason': 'El motor lee 下で como もとで. したで suena igual; una palabra 下 en el diccionario estropearía 川下, 下校 y 下手.'},
     {'from': '今しゅう', 'to': '今週',
      'reason': 'El motor lee 今 como いま (いま しゅう). 今週 suena igual: こんしゅう.'},
+    {'from': 'きたなく', 'to': '汚く',
+     'reason': 'En las negativas de きたない, el motor separa きた / なく. 汚く conserva la palabra y su lectura.'},
     {'from': '十まで', 'to': 'とおまで',
      'reason': 'Contando con つ, diez es とお; el motor dice じゅうまで.'},
     {'from': 'かいしゃいんが', 'to': '会社員が',
