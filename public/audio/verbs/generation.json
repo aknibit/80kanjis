@@ -450,6 +450,96 @@
       "reason": "El motor agrupa え / きのひとは. 駅 suena igual."
     },
     {
+      "from": "人ろう",
+      "to": "人狼",
+      "reason": "El motor dice ひとろう. 人狼 es じんろう."
+    },
+    {
+      "from": "口が いた",
+      "to": "口が 痛",
+      "reason": "El motor dice こうが いた. Con 痛い lee くちが, y suena igual."
+    },
+    {
+      "from": "の りょうは",
+      "to": "の 寮は",
+      "reason": "El motor lee el は de りょうは como «ha», no como partícula. 寮は suena igual."
+    },
+    {
+      "from": "この えいご",
+      "to": "この 英語",
+      "reason": "El motor agrupa このえ / いごの. 英語 suena igual."
+    },
+    {
+      "from": "あさの 六時",
+      "to": "朝の 六時",
+      "reason": "Como en あさの ぎゅうにゅう: el motor agrupa あ / さの."
+    },
+    {
+      "from": "えきの じどうはんばいき",
+      "to": "駅の 自動販売機",
+      "reason": "El motor agrupa じどうはんば / いきは. 自動販売機 suena igual, en un grupo."
+    },
+    {
+      "from": "おとうと",
+      "to": "弟",
+      "reason": "En hiragana, el motor lo dice sin caída. 弟 suena igual, con su acento [4]."
+    },
+    {
+      "from": "いもうとは いつも",
+      "to": "妹は いつも",
+      "reason": "El motor dice イモ'オト. 妹 suena igual, con su acento [4]."
+    },
+    {
+      "from": "わたしの いもうと",
+      "to": "わたしの 妹",
+      "reason": "Como en いもうとは いつも."
+    },
+    {
+      "from": "そふは",
+      "to": "祖父は",
+      "reason": "El motor dice ソフ'. 祖父 suena igual, con su acento [1]."
+    },
+    {
+      "from": "そぼは",
+      "to": "祖母は",
+      "reason": "El motor dice ソボ'. 祖母 suena igual, con su acento [1]."
+    },
+    {
+      "from": "そぼの",
+      "to": "祖母の",
+      "reason": "Como en そぼは."
+    },
+    {
+      "from": "りょうしん",
+      "to": "両親",
+      "reason": "En hiragana, el motor lo dice sin caída. 両親 suena igual, con su acento [1]."
+    },
+    {
+      "from": " おいは",
+      "to": " 甥は",
+      "reason": "El motor lo une a きのう y lo dice como la interjección おい. 甥 suena igual, sin caída."
+    },
+    {
+      "from": "の いえは",
+      "to": "の 家は",
+      "reason": "El motor dice イ'エ, como いえ («no»). 家 suena igual, con su acento [2]."
+    },
+    {
+      "from": "なつの",
+      "to": "夏の",
+      "reason": "El motor dice ナ'ツ. 夏 suena igual, con su acento [2]."
+    },
+    {
+      "from": "けさの でんわは",
+      "to": "今朝の でんわは",
+      "reason": "El motor une けさの y でんわ y dice デ'ンワ. 今朝 suena igual."
+    },
+    {
+      "from": " へんで",
+      "to": " 変で",
+      "reason": "En hiragana, el motor lo dice sin caída. 変 suena igual, con su acento [1]. Con el espacio, no toca 大へん."
+    },
+    {
       "from": "一時 九分",
       "to": "一時 きゅうふん",
       "reason": "El motor agrupa いち / じきゅうふん, también con cifras; así, いちじ / きゅうふん, aunque sin la caída de キュ'ウフン."
@@ -2113,35 +2203,35 @@
     },
     {
       "file": "verb-kotaemasu-present-affirmative.mp3",
-      "written": "もんだいに こたえます。",
-      "reading": "もんだいに こたえます。",
-      "sourceText": "もんだいに こたえます。",
-      "kana": "モンダイニ'/コタエマ'ス",
-      "sha256": "1acebb6f14e54f5389aca0ec010f16e52e06fd0978340c080afe679f383c3011"
+      "written": "先生の 質問に 日本ごで こたえます。",
+      "reading": "せんせいの しつもんに にほんごで こたえます。",
+      "sourceText": "先生の 質問に 日本ごで こたえます。",
+      "kana": "センセ'エノ/シツモンニ'/ニホンゴデ'/コタエマ'ス",
+      "sha256": "d5599c7f4fcdbf9ad21e6653e581745c147ed629cadc7bd532ff31059146fb25"
     },
     {
       "file": "verb-kotaemasu-past-affirmative.mp3",
-      "written": "きのう もんだいに こたえました。",
-      "reading": "きのう もんだいに こたえました。",
-      "sourceText": "きのう もんだいに こたえました。",
-      "kana": "キノオ'/モンダイニ'/コタエマ'シタ",
-      "sha256": "9b5fb85bf0c1cfc6b46da12ae94b21a08d9aa057325ffb04717df9c5fc420933"
+      "written": "あねは もんだいに ぜんぶ こたえました。",
+      "reading": "あねは もんだいに ぜんぶ こたえました。",
+      "sourceText": "あねは もんだいに ぜんぶ こたえました。",
+      "kana": "アネワ'/モンダイニゼ'ンブ/コタエマ'シタ",
+      "sha256": "0965cd9ea45a22df87d2e92658bfc478c051813c9bd262e7d297a0623ad848e6"
     },
     {
       "file": "verb-kotaemasu-present-negative.mp3",
-      "written": "もんだいに こたえません。",
-      "reading": "もんだいに こたえません。",
-      "sourceText": "もんだいに こたえません。",
-      "kana": "モンダイニ'/コタエマセ'ン",
-      "sha256": "8d70b3a53cc06d5799cc3798a2aa18276817c007c91033331155010440655911"
+      "written": "その 店員は 質問に こたえません。",
+      "reading": "その てんいんは しつもんに こたえません。",
+      "sourceText": "その 店員は 質問に こたえません。",
+      "kana": "ソノ'/テンインワ'/シツモンニ'/コタエマセ'ン",
+      "sha256": "e39c0085eb36795eec2a587661fd89be4368564893c9e2096182a65cdd6b4902"
     },
     {
       "file": "verb-kotaemasu-past-negative.mp3",
-      "written": "きのう もんだいに こたえませんでした。",
-      "reading": "きのう もんだいに こたえませんでした。",
-      "sourceText": "きのう もんだいに こたえませんでした。",
-      "kana": "キノオ'/モンダイニ'/コタエマセ'ンデシタ",
-      "sha256": "e6e80f80a40305faa68816d11676424e82f6a135242f91f649b821f8111203a8"
+      "written": "試験の さいごの もんだいに こたえませんでした。",
+      "reading": "しけんの さいごの もんだいに こたえませんでした。",
+      "sourceText": "試験の さいごの もんだいに こたえませんでした。",
+      "kana": "シケ'ンノ/サ'イゴノ/モンダイニ'/コタエマセ'ンデシタ",
+      "sha256": "a21b6a8723f2839e9398f0fbb570610bae62d52f92d3cb8d99a177263be44ba7"
     },
     {
       "file": "verb-wakarimasu-present-affirmative.mp3",
@@ -2433,67 +2523,67 @@
     },
     {
       "file": "verb-oto-wo-tatemasu-present-affirmative.mp3",
-      "written": "教室で 音を たてます。",
-      "reading": "きょうしつで おとを たてます。",
-      "sourceText": "教室で 音を たてます。",
-      "kana": "キョオシツデ'/オト'オ/タテマ'ス",
-      "sha256": "80a76d81f58760986adca703fe5080ec5b54237a8785dafeaef53572be9c4b17"
+      "written": "この ふるい いすは 音を たてます。",
+      "reading": "この ふるい いすは おとを たてます。",
+      "sourceText": "この ふるい いすは 音を たてます。",
+      "kana": "コノ'/フル'イ/イスワ'/オト'オ/タテマ'ス",
+      "sha256": "0e6d13d0d1faf45f6f7b2e7ad7c966703c552daafaec711a6967f82651ee80b8"
     },
     {
       "file": "verb-oto-wo-tatemasu-past-affirmative.mp3",
-      "written": "子どもは 教室で 音を たてました。",
-      "reading": "こどもは きょうしつで おとを たてました。",
-      "sourceText": "子どもは 教室で 音を たてました。",
-      "kana": "コドモワ'/キョオシツデ'/オト'オ/タテマ'シタ",
-      "sha256": "511212174768d28355e32fd0a8260a5cde93ad12684dc569b01ba08165629d96"
+      "written": "子犬は かいだんで 音を たてました。",
+      "reading": "こいぬは かいだんで おとを たてました。",
+      "sourceText": "子犬は かいだんで 音を たてました。",
+      "kana": "コイヌワ'/カイダンデ'/オト'オ/タテマ'シタ",
+      "sha256": "f1774bd30b89fc1a5a075dcc66ec774c8dd7cf6f48bee33a8af93a68aaad9e03"
     },
     {
       "file": "verb-oto-wo-tatemasu-present-negative.mp3",
-      "written": "教室で 音を たてません。",
-      "reading": "きょうしつで おとを たてません。",
-      "sourceText": "教室で 音を たてません。",
-      "kana": "キョオシツデ'/オト'オ/タテマセ'ン",
-      "sha256": "10b205458d2820f8028bd512f633dd00c45d7d7b1408f7c4ea759fa307fe23f0"
+      "written": "図書館で 音を たてません。",
+      "reading": "としょかんで おとを たてません。",
+      "sourceText": "図書館で 音を たてません。",
+      "kana": "トショ'カンデ/オト'オ/タテマセ'ン",
+      "sha256": "d028ea746220f28b3efc00f34c4f809d6baa9ee3a4d7df8fdd3c51b1326ea8a9"
     },
     {
       "file": "verb-oto-wo-tatemasu-past-negative.mp3",
-      "written": "教室で 音を たてませんでした。",
-      "reading": "きょうしつで おとを たてませんでした。",
-      "sourceText": "教室で 音を たてませんでした。",
-      "kana": "キョオシツデ'/オト'オ/タテマセ'ンデシタ",
-      "sha256": "8420cfd8693da0fd24936189ea01d6d3ec4bb386345fb48c5330585dbd2faa59"
+      "written": "赤ちゃんの へやで 音を たてませんでした。",
+      "reading": "あかちゃんの へやで おとを たてませんでした。",
+      "sourceText": "赤ちゃんの へやで 音を たてませんでした。",
+      "kana": "ア'カチャンノ/ヘヤ'デ/オト'オ/タテマセ'ンデシタ",
+      "sha256": "7c1d061c50c496350783097d73162633bc2da8dd99fd780b0665bc07de221d13"
     },
     {
       "file": "verb-goukaku-shimasu-present-affirmative.mp3",
-      "written": "試験に ごうかくします。",
-      "reading": "しけんに ごうかくします。",
-      "sourceText": "試験に ごうかくします。",
-      "kana": "シケ'ンニ/ゴオカクシマ'ス",
-      "sha256": "81f66c3b47a16401f31f37f164bbeba6ed7b966676d14a5ce3222deeb730189a"
+      "written": "らい年 大学の 試験に ごうかくします。",
+      "reading": "らいねん だいがくの しけんに ごうかくします。",
+      "sourceText": "らい年 大学の 試験に ごうかくします。",
+      "kana": "ライ'ネン/ダイガクノ'/シケ'ンニ/ゴオカクシマ'ス",
+      "sha256": "e5ce714f38cda1ff137edcf5bd1e5c4e7d3c4c561f39774b2d9d16d8ff26b0c5"
     },
     {
       "file": "verb-goukaku-shimasu-past-affirmative.mp3",
-      "written": "あには 試験に ごうかくしました。",
-      "reading": "あには しけんに ごうかくしました。",
-      "sourceText": "あには 試験に ごうかくしました。",
-      "kana": "ア'ニワ/シケ'ンニ/ゴオカクシマ'シタ",
-      "sha256": "40746d0edac0d2fc93b3aa9d0d0a33dd98c468c6b1d78bb540de9d8ec8014fa7"
+      "written": "むすめは 高校の 試験に ごうかくしました。",
+      "reading": "むすめは こうこうの しけんに ごうかくしました。",
+      "sourceText": "むすめは 高校の 試験に ごうかくしました。",
+      "kana": "ムスメ'ワ/コオコオノ'/シケ'ンニ/ゴオカクシマ'シタ",
+      "sha256": "9743fee2d94d3c09ca7795a98251cbc17c619dfbb7bd4e7c3ecb18a6e6dd0e8f"
     },
     {
       "file": "verb-goukaku-shimasu-present-negative.mp3",
-      "written": "試験に ごうかくしません。",
-      "reading": "しけんに ごうかくしません。",
-      "sourceText": "試験に ごうかくしません。",
-      "kana": "シケ'ンニ/ゴオカクシマセ'ン",
-      "sha256": "eca1557cd2e06104de7e8979ca4c5c03cdef2846152a8098307d64d509faafcb"
+      "written": "おとうとは いつも えいごの 試験に ごうかくしません。",
+      "reading": "おとうとは いつも えいごの しけんに ごうかくしません。",
+      "sourceText": "弟は いつも えいごの 試験に ごうかくしません。",
+      "kana": "オトオト'ワ/イ'ツモ/エ'イゴノ/シケ'ンニ/ゴオカクシマセ'ン",
+      "sha256": "7cc9b60eaf926ab2676ce7d54f0411d0c99b5625fe74ccfded769d14eb8251e6"
     },
     {
       "file": "verb-goukaku-shimasu-past-negative.mp3",
-      "written": "きのう 試験に ごうかくしませんでした。",
-      "reading": "きのう しけんに ごうかくしませんでした。",
-      "sourceText": "きのう 試験に ごうかくしませんでした。",
-      "kana": "キノオ'/シケ'ンニ/ゴオカクシマセ'ンデシタ",
-      "sha256": "3d7662a40bc02c2532189367a4e4ad46bcf8c449a583353c58dfc6611cb91983"
+      "written": "きょ年は 日本ごの 試験に ごうかくしませんでした。",
+      "reading": "きょねんは にほんごの しけんに ごうかくしませんでした。",
+      "sourceText": "きょ年は 日本ごの 試験に ごうかくしませんでした。",
+      "kana": "キョネンワ'/ニホンゴノ'/シケ'ンニ/ゴオカクシマセ'ンデシタ",
+      "sha256": "3974aaa9ea858f8a4e882ec0f60bb6ba35ee0f002d97326e17b05be98bbe1dc2"
     }
   ]
 }
