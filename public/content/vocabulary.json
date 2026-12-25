@@ -16,6 +16,11 @@
       "id": "class-handouts",
       "label": "Hojas de vocabulario de clase, temas 1–9",
       "type": "attachment"
+    },
+    {
+      "id": "course-spreadsheet",
+      "label": "Hoja de cálculo de vocabulario propia, diciembre de 2026",
+      "type": "attachment"
     }
   ],
   "groups": [
@@ -472,6 +477,238 @@
       "sourceId": "class-handouts"
     },
     {
+      "id": "vocab-kyaku",
+      "written": "きゃく",
+      "reading": "きゃく",
+      "romaji": "kyaku",
+      "meaning": "cliente",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-roujin",
+      "written": "ろうじん",
+      "reading": "ろうじん",
+      "romaji": "roujin",
+      "meaning": "anciano",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-aijin",
+      "written": "あいじん",
+      "reading": "あいじん",
+      "romaji": "aijin",
+      "meaning": "amante (en una relación extramatrimonial)",
+      "group": "topic-1",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "note": "uso delicado"
+    },
+    {
+      "id": "vocab-zenin",
+      "written": "ぜんいん",
+      "reading": "ぜんいん",
+      "romaji": "zen'in",
+      "meaning": "todos (los presentes)",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-oniisan",
+      "written": "おにいさん",
+      "reading": "おにいさん",
+      "romaji": "oniisan",
+      "meaning": "hermano mayor (de otra persona)",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-oneesan",
+      "written": "おねえさん",
+      "reading": "おねえさん",
+      "romaji": "oneesan",
+      "meaning": "hermana mayor (de otra persona)",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-obaasan",
+      "written": "おばあさん",
+      "reading": "おばあさん",
+      "romaji": "obaasan",
+      "meaning": "abuela (de otra persona)",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-otouto",
+      "written": "おとうと",
+      "reading": "おとうと",
+      "romaji": "otouto",
+      "meaning": "hermano menor",
+      "group": "topic-1",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-imouto",
+      "written": "いもうと",
+      "reading": "いもうと",
+      "romaji": "imouto",
+      "meaning": "hermana menor",
+      "group": "topic-1",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ani",
+      "written": "あに",
+      "reading": "あに",
+      "romaji": "ani",
+      "meaning": "hermano mayor (propio)",
+      "group": "topic-1",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ane",
+      "written": "あね",
+      "reading": "あね",
+      "romaji": "ane",
+      "meaning": "hermana mayor (propia)",
+      "group": "topic-1",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-oji",
+      "written": "おじ",
+      "reading": "おじ",
+      "romaji": "oji",
+      "meaning": "tío",
+      "group": "topic-1",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-oba",
+      "written": "おば",
+      "reading": "おば",
+      "romaji": "oba",
+      "meaning": "tía",
+      "group": "topic-1",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-sofu",
+      "written": "そふ",
+      "reading": "そふ",
+      "romaji": "sofu",
+      "meaning": "abuelo (propio)",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-sobo",
+      "written": "そぼ",
+      "reading": "そぼ",
+      "romaji": "sobo",
+      "meaning": "abuela (propia)",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-itoko",
+      "written": "いとこ",
+      "reading": "いとこ",
+      "romaji": "itoko",
+      "meaning": "primo, prima",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-oi",
+      "written": "おい",
+      "reading": "おい",
+      "romaji": "oi",
+      "meaning": "sobrino",
+      "group": "topic-1",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kyoudai",
+      "written": "きょうだい",
+      "reading": "きょうだい",
+      "romaji": "kyoudai",
+      "meaning": "hermanos",
+      "group": "topic-1",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ryoushin",
+      "written": "りょうしん",
+      "reading": "りょうしん",
+      "romaji": "ryoushin",
+      "meaning": "padres",
+      "group": "topic-1",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-musuko",
+      "written": "むすこ",
+      "reading": "むすこ",
+      "romaji": "musuko",
+      "meaning": "hijo (varón)",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-musume",
+      "written": "むすめ",
+      "reading": "むすめ",
+      "romaji": "musume",
+      "meaning": "hija",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-oishasan",
+      "written": "おいしゃさん",
+      "reading": "おいしゃさん",
+      "romaji": "oishasan",
+      "meaning": "médico",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "forma amable"
+    },
+    {
+      "id": "vocab-kenkyuusha",
+      "written": "けんきゅうしゃ",
+      "reading": "けんきゅうしゃ",
+      "romaji": "kenkyuusha",
+      "meaning": "investigador",
+      "group": "topic-1",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
       "id": "vocab-shukudai",
       "written": "宿題",
       "reading": "しゅくだい",
@@ -806,6 +1043,159 @@
       "group": "topic-2",
       "difficulty": "easy",
       "sourceId": "class-handouts"
+    },
+    {
+      "id": "vocab-gakkou",
+      "written": "学校",
+      "reading": "がっこう",
+      "romaji": "gakkou",
+      "meaning": "escuela",
+      "group": "topic-2",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-mondai",
+      "written": "もんだい",
+      "reading": "もんだい",
+      "romaji": "mondai",
+      "meaning": "pregunta, problema",
+      "group": "topic-2",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-bun",
+      "written": "文",
+      "reading": "ぶん",
+      "romaji": "bun",
+      "meaning": "frase, oración",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-sakka",
+      "written": "さっか",
+      "reading": "さっか",
+      "romaji": "sakka",
+      "meaning": "escritor",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ka",
+      "written": "か",
+      "reading": "か",
+      "romaji": "ka",
+      "meaning": "lección (de un libro)",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "en los índices de los libros"
+    },
+    {
+      "id": "vocab-goi",
+      "written": "ごい",
+      "reading": "ごい",
+      "romaji": "goi",
+      "meaning": "vocabulario",
+      "group": "topic-2",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-rokuon",
+      "written": "ろくおん",
+      "reading": "ろくおん",
+      "romaji": "rokuon",
+      "meaning": "grabación",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-boin",
+      "written": "ぼいん",
+      "reading": "ぼいん",
+      "romaji": "boin",
+      "meaning": "vocal (sonido)",
+      "group": "topic-2",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kyouju",
+      "written": "きょうじゅ",
+      "reading": "きょうじゅ",
+      "romaji": "kyouju",
+      "meaning": "profesor (de universidad)",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-jikoshoukai",
+      "written": "じこしょうかい",
+      "reading": "じこしょうかい",
+      "romaji": "jikoshoukai",
+      "meaning": "presentación (de uno mismo)",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-seito",
+      "written": "生と",
+      "reading": "せいと",
+      "romaji": "seito",
+      "meaning": "alumno (de secundaria)",
+      "group": "topic-2",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-bunpou",
+      "written": "文ぽう",
+      "reading": "ぶんぽう",
+      "romaji": "bunpou",
+      "meaning": "gramática",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kyoushi",
+      "written": "きょうし",
+      "reading": "きょうし",
+      "romaji": "kyoushi",
+      "meaning": "profesor (profesión propia)",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "para la propia profesión"
+    },
+    {
+      "id": "vocab-benkyou",
+      "written": "べんきょう",
+      "reading": "べんきょう",
+      "romaji": "benkyou",
+      "meaning": "estudio",
+      "group": "topic-2",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "verb-fugoukaku-shimasu",
+      "written": "ふごうかく",
+      "reading": "ふごうかく",
+      "romaji": "fugoukaku",
+      "meaning": "suspenso (resultado de un examen)",
+      "group": "topic-2",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Es un nombre; no se usa como ごうかくします. Con です: ふごうかくです."
     },
     {
       "id": "vocab-shokudou",
@@ -1198,6 +1588,207 @@
       "group": "topic-3",
       "difficulty": "easy",
       "sourceId": "class-handouts"
+    },
+    {
+      "id": "vocab-jidousha",
+      "written": "じどう車",
+      "reading": "じどうしゃ",
+      "romaji": "jidousha",
+      "meaning": "automóvil",
+      "group": "topic-3",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-hiroba",
+      "written": "ひろば",
+      "reading": "ひろば",
+      "romaji": "hiroba",
+      "meaning": "plaza",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-norimono",
+      "written": "のりもの",
+      "reading": "のりもの",
+      "romaji": "norimono",
+      "meaning": "vehículo, medio de transporte",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-keimusho",
+      "written": "けいむしょ",
+      "reading": "けいむしょ",
+      "romaji": "keimusho",
+      "meaning": "cárcel",
+      "group": "topic-3",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-seki",
+      "written": "せき",
+      "reading": "せき",
+      "romaji": "seki",
+      "meaning": "sitio, asiento",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-jikokuhyou",
+      "written": "時こくひょう",
+      "reading": "じこくひょう",
+      "romaji": "jikokuhyou",
+      "meaning": "horario (de transporte)",
+      "group": "topic-3",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-hei",
+      "written": "へい",
+      "reading": "へい",
+      "romaji": "hei",
+      "meaning": "muro, valla",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-biyouin",
+      "written": "びよういん",
+      "reading": "びよういん",
+      "romaji": "biyouin",
+      "meaning": "peluquería",
+      "group": "topic-3",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kouen",
+      "written": "こうえん",
+      "reading": "こうえん",
+      "romaji": "kouen",
+      "meaning": "parque",
+      "group": "topic-3",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-tatemono",
+      "written": "たてもの",
+      "reading": "たてもの",
+      "romaji": "tatemono",
+      "meaning": "edificio",
+      "group": "topic-3",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-mura",
+      "written": "村",
+      "reading": "むら",
+      "romaji": "mura",
+      "meaning": "pueblo, aldea",
+      "group": "topic-3",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-yuuenchi",
+      "written": "ゆうえんち",
+      "reading": "ゆうえんち",
+      "romaji": "yuuenchi",
+      "meaning": "parque de atracciones",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-michi",
+      "written": "みち",
+      "reading": "みち",
+      "romaji": "michi",
+      "meaning": "camino",
+      "group": "topic-3",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kaigishitsu",
+      "written": "かいぎしつ",
+      "reading": "かいぎしつ",
+      "romaji": "kaigishitsu",
+      "meaning": "sala de reuniones",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ie",
+      "written": "いえ",
+      "reading": "いえ",
+      "romaji": "ie",
+      "meaning": "casa (edificio)",
+      "group": "topic-3",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "note": "para la propia casa se usa otra palabra"
+    },
+    {
+      "id": "vocab-ryou",
+      "written": "りょう",
+      "reading": "りょう",
+      "romaji": "ryou",
+      "meaning": "residencia (estudiantil)",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-futsuudensha",
+      "written": "ふつうでん車",
+      "reading": "ふつうでんしゃ",
+      "romaji": "futsuudensha",
+      "meaning": "tren local",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kyuukoudensha",
+      "written": "きゅうこうでん車",
+      "reading": "きゅうこうでんしゃ",
+      "romaji": "kyuukoudensha",
+      "meaning": "tren expreso",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-tokkyuudensha",
+      "written": "とっきゅうでん車",
+      "reading": "とっきゅうでんしゃ",
+      "romaji": "tokkyuudensha",
+      "meaning": "tren superexpreso",
+      "group": "topic-3",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-bansen",
+      "written": "ばんせん",
+      "reading": "ばんせん",
+      "romaji": "bansen",
+      "meaning": "andén, vía",
+      "group": "topic-3",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
     },
     {
       "id": "vocab-tsukue",
@@ -1712,6 +2303,127 @@
       "sourceId": "class-handouts"
     },
     {
+      "id": "vocab-beddo",
+      "written": "ベッド",
+      "reading": "べっど",
+      "romaji": "beddo",
+      "meaning": "cama",
+      "group": "topic-4",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-taiko",
+      "written": "たいこ",
+      "reading": "たいこ",
+      "romaji": "taiko",
+      "meaning": "tambor",
+      "group": "topic-4",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-mado",
+      "written": "まど",
+      "reading": "まど",
+      "romaji": "mado",
+      "meaning": "ventana",
+      "group": "topic-4",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-denki",
+      "written": "でん気",
+      "reading": "でんき",
+      "romaji": "denki",
+      "meaning": "electricidad, luz",
+      "group": "topic-4",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-mujirushi",
+      "written": "むじるし",
+      "reading": "むじるし",
+      "romaji": "mujirushi",
+      "meaning": "sin marca",
+      "group": "topic-4",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "note": "sin logo ni distintivo"
+    },
+    {
+      "id": "vocab-houki",
+      "written": "ほうき",
+      "reading": "ほうき",
+      "romaji": "houki",
+      "meaning": "escoba",
+      "group": "topic-4",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-boushi",
+      "written": "ぼうし",
+      "reading": "ぼうし",
+      "romaji": "boushi",
+      "meaning": "sombrero",
+      "group": "topic-4",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kitte",
+      "written": "きって",
+      "reading": "きって",
+      "romaji": "kitte",
+      "meaning": "sello (de correos)",
+      "group": "topic-4",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-tama",
+      "written": "玉",
+      "reading": "たま",
+      "romaji": "tama",
+      "meaning": "pelota, bola",
+      "group": "topic-4",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kin",
+      "written": "金",
+      "reading": "きん",
+      "romaji": "kin",
+      "meaning": "oro",
+      "group": "topic-4",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-chabudai",
+      "written": "ちゃぶだい",
+      "reading": "ちゃぶだい",
+      "romaji": "chabudai",
+      "meaning": "mesa baja (tradicional)",
+      "group": "topic-4",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-jidouhanbaiki",
+      "written": "じどうはんばいき",
+      "reading": "じどうはんばいき",
+      "romaji": "jidouhanbaiki",
+      "meaning": "máquina expendedora",
+      "group": "topic-4",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
       "id": "vocab-hikiniku",
       "written": "ひき肉",
       "reading": "ひきにく",
@@ -2106,6 +2818,66 @@
       "sourceId": "class-handouts"
     },
     {
+      "id": "vocab-hokke",
+      "written": "ほっけ",
+      "reading": "ほっけ",
+      "romaji": "hokke",
+      "meaning": "un tipo de pescado",
+      "group": "topic-5",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kyabetsu",
+      "written": "きゃべつ",
+      "reading": "きゃべつ",
+      "romaji": "kyabetsu",
+      "meaning": "col",
+      "group": "topic-5",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-suika",
+      "written": "すいか",
+      "reading": "すいか",
+      "romaji": "suika",
+      "meaning": "sandía",
+      "group": "topic-5",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-nabe",
+      "written": "なべ",
+      "reading": "なべ",
+      "romaji": "nabe",
+      "meaning": "olla",
+      "group": "topic-5",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ichigo",
+      "written": "いちご",
+      "reading": "いちご",
+      "romaji": "ichigo",
+      "meaning": "fresa",
+      "group": "topic-5",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kuri",
+      "written": "くり",
+      "reading": "くり",
+      "romaji": "kuri",
+      "meaning": "castaña",
+      "group": "topic-5",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
       "id": "vocab-hebi",
       "written": "蛇",
       "reading": "へび",
@@ -2269,6 +3041,116 @@
       "sourceId": "class-handouts"
     },
     {
+      "id": "vocab-eda",
+      "written": "えだ",
+      "reading": "えだ",
+      "romaji": "eda",
+      "meaning": "rama",
+      "group": "topic-6",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-hoshi",
+      "written": "ほし",
+      "reading": "ほし",
+      "romaji": "hoshi",
+      "meaning": "estrella",
+      "group": "topic-6",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-inu",
+      "written": "犬",
+      "reading": "いぬ",
+      "romaji": "inu",
+      "meaning": "perro",
+      "group": "topic-6",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kani",
+      "written": "かに",
+      "reading": "かに",
+      "romaji": "kani",
+      "meaning": "cangrejo",
+      "group": "topic-6",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ookami",
+      "written": "おおかみ",
+      "reading": "おおかみ",
+      "romaji": "ookami",
+      "meaning": "lobo",
+      "group": "topic-6",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-midori",
+      "written": "みどり",
+      "reading": "みどり",
+      "romaji": "midori",
+      "meaning": "verde",
+      "group": "topic-6",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-niwa",
+      "written": "庭",
+      "reading": "にわ",
+      "romaji": "niwa",
+      "meaning": "jardín",
+      "group": "topic-6",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-sora",
+      "written": "空",
+      "reading": "そら",
+      "romaji": "sora",
+      "meaning": "cielo",
+      "group": "topic-6",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-jinrou",
+      "written": "人ろう",
+      "reading": "じんろう",
+      "romaji": "jinrou",
+      "meaning": "hombre lobo",
+      "group": "topic-6",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-shima",
+      "written": "しま",
+      "reading": "しま",
+      "romaji": "shima",
+      "meaning": "isla",
+      "group": "topic-6",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-bara",
+      "written": "ばら",
+      "reading": "ばら",
+      "romaji": "bara",
+      "meaning": "rosa (flor)",
+      "group": "topic-6",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
       "id": "vocab-ashi",
       "written": "足",
       "reading": "あし",
@@ -2298,6 +3180,109 @@
       "difficulty": "medium",
       "sourceId": "vocabulary-note",
       "note": "según el contexto"
+    },
+    {
+      "id": "vocab-hoo",
+      "written": "ほお",
+      "reading": "ほお",
+      "romaji": "hoo",
+      "meaning": "mejilla",
+      "group": "topic-7",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kao",
+      "written": "かお",
+      "reading": "かお",
+      "romaji": "kao",
+      "meaning": "cara, rostro",
+      "group": "topic-7",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-yubi",
+      "written": "ゆび",
+      "reading": "ゆび",
+      "romaji": "yubi",
+      "meaning": "dedo",
+      "group": "topic-7",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ude",
+      "written": "うで",
+      "reading": "うで",
+      "romaji": "ude",
+      "meaning": "brazo",
+      "group": "topic-7",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kuchi",
+      "written": "口",
+      "reading": "くち",
+      "romaji": "kuchi",
+      "meaning": "boca",
+      "group": "topic-7",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-busu",
+      "written": "ぶす",
+      "reading": "ぶす",
+      "romaji": "busu",
+      "meaning": "fea (dicho de una persona)",
+      "group": "topic-7",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "note": "coloquial y ofensivo"
+    },
+    {
+      "id": "vocab-hoppeta",
+      "written": "ほっぺた",
+      "reading": "ほっぺた",
+      "romaji": "hoppeta",
+      "meaning": "mejilla",
+      "group": "topic-7",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "note": "coloquial"
+    },
+    {
+      "id": "vocab-ase",
+      "written": "あせ",
+      "reading": "あせ",
+      "romaji": "ase",
+      "meaning": "sudor",
+      "group": "topic-7",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-te",
+      "written": "手",
+      "reading": "て",
+      "romaji": "te",
+      "meaning": "mano",
+      "group": "topic-7",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "modifier-byouki",
+      "written": "びょう気",
+      "reading": "びょうき",
+      "romaji": "byouki",
+      "meaning": "enfermedad",
+      "group": "topic-7",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "note": "Es un nombre: びょう気です significa «estar enfermo»; delante de un nombre lleva の, no な."
     },
     {
       "id": "vocab-shikaku",
@@ -2389,6 +3374,56 @@
       "difficulty": "easy",
       "sourceId": "vocabulary-note",
       "note": "delante de un nombre"
+    },
+    {
+      "id": "vocab-migi",
+      "written": "右",
+      "reading": "みぎ",
+      "romaji": "migi",
+      "meaning": "derecha",
+      "group": "topic-8",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-hidari",
+      "written": "左",
+      "reading": "ひだり",
+      "romaji": "hidari",
+      "meaning": "izquierda",
+      "group": "topic-8",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-soto",
+      "written": "そと",
+      "reading": "そと",
+      "romaji": "soto",
+      "meaning": "fuera",
+      "group": "topic-8",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-tateni",
+      "written": "たてに",
+      "reading": "たてに",
+      "romaji": "tate ni",
+      "meaning": "verticalmente",
+      "group": "topic-8",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-yokoni",
+      "written": "よこに",
+      "reading": "よこに",
+      "romaji": "yoko ni",
+      "meaning": "horizontalmente",
+      "group": "topic-8",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
     },
     {
       "id": "vocab-ryokou",
@@ -2676,6 +3711,176 @@
       "group": "topic-9",
       "difficulty": "medium",
       "sourceId": "class-handouts"
+    },
+    {
+      "id": "vocab-joudan",
+      "written": "じょうだん",
+      "reading": "じょうだん",
+      "romaji": "joudan",
+      "meaning": "broma",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-zenbu",
+      "written": "ぜんぶ",
+      "reading": "ぜんぶ",
+      "romaji": "zenbu",
+      "meaning": "todo (las cosas)",
+      "group": "topic-9",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ai",
+      "written": "あい",
+      "reading": "あい",
+      "romaji": "ai",
+      "meaning": "amor",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-sekai",
+      "written": "せかい",
+      "reading": "せかい",
+      "romaji": "sekai",
+      "meaning": "mundo",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-uso",
+      "written": "うそ",
+      "reading": "うそ",
+      "romaji": "uso",
+      "meaning": "mentira",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-bunka",
+      "written": "ぶんか",
+      "reading": "ぶんか",
+      "romaji": "bunka",
+      "meaning": "cultura",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-odori",
+      "written": "おどり",
+      "reading": "おどり",
+      "romaji": "odori",
+      "meaning": "baile",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kotae",
+      "written": "こたえ",
+      "reading": "こたえ",
+      "romaji": "kotae",
+      "meaning": "respuesta",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-oshirase",
+      "written": "おしらせ",
+      "reading": "おしらせ",
+      "romaji": "oshirase",
+      "meaning": "aviso, anuncio",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-jikkuri",
+      "written": "じっくり",
+      "reading": "じっくり",
+      "romaji": "jikkuri",
+      "meaning": "detenidamente, con calma",
+      "group": "topic-9",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-hontouni",
+      "written": "ほんとうに",
+      "reading": "ほんとうに",
+      "romaji": "hontou ni",
+      "meaning": "de verdad, realmente",
+      "group": "topic-9",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-toriaezu",
+      "written": "とりあえず",
+      "reading": "とりあえず",
+      "romaji": "toriaezu",
+      "meaning": "de momento, por ahora",
+      "group": "topic-9",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-hou",
+      "written": "ほう",
+      "reading": "ほう",
+      "romaji": "hou",
+      "meaning": "ley (como sufijo: 〜ほう)",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-osusume",
+      "written": "おすすめ",
+      "reading": "おすすめ",
+      "romaji": "osusume",
+      "meaning": "recomendación",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-jiyuu",
+      "written": "じゆう",
+      "reading": "じゆう",
+      "romaji": "jiyuu",
+      "meaning": "libertad",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kokoro",
+      "written": "こころ",
+      "reading": "こころ",
+      "romaji": "kokoro",
+      "meaning": "corazón, ánimo",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-jinsei",
+      "written": "人生",
+      "reading": "じんせい",
+      "romaji": "jinsei",
+      "meaning": "vida",
+      "group": "topic-9",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
     },
     {
       "id": "vocab-ima",
@@ -3180,6 +4385,218 @@
       "group": "topic-10",
       "difficulty": "easy",
       "sourceId": "class-handouts"
+    },
+    {
+      "id": "vocab-mousugu",
+      "written": "もうすぐ",
+      "reading": "もうすぐ",
+      "romaji": "mousugu",
+      "meaning": "dentro de poco",
+      "group": "topic-10",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-ato",
+      "written": "あと",
+      "reading": "あと",
+      "romaji": "ato",
+      "meaning": "resto, lo que falta",
+      "group": "topic-10",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-atode",
+      "written": "あとで",
+      "reading": "あとで",
+      "romaji": "atode",
+      "meaning": "después (de), más tarde",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-konomae",
+      "written": "この前",
+      "reading": "このまえ",
+      "romaji": "kono mae",
+      "meaning": "hace poco, el otro día",
+      "group": "topic-10",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-saigo",
+      "written": "さいご",
+      "reading": "さいご",
+      "romaji": "saigo",
+      "meaning": "el final, la última (vez)",
+      "group": "topic-10",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-toshi",
+      "written": "年",
+      "reading": "とし",
+      "romaji": "toshi",
+      "meaning": "edad",
+      "group": "topic-10",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "también «año»"
+    },
+    {
+      "id": "vocab-mae",
+      "written": "前",
+      "reading": "まえ",
+      "romaji": "mae",
+      "meaning": "antes (de)",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-futsuuha",
+      "written": "ふつうは",
+      "reading": "ふつうは",
+      "romaji": "futsuu wa",
+      "meaning": "normalmente",
+      "group": "topic-10",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-korekara",
+      "written": "これから",
+      "reading": "これから",
+      "romaji": "korekara",
+      "meaning": "de ahora en adelante",
+      "group": "topic-10",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-tabun",
+      "written": "たぶん",
+      "reading": "たぶん",
+      "romaji": "tabun",
+      "meaning": "quizá, probablemente",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-yasumi",
+      "written": "休み",
+      "reading": "やすみ",
+      "romaji": "yasumi",
+      "meaning": "descanso, día libre",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kondo",
+      "written": "今ど",
+      "reading": "こんど",
+      "romaji": "kondo",
+      "meaning": "vez (esta o la próxima)",
+      "group": "topic-10",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-hirune",
+      "written": "ひるね",
+      "reading": "ひるね",
+      "romaji": "hirune",
+      "meaning": "siesta",
+      "group": "topic-10",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-toki",
+      "written": "とき",
+      "reading": "とき",
+      "romaji": "toki",
+      "meaning": "momento, época",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-fuyu",
+      "written": "ふゆ",
+      "reading": "ふゆ",
+      "romaji": "fuyu",
+      "meaning": "invierno",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-haru",
+      "written": "はる",
+      "reading": "はる",
+      "romaji": "haru",
+      "meaning": "primavera",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-natsu",
+      "written": "なつ",
+      "reading": "なつ",
+      "romaji": "natsu",
+      "meaning": "verano",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-aki",
+      "written": "あき",
+      "reading": "あき",
+      "romaji": "aki",
+      "meaning": "otoño",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-kyounoasa",
+      "written": "今日のあさ",
+      "reading": "きょうのあさ",
+      "romaji": "kyou no asa",
+      "meaning": "esta mañana",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "note": "otra forma de la misma palabra"
+    },
+    {
+      "id": "vocab-maihiru",
+      "written": "まいひる",
+      "reading": "まいひる",
+      "romaji": "maihiru",
+      "meaning": "cada mediodía",
+      "group": "topic-10",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-sakiototoi",
+      "written": "さきおととい",
+      "reading": "さきおととい",
+      "romaji": "sakiototoi",
+      "meaning": "hace tres días",
+      "group": "topic-10",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet"
     }
   ]
 }

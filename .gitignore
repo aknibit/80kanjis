@@ -4,3 +4,7 @@ dist/
 *.local
 .sites-runtime/
 tmp/
+
+playwright-report/
+test-results/
+.local-https/

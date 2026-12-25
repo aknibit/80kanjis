@@ -28,6 +28,11 @@
       "id": "class-handouts",
       "label": "Hojas de vocabulario de clase, temas 1–9",
       "type": "attachment"
+    },
+    {
+      "id": "course-spreadsheet",
+      "label": "Hoja de cálculo de vocabulario propia, diciembre de 2026",
+      "type": "attachment"
     }
   ],
   "groups": [
@@ -1899,6 +1904,42 @@
       ]
     },
     {
+      "id": "verb-kotaemasu",
+      "written": "こたえます",
+      "reading": "こたえます",
+      "romaji": "kotaemasu",
+      "meaning": "responder",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "先生の 質問に 日本ごで こたえます。",
+          "reading": "せんせいの しつもんに にほんごで こたえます。",
+          "meaning": "Respondo en japonés a las preguntas del profesor.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "あねは もんだいに ぜんぶ こたえました。",
+          "reading": "あねは もんだいに ぜんぶ こたえました。",
+          "meaning": "Mi hermana mayor respondió a todas las preguntas.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "その 店員は 質問に こたえません。",
+          "reading": "その てんいんは しつもんに こたえません。",
+          "meaning": "Ese dependiente no responde a las preguntas.",
+          "form": "present-negative"
+        },
+        {
+          "written": "試験の さいごの もんだいに こたえませんでした。",
+          "reading": "しけんの さいごの もんだいに こたえませんでした。",
+          "meaning": "No respondí a la última pregunta del examen.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
       "id": "verb-wakarimasu",
       "written": "分かります",
       "reading": "わかります",
@@ -2219,6 +2260,78 @@
           "written": "きのうは ははに でんわを かけませんでした。",
           "reading": "きのうは ははに でんわを かけませんでした。",
           "meaning": "Ayer no llamé a mi madre.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-oto-wo-tatemasu",
+      "written": "音をたてます",
+      "reading": "おとを たてます",
+      "romaji": "oto o tatemasu",
+      "meaning": "hacer ruido",
+      "group": "expressions",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "この ふるい いすは 音を たてます。",
+          "reading": "この ふるい いすは おとを たてます。",
+          "meaning": "Esta silla vieja hace ruido.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "子犬は かいだんで 音を たてました。",
+          "reading": "こいぬは かいだんで おとを たてました。",
+          "meaning": "El cachorro hizo ruido en la escalera.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "図書館で 音を たてません。",
+          "reading": "としょかんで おとを たてません。",
+          "meaning": "En la biblioteca no hago ruido.",
+          "form": "present-negative"
+        },
+        {
+          "written": "赤ちゃんの へやで 音を たてませんでした。",
+          "reading": "あかちゃんの へやで おとを たてませんでした。",
+          "meaning": "No hice ruido en la habitación del bebé.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-goukaku-shimasu",
+      "written": "ごうかくします",
+      "reading": "ごうかくします",
+      "romaji": "goukaku shimasu",
+      "meaning": "aprobar (un examen)",
+      "group": "expressions",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "らい年 大学の 試験に ごうかくします。",
+          "reading": "らいねん だいがくの しけんに ごうかくします。",
+          "meaning": "El año que viene aprobaré el examen de la universidad.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "むすめは 高校の 試験に ごうかくしました。",
+          "reading": "むすめは こうこうの しけんに ごうかくしました。",
+          "meaning": "Mi hija aprobó el examen de bachillerato.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "おとうとは いつも えいごの 試験に ごうかくしません。",
+          "reading": "おとうとは いつも えいごの しけんに ごうかくしません。",
+          "meaning": "Mi hermano menor nunca aprueba el examen de inglés.",
+          "form": "present-negative"
+        },
+        {
+          "written": "きょ年は 日本ごの 試験に ごうかくしませんでした。",
+          "reading": "きょねんは にほんごの しけんに ごうかくしませんでした。",
+          "meaning": "El año pasado no aprobé el examen de japonés.",
           "form": "past-negative"
         }
       ]
