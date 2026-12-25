@@ -450,11 +450,6 @@
       "reason": "El motor agrupa え / きのひとは. 駅 suena igual."
     },
     {
-      "from": "人ろう",
-      "to": "人狼",
-      "reason": "El motor dice ひとろう. 人狼 es じんろう."
-    },
-    {
       "from": "口が いた",
       "to": "口が 痛",
       "reason": "El motor dice こうが いた. Con 痛い lee くちが, y suena igual."
@@ -463,11 +458,6 @@
       "from": "の りょうは",
       "to": "の 寮は",
       "reason": "El motor lee el は de りょうは como «ha», no como partícula. 寮は suena igual."
-    },
-    {
-      "from": "この えいご",
-      "to": "この 英語",
-      "reason": "El motor agrupa このえ / いごの. 英語 suena igual."
     },
     {
       "from": "あさの 六時",

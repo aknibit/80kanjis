@@ -1428,9 +1428,9 @@
           "form": "present-negative"
         },
         {
-          "written": "きのうの レストランは ここから とおくなかったです。",
-          "reading": "きのうの レストランは ここから とおくなかったです。",
-          "meaning": "El restaurante de ayer no estaba lejos de aquí.",
+          "written": "きのうの レストランは えきから とおくなかったです。",
+          "reading": "きのうの レストランは えきから とおくなかったです。",
+          "meaning": "El restaurante de ayer no estaba lejos de la estación.",
           "form": "past-negative"
         }
       ]
@@ -1446,14 +1446,14 @@
       "sourceId": "course-spreadsheet",
       "examples": [
         {
-          "written": "あねの いえは びょういんに とても ちかいです。",
-          "reading": "あねの いえは びょういんに とても ちかいです。",
+          "written": "あねの いえは びょういんから とても ちかいです。",
+          "reading": "あねの いえは びょういんから とても ちかいです。",
           "meaning": "La casa de mi hermana mayor está muy cerca del hospital.",
           "form": "present-affirmative"
         },
         {
-          "written": "りょうしんの みせは こうえんに ちかかったです。",
-          "reading": "りょうしんの みせは こうえんに ちかかったです。",
+          "written": "りょうしんの みせは こうえんから ちかかったです。",
+          "reading": "りょうしんの みせは こうえんから ちかかったです。",
           "meaning": "La tienda de mis padres estaba cerca del parque.",
           "form": "past-affirmative"
         },
@@ -1464,8 +1464,8 @@
           "form": "present-negative"
         },
         {
-          "written": "その 村は ふじ山に ちかくなかったです。",
-          "reading": "その むらは ふじさんに ちかくなかったです。",
+          "written": "その 村は ふじ山から ちかくなかったです。",
+          "reading": "その むらは ふじさんから ちかくなかったです。",
           "meaning": "Ese pueblo no estaba cerca del monte Fuji.",
           "form": "past-negative"
         }
@@ -1494,9 +1494,9 @@
           "form": "past-affirmative"
         },
         {
-          "written": "この えいごの うたは みじかくないです。",
-          "reading": "この えいごの うたは みじかくないです。",
-          "meaning": "Esta canción en inglés no es corta.",
+          "written": "日本ごの 授業は みじかくないです。",
+          "reading": "にほんごの じゅぎょうは みじかくないです。",
+          "meaning": "La clase de japonés no es corta.",
           "form": "present-negative"
         },
         {
@@ -1596,9 +1596,9 @@
           "form": "present-affirmative"
         },
         {
-          "written": "そふは 家族に きびしかったです。",
-          "reading": "そふは かぞくに きびしかったです。",
-          "meaning": "Mi abuelo era estricto con la familia.",
+          "written": "そふは いつも きびしかったです。",
+          "reading": "そふは いつも きびしかったです。",
+          "meaning": "Mi abuelo siempre era estricto.",
           "form": "past-affirmative"
         },
         {
@@ -1626,9 +1626,9 @@
       "sourceId": "course-spreadsheet",
       "examples": [
         {
-          "written": "その 名人の おどりは すごいです。",
-          "reading": "その めいじんの おどりは すごいです。",
-          "meaning": "El baile de ese maestro es increíble.",
+          "written": "かぶきの おどりは すごいです。",
+          "reading": "かぶきの おどりは すごいです。",
+          "meaning": "Las danzas del kabuki son increíbles.",
           "form": "present-affirmative"
         },
         {
@@ -1662,9 +1662,9 @@
       "sourceId": "course-spreadsheet",
       "examples": [
         {
-          "written": "デパートの 店員は かなり しつこいです。",
-          "reading": "デパートの てんいんは かなり しつこいです。",
-          "meaning": "Los dependientes de los grandes almacenes son bastante insistentes.",
+          "written": "おじの じょうだんは かなり しつこいです。",
+          "reading": "おじの じょうだんは かなり しつこいです。",
+          "meaning": "Las bromas de mi tío son bastante pesadas.",
           "form": "present-affirmative"
         },
         {
@@ -1674,9 +1674,9 @@
           "form": "past-affirmative"
         },
         {
-          "written": "おじの じょうだんは あまり しつこくないです。",
-          "reading": "おじの じょうだんは あまり しつこくないです。",
-          "meaning": "Las bromas de mi tío no son muy pesadas.",
+          "written": "この みせの 店員は しつこくないです。",
+          "reading": "この みせの てんいんは しつこくないです。",
+          "meaning": "Los dependientes de esta tienda no son insistentes.",
           "form": "present-negative"
         },
         {
@@ -1752,9 +1752,9 @@
           "form": "present-negative"
         },
         {
-          "written": "人ろうの えいがは 気もち わるくなかったです。",
-          "reading": "じんろうの えいがは きもち わるくなかったです。",
-          "meaning": "La película de hombres lobo no era desagradable.",
+          "written": "日本の 生ものは 気もち わるくなかったです。",
+          "reading": "にほんの なまものは きもち わるくなかったです。",
+          "meaning": "La comida cruda de Japón no era desagradable.",
           "form": "past-negative"
         }
       ]
@@ -1782,9 +1782,9 @@
           "form": "past-affirmative"
         },
         {
-          "written": "今は かおが いたくないです。",
-          "reading": "いまは かおが いたくないです。",
-          "meaning": "Ahora no me duele la cara.",
+          "written": "今は 口が いたくないです。",
+          "reading": "いまは くちが いたくないです。",
+          "meaning": "Ahora no me duele la boca.",
           "form": "present-negative"
         },
         {
@@ -1932,9 +1932,9 @@
           "form": "present-negative"
         },
         {
-          "written": "タクシーの まどは きたなくなかったです。",
-          "reading": "タクシーの まどは きたなくなかったです。",
-          "meaning": "Las ventanas del taxi no estaban sucias.",
+          "written": "日本の タクシーは きたなくなかったです。",
+          "reading": "にほんの タクシーは きたなくなかったです。",
+          "meaning": "Los taxis de Japón no estaban sucios.",
           "form": "past-negative"
         }
       ]
@@ -1962,15 +1962,15 @@
           "form": "past-affirmative"
         },
         {
-          "written": "スペインの さかなは からくないです。",
-          "reading": "スペインの さかなは からくないです。",
-          "meaning": "El pescado de España no es picante.",
+          "written": "スペインの たべものは からくないです。",
+          "reading": "スペインの たべものは からくないです。",
+          "meaning": "La comida de España no es picante.",
           "form": "present-negative"
         },
         {
-          "written": "その やさいは からくなかったです。",
-          "reading": "その やさいは からくなかったです。",
-          "meaning": "Esa verdura no era picante.",
+          "written": "レストランの 肉は からくなかったです。",
+          "reading": "レストランの にくは からくなかったです。",
+          "meaning": "La carne del restaurante no era picante.",
           "form": "past-negative"
         }
       ]
@@ -2824,9 +2824,9 @@
           "form": "present-affirmative"
         },
         {
-          "written": "きのうの 火じは ほんとうでした。",
-          "reading": "きのうの かじは ほんとうでした。",
-          "meaning": "Lo del incendio de ayer era verdad.",
+          "written": "ともだちの てがみは ほんとうでした。",
+          "reading": "ともだちの てがみは ほんとうでした。",
+          "meaning": "Lo que contaba mi amigo en la carta era verdad.",
           "form": "past-affirmative"
         },
         {
@@ -2836,9 +2836,9 @@
           "form": "present-negative"
         },
         {
-          "written": "らいしゅうの 休みは ほんとうでは ありませんでした。",
-          "reading": "らいしゅうの やすみは ほんとうでは ありませんでした。",
-          "meaning": "Lo del día libre de la semana que viene no era verdad.",
+          "written": "えいがの 火じは ほんとうでは ありませんでした。",
+          "reading": "えいがの かじは ほんとうでは ありませんでした。",
+          "meaning": "El incendio de la película no era de verdad.",
           "form": "past-negative"
         }
       ],
