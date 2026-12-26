@@ -29,7 +29,7 @@ const sentencesFor = (query: string) => detail(query).sentences;
 /** The letters of a result that were typed, joined. */
 const typedIn = ({ text, marks }: RelatedResult) => normalizeSearch(marks.map((at) => text[at]).join(''));
 /** What fits in the first page of the list (search-related.ts). */
-const page = 9;
+const page = 8;
 const queries = ['agua', 'comer', 'ver', 'sol', 'casa', 'mizu', '水', 'みず', 'libros', 'roja', 'lunes', 'escuela', 'gato', 'tres', 'papel',
   'pan', 'día', 'grande', 'ir', 'rápido', '本', 'ほん', '食べました', 'beber agua', '学校', 'a', 'か', 'fu', 'cmr', 'hoja'];
 
@@ -166,6 +166,12 @@ test('all there is about a word: its kanji, its words and every sentence that us
   assert.equal(entry.written, '難しい');
   assert.deepEqual(alone.sentences.map((sentence) => sentence.file).sort(), hard.sentences.map((sentence) => sentence.file).sort());
   assert.equal(index.about('nothing'), null);
+});
+
+test('an entry of a section with two names knows which one is its own', () => {
+  assert.equal(index.find('muzukashi')!.results[0].entry.shelf, 'Adjetivos');
+  assert.equal(index.find('totemo')!.results[0].entry.shelf, 'Adverbios');
+  assert.equal(index.find('comer')!.results[0].entry.shelf, undefined);
 });
 
 test('each section counts what it shows for the same search', () => {

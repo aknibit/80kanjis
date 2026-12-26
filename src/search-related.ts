@@ -12,6 +12,7 @@ import type { KanjiDetails } from './kanji-ui.ts';
 import { sectionHref } from './lib/content.ts';
 import { difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
 import type { Related, RelatedDetail, RelatedEntry, RelatedIndex, RelatedResult, RelatedSentence } from './lib/related.ts';
+import { contextText, paintContext } from './list-context.ts';
 import { setupMeaningFilter } from './meaning-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { Difficulty } from './types.ts';
@@ -47,7 +48,7 @@ const chevron = (path: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="
 const previousIcon = chevron('m15 5-7 7 7 7');
 const nextIcon = chevron('m9 5 7 7-7 7');
 /** The results of a page. On phones they are a strip to swipe, not a column, and so are the words. */
-const listSize = 9;
+const listSize = 8;
 const stripSize = 12;
 const backIcon = chevron('M19 12H5m6-6-6 6 6 6');
 const expandIcon = chevron('M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5');
@@ -76,7 +77,6 @@ function levelDots(difficulty: Difficulty | null): HTMLElement | null {
 export function setupRelated({ host, input, sections, difficulty, pronunciation, kanji }: RelatedTools): RelatedSheet {
   setupMeaningFilter();
   const labels = new Map(sections.map((section) => [section.id, section.label]));
-  // Two sentences fit side by side on a wide page; under it, one at a time.
   const wide = window.matchMedia('(min-width: 1101px)');
   // The list and the detail do not fit side by side (style.css).
   const phone = window.matchMedia('(max-width: 720px)');
@@ -190,26 +190,26 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   /** The entry in large: its writing, how it reads, what it means, its level and the way to it. */
   function starOf(entry: RelatedEntry, status: HTMLElement): HTMLElement[] {
     const explanation = node('div', 'related-star-text');
-    const level = levelDots(entry.difficulty);
-    if (entry.kind !== 'kana' && entry.reading !== entry.written) {
-      // Its level goes beside its reading, so the text takes a line less.
-      const line = node('div', 'related-star-line');
+    // How it sounds goes with its reading, and with both, its level; a word in kana has them beside its meaning.
+    const line = node('div', 'related-star-line');
+    const meaning = slashed('p', 'related-star-meaning', entry.meaning);
+    const read = entry.kind !== 'kana' && entry.reading !== entry.written;
+    if (read) {
       const reading = slashed('p', 'word-reading', entry.reading);
       reading.lang = 'ja';
       line.append(reading);
-      if (level) line.append(level);
-      explanation.append(line);
-    }
-    explanation.append(slashed('p', 'related-star-meaning', entry.meaning));
+    } else line.append(meaning);
+    if (entry.spoken) line.append(pronunciation.createButton({ id: entry.id as `word:${string}`, written: entry.written }, status));
+    const level = levelDots(entry.difficulty);
+    if (level) line.append(level);
+    explanation.append(line);
+    if (read) explanation.append(meaning);
     // The card cuts them to the lines it has; the view of the word shows them whole.
     if (entry.note) explanation.append(slashed('p', 'related-star-note', entry.note));
-    if (level && !level.parentElement) explanation.append(level);
-    // One over the other and always in this order, in the card after «Ver todo».
     const actions = node('div', 'related-star-actions');
     const go = way(entry, 'related-go');
-    go.append(entry.kind === 'kanji' && kanji() ? 'Ver kanji' : `Ver en ${labels.get(entry.section)}`, japanese('span', 'visually-hidden', `: ${entry.written}`));
+    go.append(entry.kind === 'kanji' && kanji() ? 'Ver kanji' : `Ver en ${entry.shelf ?? labels.get(entry.section)}`, japanese('span', 'visually-hidden', `: ${entry.written}`));
     actions.append(go);
-    if (entry.spoken) actions.append(pronunciation.createButton({ id: entry.id as `word:${string}`, written: entry.written }, status));
     return [squares(entry), explanation, actions];
   }
   /** A word of five or more needs the whole line where there is little room. A kana also shows its katakana, twice as long. */
@@ -387,11 +387,16 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   function wordsPerPage(): number {
     if (phone.matches) return stripSize;
     drawnColumns = columns();
-    return drawnColumns;
+    // Without sentences, their room is for more words.
+    return drawnColumns * (detailed?.sentences.length ? 1 : 3);
   }
   const wordPages = pages<RelatedEntry>('Palabras', wordsPerPage, (page) => {
     wordList.replaceChildren(...page.map(drawWord));
     wordList.scrollLeft = 0;
+    // The whole meaning on hover, only where it is cut: over the others it would hide the word.
+    for (const meaning of wordList.querySelectorAll<HTMLElement>('.related-word-meaning')) {
+      if (meaning.scrollWidth > meaning.clientWidth) meaning.title = meaning.textContent ?? '';
+    }
   });
   words.append(headed(wordsTitle, wordPages.pager), wordList);
 
@@ -411,8 +416,6 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       link.append(reading);
     }
     link.append(slashed('span', 'related-word-meaning', entry.meaning));
-    // A long meaning is cut after two lines.
-    link.title = entry.kind === 'kanji' ? entry.meaning : `${entry.meaning}. Ver en ${labels.get(entry.section)}`;
     item.append(link);
     return item;
   }
@@ -445,7 +448,10 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   const sentencesTitle = node('h2', 'related-title', 'Frases');
   sentencesTitle.id = 'related-sentences-title';
   sentenceList.setAttribute('aria-labelledby', sentencesTitle.id);
-  const sentencePages = pages<RelatedSentence>('Frases', () => (wide.matches ? 2 : 1), (page) => {
+  // As with the columns of the words, style.css says how many there is room for.
+  const lines = () => Number(getComputedStyle(sentenceList).getPropertyValue('--related-lines')) || 1;
+  let drawnLines = 0;
+  const sentencePages = pages<RelatedSentence>('Frases', () => { drawnLines = lines(); return drawnLines; }, (page) => {
     hush(sentences);
     audioStatus.textContent = '';
     sentenceList.replaceChildren(...page.map((sentence) => drawSentence(sentence, audioStatus)));
@@ -471,7 +477,6 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     backLabel.append(node('span', 'kanji-focus-back-more', ' a la búsqueda'));
     back.append(backLabel);
     const steps = node('nav', 'kanji-focus-nav');
-    steps.setAttribute('aria-label', 'Resultados de la búsqueda');
     const arrow = (direction: 'previous' | 'next') => {
       const button = node('button', 'kanji-focus-step');
       button.type = 'button';
@@ -483,7 +488,8 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     const after = arrow('next');
     const position = node('span', 'kanji-focus-position');
     steps.append(before, position, after);
-    barContent.append(back, steps);
+    const context = node('p', 'list-context');
+    barContent.append(back, context, steps);
     bar.append(barContent);
     const title = node('h2', 'visually-hidden');
     title.id = 'related-view-title';
@@ -559,6 +565,13 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       // The arrows go through the results of the search, if it is one of them.
       const place = shown?.results.findIndex((result) => result.entry.id === entry.id) ?? -1;
       steps.hidden = place < 0 || shown!.results.length < 2;
+      // The search it comes from, also when it is its only result.
+      context.hidden = place < 0;
+      if (place >= 0) {
+        const from = { what: shown!.results.length === 1 ? 'Resultado de' : 'Resultados de', query };
+        paintContext(context, from);
+        steps.setAttribute('aria-label', contextText(from));
+      }
       if (!steps.hidden) {
         position.textContent = `${place + 1} de ${shown!.results.length}`;
         paintStep(before, previousIcon, 'anterior', shown!.results[place - 1]);
@@ -799,9 +812,13 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   });
 
   // Another width: as many as fit now, from the same place.
-  wide.addEventListener('change', () => { if (shown) { resultPages.draw(); sentencePages.draw(); } });
+  wide.addEventListener('change', () => { if (shown) resultPages.draw(); });
   phone.addEventListener('change', () => { if (shown) { resultPages.draw(); wordPages.draw(); } });
-  new ResizeObserver(() => { if (shown && !phone.matches && columns() !== drawnColumns) wordPages.draw(); }).observe(around);
+  new ResizeObserver(() => {
+    if (!shown) return;
+    if (!phone.matches && columns() !== drawnColumns) wordPages.draw();
+    if (lines() !== drawnLines) sentencePages.draw();
+  }).observe(around);
   // Escape goes back to the box, where it clears the search.
   host.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || event.defaultPrevented) return;

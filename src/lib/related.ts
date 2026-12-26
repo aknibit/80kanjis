@@ -23,6 +23,8 @@ export interface RelatedEntry {
   readonly kind: RelatedKind;
   /** The id of its section. Support kanji have none of their own: they only open their window. */
   readonly section: string;
+  /** The part of its section it is in, when the section names several: Adverbios, in «Adjetivos y adverbios». */
+  readonly shelf?: string;
   readonly written: string;
   readonly reading: string;
   readonly meaning: string;
@@ -229,14 +231,14 @@ function placeOf({ text, romaji }: Term, item: IndexedEntry): Place | null {
   let best: Place | null = null;
   const consider = (found: Fit | null, less: number, where: Pick<Place, 'token' | 'sound'>) => {
     if (!found) return;
-    const value = fits[found.kind] + Math.max(.01, found.closeness - less) * .9;
-    if (!best || value > best.value) best = { fit: found, value, ...where };
+    // A kanji is not a word because one of its readings starts so: 二, futa, goes after everything that «fu» looks for.
+    const value = fits[found.kind] + Math.max(.01, found.closeness - less) * .9 - (where.sound !== undefined && item.entry.kind === 'kanji' ? .95 : 0);
+    if (value > 0 && (!best || value > best.value)) best = { fit: found, value, ...where };
   };
   if (latin.test(text)) {
     for (const token of item.tokens) if (!fillers.has(token.word)) consider(fit(text, token.word), token.leads ? 0 : .3, { token });
-    // A kanji is not a word because one of its readings starts so: 二, futa, is not what «fu» looks for.
-    for (const sound of item.romaji) consider(fit(romaji, sound), item.entry.kind === 'kanji' ? .8 : 0, { sound });
-  } else if (!han.test(text)) for (const sound of item.readings) consider(fit(text, sound), item.entry.kind === 'kanji' ? .8 : 0, { sound });
+    for (const sound of item.romaji) consider(fit(romaji, sound), 0, { sound });
+  } else if (!han.test(text)) for (const sound of item.readings) consider(fit(text, sound), 0, { sound });
   return best;
 }
 
@@ -429,6 +431,10 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
     }
   }
   for (const { section, data, audio } of sections) {
+    // «Adjetivos y adverbios» is two things, and each group says which one it is.
+    const parts = section.label.split(' y ');
+    const shelves = new Map(parts.length < 2 ? [] : data.groups.map(({ id, label }) => [id, parts.map((part) => part[0].toUpperCase() + part.slice(1))
+      .find((part) => label.startsWith(part))] as const));
     const inflected = new Set(data.groups.filter(({ inflection }) => inflection !== undefined && inflection !== 'verb').map(({ id }) => id));
     for (const entry of data.entries) {
       byId.set(entry.id, entry);
@@ -445,7 +451,8 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
         for (const form of entry.forms) addSentence(form.sentence, audio, counterSentenceAudioFile(entry.id, form.value), entry.id, 1);
         addSentence(entry.question.sentence, audio, counterSentenceAudioFile(entry.id, 'question'), entry.id, 1);
       } else {
-        add({ id: entry.id, kind: 'word', section: section.id, written: entry.written, reading: entry.reading, meaning: entry.meaning,
+        const shelf = shelves.get(entry.group);
+        add({ id: entry.id, kind: 'word', section: section.id, ...(shelf ? { shelf } : {}), written: entry.written, reading: entry.reading, meaning: entry.meaning,
           ...(entry.note ? { note: entry.note } : {}), difficulty: entry.difficulty, spoken: false }, { spanish: spanish(entry.meaning), romaji: variants(entry.romaji), adjective: inflected.has(entry.group),
           dictionary: dictionaryForms([...variants(entry.written), ...variants(entry.reading)]) }, .05);
         if (audio !== undefined) (entry.examples ?? []).forEach((example, index) => addSentence(example, audio, exampleAudioFile(entry.id, example, index), entry.id, 0));

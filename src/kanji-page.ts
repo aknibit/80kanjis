@@ -97,6 +97,7 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
   const rowIds = new Map(kanji.map((entry) => [entry.character, entry.id]));
   const rows: KanjiPage = {
     onScreen: () => visible.map((entry) => entry.character),
+    context: () => ({ what: input.value.trim() || difficulty.value !== 'all' ? 'Kanjis' : `Los ${kanji.length} kanji`, level: difficulty.value, query: input.value.trim() }),
     row: (character) => {
       const id = rowIds.get(character);
       return id === undefined ? null : grid.querySelector<HTMLElement>(`[data-study-row-id="${CSS.escape(id)}"]`);

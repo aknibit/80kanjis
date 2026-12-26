@@ -3,6 +3,7 @@ import { createKanjiReferences, wordKanjiParts, type KanjiReference } from './li
 import { kanjiNeighbours, kanjiParameter } from './lib/kanji-sequence.ts';
 import { vocabularyItemId } from './lib/study-catalog.ts';
 import { sentenceAudioFile, type SentenceGroup } from './lib/audio.ts';
+import { contextText, isNarrowed, paintContext, type ListContext } from './list-context.ts';
 import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { ContentExample, KanjiSentences, KanjiSentencesDocument } from './content-types.ts';
@@ -136,6 +137,8 @@ type KanjiView = 'dialog' | 'focus';
 export interface KanjiPage {
   /** The kanji on screen, in collection order: the view steps through them. */
   onScreen(): readonly string[];
+  /** What put them there: the level and the search of the page. */
+  context(): ListContext;
   /** The row of a kanji, which the page shows again when the view closes on it. */
   row(character: string): HTMLElement | null;
 }
@@ -405,21 +408,25 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     const back = node('button', 'kanji-focus-back');
     back.type = 'button';
     back.setAttribute('aria-keyshortcuts', 'Escape');
-    // On narrow phones only «Todos» shows; a screen reader still reads «Todos los kanji». Other pages name themselves.
+    // On narrow phones only its first word shows; a screen reader still reads it all. Other pages name themselves. With a
+    // level or a search, behind there is not «Todos los kanji» but a list of some.
     const backLabel = node('span', '');
-    const paintBack = (label = 'Volver') => {
-      if (page) backLabel.replaceChildren('Todos', node('span', 'kanji-focus-back-more', ' los kanji'));
-      else backLabel.replaceChildren(label);
+    let ownLabel = 'Volver';
+    const paintBack = (label = ownLabel) => {
+      ownLabel = label;
+      if (!page) backLabel.replaceChildren(label);
+      else if (isNarrowed(page.context())) backLabel.replaceChildren('Volver', node('span', 'kanji-focus-back-more', ' a la lista'));
+      else backLabel.replaceChildren('Todos', node('span', 'kanji-focus-back-more', ' los kanji'));
     };
     back.innerHTML = backIcon;
     back.append(backLabel);
     const steps = node('nav', 'kanji-focus-nav');
-    steps.setAttribute('aria-label', 'Kanji de la lista');
     const previous = createStep('previous');
     const next = createStep('next');
     const position = node('span', 'kanji-focus-position');
     steps.append(previous, position, next);
-    barContent.append(back, steps);
+    const context = node('p', 'list-context');
+    barContent.append(back, context, steps);
     bar.append(barContent);
     // Stepping keeps the focus on the arrow, so the new kanji is announced here.
     const announcement = node('p', 'visually-hidden');
@@ -481,7 +488,12 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       content.replaceChildren(intro, study, details.source);
       // The arrows step through the rows of the kanji page; support kanji and other pages have no list to step through.
       const listed = reference.kind === 'collection' ? page : undefined;
-      steps.hidden = !listed;
+      steps.hidden = context.hidden = !listed;
+      if (listed) {
+        paintContext(context, listed.context());
+        steps.setAttribute('aria-label', contextText(listed.context()));
+      }
+      paintBack();
       const onScreen = listed?.onScreen() ?? [];
       const neighbours = kanjiNeighbours(onScreen, positionOf, character);
       position.textContent = !listed ? '' : neighbours.index === -1 ? 'Fuera de la lista' : `${neighbours.index + 1} de ${onScreen.length}`;
