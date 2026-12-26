@@ -45,10 +45,9 @@
   --muted: #6f7368;
   --text-soft: #626b59;
   --reading-ending: #626c5b;
-  --icon: #777e6d;
   --placeholder: #72776b;
   --kbd-text: #6d765f;
-  --count-text: #68715e;
+  --count-text: #636c59;
   --label: #6f7861;
   --meaning: #6b7161;
   --meaning-strong: #555e4d;
@@ -74,11 +73,18 @@
   --on-accent: #fffefa;
   --seal-text: #fffaf1;
   --accent-soft: #e5eee8;
+  /* The two wooden tiles, 八 in the header and 見 in the search box: the face, around --accent-fill, its grain, the edge
+     that gives them thickness, and the light and shade of the carving. */
+  --tile-face: linear-gradient(165deg, #1f6b51, #175c45 45%, #124e3a);
+  --tile-grain: #0a3324;
+  --tile-relief: inset 0 1px 0 #ffffff4d, inset 1px 0 0 #ffffff1a, inset 0 -1px 0 #00000033;
+  --tile-edge: #0d3d2d;
+  --tile-cast: #23281a4d;
+  --carve-shade: #072a1d;
+  --carve-light: #ffffff4d;
   --accent-wash: #e3eee7;
   --accent-tint: #d5e6de;
   --focus-ring: #175c4590;
-  --focus-border: #175c4580;
-  --focus-halo: #175c4509;
   --action-bg: #edf3ef;
   --action-border: #d3dfd7;
   --action-hover-bg: #deebe3;
@@ -98,6 +104,19 @@
   --translation-hover-border: #c9a53a;
   /* Lighter on the light page, where more would look like wet sand; on the dark one, less would look olive. */
   --translation-sand-opacity: .6;
+  /* The search panel, the centre of every page: soft light, from the green of the menu's active section to a warm
+     cream, so that the white box stands out rather than the panel, with waves at its foot. The lines outline the box and the drop-down at 3:1 or more, on the panel and
+     on their own background; the drop-down takes the one of the chosen level. */
+  --search-panel: linear-gradient(100deg, #dfece4, #eaf1e9 55%, #f3eedd);
+  --search-edge: inset 0 0 0 1px #175c4514, inset 0 1px 0 #ffffffb3;
+  --search-wave: #175c45;
+  --search-wave-strength: .2;
+  --search-line: #5f8776;
+  --easy-line: #46855a;
+  --medium-line: #917527;
+  --hard-line: #b5655b;
+  --search-halo: #175c4533;
+  --search-shadow: 0 1px 2px #23281a0f, 0 12px 28px -12px #175c4566;
   /* Kanji groups and difficulty */
   --kanji-collection: #1c6394;
   --kanji-advanced: #983a3f;
@@ -113,7 +132,6 @@
   --medium-tint: #f5ecd0;
   --hard-tint: #f6e0dc;
   /* Shadows */
-  --search-shadow: #2a342004;
   --dialog-shadow: #23281a30;
   /* Study surfaces (kanji rows, lists, cards, kana charts): a hairline outlines them, about the tone of the filter
      borders, and a two-layer shadow lifts them off the page, as in the dark theme. */
@@ -147,7 +165,6 @@
   --muted: #9ca192;
   --text-soft: #a9b09e;
   --reading-ending: #fff;
-  --icon: #8f9685;
   --placeholder: #8a9083;
   --kbd-text: #9ba290;
   --count-text: #a2a997;
@@ -175,11 +192,16 @@
   --on-accent: #f6f4ec;
   --seal-text: #f7f1e3;
   --accent-soft: #1e3a2e;
+  --tile-face: linear-gradient(165deg, #2c7a5e, #236b51 45%, #1b5a43);
+  --tile-grain: #0f3b2b;
+  --tile-relief: inset 0 1px 0 #ffffff40, inset 1px 0 0 #ffffff14, inset 0 -1px 0 #00000040;
+  --tile-edge: #123f2f;
+  --tile-cast: #00000099;
+  --carve-shade: #0a3022;
+  --carve-light: #ffffff40;
   --accent-wash: #1e3a2e;
   --accent-tint: #295442;
   --focus-ring: #74c4a090;
-  --focus-border: #74c4a080;
-  --focus-halo: #74c4a014;
   --action-bg: #1b2b23;
   --action-border: #2e4a3c;
   --action-hover-bg: #22392d;
@@ -196,6 +218,16 @@
   --translation-hover-bg: #3b331a;
   --translation-hover-border: #8f7832;
   --translation-sand-opacity: .9;
+  --search-panel: linear-gradient(100deg, #1b2f26, #1c2721 55%, #272719);
+  --search-edge: inset 0 0 0 1px #ffffff0f, inset 0 1px 0 #ffffff14;
+  --search-wave: #74c4a0;
+  --search-wave-strength: .2;
+  --search-line: #668b7a;
+  --easy-line: #4f8f62;
+  --medium-line: #94803a;
+  --hard-line: #b46a63;
+  --search-halo: #74c4a040;
+  --search-shadow: 0 1px 2px #00000066, 0 12px 28px -12px #000000cc;
   --kanji-collection: #86b9e3;
   --kanji-advanced: #e78f94;
   --easy: #4cb866;
@@ -208,7 +240,6 @@
   --easy-tint: #1c3024;
   --medium-tint: #2f2a17;
   --hard-tint: #36211e;
-  --search-shadow: #0000001a;
   --dialog-shadow: #00000099;
   /* A dark shadow alone barely shows on the dark page: a light hairline and a lit top edge outline the surface, and a
      deeper shadow below lifts it. */
@@ -237,7 +268,20 @@ button svg { width: 20px; height: 20px; }
 
 .site-header { height: 76px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; font-size: 28px; font-weight: 700; letter-spacing: -1.1px; }
-.brand-seal { width: 42px; height: 45px; display: grid; place-items: center; background: var(--accent-fill); color: var(--seal-text); border-radius: 5px; font-family: var(--japanese); font-size: 28px; font-weight: 500; letter-spacing: 0; }
+/* A tile of green wood with its kanji carved and painted, like those of mahjong or shogi: 八 here and 見 in the search
+   box. The block is --tile-edge; its face (::before) and the grain on it (::after) leave --tile-depth in view below, the
+   thickness. Pressed, the tile sinks without moving what is around it. */
+.brand-seal, .search-icon { --tile-width: 42px; --tile-height: 45px; --tile-depth: 3px; position: relative; isolation: isolate; display: grid; place-items: center; flex: none; width: var(--tile-width); height: calc(var(--tile-height) + var(--tile-depth)); margin-top: calc(3px - var(--tile-depth)); padding-bottom: var(--tile-depth); border-radius: 7px; background: var(--tile-edge); box-shadow: 0 2px 5px var(--tile-cast); color: var(--seal-text); }
+.brand:active .brand-seal, .search-icon:active { --tile-depth: 1px; }
+.brand-seal::before, .search-icon::before { content: ''; position: absolute; z-index: -2; inset: 0 0 var(--tile-depth); border-radius: inherit; background: var(--tile-face); box-shadow: var(--tile-relief); }
+@supports (mask-composite: intersect) {
+  .brand-seal::after, .search-icon::after { content: ''; position: absolute; z-index: -1; inset: 0 0 var(--tile-depth); border-radius: inherit; background: var(--tile-grain); opacity: .36; mask: url('./icons/wood-grain.svg') 0 0 / 100% 100%; }
+}
+/* Carved: the light comes from above, so the upper rim of each stroke is in shade and the lower one catches it. */
+.brand-seal { font-family: var(--japanese); font-size: 28px; font-weight: 500; letter-spacing: 0; text-shadow: 0 -1px 0 var(--carve-shade), 0 1px 0 var(--carve-light); }
+.search-icon svg { filter: drop-shadow(0 -1px 0 var(--carve-shade)) drop-shadow(0 1px 0 var(--carve-light)); }
+/* High-contrast modes take the wood away: the carving would only blur the kanji. */
+@media (forced-colors: active) { .search-icon svg { filter: none; } }
 .brand-light { font-weight: 450; }
 .brand-dot { color: var(--accent); }
 .header-right { display: flex; align-items: center; gap: 30px; }
@@ -252,6 +296,8 @@ button svg { width: 20px; height: 20px; }
 .theme-icon--sun, :root[data-theme='dark'] .theme-icon--moon { display: none; }
 :root[data-theme='dark'] .theme-icon--sun { display: block; }
 .section-nav { display: flex; align-items: center; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+/* Its height before the sections arrive, so the search below does not jump when they do. */
+.section-nav:empty { min-height: 57px; }
 .section-nav-main { display: flex; flex: 1; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
 .section-nav-support { display: flex; flex-shrink: 0; gap: 4px; margin-inline-start: auto; padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
 .section-link { display: inline-flex; flex-shrink: 0; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 5px; color: var(--text-soft); font-size: 14px; text-decoration: none; white-space: nowrap; }
@@ -266,38 +312,72 @@ h1 > span { color: var(--accent); }
 .intro-description { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 8px 0 0; }
 
 .collection:focus { outline: none; }
-.search-box { display: flex; align-items: center; width: 100%; gap: 15px; border: 1px solid var(--field-border); border-radius: 9px; background: var(--surface-raised); min-height: 62px; padding: 0 20px; box-shadow: 0 2px 3px var(--search-shadow); transition: border-color .15s, box-shadow .15s; }
-.search-box:focus-within { border-color: var(--focus-border); box-shadow: 0 0 0 3px var(--focus-halo); }
-.search-box > svg { width: 24px; height: 24px; flex-shrink: 0; color: var(--icon); }
-.search-box input { width: 100%; min-width: 0; border: 0; background: transparent; outline: none; padding: 18px 0; font-size: 18px; color: var(--text); }
+/* The search bar opens every page (search-bar.ts): a panel with the box and, at its right, the difficulty drop-down, a
+   pair in white, both as tall as --search-height. The wooden tile matches the seal of the header. The panel is a little
+   deeper below, where the shadow of the box falls. */
+.search-bar { --search-height: 72px; --search-radius: 14px; position: relative; display: flex; gap: 14px; padding: 32px 36px 44px; border-radius: 20px; background: var(--search-panel); box-shadow: var(--search-edge); }
+/* Seigaiha, the waves of Japanese cloth and paper, rising from the foot of the panel and fading out. They come up a
+   little while the box has the focus. Without mask support there are no waves. */
+@supports (mask-composite: intersect) {
+  .search-bar::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--search-wave); opacity: var(--search-wave-strength); mask: url('./icons/seigaiha.svg') 50% 100%, linear-gradient(to top, #000, transparent 85%); mask-composite: intersect; pointer-events: none; transition: opacity .4s; }
+  .search-bar:has(.search-box:focus-within)::before { opacity: calc(var(--search-wave-strength) * 1.5); }
+}
+.study-collection > .search-bar { margin-top: 24px; }
+.search-form { position: relative; flex: 1; min-width: 0; }
+.search-box { display: flex; align-items: center; gap: 16px; height: var(--search-height); padding: 0 20px 0 12px; border: 1px solid var(--search-line); border-radius: var(--search-radius); background: var(--surface); box-shadow: var(--search-shadow); transition: border-color .15s, box-shadow .15s; }
+.search-box:hover, .search-box:focus-within { border-color: var(--accent); }
+.search-box:focus-within { box-shadow: var(--search-shadow), 0 0 0 1px var(--accent), 0 0 0 5px var(--search-halo); }
+/* High-contrast modes drop the shadows, and with them the focus of the box. */
+@media (forced-colors: active) { .search-box:focus-within { outline: 3px solid Highlight; outline-offset: 2px; } }
+.search-box:has(input:disabled) { opacity: .6; box-shadow: none; pointer-events: none; }
+.search-icon { --tile-width: 44px; --tile-height: 47px; cursor: text; }
+/* As large as the 八 of the seal. */
+.search-icon svg { width: 28px; height: 28px; }
+/* 見 is written stroke by stroke when the page opens, and again when the box takes the focus. The first animation stays
+   in the list, so leaving the box does not write it once more. */
+@media (prefers-reduced-motion: no-preference) {
+  .search-ink path { stroke-dasharray: 1 1; animation: search-ink var(--for) ease-out var(--at) backwards; }
+  .search-box:focus-within .search-ink path { animation-name: search-ink, search-ink-again; }
+}
+@keyframes search-ink { from { stroke-dashoffset: 1; } }
+@keyframes search-ink-again { from { stroke-dashoffset: 1; } }
+.search-box input { flex: 1; align-self: stretch; min-width: 0; border: 0; background: transparent; outline: none; padding: 0; font-size: 20px; color: var(--text); }
 .search-box input::placeholder { color: var(--placeholder); opacity: 1; }
 .search-box input::-webkit-search-cancel-button { display: none; }
 .search-box input:focus-visible { outline: none; }
+/* The × while there is something to clear, and the «/» hint while there is not. */
+.search-box input:placeholder-shown + .clear-button, .search-box input:not(:placeholder-shown) + .clear-button + kbd { display: none; }
 kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; display: inline-grid; place-items: center; background: var(--kbd-bg); border: 1px solid var(--kbd-border); border-radius: 4px; color: var(--kbd-text); }
 .clear-button { background: transparent; border: 0; width: 44px; height: 44px; display: inline-grid; place-items: center; flex-shrink: 0; border-radius: 5px; }
 .clear-button:hover { background: var(--hover-warm); }
-.collection-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 12px 0 8px; gap: 12px; }
+.collection-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 24px 0 8px; gap: 12px; }
 .row-filters { display: flex; gap: 6px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
 .row-filter { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--text-soft); font-size: 14px; white-space: nowrap; }
 .row-filter:hover { background: var(--hover); }
 .row-filter[aria-pressed='true'] { color: var(--on-accent); background: var(--accent-fill); border-color: var(--accent-fill); }
-/* The difficulty drop-down every section shares (difficulty-selector.ts), floated to the right of the page title.
-   The button takes the tint of the choice; each option keeps its own tint and fills with it when selected. Todas and
-   Sin completar stay neutral. */
-.difficulty-selector { position: relative; z-index: 5; float: right; display: grid; justify-items: end; gap: 6px; margin: 24px 0 12px 20px; }
-.difficulty-selector-label { font-size: 11px; font-weight: 650; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
-.difficulty-trigger, .difficulty-option { --choice-tint: var(--difficulty-all-tint); --choice-fill: var(--accent-fill); --choice-dots: var(--no-difficulty); }
-:is(.difficulty-trigger, .difficulty-option)[data-difficulty-filter='easy'] { --choice-tint: var(--easy-tint); --choice-dots: var(--easy); }
-:is(.difficulty-trigger, .difficulty-option)[data-difficulty-filter='medium'] { --choice-tint: var(--medium-tint); --choice-fill: var(--medium-fill); --choice-dots: var(--medium); }
-:is(.difficulty-trigger, .difficulty-option)[data-difficulty-filter='hard'] { --choice-tint: var(--hard-tint); --choice-fill: var(--hard-fill); --choice-dots: var(--hard); }
-.difficulty-trigger { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px 6px 12px; border: 1px solid var(--choice-tint); border-radius: 5px; background: var(--choice-tint); color: var(--text); font-size: 14px; white-space: nowrap; }
-.difficulty-trigger:hover, .difficulty-trigger[aria-expanded='true'] { border-color: var(--line-strong); }
+/* The difficulty drop-down every section shares (difficulty-selector.ts), at the right of the search box and as tall as
+   it. Its width is fixed, so the box does not move when the choice changes. The button is white like the box, with a
+   hint of the tint of the chosen level and its line: the choice lasts between visits, so an active filter has to show.
+   Each option keeps its own tint and fills with it when selected. Todas and Sin completar stay neutral. */
+.difficulty-selector { position: relative; z-index: 5; flex: 0 0 196px; height: var(--search-height); }
+/* Over the button, not in it: a screen reader would read it as part of the value. */
+.difficulty-selector-label { position: absolute; z-index: 1; top: 14px; left: 17px; font-size: 11px; font-weight: 650; line-height: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: color-mix(in srgb, var(--text) 75%, var(--difficulty-all-tint)); pointer-events: none; }
+.difficulty-trigger, .difficulty-option { --choice-tint: var(--difficulty-all-tint); --choice-fill: var(--accent-fill); --choice-dots: var(--no-difficulty); --choice-line: var(--search-line); }
+:is(.difficulty-trigger, .difficulty-option)[data-difficulty-filter='easy'] { --choice-tint: var(--easy-tint); --choice-dots: var(--easy); --choice-line: var(--easy-line); }
+:is(.difficulty-trigger, .difficulty-option)[data-difficulty-filter='medium'] { --choice-tint: var(--medium-tint); --choice-fill: var(--medium-fill); --choice-dots: var(--medium); --choice-line: var(--medium-line); }
+:is(.difficulty-trigger, .difficulty-option)[data-difficulty-filter='hard'] { --choice-tint: var(--hard-tint); --choice-fill: var(--hard-fill); --choice-dots: var(--hard); --choice-line: var(--hard-line); }
+.difficulty-trigger:is([data-difficulty-filter='easy'], [data-difficulty-filter='medium'], [data-difficulty-filter='hard']) { background: color-mix(in srgb, var(--choice-tint) 50%, var(--surface)); }
+.difficulty-trigger { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 8px; width: 100%; height: 100%; padding: 22px 14px 0 16px; border: 1px solid var(--choice-line); border-radius: var(--search-radius); background: var(--surface); box-shadow: var(--search-shadow); color: var(--text); font-size: 16px; text-align: start; white-space: nowrap; transition: border-color .15s; }
+.difficulty-trigger:hover, .difficulty-trigger[aria-expanded='true'] { border-color: var(--accent); }
 .difficulty-trigger:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-.difficulty-chevron { width: 16px; height: 16px; color: var(--muted); transition: transform .15s; }
+.difficulty-chevron { width: 18px; height: 18px; margin-top: -22px; color: var(--muted); transition: transform .15s; }
 .difficulty-trigger[aria-expanded='true'] .difficulty-chevron { transform: rotate(180deg); }
 .difficulty-choice-icon { display: inline-flex; flex-shrink: 0; justify-content: center; color: var(--choice-dots); }
 .difficulty-choice-icon .difficulty-icon { width: 24px; height: 12px; }
-.difficulty-trigger .difficulty-choice-icon:empty { display: none; }
+/* Todas: a dot of each level. */
+:is(.difficulty-trigger, .difficulty-option:not([aria-selected='true']))[data-difficulty-filter='all'] circle:nth-child(1) { color: var(--easy); }
+:is(.difficulty-trigger, .difficulty-option:not([aria-selected='true']))[data-difficulty-filter='all'] circle:nth-child(2) { color: var(--medium); }
+:is(.difficulty-trigger, .difficulty-option:not([aria-selected='true']))[data-difficulty-filter='all'] circle:nth-child(3) { color: var(--hard); }
 .difficulty-options { position: absolute; top: calc(100% + 6px); right: 0; display: grid; gap: 4px; min-width: 100%; width: max-content; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-raised); box-shadow: 0 12px 32px var(--dialog-shadow); }
 .difficulty-option { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px 0 10px; border: 1px solid var(--choice-tint); border-radius: 5px; background: var(--choice-tint); color: var(--text); font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
 .difficulty-option:hover { border-color: var(--line-strong); }
@@ -306,13 +386,11 @@ kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; disp
 .difficulty-option .filter-count { justify-self: end; }
 /* The option the arrow keys reach, only while the keyboard drives the list. */
 :where(:root:not([data-input='pointer'])) .difficulty-trigger:focus-visible + .difficulty-options .is-active { outline: 2px solid currentColor; outline-offset: -4px; }
-/* The page content goes back to the full width below the drop-down. */
-.collection, .study-collection { clear: both; }
 /* The kanji page: its count, and how a row gets its difficulty. */
 .collection-toolbar--count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .collection-toolbar--count .filter-hint { margin: 0; }
 .row-filter:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-.filter-count { font-size: 12px; opacity: .85; font-variant-numeric: tabular-nums; }
+.filter-count { font-size: 12px; font-variant-numeric: tabular-nums; }
 .filter-hint { margin: 0 0 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .collection-status { margin: 0 0 14px; min-height: 18px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .load-error { color: var(--error); }
@@ -585,14 +663,14 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
   .kanji-dialog .kanji-dialog-examples li > p { grid-row: 3; margin-top: 6px; }
 }
 
-.study-search-icon { display: inline-flex; flex: 0 0 24px; color: var(--icon); }
-.study-search-icon svg { width: 24px; height: 24px; }
 .study-collection { padding-bottom: 28px; }
+#study-page > .collection-status { padding-top: 24px; }
 .study-results { background: var(--surface); border-radius: 12px; margin: 0; padding: 0; list-style: none; }
 .study-guides, .study-sources { color: var(--text-soft); font-size: 14px; line-height: 1.7; }
 .study-guides { margin: 0 0 14px; }
 .study-sources { margin: 20px 0 0; font-size: 12px; }
 .study-guides > summary, .study-sources > summary { cursor: pointer; width: fit-content; padding-block: 5px; color: var(--accent); }
+.study-guides > .study-description { margin: 8px 0 0; }
 .study-guide { margin: 16px 0; padding-left: 16px; border-left: 2px solid var(--action-border); max-width: 760px; }
 .study-guide h3 { font-size: 15px; margin: 0 0 6px; font-weight: 600; }
 .study-guide p { margin: 4px 0; }
@@ -642,7 +720,8 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 .study-collection--cards .collection-toolbar { align-items: start; }
 .study-collection--cards .row-filters { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; }
 .study-collection--cards .row-filter { flex-shrink: 1; max-width: 100%; white-space: normal; text-align: start; }
-.study-collection--cards .study-result-count { margin-top: 5px; }
+/* The flashcard switch, level with the first line of filters, and the count under it. */
+.collection-toolbar-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .study-results--cards { --card-min: 180px; --card-gap: 8px; position: relative; background: transparent; border-radius: 0; }
 .lexicon-card { --card-pad: 14px; --card-pad-top: 15px; position: absolute; top: 0; left: 0; overflow: hidden; padding: var(--card-pad-top) var(--card-pad) var(--card-pad); border-radius: 10px; background: var(--surface); }
 /* The difficulty sits in the upper-right corner, in a band above the word rather than beside it: beside it,
@@ -666,7 +745,7 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 /* Usage, register or context: smaller and grey under the translation, like the romaji under the reading.
    --text-soft (5.6:1 in the light theme) rather than the --body-soft of rows (4.5:1), since the text is small. */
 .lexicon-card .entry-note { margin-top: 2px; color: var(--text-soft); font-size: 12px; line-height: 1.45; word-break: keep-all; overflow-wrap: break-word; }
-/* Flashcards (the switch beside the difficulty drop-down): the word with its reading and romaji on the front, and the
+/* Flashcards (the switch beside the filters): the word with its reading and romaji on the front, and the
    same writing with the meaning and its note on the back, in the yellow of the meanings to guess. The card itself is
    no surface: each face is, and both share one grid cell, so the card is as tall as the taller face and the masonry
    does not move when it turns. A transparent button over the whole card turns it. */
@@ -683,8 +762,7 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 .flashcard-content { flex-grow: 1; }
 .flashcard-back .lexicon-meaning { color: var(--translation-text); }
 .flashcard-turn { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
-/* The switch: aligned with the drop-down's button, under its label. */
-.flashcard-toggle { float: right; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; margin: 20px 0 12px 12px; padding: 6px 12px 6px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--text-soft); font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
+.flashcard-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px 6px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--text-soft); font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
 .flashcard-toggle:hover { background: var(--hover); }
 .flashcard-toggle:has(input:checked) { color: var(--text); }
 :where(:root:not([data-input='pointer'])) .flashcard-toggle:has(input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
@@ -786,6 +864,8 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
   .study-type { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 }
 @media (max-width: 900px) {
+  .search-bar { gap: 12px; padding: 24px 24px 36px; }
+  .search-box input { font-size: 18px; }
   /* Tablets: three to five columns instead of two wide cards. */
   .study-results--cards { --card-min: 150px; }
   /* Description and endings get their own rows, aligned under the title. */
@@ -865,7 +945,7 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
   .shell { width: calc(100% - 36px); }
   .site-header { height: 68px; }
   .brand { font-size: 25px; gap: 10px; }
-  .brand-seal { width: 36px; height: 39px; font-size: 28px; }
+  .brand-seal { --tile-width: 36px; --tile-height: 39px; }
   .header-right { gap: 12px; }
   .language-pair { font-size: 10px; letter-spacing: .7px; gap: 7px; }
   .language-pair [lang='ja'] { font-size: 12px; letter-spacing: 1px; }
@@ -873,24 +953,38 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
   .intro { padding-block: 20px; }
   h1 { font-size: 27px; letter-spacing: -.8px; }
   .eyebrow { font-size: 10px; margin-bottom: 19px; }
-  .search-box { min-height: 60px; padding-inline: 14px; gap: 10px; }
-  .search-box input { font-size: 16px; padding-block: 17px; }
-  .search-box > svg { width: 22px; height: 22px; }
-  #search-shortcut { display: none; }
+  /* Up to the edges of the screen: the box keeps its width. */
+  .search-bar { --search-height: 60px; --search-radius: 12px; gap: 8px; margin-inline: -18px; padding: 22px 18px 32px; border-radius: 0; box-shadow: none; }
+  .study-collection > .search-bar { margin-top: 0; }
+  /* There the panel starts right under the menu, and takes the place of its rule. */
+  .section-nav:has(+ main > #study-page:not([hidden])) { border-bottom-color: transparent; }
+  .search-box { gap: 10px; padding: 0 6px 0 8px; }
+  .search-icon { --tile-width: 40px; --tile-height: 43px; }
+  /* 16 px: below that, iOS zooms the page in when the box takes the focus. */
+  .search-box input { font-size: 16px; }
+  .search-box kbd { display: none; }
+  /* The × has room to spare around it: more of what is typed stays in view. */
+  .search-box .clear-button { margin-inline-start: -10px; }
   /* Filters get the full width and scroll to the screen edge; the count moves below them. */
-  .collection-toolbar { grid-template-columns: minmax(0, 1fr); padding-block: 12px 10px; gap: 8px; }
+  .collection-toolbar { grid-template-columns: minmax(0, 1fr); padding-block: 20px 10px; gap: 8px; }
   .row-filters { margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
   #result-count, .study-result-count { justify-self: start; }
   /* Wrapped filters stay compact so that every group fits in a few lines. */
   .study-collection--cards .row-filters { gap: 6px; }
   .study-collection--cards .row-filter { gap: 6px; min-height: 36px; padding: 5px 10px; font-size: 13px; }
-  .study-collection--cards .study-result-count { margin-top: 0; }
-  /* The drop-down keeps to the intro's top padding; its list grows wide enough for a thumb. */
-  .difficulty-selector { gap: 4px; margin: 20px 0 10px 12px; }
-  .difficulty-selector-label { font-size: 10px; letter-spacing: 1.4px; }
+  /* One line: the count and, at the right, the flashcard switch. */
+  .collection-toolbar-side { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 8px; }
+  .flashcard-toggle { gap: 8px; padding-inline: 8px 10px; }
+  /* The drop-down gives its room to the search: the dots over the choice, with the title only for screen readers. Its
+     list grows wide enough for a thumb. */
+  .difficulty-selector { flex-basis: 84px; }
+  .difficulty-selector-label { width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .difficulty-trigger { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; gap: 3px 0; padding: 0 6px 0 9px; font-size: 14px; line-height: 1.25; }
+  .difficulty-trigger[data-difficulty-filter='unrated'] { font-size: 11px; line-height: 1.1; letter-spacing: -.2px; white-space: normal; }
+  .difficulty-trigger .difficulty-choice-icon { justify-self: start; margin-inline-start: -2px; }
+  .difficulty-trigger-text { grid-row: 2; }
+  .difficulty-trigger .difficulty-chevron { grid-column: 2; grid-row: 1 / span 2; width: 16px; height: 16px; margin: 0; }
   .difficulty-options { min-width: 200px; }
-  /* The flashcard switch does not fit beside the title and the drop-down: its own line under the description. */
-  .flashcard-toggle { float: none; display: flex; width: fit-content; margin: 14px 0 0; }
   /* Two columns down to 320 px: 2 × 132 px + the gap fit in its 284 px. */
   .study-results--cards { --card-min: 132px; }
   .lexicon-card { --card-pad: 12px; --card-pad-top: 14px; }
@@ -938,6 +1032,8 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 @media (max-width: 430px) {
   /* Leaves room for the theme and information buttons. */
   .language-pair { display: none; }
+  /* The menu takes two lines. */
+  .section-nav:empty { min-height: 93px; }
   /* The full-screen bar keeps the arrows without the next kanji; a kanji outside the list takes two lines. */
   .kanji-focus-step-kanji { display: none; }
   .kanji-focus-position { white-space: normal; max-width: 72px; }
@@ -973,8 +1069,8 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
   .example-controls { --meaning-control-height: 30px; }
   .example-controls .meaning-button::after { inset: -7px 0; }
   .study-guides > summary, .study-sources > summary { padding-block: 12px; }
-  /* The difficulty drop-down and its options are full 44 px targets. */
-  .difficulty-trigger, .difficulty-option, .flashcard-toggle { min-height: 44px; }
+  /* The difficulty options and the flashcard switch are full 44 px targets, as the drop-down already is. */
+  .difficulty-option, .flashcard-toggle { min-height: 44px; }
   .kanji-focus-back { min-height: 44px; }
   .kanji-focus-step { min-width: 44px; height: 44px; }
 }

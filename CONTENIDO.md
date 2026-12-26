@@ -16,7 +16,7 @@ Los archivos de `public/` son la fuente de la verdad publicada. El navegador los
 | Frases de los kanji | `public/content/kanji-sentences.json` | 480 frases para la ventana de cada uno de los 80 kanji: dos sencillas y cuatro con adjetivos, adverbios y contadores |
 | Esquema de edición | `public/content/study.schema.json` | Formato de los archivos nuevos para editores compatibles con JSON Schema |
 
-Cada archivo nuevo declara `version`, `kind`, `title`, `description`, `sources`, `groups`, `guides` y `entries`. Los textos de estudio y sus clasificaciones viven en esos archivos, no en los componentes TypeScript.
+Cada archivo nuevo declara `version`, `kind`, `title`, `description`, `sources`, `groups`, `guides` y `entries`. La página muestra `description` al abrir «Notas para estudiar», y `title` solo a los lectores de pantalla, porque el menú ya nombra la sección. Los textos de estudio y sus clasificaciones viven en esos archivos, no en los componentes TypeScript.
 
 El menú conserva primero las secciones principales. `placement: "support"` coloca Vocabulario y Kana separados al final, a la derecha, en el orden del archivo; en móvil sigue visible mientras el menú principal permite desplazamiento horizontal.
 

@@ -7,7 +7,7 @@ import { counterSentenceAudioFile, exampleAudioFile } from './lib/audio.ts';
 import { setupMasonry } from './masonry.ts';
 import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
-import { fitPlaceholder } from './search-placeholder.ts';
+import { createSearchBar } from './search-bar.ts';
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string) {
   const result = document.createElement(tag);
@@ -58,6 +58,17 @@ export interface StudyKanji {
   /** After going back or forward in the history: open, change or close the full-screen kanji. */
   followUrl(): void;
 }
+
+/**
+ * What each kind of section can find, from the longest text to the shortest: the search box shows the first that fits.
+ * All start with «Busca»: the box has no magnifier to say it.
+ */
+const searchHints: Record<StudyDocument['kind'], readonly [string, ...string[]]> = {
+  counters: ['Busca qué contar, un contador o una lectura…', 'Busca un contador o una lectura…', 'Busca qué contar…', 'Busca lecturas…'],
+  lexicon: ['Busca en japonés o español: escritura, lectura o significado…', 'Busca palabra, lectura o significado…',
+    'Busca palabra o significado…', 'Busca una palabra…', 'Busca palabras…'],
+  kana: ['Busca un kana o su lectura en letras latinas…', 'Busca un kana: ka, shi…'],
+};
 
 /** What a study page can use besides its content. */
 export interface StudyTools {
@@ -378,7 +389,7 @@ function renderKanaChart(entries: readonly KanaEntry[], group: ContentGroup, fra
 
 function renderGuides(data: StudyDocument): HTMLElement {
   const details = node('details', 'study-guides');
-  details.append(node('summary', '', 'Notas para estudiar'));
+  details.append(node('summary', '', 'Notas para estudiar'), node('p', 'study-description', data.description));
   for (const guide of data.guides) {
     const article = node('section', 'study-guide');
     article.append(node('h3', '', guide.title));
@@ -428,43 +439,34 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
     audio: audio && ((file, written) => audio.pronunciation.createSentenceButton(`${audio.directory}:${file}`, written, file,
       audioStatus, audio.directory)),
   };
-  const intro = node('section', 'intro');
-  const title = node('h1', '', data.title);
+  // The menu already says which section this is, so the page starts with the search: its title is only for screen
+  // readers, and its description opens the study notes.
+  const title = node('h1', 'visually-hidden', data.title);
   title.id = 'study-page-title';
-  intro.setAttribute('aria-labelledby', title.id);
-  intro.append(title, node('p', 'intro-description', data.description));
   const collection = node('section', 'study-collection');
-  collection.setAttribute('aria-label', data.title);
+  collection.setAttribute('aria-labelledby', title.id);
   const cards = data.kind === 'lexicon' && section.layout === 'cards';
   if (cards) collection.classList.add('study-collection--cards');
-  const form = node('form', 'search-form');
-  form.setAttribute('role', 'search');
-  const label = node('label', 'visually-hidden', `Buscar en ${section.label}`);
-  label.htmlFor = 'study-search';
-  const box = node('div', 'search-box');
-  const icon = node('span', 'study-search-icon');
-  icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>';
-  const input = node('input');
-  input.id = 'study-search'; input.type = 'search'; input.autocomplete = 'off'; input.spellcheck = false;
-  if (data.kind === 'kana') fitPlaceholder(input, 'Busca un kana o su lectura en letras latinas…', 'Kana o lectura: ka, shi…');
-  else if (data.kind === 'counters') fitPlaceholder(input, 'Busca qué contar, un contador o una lectura…', 'Qué contar o lectura…');
-  else fitPlaceholder(input, 'Busca en japonés o español: escritura, lectura o significado…', 'Palabra, lectura o significado…');
-  input.setAttribute('aria-controls', 'study-results');
-  const clear = node('button', 'clear-button', '×');
-  clear.type = 'button'; clear.setAttribute('aria-label', 'Borrar búsqueda');
-  box.append(icon, input, clear); form.append(label, box);
+  // Counters and lexicon sections also filter by difficulty, with the drop-down that every section shares
+  // (difficulty-selector.ts). It combines with the groups: easy objects.
+  const leveled = data.kind === 'counters' || data.kind === 'lexicon';
+  const searchBar = createSearchBar({
+    id: 'study-search',
+    label: `Buscar en ${section.label}`,
+    controls: 'study-results',
+    hints: searchHints[data.kind],
+    difficulty: leveled ? difficulty.element : undefined,
+  });
+  const { input } = searchBar;
   const toolbar = node('div', 'collection-toolbar');
   const filters = node('div', 'row-filters');
   filters.setAttribute('role', 'group'); filters.setAttribute('aria-label', 'Filtrar por grupo');
   const count = node('span', 'study-result-count');
   count.setAttribute('role', 'status'); count.setAttribute('aria-live', 'polite'); count.setAttribute('aria-atomic', 'true');
-  // Counters and lexicon sections also filter by difficulty, with the drop-down that every section shares
-  // (difficulty-selector.ts). It combines with the groups: easy objects.
-  const leveled = data.kind === 'counters' || data.kind === 'lexicon';
   toolbar.append(filters, count);
-  // Cards can also be flashcards, with the meaning on the back: a switch beside the difficulty drop-down, aligned with
-  // its button. Like the difficulty, the browser keeps the choice and the address shows it (?mode=flashcards): an
-  // address that asks for flashcards wins and is kept; without it, the kept choice applies.
+  // Cards can also be flashcards, with the meaning on the back: a switch beside the filters, with the count. Like the
+  // difficulty, the browser keeps the choice and the address shows it (?mode=flashcards): an address that asks for
+  // flashcards wins and is kept; without it, the kept choice applies.
   let flashcards = false;
   const readFlashcards = (params: URLSearchParams) => {
     if (!cards) return false;
@@ -487,13 +489,9 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
       saveFlashcards(flashcards);
       render(); updateUrl();
     });
-    toolbar.append(flashHint);
-    // A float before the title sits to the left of the drop-down. On phones they do not fit beside the title, so it
-    // goes on its own line under the description.
-    const phone = window.matchMedia('(max-width: 600px)');
-    const place = () => { if (phone.matches) intro.append(toggle); else intro.prepend(toggle); };
-    place();
-    phone.addEventListener('change', place);
+    const side = node('div', 'collection-toolbar-side');
+    side.append(toggle, count);
+    toolbar.append(side, flashHint);
   }
   const results = node(data.kind === 'lexicon' ? 'ul' : 'div', `study-results study-results--${data.kind}`);
   if (cards) results.classList.add('study-results--cards');
@@ -510,7 +508,7 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
   const empty = node('div', 'empty-state');
   empty.append(node('h3', '', 'No encontramos resultados.'), node('p', '', `Prueba otra búsqueda o cambia ${leveled ? 'los filtros' : 'el grupo'}.`));
   const reset = node('button', 'reset-button', 'Ver todo'); reset.type = 'button'; empty.append(reset);
-  collection.append(form, toolbar);
+  collection.append(searchBar.element, toolbar);
   if (data.guides.length) collection.append(renderGuides(data));
   if (pronunciation) {
     collection.append(audioStatus);
@@ -521,7 +519,7 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
     }, true);
   }
   collection.append(results, empty, renderSources(data));
-  host.replaceChildren(intro, collection);
+  host.replaceChildren(title, collection);
 
   const groups = new Map(data.groups.map((group) => [group.id, group.label]));
   // Cards under «Todo» come in a random order, shuffled once per visit so that searching keeps it.
@@ -586,7 +584,6 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
     }
     flashHint.hidden = !flashcards;
     results.replaceChildren(fragment);
-    clear.hidden = !input.value;
     empty.hidden = entries.length > 0; results.hidden = entries.length === 0;
     placeCards?.();
     const noun = data.kind === 'counters' ? 'grupos' : data.kind === 'kana' ? 'sonidos' : 'entradas';
@@ -601,23 +598,8 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
     flashSwitch.checked = flashcards;
     render();
   }
-  function clearSearch() { input.value = ''; render(); updateUrl(); input.focus(); }
-  clear.addEventListener('click', clearSearch);
-  reset.addEventListener('click', () => { selectedGroup = 'all'; if (leveled) difficulty.select('all'); clearSearch(); });
-  form.addEventListener('submit', (event) => event.preventDefault());
-  input.addEventListener('input', (event) => {
-    if (event instanceof InputEvent && event.isComposing) return;
-    render(); clearTimeout(urlTimer); urlTimer = setTimeout(updateUrl, 200);
-  });
-  input.addEventListener('compositionend', () => { render(); updateUrl(); });
-  input.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !event.isComposing) { event.preventDefault(); clearSearch(); } });
-  document.addEventListener('keydown', (event) => {
-    const target = event.target as HTMLElement;
-    if (event.key === '/' && !event.isComposing && !event.metaKey && !event.ctrlKey && !event.altKey
-      && !document.querySelector('dialog[open]') && !target.closest('input, textarea, [contenteditable="true"]')) {
-      event.preventDefault(); input.focus();
-    }
-  });
+  reset.addEventListener('click', () => { selectedGroup = 'all'; if (leveled) difficulty.select('all'); searchBar.clear(); });
+  searchBar.connect(() => { render(); clearTimeout(urlTimer); urlTimer = setTimeout(updateUrl, 200); });
   window.addEventListener('popstate', () => {
     clearTimeout(urlTimer);
     const params = new URL(window.location.href).searchParams;

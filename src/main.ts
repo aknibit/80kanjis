@@ -11,25 +11,24 @@ import type { CollectionDocument, Kanji, StudyItem, StudyItemId } from './types.
 import { loadNavigation, loadStudyDocument, resolveSection, sectionHref } from './lib/content.ts';
 import { renderStudyPage } from './content-ui.ts';
 import { setupThemeToggle } from './theme.ts';
-import { fitPlaceholder } from './search-placeholder.ts';
+import { closeIcon, createSearchBar, type SearchBar } from './search-bar.ts';
 import { trackInputModality } from './input-modality.ts';
 import { version } from '../package.json';
 import './style.css';
 
 trackInputModality();
 
-const searchIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>';
 const arrowIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
-const closeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>';
 const moonIcon = '<svg class="theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg>';
 const sunIcon = '<svg class="theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg>';
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <header class="site-header shell" id="top">
-    <a class="brand" href="./" aria-label="80 kanjis, inicio">
+    <a class="brand" href="./">
       <span class="brand-seal" lang="ja" aria-hidden="true">八</span>
       <span>80<span class="brand-light">kanjis</span><span class="brand-dot">.</span></span>
+      <span class="visually-hidden">Inicio</span>
     </a>
     <div class="header-right">
       <span class="language-pair"><span lang="ja">日本語</span><span class="language-line"></span>ESPAÑOL</span>
@@ -41,7 +40,6 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   </header>
   <nav class="section-nav shell" id="section-nav" aria-label="Secciones de estudio"></nav>
   <main class="shell" id="main-content" tabindex="-1">
-    <div class="difficulty-selector" id="difficulty-selector" hidden></div>
     <div id="kanji-page">
     <section class="intro" aria-labelledby="page-title">
       <h1 id="page-title">80 kanjis.<span> 240 palabras.</span></h1>
@@ -49,16 +47,6 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </section>
 
     <section class="collection" id="collection" aria-label="Colección de kanji" tabindex="-1">
-      <form class="search-form" role="search" autocomplete="off">
-        <label class="visually-hidden" for="search">Buscar en japonés o español por kanji, lectura o significado</label>
-        <div class="search-box">
-          ${searchIcon}
-          <input id="search" type="search" spellcheck="false" aria-controls="kanji-grid" />
-          <button id="clear-search" class="clear-button" type="button" aria-label="Borrar búsqueda" hidden>${closeIcon}</button>
-          <kbd id="search-shortcut" aria-hidden="true">/</kbd>
-        </div>
-      </form>
-
       <div class="collection-toolbar collection-toolbar--count">
         <span id="result-count" role="status" aria-live="polite" aria-atomic="true">80 de 80 kanji</span>
         <p id="row-filter-hint" class="filter-hint">La dificultad más alta de la fila decide. Fácil requiere las cuatro entradas en fácil.</p>
@@ -85,7 +73,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <p>Una herramienta de consulta y estudio: kanji, contadores, kana, verbos, vocabulario, adjetivos y adverbios. Las nuevas secciones reúnen los apuntes organizados del primer curso y las tablas de referencia indicadas en cada página.</p>
     <p>80 kanji y tres ejemplos por carácter, con lecturas en hiragana y significados en español, a partir de <cite>80 kanjis x 3 palabras.pdf</cite>.</p>
     <p>Busca por carácter, palabra, lectura o significado. Puedes escribir sin tildes y usar hiragana o katakana. Las lecturas se muestran siempre junto a las palabras.</p>
-    <p>La dificultad que elijas arriba a la derecha vale para todas las secciones, y este navegador la recuerda para la próxima visita.</p>
+    <p>La dificultad que elijas junto al buscador vale para todas las secciones, y este navegador la recuerda para la próxima visita.</p>
     <p>Los filtros conservan la fila entera: Difícil si cualquier entrada es difícil; Medio si hay alguna media y ninguna difícil; Fácil solo si las cuatro son fáciles. Sin completar agrupa las filas que solo tienen entradas fáciles o sin marcar y todavía no están completas.</p>
     <p>En las fichas, uno, dos o tres puntos destacados indican fácil, medio y difícil. Tres puntos atenuados indican que la dificultad está sin marcar.</p>
     <p>En el vocabulario, el kanji de la fila aparece en verde, los otros de los 80 en azul y los avanzados en rojo. Pulsa el kanji verde o cualquier punto de la primera columna de la fila, la sombreada, para verlo a pantalla completa y pasar al anterior o al siguiente de la lista, con las flechas del teclado o de la barra superior; los azules y los rojos abren una ventana con su significado y ejemplos. «Avanzado» indica que está fuera de los 80 principales. En los contadores, los verbos y los adjetivos y adverbios, los kanji también aparecen en azul o en rojo y abren su ventana, y las traducciones de las frases se ocultan como en las ventanas, para que intentes adivinarlas. Cada ventana tiene un botón para ver el kanji a pantalla completa.</p>
@@ -109,8 +97,8 @@ const linksKanji = isKanjiPage || sentenceAudio.has(requestedSection);
 document.querySelector<HTMLElement>('#kanji-page')!.hidden = !isKanjiPage;
 document.querySelector<HTMLElement>('#study-page')!.hidden = isKanjiPage;
 setupThemeToggle(document.querySelector<HTMLButtonElement>('#theme-toggle')!);
-const difficulty = setupDifficultySelector(document.querySelector<HTMLElement>('#difficulty-selector')!);
-fitPlaceholder(document.querySelector<HTMLInputElement>('#search')!, 'Busca en japonés o español: kanji, lectura o significado…', 'Kanji, lectura o significado…');
+const difficulty = setupDifficultySelector();
+const kanjiSearch = isKanjiPage ? setupKanjiSearch() : null;
 const aboutDialog = document.querySelector<HTMLDialogElement>('#about-dialog')!;
 document.querySelector('#open-about')!.addEventListener('click', () => aboutDialog.showModal());
 document.querySelector('#close-about')!.addEventListener('click', () => aboutDialog.close());
@@ -127,14 +115,31 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
   return node;
 }
 
-function start(source: CollectionDocument, difficulty: DifficultySelector) {
+/** The bar is there before the collection: what is typed meanwhile, or comes in the address, waits in the box. */
+function setupKanjiSearch(): SearchBar {
+  const bar = createSearchBar({
+    id: 'search',
+    label: 'Buscar en japonés o español por kanji, lectura o significado',
+    controls: 'kanji-grid',
+    hints: ['Busca en japonés o español: kanji, lectura o significado…', 'Busca kanji, lectura o significado…',
+      'Busca kanji o significado…', 'Busca kanji o palabra…', 'Busca un kanji…'],
+    difficulty: difficulty.element,
+  });
+  bar.input.value = queryInUrl();
+  document.querySelector('#collection')!.prepend(bar.element);
+  return bar;
+}
+
+function queryInUrl() {
+  return new URLSearchParams(window.location.search).get('q') ?? '';
+}
+
+function start(source: CollectionDocument, difficulty: DifficultySelector, searchBar: SearchBar) {
   const kanji = collectionRows(source);
   const studyCatalog = createStudyCatalog(kanji);
-  const input = document.querySelector<HTMLInputElement>('#search')!;
+  const { input } = searchBar;
   const grid = document.querySelector<HTMLDivElement>('#kanji-grid')!;
   const count = document.querySelector<HTMLSpanElement>('#result-count')!;
-  const clearButton = document.querySelector<HTMLButtonElement>('#clear-search')!;
-  const shortcut = document.querySelector<HTMLElement>('#search-shortcut')!;
   const emptyState = document.querySelector<HTMLDivElement>('#empty-state')!;
   const collectionEnd = document.querySelector<HTMLParagraphElement>('#collection-end')!;
   const search = createKanjiSearch(kanji);
@@ -230,8 +235,6 @@ function start(source: CollectionDocument, difficulty: DifficultySelector) {
     visible = results;
     grid.replaceChildren(...results.map(createRow));
     count.textContent = `${results.length} de ${kanji.length} kanji`;
-    clearButton.hidden = !input.value;
-    shortcut.hidden = Boolean(input.value);
     emptyState.hidden = results.length > 0;
     collectionEnd.hidden = results.length === 0;
     grid.hidden = results.length === 0;
@@ -250,40 +253,15 @@ function start(source: CollectionDocument, difficulty: DifficultySelector) {
     urlTimer = setTimeout(updateUrl, 200);
   }
 
-  function resetSearch() {
-    input.value = '';
-    updateSearch();
-    input.focus();
-  }
-
-  input.value = new URLSearchParams(window.location.search).get('q') ?? '';
-  input.addEventListener('input', (event) => {
-    if (!(event instanceof InputEvent) || !event.isComposing) updateSearch();
-  });
-  input.addEventListener('compositionend', updateSearch);
-  input.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !event.isComposing) {
-      event.preventDefault();
-      resetSearch();
-    }
-  });
-  document.querySelector('form')!.addEventListener('submit', (event) => event.preventDefault());
-  clearButton.addEventListener('click', resetSearch);
+  searchBar.connect(updateSearch);
   document.querySelector('#reset-search')!.addEventListener('click', () => {
     difficulty.select('all');
-    resetSearch();
+    searchBar.clear();
   });
   difficulty.connect(render, 'row-filter-hint');
-  document.addEventListener('keydown', (event) => {
-    const target = event.target as HTMLElement;
-    if (event.key === '/' && !event.isComposing && !event.metaKey && !event.ctrlKey && !event.altKey && !document.querySelector('dialog[open]') && !target.closest('input, textarea, [contenteditable="true"]')) {
-      event.preventDefault();
-      input.focus();
-    }
-  });
   window.addEventListener('popstate', () => {
     clearTimeout(urlTimer);
-    const query = new URLSearchParams(window.location.search).get('q') ?? '';
+    const query = queryInUrl();
     const level = difficulty.value;
     difficulty.followUrl();
     // Opening or closing the full-screen kanji only changes ?kanji=: the rows stay, and with them the focus.
@@ -295,6 +273,8 @@ function start(source: CollectionDocument, difficulty: DifficultySelector) {
   });
   document.querySelector<HTMLElement>('#collection-status')!.hidden = true;
   render();
+  // Typed before the collection arrived.
+  if (input.value.trim() !== queryInUrl()) updateUrl();
   kanjiDetails.openFromUrl();
 }
 
@@ -315,7 +295,7 @@ async function boot() {
   }
   menu.append(primary);
   if (support.children.length > 0) menu.append(support);
-  if (section.kind === 'kanji') start(collection ?? await loadCollection(), difficulty);
+  if (section.kind === 'kanji') start(collection ?? await loadCollection(), difficulty, kanjiSearch ?? setupKanjiSearch());
   else {
     const content = await loadStudyDocument(section);
     // The sentences and the kanji dialog share one player, so only one audio plays at a time. Each Audio button gets
