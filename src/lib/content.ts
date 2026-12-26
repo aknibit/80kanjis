@@ -1,5 +1,6 @@
 import type { ContentEntry, ContentExample, ContentKind, CounterExample, ExampleForm, Inflection, KanjiSentencesDocument, NavigationDocument, NavigationSection, StudyDocument } from '../content-types.ts';
 import type { Difficulty } from '../types.ts';
+import { romajiOf } from './romaji.ts';
 import { normalizeSearch } from './search.ts';
 
 type RecordValue = Record<string, unknown>;
@@ -345,18 +346,30 @@ export function sectionHref(section: NavigationSection, base: string): string {
   return url.href;
 }
 
+// Normalizing takes most of a search, and the search bar looks in every section on each key: each entry does it once.
+const searchable = new WeakMap<ContentEntry, string>();
+function searchableText(entry: ContentEntry): string {
+  const known = searchable.get(entry);
+  if (known !== undefined) return known;
+  const example = (item: CounterExample) => [item.written, item.reading, item.meaning];
+  const parts = 'forms' in entry
+    ? [entry.written, entry.title, entry.description, ...entry.notes, entry.question.written, ...entry.question.readings,
+      ...example(entry.question.example), ...example(entry.question.sentence),
+      // The other sections say how each word is read in Latin letters; here it comes from the readings: ippon, sanbon.
+      ...[...entry.endings, ...entry.question.readings, ...entry.forms.flatMap((form) => form.readings)].map((reading) => romajiOf(normalizeSearch(reading))),
+      ...entry.forms.flatMap((form) => [String(form.value), form.written, ...form.readings, ...example(form.example), ...example(form.sentence)])]
+    : 'hiragana' in entry ? [entry.hiragana, entry.katakana, entry.romaji]
+      : [entry.written, entry.reading, entry.romaji, entry.meaning, entry.note ?? ''];
+  const text = normalizeSearch(parts.join(' '));
+  searchable.set(entry, text);
+  return text;
+}
+
 export function searchContent<T extends ContentEntry>(entries: readonly T[], query: string, group = 'all'): readonly T[] {
   const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
-  const example = (item: CounterExample) => [item.written, item.reading, item.meaning];
   return entries.filter((entry) => {
     if (group !== 'all' && entry.group !== group) return false;
-    const searchable = 'forms' in entry
-      ? [entry.written, entry.title, entry.description, ...entry.notes, entry.question.written, ...entry.question.readings,
-        ...example(entry.question.example), ...example(entry.question.sentence),
-        ...entry.forms.flatMap((form) => [String(form.value), form.written, ...form.readings, ...example(form.example), ...example(form.sentence)])]
-      : 'hiragana' in entry ? [entry.hiragana, entry.katakana, entry.romaji]
-        : [entry.written, entry.reading, entry.romaji, entry.meaning, entry.note ?? ''];
-    const text = normalizeSearch(searchable.join(' '));
+    const text = searchableText(entry);
     return terms.every((term) => text.includes(term));
   });
 }

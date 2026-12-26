@@ -41,6 +41,10 @@ for (const [name, code] of [['Bundle', script], ['index.html', html]]) {
 assert.match(html, /<script>[\s\S]*localStorage\.getItem\('80kanjis-theme'\)[\s\S]*<\/script>[\s\S]*<script type="module"/,
   'index.html must apply the theme in an inline script before the app bundle.');
 assert.match(html, /<script\b[^>]*\bsrc="\.\/assets\/index-[^"]+\.js"/);
+// What the search finds in the rest of the site comes when the box takes the focus, not when the site opens (AGENTS.md).
+const entryScript = html.match(/<script\b[^>]*\bsrc="\.\/assets\/(index-[^"]+\.js)"/)[1];
+assert.ok(script.includes('related-sheet') && !(await readFile(`dist/assets/${entryScript}`, 'utf8')).includes('related-sheet'),
+  'The sheet of the search must stay in a file of its own.');
 assert.doesNotMatch(html, /(?:src|href)="\/(?:src|assets)\//,
   'Production HTML must use compiled, relative assets for GitHub project Pages.');
 for (const file of ['content/navigation.json', 'collection.json']) {
@@ -50,6 +54,11 @@ for (const file of ['content/navigation.json', 'collection.json']) {
 const assets = await readdir('dist/assets');
 const css = (await Promise.all(assets.filter((file) => file.endsWith('.css')).map((file) => readFile(`dist/assets/${file}`, 'utf8')))).join('\n');
 assert.doesNotMatch(css, /@import|fonts\.googleapis|fonts\.gstatic/, 'Fonts must be self-hosted, without third-party CSS.');
+// index.html paints the page's colour before the stylesheet arrives, so that opening the site never flashes white.
+const pageColors = [...css.matchAll(/--page:\s*(#[0-9a-f]{3,8})/g)].map((match) => match[1]);
+assert.equal(pageColors.length, 2, 'Expected the light and dark --page colors.');
+const earlyStyle = html.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
+for (const color of pageColors) assert.ok(earlyStyle.includes(`background: ${color}`), `The inline style of index.html must use --page: ${color}.`);
 const fonts = [...css.matchAll(/url\(\.\/([^)]+\.woff2)\)/g)].map((match) => match[1]);
 assert.equal(fonts.length, 3, 'Expected DM Sans, Noto Sans JP and Noto Serif JP.');
 for (const font of fonts) assert.ok(assets.includes(font), `Missing font: ${font}`);

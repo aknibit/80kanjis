@@ -34,6 +34,15 @@ test('all space-separated terms must match the same kanji card', () => {
   assert.equal(search('agua volcán').length, 0);
 });
 
+test('romaji finds a reading from its first letters, and gives way to a word in Spanish', () => {
+  assert.ok(characters('mizu').includes('水'));
+  assert.ok(characters('sh').includes('手') && characters('sh').includes('水') === false);
+  assert.ok(characters('koute').includes('校'));
+  assert.ok(characters('tuki').includes('月') && characters('tsuki').includes('月'));
+  // «mano» is a word here: only the kanji that say it, not the readings that start like it.
+  assert.ok(search('mano').every((entry) => normalizeSearch([...entry.meanings, ...entry.vocabulary.map((word) => word.meaning)].join(' ')).includes('mano')));
+});
+
 test('unknown or markup-shaped text returns no results', () => {
   assert.equal(search('zzzzzzzz').length, 0);
   assert.equal(search('<script>alert(1)</script>').length, 0);
