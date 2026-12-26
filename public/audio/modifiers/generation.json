@@ -450,11 +450,6 @@
       "reason": "El motor agrupa え / きのひとは. 駅 suena igual."
     },
     {
-      "from": "人ろう",
-      "to": "人狼",
-      "reason": "El motor dice ひとろう. 人狼 es じんろう."
-    },
-    {
       "from": "口が いた",
       "to": "口が 痛",
       "reason": "El motor dice こうが いた. Con 痛い lee くちが, y suena igual."
@@ -463,11 +458,6 @@
       "from": "の りょうは",
       "to": "の 寮は",
       "reason": "El motor lee el は de りょうは como «ha», no como partícula. 寮は suena igual."
-    },
-    {
-      "from": "この えいご",
-      "to": "この 英語",
-      "reason": "El motor agrupa このえ / いごの. 英語 suena igual."
     },
     {
       "from": "あさの 六時",
@@ -1779,27 +1769,27 @@
     },
     {
       "file": "modifier-tooi-past-negative.mp3",
-      "written": "きのうの レストランは ここから とおくなかったです。",
-      "reading": "きのうの レストランは ここから とおくなかったです。",
-      "sourceText": "きのうの レストランは ここから とおくなかったです。",
-      "kana": "キノオノレ'ストランワ/ココカラ'/トオク'ナカッタデス",
-      "sha256": "e435b85b0cb4ecfb45cbbbe8c90c952da898780dd61d8a17885e79aa74095653"
+      "written": "きのうの レストランは えきから とおくなかったです。",
+      "reading": "きのうの レストランは えきから とおくなかったです。",
+      "sourceText": "きのうの レストランは えきから とおくなかったです。",
+      "kana": "キノオノレ'ストランワ/エ'キカラ/トオク'ナカッタデス",
+      "sha256": "aa18f671b133ab65a5a02a06bb1756e455eabfb744d817323590ce7042865c3b"
     },
     {
       "file": "modifier-chikai-present-affirmative.mp3",
-      "written": "あねの いえは びょういんに とても ちかいです。",
-      "reading": "あねの いえは びょういんに とても ちかいです。",
-      "sourceText": "あねの 家は びょういんに とても ちかいです。",
-      "kana": "アネノ'/イエ'ワ/ビョオインニ'/トテモ'/チカ'イデス",
-      "sha256": "01b5077c548ea5442f20551b3bb09297bd01f9e9d2b73df92259ea098b954728"
+      "written": "あねの いえは びょういんから とても ちかいです。",
+      "reading": "あねの いえは びょういんから とても ちかいです。",
+      "sourceText": "あねの 家は びょういんから とても ちかいです。",
+      "kana": "アネノ'/イエ'ワ/ビョオインカラ'/トテモ'/チカ'イデス",
+      "sha256": "d1d2844ba2c324c5a44e753e1afca5405620f9458b52aa2a667f0f6bec1c1928"
     },
     {
       "file": "modifier-chikai-past-affirmative.mp3",
-      "written": "りょうしんの みせは こうえんに ちかかったです。",
-      "reading": "りょうしんの みせは こうえんに ちかかったです。",
-      "sourceText": "両親の みせは こうえんに ちかかったです。",
-      "kana": "リョ'オシンノ/ミセ'ワ/コオエンニ'/チカ'カッタデス",
-      "sha256": "6c8078a05c87ccc8cfd21a195aa4decf77e4dd065470beca1c7b84ecac62bf61"
+      "written": "りょうしんの みせは こうえんから ちかかったです。",
+      "reading": "りょうしんの みせは こうえんから ちかかったです。",
+      "sourceText": "両親の みせは こうえんから ちかかったです。",
+      "kana": "リョ'オシンノ/ミセ'ワ/コオエンカラ'/チカ'カッタデス",
+      "sha256": "abab77dbc51f1d3587cf991d3a8908ffcf46a8bdf488eacbf180a3746f053f8f"
     },
     {
       "file": "modifier-chikai-present-negative.mp3",
@@ -1811,11 +1801,11 @@
     },
     {
       "file": "modifier-chikai-past-negative.mp3",
-      "written": "その 村は ふじ山に ちかくなかったです。",
-      "reading": "その むらは ふじさんに ちかくなかったです。",
-      "sourceText": "その 村は ふじ山に ちかくなかったです。",
-      "kana": "ソノ'/ムラ'ワ/フジ'サンニ/チカク'ナカッタデス",
-      "sha256": "11310fcc630ad607ea382afd28851f3a62a06460e252ab79c66b1f27b0e1fd1b"
+      "written": "その 村は ふじ山から ちかくなかったです。",
+      "reading": "その むらは ふじさんから ちかくなかったです。",
+      "sourceText": "その 村は ふじ山から ちかくなかったです。",
+      "kana": "ソノ'/ムラ'ワ/フジ'サンカラ/チカク'ナカッタデス",
+      "sha256": "d248011b10ec6345ad90b736a98341935376599dd80bcd149d8f039ffcc1e01f"
     },
     {
       "file": "modifier-mijikai-present-affirmative.mp3",
@@ -1835,11 +1825,11 @@
     },
     {
       "file": "modifier-mijikai-present-negative.mp3",
-      "written": "この えいごの うたは みじかくないです。",
-      "reading": "この えいごの うたは みじかくないです。",
-      "sourceText": "この 英語の うたは みじかくないです。",
-      "kana": "コノ'/エエゴノ'/ウタ'ワ/ミジカク'ナイデス",
-      "sha256": "6c51d3dc6f2af3b8793b0c0d7ffd62c24236d67e03b63d33466d2425da960ad6"
+      "written": "日本ごの 授業は みじかくないです。",
+      "reading": "にほんごの じゅぎょうは みじかくないです。",
+      "sourceText": "日本ごの 授業は みじかくないです。",
+      "kana": "ニホンゴノジュ'ギョオワ/ミジカク'ナイデス",
+      "sha256": "e5de11d8395ed3c1f39a984116ef79d1b1a40dcc6a51ab359c176c22075cd657"
     },
     {
       "file": "modifier-mijikai-past-negative.mp3",
@@ -1923,11 +1913,11 @@
     },
     {
       "file": "modifier-kibishii-past-affirmative.mp3",
-      "written": "そふは 家族に きびしかったです。",
-      "reading": "そふは かぞくに きびしかったです。",
-      "sourceText": "祖父は 家族に きびしかったです。",
-      "kana": "ソ'フワ/カ'ゾクニ/キビシ'カッタデス",
-      "sha256": "b11a0ef760faff2f59cb7de49974f3648ecc1e24fe1449d0f4269bb14fcd3ebf"
+      "written": "そふは いつも きびしかったです。",
+      "reading": "そふは いつも きびしかったです。",
+      "sourceText": "祖父は いつも きびしかったです。",
+      "kana": "ソ'フワ/イ'ツモ/キビシ'カッタデス",
+      "sha256": "e189beaf3d5b425abcf9cad7c95a018fd4be2b5c5d7f7f035c86d61e1fd1ad65"
     },
     {
       "file": "modifier-kibishii-present-negative.mp3",
@@ -1947,11 +1937,11 @@
     },
     {
       "file": "modifier-sugoi-present-affirmative.mp3",
-      "written": "その 名人の おどりは すごいです。",
-      "reading": "その めいじんの おどりは すごいです。",
-      "sourceText": "その 名人の おどりは すごいです。",
-      "kana": "ソノ'/メエジ'ンノ/オドリワ'/スゴ'イデス",
-      "sha256": "6dccc543fae3638ddb8e647267fe641c8d03e19d67380862c681c7c9ef437be5"
+      "written": "かぶきの おどりは すごいです。",
+      "reading": "かぶきの おどりは すごいです。",
+      "sourceText": "かぶきの おどりは すごいです。",
+      "kana": "カブキノ'/オドリワ'/スゴ'イデス",
+      "sha256": "13c10ee91a63eea068ad09d1f4c6b31dd683fc08c76c56a04fbf8cdec0208c66"
     },
     {
       "file": "modifier-sugoi-past-affirmative.mp3",
@@ -1979,11 +1969,11 @@
     },
     {
       "file": "modifier-shitsukoi-present-affirmative.mp3",
-      "written": "デパートの 店員は かなり しつこいです。",
-      "reading": "デパートの てんいんは かなり しつこいです。",
-      "sourceText": "デパートの 店員は かなり しつこいです。",
-      "kana": "デパ'アトノ/テンインワカ'ナリ/シツコ'イデス",
-      "sha256": "af3613a4bf9f919200b27f36ea9036ed5c5d4a7f2f1c555e2fb0ee5f610271e4"
+      "written": "おじの じょうだんは かなり しつこいです。",
+      "reading": "おじの じょうだんは かなり しつこいです。",
+      "sourceText": "おじの じょうだんは かなり しつこいです。",
+      "kana": "オジノ'/ジョオダ'ンワ/カ'ナリ/シツコ'イデス",
+      "sha256": "3de6224a3481992486533e1e6c01cbf1161e5f501afdeeb5da917d857843b2e0"
     },
     {
       "file": "modifier-shitsukoi-past-affirmative.mp3",
@@ -1995,11 +1985,11 @@
     },
     {
       "file": "modifier-shitsukoi-present-negative.mp3",
-      "written": "おじの じょうだんは あまり しつこくないです。",
-      "reading": "おじの じょうだんは あまり しつこくないです。",
-      "sourceText": "おじの じょうだんは あまり しつこくないです。",
-      "kana": "オジノ'/ジョオダ'ンワ/アマリ'/シツコク'ナイデス",
-      "sha256": "0bce20387c681a90130ba614130e388fea9ca000a023056a305cfa3f214b5c53"
+      "written": "この みせの 店員は しつこくないです。",
+      "reading": "この みせの てんいんは しつこくないです。",
+      "sourceText": "この みせの 店員は しつこくないです。",
+      "kana": "コノミ'セノ/テンインワ'/シツコク'ナイデス",
+      "sha256": "14b39528c63e36474885e60c56bab6c027eb0ba622a329b0e9db9f9eb7e267f9"
     },
     {
       "file": "modifier-shitsukoi-past-negative.mp3",
@@ -2067,11 +2057,11 @@
     },
     {
       "file": "modifier-kimochiwarui-past-negative.mp3",
-      "written": "人ろうの えいがは 気もち わるくなかったです。",
-      "reading": "じんろうの えいがは きもち わるくなかったです。",
-      "sourceText": "人狼の えいがは 気もち わるくなかったです。",
-      "kana": "ジンロオノエ'イガワ/キモチ'/ワルク'ナカッタデス",
-      "sha256": "10bb6bc557a63cc83fefb048d20b2bceb9838d98883d33884be6cb54da03c1fc"
+      "written": "日本の 生ものは 気もち わるくなかったです。",
+      "reading": "にほんの なまものは きもち わるくなかったです。",
+      "sourceText": "日本の 生ものは 気もち わるくなかったです。",
+      "kana": "ニホ'ンノ/ナマ'モノワ/キモチ'/ワルク'ナカッタデス",
+      "sha256": "3a9da42c7ca94dea6247d4512faa353bc86963e2f69c4abb7a239b8138f18383"
     },
     {
       "file": "modifier-itai-present-affirmative.mp3",
@@ -2091,11 +2081,11 @@
     },
     {
       "file": "modifier-itai-present-negative.mp3",
-      "written": "今は かおが いたくないです。",
-      "reading": "いまは かおが いたくないです。",
-      "sourceText": "今は かおが いたくないです。",
-      "kana": "イ'マワ/カオガ'/イタク'ナイデス",
-      "sha256": "6b3632e19f6bf736bcb37d22ea2c5da2e74486523358ca4442f3425970fc88fe"
+      "written": "今は 口が いたくないです。",
+      "reading": "いまは くちが いたくないです。",
+      "sourceText": "今は 口が 痛くないです。",
+      "kana": "イ'マワ/クチガ'/イタク'ナイデス",
+      "sha256": "565f35cf7901d4760699f47b2bd0d01351823cfcc193558d41d6b4ed6ca4c9d6"
     },
     {
       "file": "modifier-itai-past-negative.mp3",
@@ -2227,11 +2217,11 @@
     },
     {
       "file": "modifier-kitanai-past-negative.mp3",
-      "written": "タクシーの まどは きたなくなかったです。",
-      "reading": "タクシーの まどは きたなくなかったです。",
-      "sourceText": "タクシーの まどは 汚くなかったです。",
-      "kana": "タ'クシイノ/マ'ドワ/キタナク'ナカッタデス",
-      "sha256": "98e34409cdadb951efc15fb9869a7fb6e8263ed9e558289583f99a3df8067d49"
+      "written": "日本の タクシーは きたなくなかったです。",
+      "reading": "にほんの タクシーは きたなくなかったです。",
+      "sourceText": "日本の タクシーは 汚くなかったです。",
+      "kana": "ニホ'ンノ/タ'クシイワ/キタナク'ナカッタデス",
+      "sha256": "74a1c4b58c8fb3aaaee89fbeee871b74b0963f4da96c99c9c153cb860bb331d0"
     },
     {
       "file": "modifier-karai-present-affirmative.mp3",
@@ -2251,19 +2241,19 @@
     },
     {
       "file": "modifier-karai-present-negative.mp3",
-      "written": "スペインの さかなは からくないです。",
-      "reading": "スペインの さかなは からくないです。",
-      "sourceText": "スペインの さかなは からくないです。",
-      "kana": "スペ'インノ/サカナワ'/カラク'ナイデス",
-      "sha256": "c4f59cb934f1ad456b2b8001117306a9c7fbcde60b0ea66238c2af24758eaec8"
+      "written": "スペインの たべものは からくないです。",
+      "reading": "スペインの たべものは からくないです。",
+      "sourceText": "スペインの たべものは からくないです。",
+      "kana": "スペ'インノ/タベ'モノワ/カラク'ナイデス",
+      "sha256": "94d61dcec156e8e80463cf8bae6b6b76b38bb0e910d690789d74bfefe3debc07"
     },
     {
       "file": "modifier-karai-past-negative.mp3",
-      "written": "その やさいは からくなかったです。",
-      "reading": "その やさいは からくなかったです。",
-      "sourceText": "その やさいは からくなかったです。",
-      "kana": "ソノ'/ヤサイワ'/カラク'ナカッタデス",
-      "sha256": "b9f1e70b35a25c40ff825375eb09569a447e98781a719f258612338e1aaa4fe9"
+      "written": "レストランの 肉は からくなかったです。",
+      "reading": "レストランの にくは からくなかったです。",
+      "sourceText": "レストランの 肉は からくなかったです。",
+      "kana": "レ'ストランノ/ニク'ワ/カラク'ナカッタデス",
+      "sha256": "c2327c7a90ebbb4bcf11b46bba2c1f93d9b822f268355e60fd69738f36452b88"
     },
     {
       "file": "modifier-benri-present-affirmative.mp3",
@@ -3011,11 +3001,11 @@
     },
     {
       "file": "modifier-hontou-past-affirmative.mp3",
-      "written": "きのうの 火じは ほんとうでした。",
-      "reading": "きのうの かじは ほんとうでした。",
-      "sourceText": "きのうの 火じは ほんとうでした。",
-      "kana": "キノオノカ'ジワ/ホントオデ'シタ",
-      "sha256": "c428da787bab3cc5eadf378c2388b16ad56d8cd20b131c28c5ba73d1d56afc84"
+      "written": "ともだちの てがみは ほんとうでした。",
+      "reading": "ともだちの てがみは ほんとうでした。",
+      "sourceText": "ともだちの てがみは ほんとうでした。",
+      "kana": "トモダチノ'/テガミワ'/ホントオデ'シタ",
+      "sha256": "b3f5e13760b5507ad3d2f6ba467d56f8d7d6b6d62db19629559c7e10ec82ee76"
     },
     {
       "file": "modifier-hontou-present-negative.mp3",
@@ -3027,11 +3017,11 @@
     },
     {
       "file": "modifier-hontou-past-negative.mp3",
-      "written": "らいしゅうの 休みは ほんとうでは ありませんでした。",
-      "reading": "らいしゅうの やすみは ほんとうでは ありませんでした。",
-      "sourceText": "らいしゅうの 休みは ほんとうでは ありませんでした。",
-      "kana": "ライシュウノ'/ヤスミワ'/ホントオデ'ワアリマセンデシタ",
-      "sha256": "08392dd9283fd1fc60818cadf9f123880459e2ea4eba539404af0925f963675e"
+      "written": "えいがの 火じは ほんとうでは ありませんでした。",
+      "reading": "えいがの かじは ほんとうでは ありませんでした。",
+      "sourceText": "えいがの 火じは ほんとうでは ありませんでした。",
+      "kana": "エ'イガノ/カ'ジワ/ホントオデ'ワアリマセンデシタ",
+      "sha256": "da0a552361092c3c8d5e4caf34d133e5f14b9d34b3522a7381bfcd49c4acb413"
     },
     {
       "file": "adverb-totemo-1.mp3",

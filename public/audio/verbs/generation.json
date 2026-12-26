@@ -450,11 +450,6 @@
       "reason": "El motor agrupa え / きのひとは. 駅 suena igual."
     },
     {
-      "from": "人ろう",
-      "to": "人狼",
-      "reason": "El motor dice ひとろう. 人狼 es じんろう."
-    },
-    {
       "from": "口が いた",
       "to": "口が 痛",
       "reason": "El motor dice こうが いた. Con 痛い lee くちが, y suena igual."
@@ -463,11 +458,6 @@
       "from": "の りょうは",
       "to": "の 寮は",
       "reason": "El motor lee el は de りょうは como «ha», no como partícula. 寮は suena igual."
-    },
-    {
-      "from": "この えいご",
-      "to": "この 英語",
-      "reason": "El motor agrupa このえ / いごの. 英語 suena igual."
     },
     {
       "from": "あさの 六時",
@@ -2211,19 +2201,19 @@
     },
     {
       "file": "verb-kotaemasu-past-affirmative.mp3",
-      "written": "あねは もんだいに ぜんぶ こたえました。",
-      "reading": "あねは もんだいに ぜんぶ こたえました。",
-      "sourceText": "あねは もんだいに ぜんぶ こたえました。",
-      "kana": "アネワ'/モンダイニゼ'ンブ/コタエマ'シタ",
-      "sha256": "0965cd9ea45a22df87d2e92658bfc478c051813c9bd262e7d297a0623ad848e6"
+      "written": "宿題の もんだいに ぜんぶ こたえました。",
+      "reading": "しゅくだいの もんだいに ぜんぶ こたえました。",
+      "sourceText": "宿題の もんだいに ぜんぶ こたえました。",
+      "kana": "シュクダイノ'/モンダイニゼ'ンブ/コタエマ'シタ",
+      "sha256": "7b5aa11d91c8a92f502c7f0dc1a240a1f024981887868acb45a06af6c38e971e"
     },
     {
       "file": "verb-kotaemasu-present-negative.mp3",
-      "written": "その 店員は 質問に こたえません。",
-      "reading": "その てんいんは しつもんに こたえません。",
-      "sourceText": "その 店員は 質問に こたえません。",
-      "kana": "ソノ'/テンインワ'/シツモンニ'/コタエマセ'ン",
-      "sha256": "e39c0085eb36795eec2a587661fd89be4368564893c9e2096182a65cdd6b4902"
+      "written": "むすこは わたしの 質問に こたえません。",
+      "reading": "むすこは わたしの しつもんに こたえません。",
+      "sourceText": "むすこは わたしの 質問に こたえません。",
+      "kana": "ムスコワ'/ワタシノ'/シツモンニ'/コタエマセ'ン",
+      "sha256": "1e8f63f2a72737e84b485fe0b78971ab8d50e783a1e6cd1fb6bd575a567f1e22"
     },
     {
       "file": "verb-kotaemasu-past-negative.mp3",
@@ -2571,11 +2561,11 @@
     },
     {
       "file": "verb-goukaku-shimasu-present-negative.mp3",
-      "written": "おとうとは いつも えいごの 試験に ごうかくしません。",
-      "reading": "おとうとは いつも えいごの しけんに ごうかくしません。",
-      "sourceText": "弟は いつも えいごの 試験に ごうかくしません。",
-      "kana": "オトオト'ワ/イ'ツモ/エ'イゴノ/シケ'ンニ/ゴオカクシマセ'ン",
-      "sha256": "7cc9b60eaf926ab2676ce7d54f0411d0c99b5625fe74ccfded769d14eb8251e6"
+      "written": "おとうとは えいごの 試験に ぜんぜん ごうかくしません。",
+      "reading": "おとうとは えいごの しけんに ぜんぜん ごうかくしません。",
+      "sourceText": "弟は 英語の 試験に ぜんぜん ごうかくしません。",
+      "kana": "オトオト'ワ/エエゴノ'/シケ'ンニ/ゼンゼン'/ゴオカクシマセ'ン",
+      "sha256": "bfa58cf46b1ff623e685e3c9837e331a43e96b38d1f0a3ee74cd8546467d0d74"
     },
     {
       "file": "verb-goukaku-shimasu-past-negative.mp3",

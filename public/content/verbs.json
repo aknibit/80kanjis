@@ -1920,15 +1920,15 @@
           "form": "present-affirmative"
         },
         {
-          "written": "あねは もんだいに ぜんぶ こたえました。",
-          "reading": "あねは もんだいに ぜんぶ こたえました。",
-          "meaning": "Mi hermana mayor respondió a todas las preguntas.",
+          "written": "宿題の もんだいに ぜんぶ こたえました。",
+          "reading": "しゅくだいの もんだいに ぜんぶ こたえました。",
+          "meaning": "Respondí a todas las preguntas de los deberes.",
           "form": "past-affirmative"
         },
         {
-          "written": "その 店員は 質問に こたえません。",
-          "reading": "その てんいんは しつもんに こたえません。",
-          "meaning": "Ese dependiente no responde a las preguntas.",
+          "written": "むすこは わたしの 質問に こたえません。",
+          "reading": "むすこは わたしの しつもんに こたえません。",
+          "meaning": "Mi hijo no responde a mis preguntas.",
           "form": "present-negative"
         },
         {
@@ -2323,9 +2323,9 @@
           "form": "past-affirmative"
         },
         {
-          "written": "おとうとは いつも えいごの 試験に ごうかくしません。",
-          "reading": "おとうとは いつも えいごの しけんに ごうかくしません。",
-          "meaning": "Mi hermano menor nunca aprueba el examen de inglés.",
+          "written": "おとうとは えいごの 試験に ぜんぜん ごうかくしません。",
+          "reading": "おとうとは えいごの しけんに ぜんぜん ごうかくしません。",
+          "meaning": "Mi hermano menor no aprueba ni un examen de inglés.",
           "form": "present-negative"
         },
         {
