@@ -5,7 +5,8 @@
  */
 import { loadCollection } from './lib/collection.ts';
 import { audioSource, counterAudioDirectory, modifierAudioDirectory, verbAudioDirectory } from './lib/audio.ts';
-import { loadNavigation, loadStudyDocument, resolveSection, sectionHref } from './lib/content.ts';
+import { loadKanjiSentences, loadNavigation, loadStudyDocument, resolveSection, sectionHref } from './lib/content.ts';
+import { kanjiParameter } from './lib/kanji-sequence.ts';
 import type { NavigationDocument, NavigationSection, StudyDocument } from './content-types.ts';
 import type { CollectionDocument } from './types.ts';
 import { createKanjiPage, kanjiPageShell, kanjiSearchHints, kanjiSearchLabel, showKanjiPageError } from './kanji-page.ts';
@@ -16,6 +17,7 @@ import { setupPronunciation } from './pronunciation-ui.ts';
 import { closeIcon, createSearchBar, type SearchSetup } from './search-bar.ts';
 import { setupThemeToggle } from './theme.ts';
 import { trackInputModality } from './input-modality.ts';
+import type { RelatedSheet } from './search-related.ts';
 import { queryInUrl, type View } from './view.ts';
 import { version } from '../package.json';
 import './style.css';
@@ -54,6 +56,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <p>Una herramienta de consulta y estudio: kanji, contadores, kana, verbos, vocabulario, adjetivos y adverbios. Las nuevas secciones reúnen los apuntes organizados del primer curso y las tablas de referencia indicadas en cada página.</p>
     <p>80 kanji y tres ejemplos por carácter, con lecturas en hiragana y significados en español, a partir de <cite>80 kanjis x 3 palabras.pdf</cite>.</p>
     <p>Busca por carácter, palabra, lectura o significado. Puedes escribir sin tildes y usar hiragana o katakana. Las lecturas se muestran siempre junto a las palabras.</p>
+    <p>La búsqueda filtra la página en la que estás. Debajo de la caja aparece, además, lo que hay en toda la web y en todos los niveles: una lista con lo más parecido y, al lado, el resultado elegido en grande, con palabras y frases que lo usan. Recórrela con las flechas del teclado o pulsando; «Ver en…» o Intro te llevan a él, y «Ver todo» abre todas sus frases y palabras a pantalla completa. Perdona letras que falten y erratas, y puedes escribir en letras latinas (mizu, o solo mi) o un verbo en español (comer): encuentra las frases aunque digan «comí». La búsqueda se mantiene al cambiar de sección.</p>
     <p>La dificultad que elijas junto al buscador vale para todas las secciones, y este navegador la recuerda para la próxima visita.</p>
     <p>Los filtros conservan la fila entera: Difícil si cualquier entrada es difícil; Medio si hay alguna media y ninguna difícil; Fácil solo si las cuatro son fáciles. Sin completar agrupa las filas que solo tienen entradas fáciles o sin marcar y todavía no están completas.</p>
     <p>En las fichas, uno, dos o tres puntos destacados indican fácil, medio y difícil. Tres puntos atenuados indican que la dificultad está sin marcar.</p>
@@ -123,6 +126,7 @@ function once<T>(load: () => Promise<T>): () => Promise<T> {
 }
 
 const collection = once(loadCollection);
+const kanjiSentences = once(async () => loadKanjiSentences((await collection()).kanji.map((entry) => entry.character)));
 const documents = new Map<string, () => Promise<StudyDocument>>();
 function studyDocument(section: NavigationSection): Promise<StudyDocument> {
   if (!documents.has(section.id)) documents.set(section.id, once(() => loadStudyDocument(section)));
@@ -138,18 +142,93 @@ async function dataOf(section: NavigationSection): Promise<{ content?: StudyDocu
 }
 
 let kanjiDetails: KanjiDetails | undefined;
+/** The kanji dialogs, there from the first time that something needs them. */
+function detailsOf(source: CollectionDocument): KanjiDetails {
+  if (!kanjiDetails) {
+    kanjiDetails = setupKanjiDetails(source, kanjiSentences, pronunciation);
+    if (showing) kanjiDetails.use(showing.kanji);
+  }
+  return kanjiDetails;
+}
+
+/** The full-screen kanji of the address, which can be in any section; `first` when the site opens on it. */
+function followKanji(first = false) {
+  const view = showing;
+  const follow = (details: KanjiDetails) => (first ? details.openFromUrl() : details.followUrl());
+  if (kanjiDetails) follow(kanjiDetails);
+  else if (new URL(window.location.href).searchParams.has(kanjiParameter)) {
+    collection().then((source) => { if (showing === view) follow(detailsOf(source)); }, () => {});
+  }
+}
+
+/**
+ * What the rest of the site has about the search, under the box (search-related.ts). Its code and its data, every
+ * section and the kanji sentences, are asked for when the box takes the focus, or once the page shows if the address
+ * already searches; not when the site opens.
+ */
+let relatedSheet: RelatedSheet | undefined;
+let relatedRequest: Promise<void> | undefined;
+async function loadRelated({ sections }: NavigationDocument) {
+  // A section that does not load is left out, and asked for again the next time.
+  let missing = false;
+  const optional = <T>(request: Promise<T>) => request.catch(() => { missing = true; return undefined; });
+  const [{ setupRelated }, { createRelatedIndex }, source, sentences, ...contents] = await Promise.all([
+    import('./search-related.ts'), import('./lib/related.ts'), optional(collection()), optional(kanjiSentences()),
+    ...sections.filter((section) => section.kind !== 'kanji').map(async (section) => {
+      const data = await optional(studyDocument(section));
+      return data && { section, data, audio: sentenceAudio.get(section.id) };
+    }),
+  ]);
+  if (source) detailsOf(source);
+  relatedSheet ??= setupRelated({ host: searchBar.related, input: searchBar.input, sections, difficulty, pronunciation, kanji: () => kanjiDetails });
+  relatedSheet.use(createRelatedIndex({ collection: source, sentences, sections: contents.filter((content) => content !== undefined) }));
+  updateRelated();
+  // The address can ask for everything about a word (?word=), which had to wait for all of this.
+  relatedSheet.follow(false);
+  if (missing) relatedRequest = undefined;
+}
+function wantRelated() {
+  if (navigation) relatedRequest ??= loadRelated(navigation).catch(() => { relatedRequest = undefined; });
+}
+// What failed is asked for again on the next focus, not on every key.
+searchBar.input.addEventListener('focus', wantRelated);
+let askedForQuery = false;
+const asksForWord = () => new URL(window.location.href).searchParams.has('word');
+/** The view with everything about a word, which goes with the address in any section, as the one of a kanji. */
+function followWord(pushed = true) {
+  // Its arrows go through the results of the search, which may have changed with the address.
+  if (relatedSheet && asksForWord()) updateRelated();
+  relatedSheet?.follow(pushed);
+}
+
+let relatedTimer: ReturnType<typeof setTimeout> | undefined;
+function updateRelated() {
+  clearTimeout(relatedTimer);
+  if (showing) relatedSheet?.update(searchBar.input.value, current?.section, showing.otherLevels());
+}
+/** The page has drawn something else. The sheet waits for a pause in the typing, except to fold away. */
+function drawn() {
+  carrySearch();
+  if (!askedForQuery && (searchBar.input.value.trim() || asksForWord())) {
+    askedForQuery = true;
+    wantRelated();
+  }
+  clearTimeout(relatedTimer);
+  relatedTimer = setTimeout(updateRelated, searchBar.input.value.trim() ? 120 : 0);
+}
+
 const views = new Map<string, View>();
 
 async function viewOf(section: NavigationSection): Promise<View> {
   const { content, source } = await dataOf(section);
   const known = views.get(section.id);
   if (known) return known;
-  const details = source ? kanjiDetails ??= setupKanjiDetails(source, pronunciation) : undefined;
+  const details = source ? detailsOf(source) : undefined;
   const directory = sentenceAudio.get(section.id);
   const view = content
     ? createStudyPage(content, section, searchBar, difficulty,
-      { kanji: directory ? details : undefined, audio: directory ? { pronunciation, directory } : undefined })
-    : createKanjiPage(kanjiPage, source!, searchBar, difficulty, pronunciation, details!, homeTitle);
+      { kanji: directory ? details : undefined, audio: directory ? { pronunciation, directory } : undefined, onDrawn: drawn })
+    : createKanjiPage(kanjiPage, source!, searchBar, difficulty, pronunciation, details!, homeTitle, drawn);
   // Without its links to the kanji, a section is built again next time, in case the collection arrives.
   if (!directory || details) views.set(section.id, view);
   return view;
@@ -166,7 +245,8 @@ function errorView(section: NavigationSection | undefined, error: unknown): View
     page.append(element('p', 'collection-status load-error', error instanceof Error ? error.message : 'No se pudo cargar esta sección.'), back);
   }
   return { element: page, title: section?.kind === 'kanji' || !section ? homeTitle : `${section.label} · 80kanjis`,
-    show: () => searchBar.disable(), sync: nothing, hide: nothing };
+    kanji: { backLabel: section?.label }, show: () => searchBar.disable(), sync: nothing, hide: nothing,
+    otherLevels: () => ({}), reveal: nothing };
 }
 
 let navigation: NavigationDocument | undefined;
@@ -192,6 +272,19 @@ function buildMenu({ sections }: NavigationDocument) {
   if (support.children.length > 0) menu.append(support);
 }
 
+/** The menu keeps the search from one section to the next, also in a new tab. Only the brand starts over. */
+function carrySearch() {
+  for (const link of menu.querySelectorAll<HTMLAnchorElement>('[data-section]')) link.href = searching(new URL(link.href)).href;
+}
+/** An address with what the box says now. */
+function searching(address: URL): URL {
+  const url = new URL(address);
+  const query = searchBar.input.value.trim();
+  if (query) url.searchParams.set('q', query);
+  else url.searchParams.delete('q');
+  return url;
+}
+
 function markMenu(section: NavigationSection | undefined) {
   for (const link of menu.querySelectorAll<HTMLElement>('[data-section]')) {
     if (link.dataset.section === section?.id) link.setAttribute('aria-current', 'page');
@@ -207,16 +300,28 @@ function crossFade(change: () => void) {
 }
 
 function take(view: View, first = false) {
-  if (showing !== view) showing?.hide();
+  if (showing !== view) letGo();
   showing = view;
-  view.show(first);
+  // Before it draws: the kanji of a row open one way or another depending on the page.
+  kanjiDetails?.use(view.kanji);
+  view.show();
+  followKanji(first);
+  followWord(!first);
+  drawn();
+}
+
+function letGo() {
+  if (!showing) return;
+  showing.hide();
+  kanjiDetails?.dismiss();
+  relatedSheet?.dismiss();
+  showing = undefined;
 }
 
 /** Stop using the section on the page, which stays in view until the next one is ready. */
 function leave() {
   if (showing && current?.section) scrolls.set(current.section.id, window.scrollY);
-  showing?.hide();
-  showing = undefined;
+  letGo();
 }
 
 /** The section on the page again, whatever was loading: its address changed, or it was about to leave. */
@@ -224,15 +329,23 @@ function stay({ section, view }: NonNullable<typeof current>) {
   visit += 1;
   markMenu(section);
   host.removeAttribute('data-loading');
-  if (showing === view) view.sync();
-  else take(view);
+  if (showing !== view) {
+    take(view);
+    return;
+  }
+  view.sync();
+  followKanji();
+  followWord();
+  drawn();
 }
 
 /**
  * Show a section: when the site opens (`first`), from a link (`address`, a new entry in the history) or going back and
- * forward in it. The one on the page stays until the new one is ready.
+ * forward in it. The one on the page stays until the new one is ready. `reveal` is the entry that the link is about, and
+ * `carry` keeps the search in the box, which can change until the section is ready.
  */
-async function go(section: NavigationSection | undefined, { first = false, address }: { first?: boolean; address?: URL } = {}) {
+async function go(section: NavigationSection | undefined,
+  { first = false, address, reveal, carry = false }: { first?: boolean; address?: URL; reveal?: string; carry?: boolean } = {}) {
   const attempt = ++visit;
   markMenu(section);
   host.toggleAttribute('data-loading', !first);
@@ -252,7 +365,7 @@ async function go(section: NavigationSection | undefined, { first = false, addre
     // A reload still restores its own (see pagehide).
     window.history.scrollRestoration = 'manual';
     leave();
-    if (address) window.history.pushState(null, '', address);
+    if (address) window.history.pushState(null, '', carry ? searching(address) : address);
   }
   current = { section, view, failed };
   const change = () => {
@@ -263,6 +376,7 @@ async function go(section: NavigationSection | undefined, { first = false, addre
     take(view, first);
     if (first) return;
     window.scrollTo({ top: address || !section ? 0 : scrolls.get(section.id) ?? 0, behavior: 'instant' });
+    if (reveal) view.reveal(reveal);
     announcement.textContent = section?.label ?? '';
   };
   if (first) change();
@@ -287,20 +401,26 @@ document.addEventListener('click', (event) => {
   const link = event.target instanceof Element ? event.target.closest('a') : null;
   const address = link && viewAddress(link);
   const section = address ? sectionAt(address.href) : undefined;
-  if (!address || !section) return;
+  if (!link || !address || !section) return;
+  const { reveal } = link.dataset;
   event.preventDefault();
   if (section.id !== current?.section?.id || current.failed) {
-    void go(section, { address });
+    void go(section, { address, reveal, carry: menu.contains(link) });
     return;
   }
-  // The section already on the page, from its start: without its search and its group.
+  // The section already on the page, from its start: without its group, and with the search of the link, if it has one.
   const here = new URL(window.location.href);
-  if (sectionAt(here.href) !== section || ['q', 'group', 'kanji'].some((name) => here.searchParams.has(name))) {
+  if (sectionAt(here.href) !== section || address.searchParams.get('q') !== here.searchParams.get('q') || address.searchParams.has('difficulty')
+    || ['group', 'kanji', 'word'].some((name) => here.searchParams.has(name))) {
     window.history.pushState(null, '', address);
   }
-  searchBar.input.value = '';
+  searchBar.input.value = queryInUrl();
+  // A link of the view of a word: it goes to the entry, not back to the button that opened it.
+  relatedSheet?.dismiss();
+  document.title = current.view.title;
   stay(current);
-  window.scrollTo({ top: 0 });
+  if (reveal) current.view.reveal(reveal);
+  else window.scrollTo({ top: 0 });
 });
 
 // Pointing at a section, or reaching it with the keyboard, asks for its data, which is usually there by the click.

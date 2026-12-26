@@ -10,23 +10,23 @@ import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
 import type { SearchBar } from './search-bar.ts';
 import type { SearchHints } from './search-placeholder.ts';
-import { queryInUrl, type View } from './view.ts';
+import { lightUp, queryInUrl, type View } from './view.ts';
 
-function node<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string) {
+export function node<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string) {
   const result = document.createElement(tag);
   result.className = className;
   if (text !== undefined) result.textContent = text;
   return result;
 }
 
-function japanese<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string) {
+export function japanese<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string) {
   const result = node(tag, className, text);
   result.lang = 'ja';
   return result;
 }
 
 /** Text that may wrap after each slash, so that 高校／高等学校 or contemplación/festival never splits inside a word. */
-function slashed<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string) {
+export function slashed<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string) {
   const result = node(tag, className);
   for (const part of text.split(/(?<=[/／])/)) {
     if (result.firstChild) result.append(document.createElement('wbr'));
@@ -74,6 +74,8 @@ export interface StudyTools {
    * folder of public/audio/ with the recordings. Those sections also hide the translations of their sentences as sand.
    */
   readonly audio?: { readonly pronunciation: PronunciationControls; readonly directory: string };
+  /** Runs every time the entries on the page change. */
+  readonly onDrawn: () => void;
 }
 
 /** How a page writes Japanese: with its kanji as buttons, or as plain text. */
@@ -93,7 +95,7 @@ interface SentenceTools {
  * The translation of a sentence as sand, with its «Significado» button and, if it has one, its Audio: at its right, or
  * under it when there is no room.
  */
-function meaningLine(meaning: HTMLElement, audio?: HTMLElement): HTMLElement {
+export function meaningLine(meaning: HTMLElement, audio?: HTMLElement): HTMLElement {
   const controls = node('span', 'example-controls');
   controls.append(meaningButton(meaning));
   if (audio) controls.append(audio);
@@ -421,7 +423,7 @@ function renderSources(data: StudyDocument): HTMLElement {
 
 /** A section of study content, which draws itself when it shows. */
 export function createStudyPage(data: StudyDocument, section: NavigationSection, searchBar: SearchBar,
-  difficulty: DifficultySelector, { kanji, audio }: StudyTools = {}): View {
+  difficulty: DifficultySelector, { kanji, audio, onDrawn }: StudyTools): View {
   const pronunciation = audio?.pronunciation;
   // The hidden meanings wear this filter; it is in the page before any.
   if (audio) setupMeaningFilter();
@@ -495,7 +497,8 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
     results.setAttribute('aria-labelledby', title.id);
   }
   const empty = node('div', 'empty-state');
-  empty.append(node('h3', '', 'No encontramos resultados.'), node('p', '', `Prueba otra búsqueda o cambia ${leveled ? 'los filtros' : 'el grupo'}.`));
+  empty.append(node('h3', '', 'No encontramos resultados.'), node('p', '', `Prueba otra búsqueda o cambia ${leveled ? 'los filtros' : 'el grupo'}.`),
+    node('p', 'empty-related', 'Arriba tienes lo que hay en el resto de la web.'));
   const reset = node('button', 'reset-button', 'Ver todo'); reset.type = 'button'; empty.append(reset);
   collection.append(toolbar);
   if (data.guides.length) collection.append(renderGuides(data));
@@ -586,6 +589,7 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
     const noun = data.kind === 'counters' ? 'grupos' : data.kind === 'kana' ? 'sonidos' : 'entradas';
     count.textContent = `${entries.length} de ${data.entries.length} ${noun}`;
     drawn = wanted();
+    onDrawn();
   }
 
   /**
@@ -607,8 +611,8 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
   return {
     element: page,
     title: `${section.label} · 80kanjis`,
-    show(first) {
-      kanji?.use({ backLabel: section.label });
+    kanji: { backLabel: section.label },
+    show() {
       searchBar.connect(results.id, onSearch);
       if (leveled) difficulty.connect(render);
       draw();
@@ -617,20 +621,28 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
       // Typed before the content arrived, or flashcards kept in the browser: the address says so too, as it does with
       // the difficulty.
       if (flashcards || input.value.trim() !== queryInUrl()) updateUrl();
-      if (first) kanji?.openFromUrl();
-      else kanji?.followUrl();
     },
     sync() {
       clearTimeout(urlTimer);
       draw();
-      kanji?.followUrl();
     },
     hide() {
       clearTimeout(urlTimer);
       pronunciation?.stop();
       searchBar.disconnect();
       difficulty.disconnect();
-      kanji?.dismiss();
+    },
+    otherLevels() {
+      const { easy, medium, hard } = counts;
+      const chosen = leveled && difficulty.value !== 'unrated' ? difficulty.value : 'all';
+      return chosen === 'all' ? {} : { easy, medium, hard, [chosen]: 0 };
+    },
+    reveal(id) {
+      const entry = results.querySelector<HTMLElement>(`[data-entry-id="${CSS.escape(id)}"]`);
+      if (!entry) return;
+      const details = entry instanceof HTMLDetailsElement ? entry : entry.querySelector('details');
+      if (details) details.open = true;
+      lightUp(entry, details?.querySelector('summary') ?? entry);
     },
   };
 }

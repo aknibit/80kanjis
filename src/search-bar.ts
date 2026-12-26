@@ -41,6 +41,8 @@ export interface SearchSetup {
 export interface SearchBar {
   readonly element: HTMLElement;
   readonly input: HTMLInputElement;
+  /** Under the box, inside the same panel: what the rest of the site has about the search (search-related.ts). */
+  readonly related: HTMLElement;
   /** Set it up for a section, also after `disable`. */
   use(setup: SearchSetup): void;
   /**
@@ -75,9 +77,14 @@ export function createSearchBar(difficulty: HTMLElement): SearchBar {
   input.id = 'search';
   iconLabel.htmlFor = input.id;
   const showHints = fitPlaceholder(input);
-  element.append(difficulty);
+  const related = document.createElement('div');
+  related.className = 'search-related';
+  related.id = 'search-related';
+  related.inert = true;
+  element.append(difficulty, related);
   const disable = (disabled: boolean) => {
-    element.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input, button').forEach((control) => { control.disabled = disabled; });
+    element.querySelectorAll<HTMLInputElement | HTMLButtonElement>('.search-form :is(input, button), .difficulty-selector button')
+      .forEach((control) => { control.disabled = disabled; });
   };
 
   let listener: (() => void) | undefined;
@@ -109,6 +116,7 @@ export function createSearchBar(difficulty: HTMLElement): SearchBar {
   return {
     element,
     input,
+    related,
     clear,
     use({ label, hints, leveled }) {
       disable(false);
@@ -118,7 +126,7 @@ export function createSearchBar(difficulty: HTMLElement): SearchBar {
       showHints(hints);
     },
     connect(controls, onSearch) {
-      input.setAttribute('aria-controls', controls);
+      input.setAttribute('aria-controls', `${controls} related-results`);
       listener = onSearch;
     },
     disconnect() { listener = undefined; },

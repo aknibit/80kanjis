@@ -41,6 +41,10 @@ for (const [name, code] of [['Bundle', script], ['index.html', html]]) {
 assert.match(html, /<script>[\s\S]*localStorage\.getItem\('80kanjis-theme'\)[\s\S]*<\/script>[\s\S]*<script type="module"/,
   'index.html must apply the theme in an inline script before the app bundle.');
 assert.match(html, /<script\b[^>]*\bsrc="\.\/assets\/index-[^"]+\.js"/);
+// What the search finds in the rest of the site comes when the box takes the focus, not when the site opens (AGENTS.md).
+const entryScript = html.match(/<script\b[^>]*\bsrc="\.\/assets\/(index-[^"]+\.js)"/)[1];
+assert.ok(script.includes('related-sheet') && !(await readFile(`dist/assets/${entryScript}`, 'utf8')).includes('related-sheet'),
+  'The sheet of the search must stay in a file of its own.');
 assert.doesNotMatch(html, /(?:src|href)="\/(?:src|assets)\//,
   'Production HTML must use compiled, relative assets for GitHub project Pages.');
 for (const file of ['content/navigation.json', 'collection.json']) {

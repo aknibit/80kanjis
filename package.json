@@ -12,7 +12,7 @@
     "fonts": "python3 scripts/subset-fonts.py",
     "audio": "python3 scripts/generate-audio.py",
     "icons": "python3 scripts/render-icons.py",
-    "test": "node --experimental-strip-types --test src/lib/collection.test.ts src/lib/search.test.ts src/lib/difficulty.test.ts src/lib/study-catalog.test.ts src/lib/row-difficulty.test.ts src/lib/kanji-reference.test.ts src/lib/content.test.ts src/lib/kanji-sentences.test.ts src/lib/audio.test.ts src/lib/kanji-sequence.test.ts src/data/kanji.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/collection.test.ts src/lib/search.test.ts src/lib/difficulty.test.ts src/lib/study-catalog.test.ts src/lib/row-difficulty.test.ts src/lib/kanji-reference.test.ts src/lib/content.test.ts src/lib/kanji-sentences.test.ts src/lib/audio.test.ts src/lib/kanji-sequence.test.ts src/lib/fuzzy.test.ts src/lib/romaji.test.ts src/lib/related.test.ts src/data/kanji.test.ts"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

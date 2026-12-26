@@ -1,12 +1,11 @@
 import { difficultyLabels } from './lib/difficulty.ts';
 import { createKanjiReferences, wordKanjiParts, type KanjiReference } from './lib/kanji-reference.ts';
-import { loadKanjiSentences } from './lib/content.ts';
 import { kanjiNeighbours, kanjiParameter } from './lib/kanji-sequence.ts';
 import { vocabularyItemId } from './lib/study-catalog.ts';
 import { sentenceAudioFile, type SentenceGroup } from './lib/audio.ts';
 import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
-import type { ContentExample, KanjiSentences } from './content-types.ts';
+import type { ContentExample, KanjiSentences, KanjiSentencesDocument } from './content-types.ts';
 import type { CollectionDocument, KanjiReadings } from './types.ts';
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
@@ -172,7 +171,8 @@ export type KanjiDetails = ReturnType<typeof setupKanjiDetails>;
  * the page's audio player. Its header opens the same kanji in a full-screen view. With a `page`, the green kanji of a row opens that view
  * directly, and its arrows step through the kanji on screen.
  */
-export function setupKanjiDetails(source: CollectionDocument, pronunciation?: PronunciationControls) {
+export function setupKanjiDetails(source: CollectionDocument, loadSentences: () => Promise<KanjiSentencesDocument>,
+  pronunciation?: PronunciationControls) {
   // The page under the dialogs, which changes with the section (`use`).
   let page: KanjiPage | undefined;
   const references = createKanjiReferences(source);
@@ -205,9 +205,10 @@ export function setupKanjiDetails(source: CollectionDocument, pronunciation?: Pr
   // The tab stays chosen while the page is open, also from one kanji to the next and between the dialog and the
   // full-screen view. It is not stored in the browser.
   let selectedTab: KanjiTab = 'vocabulary';
-  // Requested the first time a kanji opens and kept for the visit; a failed request is retried on the next opening.
+  // Requested the first time a kanji opens, unless the search bar did before, and kept for the visit; a failed request
+  // is retried on the next opening.
   let sentences: Promise<ReadonlyMap<string, KanjiSentences>> | null = null;
-  const requestSentences = () => sentences ??= loadKanjiSentences(source.kanji.map((entry) => entry.character))
+  const requestSentences = () => sentences ??= loadSentences()
     .then((data) => new Map(data.entries.map((entry) => [entry.kanji, entry])))
     .catch((error: unknown) => { sentences = null; throw error; });
   const eyebrow = (reference: KanjiReference) => (reference.kind === 'advanced' ? 'KANJI AVANZADO · DE APOYO'
@@ -654,6 +655,11 @@ export function setupKanjiDetails(source: CollectionDocument, pronunciation?: Pr
     return renderParts(written, target, 'focus');
   }
 
+  /** A word of the search bar: its kanji open their window, wherever the page is. */
+  function renderLinked(written: string): DocumentFragment {
+    return renderParts(written, undefined, 'dialog');
+  }
+
   /**
    * «Info kanji 01», which opens the full-screen view; on the kanji page it covers the whole kanji column of its row
    * (style.css). The visible label leads the accessible name, so voice control can say it.
@@ -689,7 +695,10 @@ export function setupKanjiDetails(source: CollectionDocument, pronunciation?: Pr
       if (dialog.open) dialog.close();
       focusView.dismiss();
     },
+    /** Open the window of a kanji; closing it gives the focus back to `trigger`. */
+    open,
     renderWord,
+    renderLinked,
     renderText,
     createInfoButton,
     /** After going back or forward in the history: open, change or close the full-screen view as the address says. */

@@ -13,7 +13,7 @@ import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { SearchBar } from './search-bar.ts';
 import type { SearchHints } from './search-placeholder.ts';
 import type { CollectionDocument, Kanji, StudyItem, StudyItemId } from './types.ts';
-import { queryInUrl, type View } from './view.ts';
+import { lightUp, queryInUrl, type View } from './view.ts';
 
 const arrowIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
 
@@ -53,6 +53,7 @@ export function kanjiPageShell(): HTMLElement {
         <span class="empty-character" lang="ja" aria-hidden="true">空</span>
         <h3>No encontramos resultados.</h3>
         <p>Prueba otra búsqueda o cambia el filtro de dificultad.</p>
+        <p class="empty-related">Arriba tienes lo que hay en el resto de la web.</p>
         <button class="reset-button" id="reset-search" type="button">Ver toda la colección ${arrowIcon}</button>
       </div>
       <p class="collection-end" id="collection-end"><span></span><span lang="ja">一歩ずつ</span> Paso a paso, palabra a palabra.<span></span></p>
@@ -71,10 +72,11 @@ export function showKanjiPageError(page: HTMLElement) {
 }
 
 /**
- * The kanji page, once its collection is here. `page` is what `kanjiPageShell` put on the page to wait for it.
+ * The kanji page, once its collection is here. `page` is what `kanjiPageShell` put on the page to wait for it, and
+ * `onDrawn` runs every time the rows change.
  */
 export function createKanjiPage(page: HTMLElement, source: CollectionDocument, searchBar: SearchBar, difficulty: DifficultySelector,
-  pronunciation: PronunciationControls, kanjiDetails: KanjiDetails, title: string): View {
+  pronunciation: PronunciationControls, kanjiDetails: KanjiDetails, title: string, onDrawn: () => void): View {
   const find = <T extends HTMLElement>(selector: string) => page.querySelector<T>(selector)!;
   const kanji = collectionRows(source);
   const studyCatalog = createStudyCatalog(kanji);
@@ -185,6 +187,7 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
     grid.hidden = results.length === 0;
     foldIntro(page, input.value);
     drawn = wanted();
+    onDrawn();
   }
 
   let urlTimer: ReturnType<typeof setTimeout> | undefined;
@@ -215,27 +218,31 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
   return {
     element: page,
     title,
-    show(first) {
-      kanjiDetails.use({ page: rows });
+    kanji: { page: rows },
+    show() {
       searchBar.connect(grid.id, updateSearch);
       difficulty.connect(render, 'row-filter-hint');
       draw();
       // Typed before the collection arrived.
       if (input.value.trim() !== queryInUrl()) updateUrl();
-      if (first) kanjiDetails.openFromUrl();
-      else kanjiDetails.followUrl();
     },
     sync() {
       clearTimeout(urlTimer);
       draw();
-      kanjiDetails.followUrl();
     },
     hide() {
       clearTimeout(urlTimer);
       pronunciation.stop();
       searchBar.disconnect();
       difficulty.disconnect();
-      kanjiDetails.dismiss();
+    },
+    otherLevels() {
+      const { easy, medium, hard } = counts;
+      return difficulty.value === 'all' ? {} : { easy, medium, hard, [difficulty.value]: 0 };
+    },
+    reveal(id) {
+      const item = grid.querySelector<HTMLElement>(`[data-study-item-id="${CSS.escape(id)}"]`);
+      if (item) lightUp(item);
     },
   };
 }
