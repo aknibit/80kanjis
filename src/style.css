@@ -305,24 +305,35 @@ button svg { width: 20px; height: 20px; }
 .section-link[aria-current='page'] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 #main-content:focus { outline: none; }
 
-.intro { padding: 24px 0; }
+/* Under the search bar. The next section fades in over the last one, which dims if the next takes long to arrive. */
+#view { transition: opacity .2s; }
+#view[data-loading] { opacity: .45; transition-delay: .15s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+/* What the site is, on the kanji page, in one line where it fits. It folds away while there is a search, so that the
+   results come right under the box. */
+.intro-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .3s ease, opacity .2s; }
+.is-searching .intro-fold { grid-template-rows: 0fr; opacity: 0; }
+.intro { display: flex; align-items: center; justify-content: space-between; gap: 48px; min-height: 0; overflow: hidden; }
+.intro > * { margin-block: 32px 8px; }
 .eyebrow { font-size: 12px; font-weight: 650; letter-spacing: 1.65px; color: var(--accent); margin: 0 0 22px; display: flex; align-items: center; gap: 10px; }
-h1 { font-size: clamp(27px, 3.2vw, 38px); line-height: 1.2; font-weight: 500; letter-spacing: -1.2px; margin: 0; }
+h1 { font-size: clamp(27px, 3.2vw, 38px); line-height: 1.2; font-weight: 500; letter-spacing: -1.2px; margin-inline: 0; }
 h1 > span { color: var(--accent); }
-.intro-description { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 8px 0 0; }
+.intro h1 { flex: none; }
+@media (min-width: 901px) { .intro-description span { display: block; } }
+.intro-description { max-width: 64ch; margin-inline: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
 
 .collection:focus { outline: none; }
 /* The search bar opens every page (search-bar.ts): a panel with the box and, at its right, the difficulty drop-down, a
    pair in white, both as tall as --search-height. The wooden tile matches the seal of the header. The panel is a little
    deeper below, where the shadow of the box falls. */
-.search-bar { --search-height: 72px; --search-radius: 14px; position: relative; display: flex; gap: 14px; padding: 32px 36px 44px; border-radius: 20px; background: var(--search-panel); box-shadow: var(--search-edge); }
+.search-bar { --search-height: 72px; --search-radius: 14px; position: relative; display: flex; gap: 14px; margin-top: 24px; padding: 32px 36px 44px; border-radius: 20px; background: var(--search-panel); box-shadow: var(--search-edge); }
 /* Seigaiha, the waves of Japanese cloth and paper, rising from the foot of the panel and fading out. They come up a
    little while the box has the focus. Without mask support there are no waves. */
 @supports (mask-composite: intersect) {
   .search-bar::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--search-wave); opacity: var(--search-wave-strength); mask: url('./icons/seigaiha.svg') 50% 100%, linear-gradient(to top, #000, transparent 85%); mask-composite: intersect; pointer-events: none; transition: opacity .4s; }
   .search-bar:has(.search-box:focus-within)::before { opacity: calc(var(--search-wave-strength) * 1.5); }
 }
-.study-collection > .search-bar { margin-top: 24px; }
 .search-form { position: relative; flex: 1; min-width: 0; }
 .search-box { display: flex; align-items: center; gap: 16px; height: var(--search-height); padding: 0 20px 0 12px; border: 1px solid var(--search-line); border-radius: var(--search-radius); background: var(--surface); box-shadow: var(--search-shadow); transition: border-color .15s, box-shadow .15s; }
 .search-box:hover, .search-box:focus-within { border-color: var(--accent); }
@@ -664,7 +675,7 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 }
 
 .study-collection { padding-bottom: 28px; }
-#study-page > .collection-status { padding-top: 24px; }
+:is(#view, .study-page) > .collection-status { padding-top: 24px; }
 .study-results { background: var(--surface); border-radius: 12px; margin: 0; padding: 0; list-style: none; }
 .study-guides, .study-sources { color: var(--text-soft); font-size: 14px; line-height: 1.7; }
 .study-guides { margin: 0 0 14px; }
@@ -866,6 +877,9 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 @media (max-width: 900px) {
   .search-bar { gap: 12px; padding: 24px 24px 36px; }
   .search-box input { font-size: 18px; }
+  .intro { flex-direction: column; align-items: flex-start; gap: 0; }
+  .intro > h1 { margin-block: 28px 0; }
+  .intro > .intro-description { margin-block: 6px 4px; }
   /* Tablets: three to five columns instead of two wide cards. */
   .study-results--cards { --card-min: 150px; }
   /* Description and endings get their own rows, aligned under the title. */
@@ -950,14 +964,13 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
   .language-pair { font-size: 10px; letter-spacing: .7px; gap: 7px; }
   .language-pair [lang='ja'] { font-size: 12px; letter-spacing: 1px; }
   .language-line { width: 13px; }
-  .intro { padding-block: 20px; }
   h1 { font-size: 27px; letter-spacing: -.8px; }
+  .intro > h1 { margin-top: 24px; }
   .eyebrow { font-size: 10px; margin-bottom: 19px; }
   /* Up to the edges of the screen: the box keeps its width. */
-  .search-bar { --search-height: 60px; --search-radius: 12px; gap: 8px; margin-inline: -18px; padding: 22px 18px 32px; border-radius: 0; box-shadow: none; }
-  .study-collection > .search-bar { margin-top: 0; }
-  /* There the panel starts right under the menu, and takes the place of its rule. */
-  .section-nav:has(+ main > #study-page:not([hidden])) { border-bottom-color: transparent; }
+  .search-bar { --search-height: 60px; --search-radius: 12px; gap: 8px; margin: 0 -18px; padding: 22px 18px 32px; border-radius: 0; box-shadow: none; }
+  /* The panel starts right under the menu, and takes the place of its rule. */
+  .section-nav { border-bottom-color: transparent; }
   .search-box { gap: 10px; padding: 0 6px 0 8px; }
   .search-icon { --tile-width: 40px; --tile-height: 43px; }
   /* 16 px: below that, iOS zooms the page in when the box takes the focus. */

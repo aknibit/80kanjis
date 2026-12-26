@@ -1,24 +1,27 @@
-import { collectionRows, loadCollection } from './lib/collection.ts';
-import { collectionDifficulties, difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
-import { createKanjiSearch } from './lib/search.ts';
-import { createStudyCatalog } from './lib/study-catalog.ts';
+/**
+ * The frame of the site: the header, the menu, the search bar, the audio player and the kanji dialog exist once and stay
+ * for the whole visit. Going to another section only changes the view under the search bar (view.ts), without loading
+ * the page again, so nothing goes blank in between.
+ */
+import { loadCollection } from './lib/collection.ts';
 import { audioSource, counterAudioDirectory, modifierAudioDirectory, verbAudioDirectory } from './lib/audio.ts';
-import { setupPronunciation } from './pronunciation-ui.ts';
-import { setupKanjiDetails } from './kanji-ui.ts';
-import { getRowDifficulty, getRowFilterState, matchesRowDifficulty } from './lib/row-difficulty.ts';
-import { setupDifficultySelector, type DifficultySelector } from './difficulty-selector.ts';
-import type { CollectionDocument, Kanji, StudyItem, StudyItemId } from './types.ts';
 import { loadNavigation, loadStudyDocument, resolveSection, sectionHref } from './lib/content.ts';
-import { renderStudyPage } from './content-ui.ts';
+import type { NavigationDocument, NavigationSection, StudyDocument } from './content-types.ts';
+import type { CollectionDocument } from './types.ts';
+import { createKanjiPage, kanjiPageShell, kanjiSearchHints, kanjiSearchLabel, showKanjiPageError } from './kanji-page.ts';
+import { createStudyPage, studySearchHints } from './content-ui.ts';
+import { setupDifficultySelector } from './difficulty-selector.ts';
+import { setupKanjiDetails, type KanjiDetails } from './kanji-ui.ts';
+import { setupPronunciation } from './pronunciation-ui.ts';
+import { closeIcon, createSearchBar, type SearchSetup } from './search-bar.ts';
 import { setupThemeToggle } from './theme.ts';
-import { closeIcon, createSearchBar, type SearchBar } from './search-bar.ts';
 import { trackInputModality } from './input-modality.ts';
+import { queryInUrl, type View } from './view.ts';
 import { version } from '../package.json';
 import './style.css';
 
 trackInputModality();
 
-const arrowIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
 const moonIcon = '<svg class="theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg>';
 const sunIcon = '<svg class="theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg>';
 
@@ -40,30 +43,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   </header>
   <nav class="section-nav shell" id="section-nav" aria-label="Secciones de estudio"></nav>
   <main class="shell" id="main-content" tabindex="-1">
-    <div id="kanji-page">
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">80 kanjis.<span> 240 palabras.</span></h1>
-      <p class="intro-description">Infinidad de ejemplos para aprender a tu ritmo.</p>
-    </section>
-
-    <section class="collection" id="collection" aria-label="Colección de kanji" tabindex="-1">
-      <div class="collection-toolbar collection-toolbar--count">
-        <span id="result-count" role="status" aria-live="polite" aria-atomic="true">80 de 80 kanji</span>
-        <p id="row-filter-hint" class="filter-hint">La dificultad más alta de la fila decide. Fácil requiere las cuatro entradas en fácil.</p>
-      </div>
-      <p id="collection-status" class="collection-status" role="status" aria-live="polite">Cargando la colección…</p>
-      <p id="audio-status" class="audio-status" role="status" aria-live="polite"></p>
-      <div id="kanji-grid" class="kanji-grid"></div>
-      <div id="empty-state" class="empty-state" hidden>
-        <span class="empty-character" lang="ja" aria-hidden="true">空</span>
-        <h3>No encontramos resultados.</h3>
-        <p>Prueba otra búsqueda o cambia el filtro de dificultad.</p>
-        <button class="reset-button" id="reset-search" type="button">Ver toda la colección ${arrowIcon}</button>
-      </div>
-      <p class="collection-end" id="collection-end"><span></span><span lang="ja">一歩ずつ</span> Paso a paso, palabra a palabra.<span></span></p>
-    </section>
-    </div>
-    <div id="study-page" hidden><p class="collection-status" role="status">Cargando la sección…</p></div>
+    <div id="view"></div>
+    <p id="view-announcement" class="visually-hidden" role="status"></p>
   </main>
   <footer class="site-footer shell"><span><strong>80kanjis.</strong> Una pequeña colección, un gran comienzo. <span class="site-version">v${version}</span></span><a href="#top">Volver arriba <span aria-hidden="true">↑</span></a></footer>
 
@@ -86,19 +67,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
 `;
 
-const requestedSection = new URL(window.location.href).searchParams.get('section') || 'kanji';
-const isKanjiPage = requestedSection === 'kanji';
-// The sections whose sentences have audio, with its folder in public/audio/. Their translations are sand, as in the
-// kanji dialog, and their kanji open that dialog, so they also need the collection, which index.html preloads.
-const sentenceAudio: ReadonlyMap<string, string> = new Map([
-  ['counters', counterAudioDirectory], ['verbs', verbAudioDirectory], ['modifiers', modifierAudioDirectory],
-]);
-const linksKanji = isKanjiPage || sentenceAudio.has(requestedSection);
-document.querySelector<HTMLElement>('#kanji-page')!.hidden = !isKanjiPage;
-document.querySelector<HTMLElement>('#study-page')!.hidden = isKanjiPage;
 setupThemeToggle(document.querySelector<HTMLButtonElement>('#theme-toggle')!);
-const difficulty = setupDifficultySelector();
-const kanjiSearch = isKanjiPage ? setupKanjiSearch() : null;
 const aboutDialog = document.querySelector<HTMLDialogElement>('#about-dialog')!;
 document.querySelector('#open-about')!.addEventListener('click', () => aboutDialog.showModal());
 document.querySelector('#close-about')!.addEventListener('click', () => aboutDialog.close());
@@ -115,216 +84,263 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
   return node;
 }
 
-/** The bar is there before the collection: what is typed meanwhile, or comes in the address, waits in the box. */
-function setupKanjiSearch(): SearchBar {
-  const bar = createSearchBar({
-    id: 'search',
-    label: 'Buscar en japonés o español por kanji, lectura o significado',
-    controls: 'kanji-grid',
-    hints: ['Busca en japonés o español: kanji, lectura o significado…', 'Busca kanji, lectura o significado…',
-      'Busca kanji o significado…', 'Busca kanji o palabra…', 'Busca un kanji…'],
-    difficulty: difficulty.element,
-  });
-  bar.input.value = queryInUrl();
-  document.querySelector('#collection')!.prepend(bar.element);
-  return bar;
+// The sections whose sentences have audio, with its folder in public/audio/. Their translations are sand, as in the
+// kanji dialog, and their kanji open that dialog, so they also need the collection, which index.html preloads.
+const sentenceAudio: ReadonlyMap<string, string> = new Map([
+  ['counters', counterAudioDirectory], ['verbs', verbAudioDirectory], ['modifiers', modifierAudioDirectory],
+]);
+const home: NavigationSection = { id: 'kanji', label: 'Kanjis', kind: 'kanji', file: 'collection.json' };
+const requestedSection = new URL(window.location.href).searchParams.get('section') || 'kanji';
+const homeTitle = document.title;
+const host = document.querySelector<HTMLElement>('#view')!;
+const menu = document.querySelector<HTMLElement>('#section-nav')!;
+const announcement = document.querySelector<HTMLElement>('#view-announcement')!;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const kanjiPage = kanjiPageShell();
+const difficulty = setupDifficultySelector();
+const searchBar = createSearchBar(difficulty.element);
+// The sentences, the rows and the kanji dialog share one player, so only one audio plays at a time. Each Audio button
+// gets the status of its own page or dialog.
+const pronunciation = setupPronunciation(kanjiPage.querySelector('#audio-status')!);
+
+// The bar and the introduction are there before any data: what is typed meanwhile, or comes in the address, waits in the
+// box. Other sections name what they search as soon as the navigation arrives.
+searchBar.use(requestedSection === 'kanji' ? searchSetup(home) : { label: 'Buscar', hints: ['Busca…'], leveled: requestedSection !== 'kana' });
+searchBar.input.value = queryInUrl();
+host.before(searchBar.element);
+host.append(requestedSection === 'kanji' ? kanjiPage : element('p', 'collection-status', 'Cargando la sección…'));
+
+function searchSetup({ kind, label }: NavigationSection): SearchSetup {
+  return kind === 'kanji' ? { label: kanjiSearchLabel, hints: kanjiSearchHints, leveled: true }
+    : { label: `Buscar en ${label}`, hints: studySearchHints[kind], leveled: kind !== 'kana' };
 }
 
-function queryInUrl() {
-  return new URLSearchParams(window.location.search).get('q') ?? '';
+/** Ask once and keep the answer for the visit; a failed request is made again the next time. */
+function once<T>(load: () => Promise<T>): () => Promise<T> {
+  let request: Promise<T> | undefined;
+  return () => request ??= load().catch((error: unknown) => { request = undefined; throw error; });
 }
 
-function start(source: CollectionDocument, difficulty: DifficultySelector, searchBar: SearchBar) {
-  const kanji = collectionRows(source);
-  const studyCatalog = createStudyCatalog(kanji);
-  const { input } = searchBar;
-  const grid = document.querySelector<HTMLDivElement>('#kanji-grid')!;
-  const count = document.querySelector<HTMLSpanElement>('#result-count')!;
-  const emptyState = document.querySelector<HTMLDivElement>('#empty-state')!;
-  const collectionEnd = document.querySelector<HTMLParagraphElement>('#collection-end')!;
-  const search = createKanjiSearch(kanji);
-  const positions = new Map<string, number>(kanji.map((entry, index) => [entry.id, index + 1]));
-  const difficulties = collectionDifficulties(source);
-  const getDifficulty = (id: StudyItemId) => difficulties.get(id) ?? null;
-  const rowRatings = new Map(studyCatalog.rows.map((row) => [row.id, getRowDifficulty(row, getDifficulty)]));
-  const studyRows = new Map(studyCatalog.rows.map((row) => [row.id, row]));
-  const pronunciation = setupPronunciation(document.querySelector('#audio-status')!);
-  // The rows on screen, after the search and the difficulty: the full-screen view of a kanji steps through them.
-  let visible: readonly Kanji[] = [];
-  const rowIds = new Map(kanji.map((entry) => [entry.character, entry.id]));
-  const kanjiDetails = setupKanjiDetails(source, pronunciation, {
-    page: {
-      onScreen: () => visible.map((entry) => entry.character),
-      row: (character) => {
-        const id = rowIds.get(character);
-        return id === undefined ? null : grid.querySelector<HTMLElement>(`[data-study-row-id="${CSS.escape(id)}"]`);
-      },
-    },
-  });
-
-  function createStudyBlock(item: StudyItem, entry: Kanji, blockIndex: number): HTMLElement {
-    const block = element('article', `study-block study-block--${item.type}`);
-    block.dataset.studyItemId = item.id;
-    block.dataset.studyItemType = item.type;
-    // A repeated vocabulary item shares its data ID but needs a unique DOM heading ID.
-    const headingId = `${entry.id}-item-${blockIndex}`;
-    block.setAttribute('aria-labelledby', headingId);
-
-    const meta = element('div', 'study-meta');
-    const identity = element('div', 'study-identity');
-    // The kanji's Info button already reads «Info kanji 01», so only words carry a type label.
-    if (item.type === 'kanji') identity.append(kanjiDetails.createInfoButton(item.character, positions.get(entry.id)!));
-    else identity.append(element('span', 'study-type', 'Vocabulario'));
-    meta.append(identity);
-
-    const content = element('div', 'study-content');
-    if (item.type === 'kanji') {
-      // Not a button of its own: the Info button covers the whole column, the large kanji included.
-      const character = element('h3', 'kanji-character', item.character);
-      character.id = headingId;
-      character.lang = 'ja';
-      const meanings = element('ul', 'kanji-meanings');
-      meanings.setAttribute('aria-label', `Significados de ${item.character}`);
-      meanings.append(...item.meanings.map((meaning) => element('li', 'meaning-chip', meaning)));
-      content.append(character, meanings);
-    } else {
-      const japanese = element('div', 'word-japanese');
-      japanese.lang = 'ja';
-      const written = element('h3', 'word-written');
-      written.id = headingId;
-      written.append(kanjiDetails.renderWord(item.written, entry.character));
-      const reading = element('span', 'word-reading', item.reading);
-      japanese.append(written, reading);
-      content.append(japanese, element('p', 'study-meaning', item.meanings.join(' · ')));
-    }
-    const controls = element('div', 'study-controls');
-    const value = getDifficulty(item.id);
-    const label = value === null ? 'Sin marcar' : difficultyLabels[value];
-    const badge = element('span', 'difficulty-badge');
-    badge.innerHTML = difficultyIcon(value);
-    badge.dataset.difficulty = value ?? '';
-    badge.title = label;
-    badge.setAttribute('role', 'img');
-    badge.setAttribute('aria-label', `Dificultad de ${item.type === 'kanji' ? item.character : item.written}: ${label}`);
-    controls.append(badge);
-    if (item.type === 'vocabulary') identity.prepend(pronunciation.createButton(item));
-    meta.append(controls);
-    block.append(meta, content);
-    return block;
-  }
-
-  function createRow(entry: Kanji): HTMLElement {
-    const row = element('section', 'study-row');
-    row.dataset.studyRowId = entry.id;
-    row.setAttribute('aria-label', `Kanji ${entry.character} y tres ejemplos de vocabulario`);
-    const source = studyRows.get(entry.id)!;
-    source.itemIds.forEach((id, index) => {
-      row.append(createStudyBlock(studyCatalog.byId.get(id)!, entry, index));
-    });
-    return row;
-  }
-
-  function render() {
-    pronunciation.stop();
-    document.querySelector<HTMLElement>('#audio-status')!.textContent = '';
-    const candidates = search(input.value);
-    // The shared difficulty drop-down counts these results; Sin completar only appears while some row is incomplete.
-    const filters = getRowFilterState(candidates.map((entry) => rowRatings.get(entry.id) ?? null), difficulty.value);
-    difficulty.showCounts(Object.fromEntries(filters.available.map((filter) => [filter, filters.counts[filter]])));
-    const results = candidates.filter((entry) => matchesRowDifficulty(rowRatings.get(entry.id) ?? null, difficulty.value));
-    visible = results;
-    grid.replaceChildren(...results.map(createRow));
-    count.textContent = `${results.length} de ${kanji.length} kanji`;
-    emptyState.hidden = results.length > 0;
-    collectionEnd.hidden = results.length === 0;
-    grid.hidden = results.length === 0;
-  }
-
-  let urlTimer: ReturnType<typeof setTimeout>;
-  function updateUrl() {
-    const url = new URL(window.location.href);
-    if (input.value.trim()) url.searchParams.set('q', input.value.trim());
-    else url.searchParams.delete('q');
-    window.history.replaceState(null, '', url);
-  }
-  function updateSearch() {
-    render();
-    clearTimeout(urlTimer);
-    urlTimer = setTimeout(updateUrl, 200);
-  }
-
-  searchBar.connect(updateSearch);
-  document.querySelector('#reset-search')!.addEventListener('click', () => {
-    difficulty.select('all');
-    searchBar.clear();
-  });
-  difficulty.connect(render, 'row-filter-hint');
-  window.addEventListener('popstate', () => {
-    clearTimeout(urlTimer);
-    const query = queryInUrl();
-    const level = difficulty.value;
-    difficulty.followUrl();
-    // Opening or closing the full-screen kanji only changes ?kanji=: the rows stay, and with them the focus.
-    if (query !== input.value.trim() || difficulty.value !== level) {
-      input.value = query;
-      render();
-    }
-    kanjiDetails.followUrl();
-  });
-  document.querySelector<HTMLElement>('#collection-status')!.hidden = true;
-  render();
-  // Typed before the collection arrived.
-  if (input.value.trim() !== queryInUrl()) updateUrl();
-  kanjiDetails.openFromUrl();
+const collection = once(loadCollection);
+const documents = new Map<string, () => Promise<StudyDocument>>();
+function studyDocument(section: NavigationSection): Promise<StudyDocument> {
+  if (!documents.has(section.id)) documents.set(section.id, once(() => loadStudyDocument(section)));
+  return documents.get(section.id)!();
 }
 
-async function boot() {
-  // Request the collection alongside the navigation instead of after it; index.html preloads both. Without it, the
-  // sections with sentence audio still show, only without links to the kanji.
-  const [navigation, collection] = await Promise.all([loadNavigation(),
-    isKanjiPage ? loadCollection() : linksKanji ? loadCollection().catch(() => null) : null]);
-  const section = resolveSection(navigation, window.location.href);
-  const menu = document.querySelector('#section-nav')!;
+/** What a section needs from the network. Without the collection, sentences still show, only without links to the kanji. */
+async function dataOf(section: NavigationSection): Promise<{ content?: StudyDocument; source: CollectionDocument | null }> {
+  if (section.kind === 'kanji') return { source: await collection() };
+  const [content, source] = await Promise.all([studyDocument(section),
+    sentenceAudio.has(section.id) ? collection().catch(() => null) : null]);
+  return { content, source };
+}
+
+let kanjiDetails: KanjiDetails | undefined;
+const views = new Map<string, View>();
+
+async function viewOf(section: NavigationSection): Promise<View> {
+  const { content, source } = await dataOf(section);
+  const known = views.get(section.id);
+  if (known) return known;
+  const details = source ? kanjiDetails ??= setupKanjiDetails(source, pronunciation) : undefined;
+  const directory = sentenceAudio.get(section.id);
+  const view = content
+    ? createStudyPage(content, section, searchBar, difficulty,
+      { kanji: directory ? details : undefined, audio: directory ? { pronunciation, directory } : undefined })
+    : createKanjiPage(kanjiPage, source!, searchBar, difficulty, pronunciation, details!, homeTitle);
+  // Without its links to the kanji, a section is built again next time, in case the collection arrives.
+  if (!directory || details) views.set(section.id, view);
+  return view;
+}
+
+/** A section that did not load. It is not kept: going to it again asks for its data again. */
+function errorView(section: NavigationSection | undefined, error: unknown): View {
+  const nothing = () => {};
+  const page = section?.kind === 'kanji' ? kanjiPage : element('div', 'study-page');
+  if (section?.kind === 'kanji') showKanjiPageError(kanjiPage);
+  else {
+    const back = element('a', 'section-link', 'Volver a Kanjis');
+    back.href = sectionHref(home, document.baseURI);
+    page.append(element('p', 'collection-status load-error', error instanceof Error ? error.message : 'No se pudo cargar esta sección.'), back);
+  }
+  return { element: page, title: section?.kind === 'kanji' || !section ? homeTitle : `${section.label} · 80kanjis`,
+    show: () => searchBar.disable(), sync: nothing, hide: nothing };
+}
+
+let navigation: NavigationDocument | undefined;
+/** The section on the page, or about to be. `failed` when what shows is its error. */
+let current: { readonly section?: NavigationSection; readonly view: View; readonly failed: boolean } | undefined;
+/** The view that has the search bar, if any: none while the next one loads after going back or forward. */
+let showing: View | undefined;
+// Each visit's own number: only the last section asked for is shown.
+let visit = 0;
+// Where each section was left, for going back to it.
+const scrolls = new Map<string, number>();
+
+function buildMenu({ sections }: NavigationDocument) {
   const primary = element('div', 'section-nav-main');
   const support = element('div', 'section-nav-support');
-  for (const item of navigation.sections) {
-    const link = element('a', 'section-link', item.label);
-    link.href = sectionHref(item, document.baseURI);
-    if (item.id === section.id) link.setAttribute('aria-current', 'page');
-    (item.placement === 'support' ? support : primary).append(link);
+  for (const section of sections) {
+    const link = element('a', 'section-link', section.label);
+    link.href = sectionHref(section, document.baseURI);
+    link.dataset.section = section.id;
+    (section.placement === 'support' ? support : primary).append(link);
   }
   menu.append(primary);
   if (support.children.length > 0) menu.append(support);
-  if (section.kind === 'kanji') start(collection ?? await loadCollection(), difficulty, kanjiSearch ?? setupKanjiSearch());
-  else {
-    const content = await loadStudyDocument(section);
-    // The sentences and the kanji dialog share one player, so only one audio plays at a time. Each Audio button gets
-    // its own status, the page's or the dialog's, so the kanji page's one (hidden here) is never shown.
-    const directory = sentenceAudio.get(section.id);
-    const pronunciation = directory ? setupPronunciation(document.querySelector('#audio-status')!) : undefined;
-    const kanjiDetails = collection && pronunciation
-      ? setupKanjiDetails(collection, pronunciation, { backLabel: section.label })
-      : undefined;
-    document.title = `${section.label} · 80kanjis`;
-    renderStudyPage(document.querySelector('#study-page')!, content, section, difficulty,
-      { kanji: kanjiDetails, audio: pronunciation && directory ? { pronunciation, directory } : undefined });
-    kanjiDetails?.openFromUrl();
+}
+
+function markMenu(section: NavigationSection | undefined) {
+  for (const link of menu.querySelectorAll<HTMLElement>('[data-section]')) {
+    if (link.dataset.section === section?.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   }
 }
 
-void boot().catch((error: unknown) => {
-  if (!isKanjiPage) {
-    const host = document.querySelector('#study-page')!;
-    const message = element('p', 'collection-status load-error', error instanceof Error ? error.message : 'No se pudo cargar esta sección.');
-    const back = element('a', 'section-link', 'Volver a Kanjis');
-    back.href = sectionHref({ id: 'kanji', label: 'Kanjis', kind: 'kanji', file: 'collection.json' }, document.baseURI);
-    host.replaceChildren(message, back);
+/** Fade from one section to the next. The header, the menu and the search bar are the same in both, so they stay still. */
+function crossFade(change: () => void) {
+  if (reducedMotion.matches || typeof document.startViewTransition !== 'function') change();
+  // Another section asked for during the fade skips it, which is not an error.
+  else document.startViewTransition(change).ready.catch(() => {});
+}
+
+function take(view: View, first = false) {
+  if (showing !== view) showing?.hide();
+  showing = view;
+  view.show(first);
+}
+
+/** Stop using the section on the page, which stays in view until the next one is ready. */
+function leave() {
+  if (showing && current?.section) scrolls.set(current.section.id, window.scrollY);
+  showing?.hide();
+  showing = undefined;
+}
+
+/** The section on the page again, whatever was loading: its address changed, or it was about to leave. */
+function stay({ section, view }: NonNullable<typeof current>) {
+  visit += 1;
+  markMenu(section);
+  host.removeAttribute('data-loading');
+  if (showing === view) view.sync();
+  else take(view);
+}
+
+/**
+ * Show a section: when the site opens (`first`), from a link (`address`, a new entry in the history) or going back and
+ * forward in it. The one on the page stays until the new one is ready.
+ */
+async function go(section: NavigationSection | undefined, { first = false, address }: { first?: boolean; address?: URL } = {}) {
+  const attempt = ++visit;
+  markMenu(section);
+  host.toggleAttribute('data-loading', !first);
+  let view: View;
+  let failed = false;
+  try {
+    if (!section) throw new Error('Esta sección no existe.');
+    view = await viewOf(section);
+  } catch (error) {
+    view = errorView(section, error);
+    failed = true;
+  }
+  if (attempt !== visit) return;
+  host.removeAttribute('data-loading');
+  if (!first) {
+    // The scroll goes to the top, or back to where the section was, instead of where the browser would put the old one.
+    // A reload still restores its own (see pagehide).
+    window.history.scrollRestoration = 'manual';
+    leave();
+    if (address) window.history.pushState(null, '', address);
+  }
+  current = { section, view, failed };
+  const change = () => {
+    if (host.firstElementChild !== view.element) host.replaceChildren(view.element);
+    document.title = view.title;
+    if (section) searchBar.use(searchSetup(section));
+    if (!first) searchBar.input.value = queryInUrl();
+    take(view, first);
+    if (first) return;
+    window.scrollTo({ top: address || !section ? 0 : scrolls.get(section.id) ?? 0, behavior: 'instant' });
+    announcement.textContent = section?.label ?? '';
+  };
+  if (first) change();
+  else crossFade(change);
+}
+
+/** The address of another view of this page, if that is what a link opens. */
+function viewAddress(link: HTMLAnchorElement): URL | null {
+  const url = new URL(link.href);
+  return url.origin === window.location.origin && url.pathname === new URL(document.baseURI).pathname && !url.hash
+    && !link.target && !link.hasAttribute('download') ? url : null;
+}
+
+const sectionAt = (url: string) => {
+  try { return navigation && resolveSection(navigation, url); } catch { return undefined; }
+};
+
+// Any link to a section changes the view: the menu, the brand and the error's way back. With a modifier key, or before
+// the navigation arrives, it is a link like any other.
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element ? event.target.closest('a') : null;
+  const address = link && viewAddress(link);
+  const section = address ? sectionAt(address.href) : undefined;
+  if (!address || !section) return;
+  event.preventDefault();
+  if (section.id !== current?.section?.id || current.failed) {
+    void go(section, { address });
     return;
   }
-  const status = document.querySelector<HTMLElement>('#collection-status')!;
-  status.hidden = false;
-  status.textContent = 'No se pudo cargar la colección. Recarga la página para volver a intentarlo.';
-  status.classList.add('load-error');
-  document.querySelector<HTMLElement>('#result-count')!.textContent = 'No disponible';
-  document.querySelectorAll<HTMLInputElement | HTMLButtonElement>('.collection input, .collection button').forEach((control) => { control.disabled = true; });
+  // The section already on the page, from its start: without its search and its group.
+  const here = new URL(window.location.href);
+  if (sectionAt(here.href) !== section || ['q', 'group', 'kanji'].some((name) => here.searchParams.has(name))) {
+    window.history.pushState(null, '', address);
+  }
+  searchBar.input.value = '';
+  stay(current);
+  window.scrollTo({ top: 0 });
 });
+
+// Pointing at a section, or reaching it with the keyboard, asks for its data, which is usually there by the click.
+const warm = (event: Event) => {
+  const link = event.target instanceof Element ? event.target.closest('a') : null;
+  const section = link ? sectionAt(link.href) : undefined;
+  if (section) void dataOf(section).catch(() => {});
+};
+for (const type of ['pointerover', 'pointerdown', 'focusin']) menu.addEventListener(type, warm, { passive: true });
+
+window.addEventListener('popstate', () => {
+  if (!navigation) return;
+  const section = sectionAt(window.location.href);
+  if (current && !current.failed && section && section.id === current.section?.id) {
+    searchBar.input.value = queryInUrl();
+    stay(current);
+    return;
+  }
+  // The address is already the next section's: the one on the page must not write to it while the other loads.
+  leave();
+  void go(section);
+});
+// A reload finds the scroll where it was, as in any page.
+window.addEventListener('pagehide', () => { window.history.scrollRestoration = 'auto'; });
+
+async function boot() {
+  // Request the collection alongside the navigation instead of after it; index.html preloads both.
+  if (requestedSection === 'kanji' || sentenceAudio.has(requestedSection)) void collection().catch(() => {});
+  try {
+    navigation = await loadNavigation();
+  } catch (error) {
+    current = { view: errorView(requestedSection === 'kanji' ? home : undefined, error), failed: true };
+    host.replaceChildren(current.view.element);
+    take(current.view);
+    return;
+  }
+  buildMenu(navigation);
+  const section = sectionAt(window.location.href);
+  if (section) searchBar.use(searchSetup(section));
+  await go(section, { first: true });
+}
+
+void boot();

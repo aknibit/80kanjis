@@ -1,9 +1,10 @@
 /**
- * The search bar that opens every page: the box and, at its right and just as tall, the shared difficulty drop-down
- * (difficulty-selector.ts). The kanji page and the study sections build theirs here, so they look and behave the same:
- * «/» focuses the box, Escape clears it, and nothing reacts while a Japanese input method is still composing.
+ * The search bar at the top of every page: the box and, at its right and just as tall, the shared difficulty drop-down
+ * (difficulty-selector.ts). There is one for the whole visit (main.ts): each section says what it searches and listens
+ * to it while it shows. «/» focuses the box, Escape clears it, and nothing reacts while a Japanese input method is
+ * still composing.
  */
-import { fitPlaceholder } from './search-placeholder.ts';
+import { fitPlaceholder, type SearchHints } from './search-placeholder.ts';
 
 /**
  * 見, «ver, mirar», one of the 80, marks the search instead of a magnifier. It is the glyph of Noto Serif JP 500, drawn
@@ -27,29 +28,34 @@ const searchKanji = `<svg viewBox="0 0 1000 1000" aria-hidden="true">
 </svg>`;
 export const closeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>';
 
-export interface SearchBarOptions {
-  /** The id of the input. */
-  readonly id: string;
+/** What the bar says and offers in a section. */
+export interface SearchSetup {
   /** What it searches, for screen readers. */
   readonly label: string;
-  /** The id of the results it filters. */
-  readonly controls: string;
   /** What it can find, from the longest text to the shortest: the first one that fits is shown. */
-  readonly hints: readonly [string, ...string[]];
-  /** The difficulty drop-down, on the pages that filter by it. */
-  readonly difficulty?: HTMLElement;
+  readonly hints: SearchHints;
+  /** Whether the section also filters by difficulty. */
+  readonly leveled: boolean;
 }
 
 export interface SearchBar {
   readonly element: HTMLElement;
   readonly input: HTMLInputElement;
-  /** Called every time the text changes: typing, finishing a composition or clearing it. */
-  connect(onSearch: () => void): void;
+  /** Set it up for a section, also after `disable`. */
+  use(setup: SearchSetup): void;
+  /**
+   * Call `onSearch` every time the text changes: typing, finishing a composition or clearing it. `controls` is the id
+   * of the results it filters.
+   */
+  connect(controls: string, onSearch: () => void): void;
+  disconnect(): void;
   /** Empty the box and return to it, as its × does. */
   clear(): void;
+  /** There is nothing to search: its section could not load. */
+  disable(): void;
 }
 
-export function createSearchBar({ id, label, controls, hints, difficulty }: SearchBarOptions): SearchBar {
+export function createSearchBar(difficulty: HTMLElement): SearchBar {
   const element = document.createElement('div');
   element.className = 'search-bar';
   // The icon belongs to the label, so pressing it also focuses the box. The × and the «/» hint take turns in CSS,
@@ -66,12 +72,13 @@ export function createSearchBar({ id, label, controls, hints, difficulty }: Sear
   const form = element.querySelector('form')!;
   const input = element.querySelector('input')!;
   const iconLabel = element.querySelector('label')!;
-  iconLabel.htmlFor = id;
-  iconLabel.querySelector('span')!.textContent = label;
-  input.id = id;
-  input.setAttribute('aria-controls', controls);
-  fitPlaceholder(input, hints);
-  if (difficulty) element.append(difficulty);
+  input.id = 'search';
+  iconLabel.htmlFor = input.id;
+  const showHints = fitPlaceholder(input);
+  element.append(difficulty);
+  const disable = (disabled: boolean) => {
+    element.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input, button').forEach((control) => { control.disabled = disabled; });
+  };
 
   let listener: (() => void) | undefined;
   function clear() {
@@ -99,5 +106,22 @@ export function createSearchBar({ id, label, controls, hints, difficulty }: Sear
     }
   });
 
-  return { element, input, clear, connect(onSearch) { listener = onSearch; } };
+  return {
+    element,
+    input,
+    clear,
+    use({ label, hints, leveled }) {
+      disable(false);
+      iconLabel.querySelector('span')!.textContent = label;
+      // Before the hints: the box is wider without the drop-down.
+      difficulty.hidden = !leveled;
+      showHints(hints);
+    },
+    connect(controls, onSearch) {
+      input.setAttribute('aria-controls', controls);
+      listener = onSearch;
+    },
+    disconnect() { listener = undefined; },
+    disable: () => disable(true),
+  };
 }

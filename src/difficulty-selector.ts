@@ -4,9 +4,9 @@
  * choice in the tint of its level, and a list of options, each with its tint and count, opens below it. A native
  * <select> could not keep those colours, since browsers draw its list themselves.
  * The choice is kept in the browser (`80kanjis-difficulty`) and in the address (`?difficulty=`). An address that names
- * a level wins and is kept too, so a shared link opens at its level and the next section follows it. Each page with
- * difficulties puts it in its search bar, connects to it, reports its counts and redraws when the choice changes; Kana
- * does without it.
+ * a level wins and is kept too, so a shared link opens at its level and the next section follows it. It lives in the
+ * search bar for the whole visit: each section with difficulties connects to it while it shows, reports its counts and
+ * redraws when the choice changes; Kana hides it.
  * Keep the storage key in sync with scripts/check-build.mjs and AGENTS.md.
  */
 import { difficultyIcon } from './lib/difficulty.ts';
@@ -15,12 +15,13 @@ import { initialRowDifficultyFilter, parseRowDifficultyFilter, rowDifficultyFilt
 type DifficultyChoice = RowDifficultyFilter;
 
 export interface DifficultySelector {
-  /** The drop-down, for the search bar of the page. */
+  /** The drop-down, for the search bar. */
   readonly element: HTMLElement;
   /** The current choice. */
   readonly value: DifficultyChoice;
-  /** Follow the choice from a page; `describedBy` is the id of an optional hint. */
+  /** Follow the choice from a section while it shows; `describedBy` is the id of an optional hint. */
   connect(onChange: () => void, describedBy?: string): void;
+  disconnect(): void;
   /**
    * What each choice would show on this page. A choice without a count is hidden; if it was selected, Todas takes its
    * place without calling `onChange`, since the page is already drawing: read `value` after this call.
@@ -28,7 +29,10 @@ export interface DifficultySelector {
   showCounts(counts: Partial<Record<DifficultyChoice, number>>): void;
   /** Select a choice, as picking it would (the empty state's «Ver todo»). */
   select(choice: DifficultyChoice): void;
-  /** Follow the address after going back or forward in the history, without calling `onChange`. */
+  /**
+   * Follow the address, when a section shows or after going back or forward, without calling `onChange`. An address
+   * without a level gets the current one.
+   */
   followUrl(): void;
 }
 
@@ -144,9 +148,8 @@ export function setupDifficultySelector(): DifficultySelector {
     value = choice;
     saveChoice(value);
     paint();
-    if (!listener) return;
     writeUrl();
-    if (!quiet) listener();
+    if (!quiet) listener?.();
   }
   paint();
 
@@ -193,7 +196,11 @@ export function setupDifficultySelector(): DifficultySelector {
     connect(onChange, describedBy) {
       listener = onChange;
       if (describedBy) trigger.setAttribute('aria-describedby', describedBy);
-      writeUrl();
+      else trigger.removeAttribute('aria-describedby');
+    },
+    disconnect() {
+      listener = undefined;
+      close();
     },
     showCounts(counts) {
       for (const [choice, option] of options) {

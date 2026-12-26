@@ -7,7 +7,10 @@ import { counterSentenceAudioFile, exampleAudioFile } from './lib/audio.ts';
 import { setupMasonry } from './masonry.ts';
 import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
-import { createSearchBar } from './search-bar.ts';
+import type { KanjiDetails } from './kanji-ui.ts';
+import type { SearchBar } from './search-bar.ts';
+import type { SearchHints } from './search-placeholder.ts';
+import { queryInUrl, type View } from './view.ts';
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string) {
   const result = document.createElement(tag);
@@ -51,19 +54,11 @@ function difficultyBadge(difficulty: Difficulty, className: string): HTMLElement
   return badge;
 }
 
-/** The kanji dialog, on the pages whose kanji open it: the counters and the verbs. */
-export interface StudyKanji {
-  /** Japanese with the 80 kanji in blue and the support kanji in red, as buttons that open their dialog. */
-  renderText(written: string): Node;
-  /** After going back or forward in the history: open, change or close the full-screen kanji. */
-  followUrl(): void;
-}
-
 /**
  * What each kind of section can find, from the longest text to the shortest: the search box shows the first that fits.
  * All start with «Busca»: the box has no magnifier to say it.
  */
-const searchHints: Record<StudyDocument['kind'], readonly [string, ...string[]]> = {
+export const studySearchHints: Record<StudyDocument['kind'], SearchHints> = {
   counters: ['Busca qué contar, un contador o una lectura…', 'Busca un contador o una lectura…', 'Busca qué contar…', 'Busca lecturas…'],
   lexicon: ['Busca en japonés o español: escritura, lectura o significado…', 'Busca palabra, lectura o significado…',
     'Busca palabra o significado…', 'Busca una palabra…', 'Busca palabras…'],
@@ -73,7 +68,7 @@ const searchHints: Record<StudyDocument['kind'], readonly [string, ...string[]]>
 /** What a study page can use besides its content. */
 export interface StudyTools {
   /** The kanji dialog: the kanji of the page's sentences become blue and red buttons that open it. */
-  readonly kanji?: StudyKanji;
+  readonly kanji?: KanjiDetails;
   /**
    * The audio of the sentences, in the counters and the verbs: the player, shared with the kanji dialog, and the
    * folder of public/audio/ with the recordings. Those sections also hide the translations of their sentences as sand.
@@ -424,8 +419,9 @@ function renderSources(data: StudyDocument): HTMLElement {
   return details;
 }
 
-export function renderStudyPage(host: HTMLElement, data: StudyDocument, section: NavigationSection,
-  difficulty: DifficultySelector, { kanji, audio }: StudyTools = {}): void {
+/** A section of study content, which draws itself when it shows. */
+export function createStudyPage(data: StudyDocument, section: NavigationSection, searchBar: SearchBar,
+  difficulty: DifficultySelector, { kanji, audio }: StudyTools = {}): View {
   const pronunciation = audio?.pronunciation;
   // The hidden meanings wear this filter; it is in the page before any.
   if (audio) setupMeaningFilter();
@@ -439,8 +435,8 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
     audio: audio && ((file, written) => audio.pronunciation.createSentenceButton(`${audio.directory}:${file}`, written, file,
       audioStatus, audio.directory)),
   };
-  // The menu already says which section this is, so the page starts with the search: its title is only for screen
-  // readers, and its description opens the study notes.
+  // The menu already says which section this is, so the search comes first: its title is only for screen readers, and
+  // its description opens the study notes.
   const title = node('h1', 'visually-hidden', data.title);
   title.id = 'study-page-title';
   const collection = node('section', 'study-collection');
@@ -450,13 +446,6 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
   // Counters and lexicon sections also filter by difficulty, with the drop-down that every section shares
   // (difficulty-selector.ts). It combines with the groups: easy objects.
   const leveled = data.kind === 'counters' || data.kind === 'lexicon';
-  const searchBar = createSearchBar({
-    id: 'study-search',
-    label: `Buscar en ${section.label}`,
-    controls: 'study-results',
-    hints: searchHints[data.kind],
-    difficulty: leveled ? difficulty.element : undefined,
-  });
   const { input } = searchBar;
   const toolbar = node('div', 'collection-toolbar');
   const filters = node('div', 'row-filters');
@@ -508,7 +497,7 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
   const empty = node('div', 'empty-state');
   empty.append(node('h3', '', 'No encontramos resultados.'), node('p', '', `Prueba otra búsqueda o cambia ${leveled ? 'los filtros' : 'el grupo'}.`));
   const reset = node('button', 'reset-button', 'Ver todo'); reset.type = 'button'; empty.append(reset);
-  collection.append(searchBar.element, toolbar);
+  collection.append(toolbar);
   if (data.guides.length) collection.append(renderGuides(data));
   if (pronunciation) {
     collection.append(audioStatus);
@@ -519,10 +508,12 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
     }, true);
   }
   collection.append(results, empty, renderSources(data));
-  host.replaceChildren(title, collection);
+  const page = node('div', 'study-page');
+  page.append(title, collection);
 
   const groups = new Map(data.groups.map((group) => [group.id, group.label]));
-  // Cards under «Todo» come in a random order, shuffled once per visit so that searching keeps it.
+  // Cards under «Todo» come in a random order, shuffled once per visit so that searching, or leaving and coming back,
+  // keeps it.
   // A selected group shows its entries in their thematic order.
   const randomOrder = cards ? shuffled<ContentEntry>(data.entries) : data.entries;
   const placeCards = cards ? setupMasonry(results) : undefined;
@@ -549,8 +540,13 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
     if (input.value.trim()) url.searchParams.set('q', input.value.trim()); else url.searchParams.delete('q');
     if (selectedGroup !== 'all') url.searchParams.set('group', selectedGroup); else url.searchParams.delete('group');
     if (flashcards) url.searchParams.set('mode', 'flashcards'); else url.searchParams.delete('mode');
-    window.history.replaceState(null, '', url);
+    window.history.replaceState(window.history.state, '', url);
   }
+
+  // What is on the page was drawn from, to draw it again only when it changes.
+  let drawn = '';
+  let counts: Partial<Record<DifficultyFilter, number>> = {};
+  const wanted = () => JSON.stringify([input.value.trim(), selectedGroup, flashcards, leveled && difficulty.value]);
 
   function render() {
     // The Parar button of what was playing is about to go.
@@ -565,7 +561,8 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
       button.setAttribute('aria-pressed', String(id === selectedGroup));
       button.querySelector('.filter-count')!.textContent = String(groupCounts(id));
     }
-    if (leveled) difficulty.showCounts(Object.fromEntries((['all', ...difficulties] as const).map((id) => [id, difficultyCounts(id)])));
+    counts = Object.fromEntries((['all', ...difficulties] as const).map((id) => [id, difficultyCounts(id)]));
+    if (leveled) difficulty.showCounts(counts);
     const fragment = document.createDocumentFragment();
     if (data.kind === 'kana') {
       for (const group of data.groups) {
@@ -588,32 +585,52 @@ export function renderStudyPage(host: HTMLElement, data: StudyDocument, section:
     placeCards?.();
     const noun = data.kind === 'counters' ? 'grupos' : data.kind === 'kana' ? 'sonidos' : 'entradas';
     count.textContent = `${entries.length} de ${data.entries.length} ${noun}`;
+    drawn = wanted();
   }
 
-  function restoreUrl() {
+  /**
+   * The group and the mode come from the address, and the search from the box. Opening or closing the full-screen kanji
+   * only changes ?kanji=: the entries stay, with the counters left open and the focus.
+   */
+  function draw() {
     const params = new URL(window.location.href).searchParams;
-    input.value = params.get('q') ?? '';
+    if (leveled) difficulty.followUrl();
     selectedGroup = groups.has(params.get('group') ?? '') ? params.get('group')! : 'all';
     flashcards = readFlashcards(params);
     flashSwitch.checked = flashcards;
-    render();
+    if (wanted() !== drawn) render();
+    else if (leveled) difficulty.showCounts(counts);
   }
   reset.addEventListener('click', () => { selectedGroup = 'all'; if (leveled) difficulty.select('all'); searchBar.clear(); });
-  searchBar.connect(() => { render(); clearTimeout(urlTimer); urlTimer = setTimeout(updateUrl, 200); });
-  window.addEventListener('popstate', () => {
-    clearTimeout(urlTimer);
-    const params = new URL(window.location.href).searchParams;
-    const level = difficulty.value;
-    if (leveled) difficulty.followUrl();
-    // Opening or closing the full-screen kanji only changes ?kanji=: the entries stay, with the counters left open
-    // and the focus.
-    const group = groups.has(params.get('group') ?? '') ? params.get('group')! : 'all';
-    if ((params.get('q') ?? '') !== input.value.trim() || group !== selectedGroup || readFlashcards(params) !== flashcards
-      || difficulty.value !== level) restoreUrl();
-    kanji?.followUrl();
-  });
-  if (leveled) difficulty.connect(render);
-  restoreUrl();
-  // Flashcards kept in the browser show in the address too, as the difficulty does.
-  if (flashcards) updateUrl();
+  const onSearch = () => { render(); clearTimeout(urlTimer); urlTimer = setTimeout(updateUrl, 200); };
+
+  return {
+    element: page,
+    title: `${section.label} · 80kanjis`,
+    show(first) {
+      kanji?.use({ backLabel: section.label });
+      searchBar.connect(results.id, onSearch);
+      if (leveled) difficulty.connect(render);
+      draw();
+      // The width may have changed while the cards were away.
+      placeCards?.();
+      // Typed before the content arrived, or flashcards kept in the browser: the address says so too, as it does with
+      // the difficulty.
+      if (flashcards || input.value.trim() !== queryInUrl()) updateUrl();
+      if (first) kanji?.openFromUrl();
+      else kanji?.followUrl();
+    },
+    sync() {
+      clearTimeout(urlTimer);
+      draw();
+      kanji?.followUrl();
+    },
+    hide() {
+      clearTimeout(urlTimer);
+      pronunciation?.stop();
+      searchBar.disconnect();
+      difficulty.disconnect();
+      kanji?.dismiss();
+    },
+  };
 }
