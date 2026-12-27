@@ -64,6 +64,17 @@ test('the strokes follow each other, and none takes more than about three second
   }
 });
 
+test('pressed, the strokes go at half the speed or slower, one after another', async () => {
+  for (const character of characters) {
+    const { strokes } = await strokesOf(character);
+    const [quick, slow] = [strokeTimes(strokes), strokeTimes(strokes, true)];
+    slow.forEach(({ at, seconds }, index) => {
+      assert.ok(seconds >= 2 * quick[index].seconds, character);
+      if (index > 0) assert.ok(at >= slow[index - 1].at + slow[index - 1].seconds + .2, character);
+    });
+  }
+});
+
 test('strokes of another kanji, or that are not paths, are rejected', () => {
   const data = { kanji: '一', shapes: ['M0 0L10 0L10 10Z'], strokes: [{ line: 'M0 0L10 0', width: 20, length: 10, shapes: [0] }] };
   assert.equal(parseStrokes(JSON.stringify(data), '一').strokes.length, 1);
