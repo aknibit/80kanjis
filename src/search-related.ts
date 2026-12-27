@@ -9,6 +9,7 @@ import type { NavigationSection } from './content-types.ts';
 import { japanese, meaningLine, node, slashed } from './content-ui.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
+import { canWrite, writeWord } from './kanji-writing.ts';
 import { sectionHref } from './lib/content.ts';
 import { difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
 import type { Related, RelatedDetail, RelatedEntry, RelatedIndex, RelatedResult, RelatedSentence } from './lib/related.ts';
@@ -160,12 +161,18 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   }
 
   /**
-   * How it is written, a character in each square, as on the paper to practise writing (genkou youshi). The kanji of a word open
-   * their window, as everywhere; a kanji alone is the star itself, whose button does.
+   * How it is written, a character in each square, as on the paper to practise writing (genkou youshi), where it is written
+   * stroke by stroke (kanji-writing.ts). The kanji with a window keep their colour; «Ver todo» has the way to it.
    */
   function squares(entry: RelatedEntry): HTMLElement {
     const details = kanji();
-    const written = japanese('p', 'related-star-written', '');
+    const written = canWrite() ? node('button', 'related-star-written') : japanese('p', 'related-star-written', '');
+    if (written instanceof HTMLButtonElement) {
+      written.type = 'button';
+      written.title = 'Volver a escribirlo';
+      written.setAttribute('aria-label', `Volver a escribir ${entry.written}`);
+    }
+    const filled: { element: HTMLElement; character: string }[] = [];
     // Two ways to write it, or a phrase, in as many pieces: the line only breaks between them.
     const pieces = (entry.kind === 'kana' ? `${entry.written} ${entry.reading}` : entry.written).split(/(?<=[\s／])/u);
     const inSquares = (text: string) => [...text].filter((character) => !/[\s／〜]/u.test(character)).length;
@@ -175,7 +182,9 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
         // 〜 and ／ are not written: they stand between.
         if (/[／〜]/u.test(character)) { piece.append(node('span', 'related-between', character)); continue; }
         const square = node('span', 'related-square');
-        square.append(details && entry.kind !== 'kanji' ? details.renderLinked(character) : character);
+        const kind = entry.kind === 'kanji' ? undefined : details?.kindOf(character);
+        if (kind) square.dataset.kind = kind;
+        filled.push({ element: square, character });
         piece.append(square);
       }
       if (written.firstChild) written.append(document.createElement('wbr'));
@@ -184,6 +193,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     // How many share the line, and the longest piece where it has to break: style.css sizes the squares with them.
     written.style.setProperty('--all', String(pieces.reduce((sum, piece) => sum + inSquares(piece), 0)));
     written.style.setProperty('--letters', String(Math.max(...pieces.map(inSquares))));
+    writeWord(written, filled);
     return written;
   }
 
@@ -544,6 +554,8 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
 
     function show(entry: RelatedEntry, { kanji: made, words: related, sentences: used, marks }: RelatedDetail) {
       hush(view);
+      // The arrows of the keyboard only work with the focus in the view, which may be on something of the last word.
+      const focused = body.contains(document.activeElement);
       entryId = entry.id;
       title.textContent = `Todo sobre ${entry.written}`;
       const status = node('p', 'audio-status');
@@ -579,6 +591,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       }
       document.title = `${entry.written} · 80kanjis`;
       view.scrollTop = 0;
+      if (focused) back.focus({ preventScroll: true });
       settle();
     }
     /** Beside many sentences, the word stays in sight; when it is taller than the window, from its end. */
@@ -729,8 +742,6 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     const level = difficulty.value;
     if (changed('star', [entry, query, level, Boolean(kanji())])) {
       hush(star);
-      star.classList.toggle('is-new', star.dataset.star !== entry.id);
-      star.dataset.star = entry.id;
       layStar(star, entry, audioStatus);
       // It covers the whole star, as the Info button of a kanji does its column.
       const more = node('button', 'related-more');

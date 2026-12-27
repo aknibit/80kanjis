@@ -6,7 +6,8 @@ import {
   audioProblems, counterAudioDirectory, counterSentenceAudio, exampleAudio, modifierAudioDirectory, sentenceAudio,
   sentenceAudioDirectory, verbAudioDirectory, wordAudio, wordAudioDirectory, type AudioEntry, type SpokenText,
 } from '../src/lib/audio.ts';
-import { createSiteVocabulary, exampleProblems, kanjiSentenceProblems, levelProblems } from '../src/lib/site-vocabulary.ts';
+import { parseStrokes, strokesDirectory, strokesFile } from '../src/lib/strokes.ts';
+import { createSiteVocabulary, exampleProblems, kanjiSentenceProblems, levelProblems, squareCharacters } from '../src/lib/site-vocabulary.ts';
 import type { CounterDocument, LexiconDocument, StudyDocument } from '../src/content-types.ts';
 import type { CollectionDocument } from '../src/types.ts';
 
@@ -43,6 +44,14 @@ referenced.add(kanjiSentencesFile.slice('content/'.length));
 const problems = kanjiSentenceProblems(sentences, collection, vocabulary);
 if (problems.length > 0) throw new Error(`Frases de los kanji:\n${problems.join('\n')}`);
 console.log(`Frases de los kanji: ${sentences.entries.length} kanji, ${sentences.entries.length * 6} frases.`);
+// What the squares show, the kanji that open and the words of the search, is written stroke by stroke.
+const writable = squareCharacters(collection, documents);
+for (const character of writable) {
+  const input = await readFile(new URL(`${strokesDirectory}/${strokesFile(character)}`, root), 'utf8')
+    .catch(() => { throw new Error(`Faltan los trazos de ${character}. Ejecuta npm run strokes.`); });
+  parseStrokes(input, character);
+}
+console.log(`Trazos: ${writable.length} caracteres.`);
 // Each word, each kanji sentence and each sentence of the counters, the verbs, the adjectives and the adverbs has an
 // audio generated from its current text and reading: the page shows the button without asking first.
 async function checkAudio(label: string, directory: string, expected: readonly SpokenText[]) {

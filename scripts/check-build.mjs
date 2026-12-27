@@ -26,6 +26,10 @@ for (const file of await readdir('public/data')) {
   assert.deepEqual(await readFile(`dist/data/${file}`), await readFile(`public/data/${file}`),
     `Missing or changed dictionary credit/license: ${file}`);
 }
+for (const file of await readdir('public/strokes')) {
+  assert.deepEqual(await readFile(`dist/strokes/${file}`), await readFile(`public/strokes/${file}`),
+    `Missing or changed kanji strokes: ${file}`);
+}
 for (const file of await readdir('public/content')) {
   assert.deepEqual(await readFile(`dist/content/${file}`), await readFile(`public/content/${file}`),
     `Missing or changed canonical section content: ${file}`);
