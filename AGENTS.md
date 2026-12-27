@@ -94,7 +94,7 @@ npm run check:build
 - Dentro de un `summary` no pongas botones ni elementos de bloque.
 - Mientras se compone texto en japonés (`isComposing`), ningún atajo responde.
 - Las pestañas, el desplegable y la lista de resultados siguen los patrones de WAI-ARIA. Escape borra la búsqueda o cierra la ventana abierta.
-- **Todo lo que va en una casilla se escribe trazo a trazo** al aparecer y al pulsarlo; con el teclado, la palabra entera. Usa `writtenKanji()` para un kanji y `writeWord()` para una palabra. Pulsar una casilla nunca abre otra cosa.
+- **Todo lo que va en una casilla se escribe trazo a trazo:** al aparecer, en 3 segundos como mucho; al pulsarlo, despacio y sin límite, para seguir el orden y la dirección (`strokeTimes(…, true)`). Con el teclado se repite la palabra entera. Usa `writtenKanji()` para un kanji y `writeWord()` para una palabra. Pulsar una casilla nunca abre otra cosa.
 - Solo el 見 del buscador se hunde como un botón; el 八 de la cabecera, no.
 
 ## Texto japonés
@@ -110,7 +110,7 @@ npm run check:build
 - **Cabecera:** cabe entre 320 y 1000 px.
 - **Menú:** dos líneas como mucho entre 320 y 430 px, con cualquier sección activa. Si cambia de alto, actualiza `.section-nav:empty`, que reserva su sitio.
 - **Buscador:** está en el mismo sitio en todas las secciones. La caja y el desplegable comparten `--search-height`. El texto de ayuda más corto cabe en 124 px y todos empiezan por «Busca».
-- **Portada:** la primera fila de kanji se ve sin desplazarse a 1280 × 800 y a 375 × 812.
+- **Portada:** la primera fila de kanji se ve sin desplazarse a 1280 × 800 y a 375 × 667. Hasta 720 px la presentación no se ve, y queda solo para los lectores de pantalla.
 - **Hoja del buscador:** mide lo mismo con cualquier búsqueda, así que nada salta al escribir. En escritorio, `--body-height` es 8 × `--row-height` y la cabecera del elegido mide 96 px. Compruébala con かい力, 高校／高等学校, 召し上がります e いえ de 320 a 1280 px.
 - **Ventana de un kanji:** se ancla arriba, para que las pestañas no se muevan al cambiar de contenido. A 320 px ningún significado parte una palabra.
 

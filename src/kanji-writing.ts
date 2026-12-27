@@ -42,10 +42,21 @@ function drawing({ shapes, strokes }: KanjiStrokes, times = strokeTimes(strokes)
     const mask = svg('mask', { id: `${id}-${index}`, maskUnits: 'userSpaceOnUse', x: -50, y: -50, width: 1100, height: 1100 });
     const ink = svg('g', { class: 'ink', fill: 'none', stroke: '#fff', 'stroke-linejoin': 'round' });
     const { at, seconds } = times[index];
-    ink.append(svg('path', { d: stroke.line, pathLength: 1, 'stroke-width': stroke.width, style: `--at:${at.toFixed(2)}s;--for:${seconds.toFixed(2)}s` }));
+    const line = svg('path', { d: stroke.line, pathLength: 1, 'stroke-width': stroke.width });
+    // Not as a style attribute, which the content security policy of the build forbids.
+    line.style.setProperty('--at', `${at.toFixed(2)}s`);
+    line.style.setProperty('--for', `${seconds.toFixed(2)}s`);
+    ink.append(line);
     mask.append(ink);
     result.append(mask, svg('path', { mask: `url(#${id}-${index})`, fill: 'currentColor', d: stroke.shapes.map((shape) => shapes[shape]).join('') }));
   });
+  return result;
+}
+
+/** The drawing for a square that was pressed: slowly, to follow it. */
+function slowDrawing(strokes: KanjiStrokes, times = strokeTimes(strokes.strokes, true)): SVGElement {
+  const result = drawing(strokes, times);
+  result.classList.add('is-slow');
   return result;
 }
 
@@ -91,7 +102,7 @@ export function writtenKanji(character: string): HTMLElement {
   square.setAttribute('type', 'button');
   square.setAttribute('aria-label', `Volver a escribir ${character}`);
   square.title = 'Volver a escribirlo';
-  square.addEventListener('click', () => { strokesOf(character).then((strokes) => write(drawing(strokes)), () => {}); });
+  square.addEventListener('click', () => { strokesOf(character).then((strokes) => write(slowDrawing(strokes)), () => {}); });
   const stop = wait([square]);
   strokesOf(character).then((strokes) => { if (stop()) write(drawing(strokes)); }, stop);
   return square;
@@ -105,20 +116,20 @@ export function writtenKanji(character: string): HTMLElement {
 export function writeWord(word: HTMLElement, squares: readonly { readonly element: HTMLElement; readonly character: string }[]): void {
   const writers = squares.map(({ element, character }) => fill(element, character));
   if (!(word instanceof HTMLButtonElement)) return;
-  const writeAll = (found: readonly (KanjiStrokes | undefined)[]) => {
-    const times = strokeTimes(found.flatMap((strokes) => strokes?.strokes ?? []));
+  const writeAll = (found: readonly (KanjiStrokes | undefined)[], slowly = false) => {
+    const times = strokeTimes(found.flatMap((strokes) => strokes?.strokes ?? []), slowly);
     let from = 0;
     found.forEach((strokes, index) => {
       if (!strokes) return;
-      writers[index](drawing(strokes, times.slice(from, from + strokes.strokes.length)));
+      writers[index]((slowly ? slowDrawing : drawing)(strokes, times.slice(from, from + strokes.strokes.length)));
       from += strokes.strokes.length;
     });
   };
   const ask = () => Promise.all(squares.map(({ character }) => strokesOf(character).catch(() => undefined)));
   word.addEventListener('click', (event) => {
     const pressed = squares.findIndex(({ element }) => event.target instanceof Node && element.contains(event.target));
-    if (pressed === -1) void ask().then(writeAll);
-    else strokesOf(squares[pressed].character).then((strokes) => writers[pressed](drawing(strokes)), () => {});
+    if (pressed === -1) void ask().then((found) => writeAll(found, true));
+    else strokesOf(squares[pressed].character).then((strokes) => writers[pressed](slowDrawing(strokes)), () => {});
   });
   const stop = wait(squares.map(({ element }) => element));
   void ask().then((found) => { if (stop()) writeAll(found); });

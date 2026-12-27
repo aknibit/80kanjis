@@ -7,8 +7,9 @@
  * stroke from the first paint, before the font arrives. The five are among the 80.
  */
 
-/** A line that uncovers a stroke of the glyph: its width, its path and the seconds that it takes. */
-type Stroke = readonly [width: number, path: string, seconds: number];
+/** A line that uncovers a stroke of the glyph: its width, its path, the seconds that it takes and whether it goes on
+    with the one before, without lifting the pen. */
+type Stroke = readonly [width: number, path: string, seconds: number, goesOn?: true];
 
 /** Its strokes in writing order (the first of 十 in two pieces: its end is thicker), and its outline. */
 const glyphs: Readonly<Record<string, { readonly strokes: readonly Stroke[]; readonly outline: string }>> = {
@@ -17,7 +18,7 @@ const glyphs: Readonly<Record<string, { readonly strokes: readonly Stroke[]; rea
     outline: 'M283 129H639V159H292ZM585 129H559L598 72L700 149Q689 160 667 167Q646 173 615 176Q631 279 657 379Q683 478 725 566Q767 654 827 726Q888 797 971 846L966 858Q937 864 915 885Q893 906 882 931Q784 848 725 733Q665 617 633 470Q601 323 585 145ZM313 292 443 317Q441 326 432 333Q423 340 406 341Q384 475 339 590Q293 705 222 794Q150 883 48 940L36 928Q117 865 175 769Q232 673 267 552Q301 431 313 292Z',
   },
   十: {
-    strokes: [[44, 'M30 422H800', .17], [136, 'M795 380H975', .05], [156, 'M505 30V970', .26]],
+    strokes: [[44, 'M30 422H800', .17], [136, 'M795 380H975', .05, true], [156, 'M505 30V970', .26]],
     outline: 'M455 43 580 56Q578 67 570 75Q562 83 540 87V926Q540 931 530 939Q519 947 503 952Q488 958 471 958H455ZM41 408H795L854 330Q854 330 865 339Q876 348 893 362Q909 376 928 392Q946 407 962 421Q958 437 934 437H49Z',
   },
   二: {
@@ -36,35 +37,56 @@ const glyphs: Readonly<Record<string, { readonly strokes: readonly Stroke[]; rea
 
 /** The two numbers: each kanji with how it reads in them, and what they count. `at` is when the first is written. */
 const figures = [
-  { written: [['八', 'はち'], ['十', 'じゅう']], blanks: 2, number: 80, what: 'kanjis', at: .15 },
-  { written: [['二', 'に'], ['百', 'ひゃく'], ['四', 'よん'], ['十', 'じゅう']], blanks: 0, number: 240, what: 'palabras', at: .6 },
+  { written: [['八', 'はち'], ['十', 'じゅう']], number: 80, what: 'kanjis', at: .15 },
+  { written: [['二', 'に'], ['百', 'ひゃく'], ['四', 'よん'], ['十', 'じゅう']], number: 240, what: 'palabras', at: .6 },
 ] as const;
 
 /** A square of the paper and, over it, the narrow one for how the kanji reads. */
-function cell(reading: string, kanji: string, className = ''): string {
-  return `<span class="intro-cell${className}"><span class="intro-reading">${reading}</span><span class="intro-square">${kanji}</span></span>`;
+function cell(reading: string, kanji: string): string {
+  return `<span class="intro-cell"><span class="intro-reading">${reading}</span><span class="intro-square">${kanji}</span></span>`;
 }
 
-function figureHtml({ written, blanks, number, what, at }: typeof figures[number]): string {
+function figureHtml({ written, number, what, at }: typeof figures[number]): string {
   let time: number = at;
   const squares = written.map(([character, reading], place) => {
     const { strokes, outline } = glyphs[character];
     const id = `intro-ink-${number}-${place}`;
-    const start = time;
-    const lines = strokes.map(([width, path, seconds]) => {
-      const line = `<path pathLength="1" stroke-width="${width}" d="${path}" style="--at:${time.toFixed(2)}s;--for:${seconds}s"/>`;
+    const lines = strokes.map(([width, path, seconds, goesOn]) => {
+      const line = `<path pathLength="1" stroke-width="${width}" d="${path}" data-at="${time.toFixed(2)}" data-for="${seconds}"${goesOn ? ' data-goes-on' : ''}/>`;
       time += seconds * .85;
       return line;
     }).join('');
     // The pen moves to the next square.
     time += .06;
-    return cell(reading, `<svg viewBox="0 0 1000 1000" focusable="false" data-start="${start.toFixed(2)}">
+    return cell(reading, `<svg viewBox="0 0 1000 1000" focusable="false">
       <mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><g class="ink" fill="none" stroke="#fff">${lines}</g></mask>
       <path mask="url(#${id})" fill="currentColor" d="${outline}"/></svg>`);
   }).join('');
-  // On phones both numbers share a sheet of four squares a line, and the shorter one is aligned with the units.
-  return `<span class="intro-figure"><span class="intro-paper" lang="ja" aria-hidden="true">${cell('', '', ' intro-cell--blank').repeat(blanks)}${squares}</span>
+  return `<span class="intro-figure"><span class="intro-paper" lang="ja" aria-hidden="true">${squares}</span>
     <span class="intro-count"><strong>${number}</strong> ${what}<span class="visually-hidden">.</span></span></span>`;
+}
+
+/** Not as a style attribute, which the content security policy of the build forbids. */
+function setTimes(line: SVGElement, at: number, seconds: number) {
+  line.style.setProperty('--at', `${at.toFixed(2)}s`);
+  line.style.setProperty('--for', `${seconds.toFixed(2)}s`);
+}
+/** In its turn in the number, when the home page shows. */
+function inTurn(svg: SVGElement) {
+  svg.classList.remove('is-slow');
+  for (const line of svg.querySelectorAll<SVGElement>('.ink path')) setTimes(line, Number(line.dataset.at), Number(line.dataset.for));
+}
+/** On its own, at once and slowly, to follow the order and the direction of its strokes, as in kanji-writing.ts. */
+function slowly(svg: SVGElement) {
+  svg.classList.add('is-slow');
+  let at = 0;
+  for (const line of svg.querySelectorAll<SVGElement>('.ink path')) {
+    // The pen lifts between two strokes.
+    if (line.dataset.goesOn === undefined) at += .25;
+    const seconds = Number(line.dataset.for) * 2.6;
+    setTimes(line, at, seconds);
+    at += seconds;
+  }
 }
 
 export function createHomeIntro(): HTMLElement {
@@ -75,20 +97,20 @@ export function createHomeIntro(): HTMLElement {
     <h1 id="page-title">${figures.map(figureHtml).join(' ')}</h1>
     <div class="intro-text">
       <p class="intro-lead">Tres palabras y seis frases con audio por cada kanji.</p>
-      <p>Pulsa uno de la lista para verlo entero<span class="intro-text-more"> o busca arriba, en español o en japonés</span>.</p>
+      <p>Pulsa uno de la lista para verlo entero o busca arriba, en español o en japonés.</p>
     </div>`;
-  // A pressed kanji is written again, on its own and at once, not when its turn in the number comes. Only for the
-  // pointer: with the keyboard, the same kanji are in the list below.
+  intro.querySelectorAll('svg').forEach(inTurn);
+  // A pressed kanji is written again. Only for the pointer: with the keyboard, the same kanji are in the list below.
   intro.addEventListener('click', (event) => {
     const svg = event.target instanceof Element ? event.target.closest('.intro-square')?.querySelector('svg') : null;
     if (!svg) return;
     const again = svg.cloneNode(true) as SVGElement;
-    again.style.setProperty('--from', `${svg.dataset.start}s`);
+    slowly(again);
     svg.replaceWith(again);
   });
   // Out of the page, each one gets its turn back, for when the whole number is written again.
   new ResizeObserver(() => {
-    if (intro.offsetWidth === 0) intro.querySelectorAll<SVGElement>('svg').forEach((svg) => svg.style.removeProperty('--from'));
+    if (intro.offsetWidth === 0) intro.querySelectorAll('svg').forEach(inTurn);
   }).observe(intro);
   return intro;
 }

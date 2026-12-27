@@ -368,7 +368,9 @@ button svg { width: 20px; height: 20px; }
 .search-icon svg { width: 28px; height: 28px; }
 /* The kanji of the introduction are written stroke by stroke when the home page shows (home-intro.ts). */
 @media (prefers-reduced-motion: no-preference) {
-  .ink path { stroke-dasharray: 1 1; animation: ink var(--for) ease-out calc(var(--at) - var(--from, 0s)) backwards; }
+  .ink path { stroke-dasharray: 1 1; animation: ink var(--for) ease-out var(--at) backwards; }
+  /* Pressed, to follow each stroke: at an even speed, without rushing its start. */
+  .is-slow .ink path { animation-timing-function: ease-in-out; }
 }
 @keyframes ink { from { stroke-dashoffset: 1; } }
 .search-box input { flex: 1; align-self: stretch; min-width: 0; border: 0; background: transparent; outline: none; padding: 0; font-size: 20px; color: var(--text); }
@@ -389,7 +391,7 @@ kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; disp
 .search-intro > .intro { min-height: 0; overflow: hidden; overflow: clip; }
 .intro { --square: min(84px, calc((100vw - 348px) / 6)); display: flex; align-items: center; gap: 28px; }
 /* Lower waves, which leave the text clear. */
-.search-bar:has(> .search-intro:not([hidden])) { --wave-height: 88px; }
+@media (min-width: 721px) { .search-bar:has(> .search-intro:not([hidden])) { --wave-height: 88px; } }
 .intro > * { margin-block: 30px 0; }
 .intro h1 { flex: none; display: flex; gap: 28px; font-size: min(22px, calc(var(--square) * .28)); font-weight: 500; line-height: 1.1; letter-spacing: -.4px; }
 .intro-figure { display: flex; align-items: center; gap: 28px; }
@@ -400,7 +402,6 @@ kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; disp
 .intro-cell:not(:last-child) > .intro-square { border-inline-end: 1px solid var(--square-line); }
 .intro-square svg { display: block; width: 100%; height: 100%; padding: 11%; color: var(--text); }
 .intro-square:has(> svg) { cursor: pointer; }
-.intro-cell--blank { display: none; }
 /* Centred on the whole sheet, readings included, and halfway to what comes next. */
 .intro-count { display: grid; justify-items: center; padding-block-end: .15em; color: var(--text); }
 .intro-count strong { font-size: min(46px, calc(var(--square) * .56)); font-weight: 500; line-height: .95; letter-spacing: -2px; color: var(--accent); }
@@ -1266,26 +1267,8 @@ button.kanji-square:hover { border-color: var(--accent); }
 /* The list and the detail of the sheet do not fit side by side: the list becomes a strip over it. search-related.ts has the
    same width. */
 @media (max-width: 720px) {
-  /* One column, centred: a sheet of four squares a line, with the units of both numbers in the last one, and the text. */
-  .intro { --square: clamp(44px, calc((100vw - 148px) / 4), 64px); }
-  .intro > * { margin-top: 22px; }
-  .intro { align-items: center; }
-  .intro h1 { flex-direction: column; gap: 0; font-size: clamp(16px, calc(var(--square) * .33), 18px); }
-  .intro-figure { gap: 22px; }
-  /* As wide as the longer one, so that both share their middle. */
-  .intro-count { flex: 1 0 auto; }
-  .intro-figure + .intro-figure { margin-top: -1px; }
-  .intro-paper { box-shadow: none; }
-  .intro-figure:first-child > .intro-paper { border-end-start-radius: 0; border-end-end-radius: 0; }
-  .intro-figure + .intro-figure > .intro-paper { border-start-start-radius: 0; border-start-end-radius: 0; }
-  .intro-cell--blank { display: grid; }
-  .intro-reading { height: 20px; font-size: 11px; }
-  .intro-count strong { font-size: clamp(27px, calc(var(--square) * .6), 34px); letter-spacing: -1.4px; }
-  .intro > .intro-text { margin-top: 14px; font-size: 14px; text-align: center; }
-  .intro-text p { text-wrap: balance; }
-  .intro-text .intro-lead { margin-bottom: 4px; font-size: 16px; }
-  /* The box right above already says so. */
-  .intro-text-more { display: none; }
+  /* The introduction would push the kanji down: only its text stays, for screen readers. */
+  .search-intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   /* The list is a strip of chips over the card, with its arrows under it when there are more. It scrolls sideways to the
      edge, as the words and the sections do. */
   .related-sheet { display: flex; flex-direction: column; gap: 12px; margin-top: 17px; }
