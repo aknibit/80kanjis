@@ -19,11 +19,11 @@ export interface AccountActions {
 }
 
 export function renderAccountPage(host: HTMLElement, state: AuthState, actions: AccountActions): void {
-  const intro = node('section', 'intro account-intro');
+  const intro = node('section', 'account-intro');
   const title = node('h1', '', 'Tu cuenta');
   title.id = 'account-title';
   intro.setAttribute('aria-labelledby', title.id);
-  intro.append(title, node('p', 'intro-description', 'Un espacio para tu identidad. El estudio sigue abierto para todos.'));
+  intro.append(title, node('p', '', 'Un espacio para tu identidad. El estudio sigue abierto para todos.'));
   const card = node('section', 'account-card');
   card.setAttribute('aria-label', 'Acceso y perfil');
   const status = node('p', 'account-status');

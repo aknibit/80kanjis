@@ -1,6 +1,6 @@
 # Pronunciation audio
 
-WORDS (232), SENTENCES (480), COUNTER SENTENCES (266), VERB SENTENCES (236) AND ADJECTIVE AND ADVERB SENTENCES (250) — AivisSpeech (morioki)
+WORDS (232), SENTENCES (480), COUNTER SENTENCES (266), VERB SENTENCES (248) AND ADJECTIVE AND ADVERB SENTENCES (338) — AivisSpeech (morioki)
 All the audio of the site is generated speech; there are no human recordings.
 Files: words/*.mp3, one per word of the vocabulary (collection.json);
 sentences/*.mp3, one per sentence of the kanji dialogs (content/kanji-sentences.json);

@@ -31,7 +31,7 @@ export function safeReturnTo(value: unknown, config: Readonly<AuthConfig>): stri
     const url = new URL(value, base);
     if (url.origin !== base.origin || url.username || url.password
       || (url.pathname !== base.pathname && url.pathname !== base.pathname + 'index.html')) return base.href;
-    for (const name of ['section', 'q', 'group', 'difficulty', 'mode', 'kanji']) {
+    for (const name of ['section', 'q', 'group', 'difficulty', 'mode', 'kanji', 'word']) {
       const item = url.searchParams.get(name);
       if (item) base.searchParams.set(name, item);
     }

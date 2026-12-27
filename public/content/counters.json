@@ -3454,14 +3454,14 @@
           ],
           "special": false,
           "example": {
-            "written": "九歳の むすこ",
-            "reading": "きゅうさいの むすこ",
-            "meaning": "un hijo de nueve años"
+            "written": "九歳の おとうと",
+            "reading": "きゅうさいの おとうと",
+            "meaning": "un hermano menor de nueve años"
           },
           "sentence": {
-            "written": "むすこは 今年 九歳です。",
-            "reading": "むすこは ことし きゅうさいです。",
-            "meaning": "Mi hijo cumple nueve años este año."
+            "written": "おとうとは 今年 九歳です。",
+            "reading": "おとうとは ことし きゅうさいです。",
+            "meaning": "Mi hermano menor cumple nueve años este año."
           }
         },
         {
@@ -3473,14 +3473,14 @@
           ],
           "special": true,
           "example": {
-            "written": "十歳の むすめ",
-            "reading": "じゅっさいの むすめ",
-            "meaning": "una hija de diez años"
+            "written": "十歳の いもうと",
+            "reading": "じゅっさいの いもうと",
+            "meaning": "una hermana menor de diez años"
           },
           "sentence": {
-            "written": "わたしの むすめは 十歳です。",
-            "reading": "わたしの むすめは じゅっさいです。",
-            "meaning": "Mi hija tiene diez años."
+            "written": "わたしの いもうとは 十歳です。",
+            "reading": "わたしの いもうとは じゅっさいです。",
+            "meaning": "Mi hermana menor tiene diez años."
           }
         }
       ],

@@ -99,7 +99,7 @@ export function meaningButton(meaning: HTMLElement): HTMLButtonElement {
   button.type = 'button';
   button.setAttribute('aria-controls', meaning.id);
   button.innerHTML = `<span class="meaning-button-icon meaning-button-icon--show">${eyeIcon}</span>`
-    + `<span class="meaning-button-icon meaning-button-icon--hide">${eyeOffIcon}</span>Significado`;
+    + `<span class="meaning-button-icon meaning-button-icon--hide">${eyeOffIcon}</span><span class="meaning-button-label">Significado</span>`;
   const paint = (shown: boolean) => {
     meaning.dataset.shown = String(shown);
     text.setAttribute('aria-hidden', String(!shown));

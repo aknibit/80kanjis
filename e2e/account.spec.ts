@@ -51,7 +51,7 @@ test('public study stays anonymous, preserves preferences and returns from accou
   await expect(page.locator('.flashcard-turn').first()).toBeVisible();
   await page.locator('.flashcard-turn').first().click();
   await expect(page.locator('.flashcard-turn').first()).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('searchbox').fill('clase');
+  await page.locator('#search').fill('clase');
   await page.getByRole('link', { name: 'Acceder o crear una cuenta' }).click();
   await expect(page.getByRole('heading', { name: 'Tu cuenta', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continuar con Google' })).toBeDisabled();
@@ -61,9 +61,9 @@ test('public study stays anonymous, preserves preferences and returns from accou
   await expect(page.getByRole('tab', { name: 'Crear cuenta' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tabpanel')).toContainText('Tu primer acceso con Google creará tu cuenta');
   await page.getByRole('link', { name: 'Volver al estudio', exact: true }).click();
-  await expect(page.getByRole('searchbox')).toHaveValue('clase');
+  await expect(page.locator('#search')).toHaveValue('clase');
   await expect(page.locator('.flashcard-turn').first()).toBeVisible();
-  await expect(page.getByRole('combobox')).toContainText('Fácil');
+  await expect(page.locator('.difficulty-selector [role="combobox"]')).toContainText('Fácil');
   await page.reload();
   await expect(page.locator('.flashcard-turn').first()).toHaveAttribute('aria-pressed', 'false');
   expect(new URL(page.url()).searchParams.get('mode')).toBe('flashcards');
@@ -89,6 +89,62 @@ test('CSP allows the theme, kanji meaning effect, search and keyboard navigation
   await expect(page.locator('#result-count')).not.toHaveText('80 de 80 kanji');
   await page.locator('#search').press('Enter');
   await expect(page.locator('#search')).toHaveValue('agua');
+  await clean();
+});
+
+/** How long the strokes under an element take to write: 0 when the policy blocked their times. */
+const writing = (page: Page, selector: string) => page.locator(selector).first().evaluate((node) =>
+  Math.max(0, ...node.getAnimations({ subtree: true }).map((animation) => Number(animation.effect!.getComputedTiming().duration))));
+
+test('CSP allows the first paint, the search panel and everything that writes itself', async ({ page }) => {
+  const clean = await observe(page);
+  const images: string[] = [];
+  page.on('response', (response) => { if (response.ok() && response.url().endsWith('.svg')) images.push(response.url()); });
+  await page.goto('./');
+  // The style of index.html, which paints the page before the stylesheet arrives.
+  expect(await page.evaluate(() => [...document.styleSheets].some((sheet) => !sheet.href && sheet.cssRules.length === 2))).toBe(true);
+  await expect.poll(() => writing(page, '.intro-square:has(svg)')).toBeGreaterThan(50);
+  await expect.poll(() => images.filter((url) => /seigaiha|wood-grain/.test(url)).length).toBe(2);
+  await page.locator('.intro-square:has(svg)').first().click();
+  await expect.poll(() => writing(page, '.intro-square:has(svg)')).toBeGreaterThan(50);
+  await page.goto('./?kanji=水');
+  await expect(page.locator('.kanji-focus .kanji-square mask')).toHaveCount(4);
+  expect(await writing(page, '.kanji-focus .kanji-square')).toBeGreaterThan(50);
+  await page.goto('./?q=comer');
+  await expect(page.locator('.related-detail .related-square svg')).toHaveCount(4);
+  await page.locator('.related-detail .related-square').nth(1).click();
+  await expect.poll(() => writing(page, '.related-detail .related-square:nth-child(2)')).toBeGreaterThan(50);
+  await clean();
+});
+
+test('sections change without loading the page again, and the account is a page of its own', async ({ page }) => {
+  const clean = await observe(page);
+  await page.goto('./');
+  await expect(page.locator('.study-row')).toHaveCount(80);
+  await page.evaluate(() => { (window as any).sameVisit = true; });
+  const sameVisit = () => page.evaluate(() => Boolean((window as any).sameVisit));
+  await page.locator('#section-nav').getByRole('link', { name: 'Verbos' }).click();
+  await expect(page).toHaveTitle('Verbos · 80kanjis');
+  await page.locator('#search').fill('comer');
+  await page.locator('.related-more').click();
+  await expect(page.locator('.related-view')).toBeVisible();
+  const study = new URL(page.url());
+  expect(study.searchParams.get('word')).toBeTruthy();
+  expect(await sameVisit()).toBe(true);
+  await page.goto('./?view=account&returnTo=' + encodeURIComponent(study.href));
+  await expect(page).toHaveTitle('Tu cuenta · 80kanjis');
+  await expect(page.locator('#search, .intro')).toHaveCount(0);
+  await expect(page.locator('#section-nav [aria-current]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Volver al estudio', exact: true }).click();
+  await expect(page.locator('.related-view')).toBeVisible();
+  expect(new URL(page.url()).search).toBe(study.search);
+  await page.getByRole('button', { name: 'Volver a la búsqueda' }).click();
+  await page.getByRole('link', { name: 'Acceder o crear una cuenta' }).click();
+  await expect(page.getByRole('heading', { name: 'Tu cuenta', exact: true })).toBeVisible();
+  await page.locator('#section-nav').getByRole('link', { name: 'Kanjis' }).click();
+  await expect(page.locator('.study-row')).toHaveCount(80);
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Tu cuenta', exact: true })).toBeVisible();
   await clean();
 });
 

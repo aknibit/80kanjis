@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Instrucciones para agentes y personas que modifican este repositorio. `CLAUDE.md` es un enlace simbólico a este archivo: edita solo `AGENTS.md`.
+Reglas para modificar este repositorio. 80kanjis es una web estática (TypeScript y Vite, sin framework) publicada en GitHub Pages. Qué hace cada función está en [README.md](README.md); el formato del contenido, en [CONTENIDO.md](CONTENIDO.md); la cuenta, en [docs/LOGIN.md](docs/LOGIN.md). `CLAUDE.md` es un enlace a este archivo.
 
-80kanjis es una web estática (TypeScript + Vite, sin framework) publicada en GitHub Pages. El funcionamiento general está en [README.md](README.md) y el formato del contenido en [CONTENIDO.md](CONTENIDO.md).
+**Cómo se escribe este archivo.** Cada regla dice qué hacer, dónde y con qué valor, en una o dos frases. Aquí solo va lo que hay que cumplir y no se deduce del código: nada de fechas, historia, alternativas descartadas ni descripciones de funciones. Al cambiar algo, edita su regla en lugar de añadir otra, y borra la que ya no se aplique. Tamaño máximo: 16 KB.
 
 ## Antes de dar un cambio por terminado
 
@@ -13,235 +13,171 @@ npm run build
 npm run check:build
 ```
 
-Es la misma secuencia que ejecuta CI. Si una comprobación falla, corrige la causa en lugar de relajarla.
+- Las cuatro tienen que pasar. Si tocas la cuenta, la navegación o la política de seguridad, ejecuta además `npm run test:ui`: prueba la web compilada en Chrome. Si una falla, corrige la causa, no la comprobación. Si no puedes ejecutar alguna, dilo.
+- Si el cambio se ve, míralo en el navegador: escritorio y 320, 375 y 430 px con emulación táctil, en claro y en oscuro, con teclado y con movimiento reducido.
+- Actualiza README.md si cambia una función, y la ventana de ayuda (`src/about-dialog.ts`) si la explica.
 
-**Nunca des el código por válido si alguna de las cuatro falla.** Un cambio con el build roto no está terminado: no lo presentes como hecho ni lo dejes listo para confirmar o publicar. Si no puedes ejecutar alguna, dilo en lugar de suponer que pasaría. En noviembre de 2026 llegó a `main` un commit que cambiaba frases sin regenerar su audio, y CI falló en `check:content`.
+## Git y versión
 
-## Nivel de las frases
+- Trabaja en la rama actual y deja los cambios sin confirmar. No crees ramas ni hagas commit ni `push` por tu cuenta: lo que llega a `main` se publica.
+- La versión del pie sale de `package.json`. Para cambiarla: `npm version X.Y.Z --no-git-tag-version`.
 
-Las frases y los ejemplos solo usan estructuras de las lecciones 1 a 10 de *Minna no Nihongo*, el nivel de la clase. Lo pidió la profesora en noviembre de 2026. Lo que viene del material importado (los 80 kanji, los contadores y las notas y hojas de clase) puede ignorar ese límite: los contadores valen en cualquier sección, y una palabra importada lleva su construcción propia (入る con に, 見える, くれます). También valen en toda la web, por indicación de la profesora, el pasado de adjetivos y nombres (lección 12), には, にも, に de finalidad y de lugar, まだ con negativa y の en usos sencillos. Lo que rodea a esas palabras sí se limita a las lecciones 1 a 10. No uses あなた en las frases: a la profesora no le gusta. La lista de lo que queda fuera está en el punto 11 de «Editar o añadir entradas», en [CONTENIDO.md](CONTENIDO.md). Ningún chequeo lo comprueba: revisa a mano cada frase nueva o cambiada.
+## Contenido
 
-## Git
+- **Nivel (lo pide la profesora):** frases y ejemplos solo usan estructuras de las lecciones 1 a 10 de *Minna no Nihongo*. Se permite además lo que ya trae el material importado, el pasado de adjetivos y nombres, には, にも, に de finalidad y de lugar, まだ con negativa y の sencillo. No uses あなた. La lista completa está en el punto 11 de «Editar o añadir entradas» de CONTENIDO.md. Ningún chequeo lo comprueba: revisa a mano cada frase nueva.
+- No inventes caracteres ni escribas de memoria un orden de trazos o una lectura.
+- Confirma los archivos generados junto con lo que los cambia:
 
-No crees ramas ni hagas commit ni `push` por tu cuenta: trabaja en la rama actual y deja los cambios sin confirmar para que la persona los revise y decida cuándo publicarlos. Lo que llega a `main` en GitHub se despliega en GitHub Pages.
+| Si cambias | Ejecuta |
+| --- | --- |
+| Una palabra o frase con audio, su lectura, el `id` de su entrada o el `value` o `form` que le da nombre | `npm run audio` |
+| Una palabra, un contador o un kana nuevo | `npm run strokes` |
+| Los kanji de `collection.json` | `npm run strokes`, y añade sus seis frases |
+| Texto con un carácter nuevo, en `public/` o en `src/` | `npm run fonts` |
+| El sello, sus colores o las fuentes | `npm run icons` |
 
-El pie de la web muestra la versión de `package.json` (`v1.3.0`), importada en `src/main.ts`; el bundle solo incluye ese campo. Para cambiarla, `npm version 1.4.0 --no-git-tag-version`, que actualiza también `package-lock.json` sin crear commit ni etiqueta.
+- Los textos de la portada (80, 240, tres palabras, seis frases) están escritos a mano en `src/home-intro.ts`: cámbialos si cambia la colección.
 
-## Rendimiento: reglas que hay que mantener
+## Arquitectura
 
-La carga inicial se optimizó en noviembre de 2026. Estas reglas evitan que vuelva a empeorar; `check:build` y los tests de los cargadores vigilan las principales.
+| Archivo | Qué contiene |
+| --- | --- |
+| `src/main.ts` | Lo que permanece toda la visita: cabecera, menú, buscador, dificultad, reproductor y ventanas de los kanji. También el cambio de sección |
+| `src/view.ts` | El contrato `View` que cumple cada sección |
+| `src/kanji-page.ts`, `src/content-ui.ts` | La portada y las demás secciones |
+| `src/search-bar.ts`, `src/home-intro.ts` | El panel del buscador y la presentación que muestra vacío en la portada |
+| `src/lib/related.ts`, `src/search-related.ts` | La hoja de resultados: qué sale y cómo se dibuja |
+| `src/kanji-ui.ts`, `src/kanji-writing.ts` | La ventana y la vista a pantalla completa de un kanji, y su escritura trazo a trazo |
+| `src/lib/` | Lógica sin DOM, con sus tests al lado (añade los nuevos a `test` en `package.json`) |
 
-1. **Sin fuentes ni CSS de terceros.** No vuelvas a añadir Google Fonts ni otro CDN, ni ningún `@import` en el CSS. Las fuentes se declaran con `@font-face` en `src/style.css` y viven en `src/fonts/`, para que Vite les añada un hash al nombre. No las muevas a `public/`: sin hash, un navegador podría seguir usando una versión antigua en caché. Por lo mismo, el favicon, el `apple-touch-icon` y la imagen del reproductor del sistema (ver «Audio») viven en `src/icons/`: el favicon pasó allí en noviembre de 2026, al cambiar del rojo al verde, porque los navegadores guardan los favicons mucho tiempo.
-2. **Los datos de arranque se piden desde el HTML.** `index.html` precarga `content/navigation.json`, `collection.json` y DM Sans. Si cambias la ruta o el nombre de alguno, actualiza el preload y `scripts/check-build.mjs`.
-3. **Cada `fetch` debe coincidir con su preload.** Misma URL relativa a `document.baseURI`, sin parámetros añadidos, con el modo y las credenciales por defecto y sin opción `cache`. Si no coinciden, el archivo se descarga dos veces. No uses `cache: 'no-store'`, `'reload'` ni `'no-cache'`, ni añadas `?v=` o marcas de tiempo: el navegador ya revalida con ETag.
-4. **Nada de peticiones en cadena.** `boot()` en `src/main.ts` pide la navegación y la colección en paralelo. La colección se pide en la página de kanji y en Contadores, Verbos y Adjetivos y adverbios, cuyos kanji abren su ventana; decide `?section=` antes de que llegue la navegación, y el preload ya la ha descargado. Si falla en una de esas secciones, se muestra igual, sin enlaces a los kanji. Si un dato nuevo hace falta al cargar, pídelo a la vez que los demás; si lo necesitan la mayoría de las visitas, añade también su preload.
-   Lo que no hace falta al cargar no se pide al cargar: las frases de los kanji (`content/kanji-sentences.json`, unos 20 KB con gzip) se piden al abrir la primera ventana de un kanji y se guardan para el resto de la visita. Meterlas en `collection.json` triplicaría lo que se precarga; no les añadas preload.
-5. **Solo se precarga DM Sans.** Las fuentes japonesas pesan más y competirían con el JS y los JSON; precárgalas solo si una medición demuestra que mejora la carga. El `href` de un preload de fuente debe ser `/src/fonts/...`, para que Vite lo convierta en el mismo archivo con hash que usa el CSS.
-6. **Caché de GitHub Pages.** Pages envía `Cache-Control: max-age=600`: tras un despliegue, quien ya visitó la web puede ver el contenido anterior hasta 10 minutos. Es el precio de no volver a descargar los JSON en cada visita.
+- Usa lo que ya existe: un solo buscador, un desplegable de dificultad, un reproductor y una ventana de kanji para toda la web. No crees otros en una sección.
+- Una sección no escucha eventos de `window` ni de `document`, y en `hide()` cancela sus temporizadores: si no, siguen vivos al salir de ella.
+- Todo lo que cambia lo que se ve va en la dirección: `section`, `q`, `difficulty`, `group`, `mode`, `kanji`, `word`. Abrir una vista añade una entrada al historial; moverse dentro de ella la sustituye.
+- El navegador solo guarda `80kanjis-theme`, `80kanjis-difficulty` y `80kanjis-flashcards`, y lo de la cuenta (ver «Cuenta»); `check:build` lo vigila. Guardar algo más es una decisión de producto: pregunta.
 
-Tamaños de referencia (noviembre de 2026). Si un cambio los aumenta de forma apreciable, dilo y justifícalo:
+## Rendimiento
+
+- **Sin dependencias en el navegador,** salvo `jose` y `oidc-client-ts`, que solo usa la cuenta y se piden al necesitarla (`import()` de `src/auth/runtime.ts`).
+- **Nada de terceros:** ni CDN, ni Google Fonts, ni `@import` en el CSS. Las fuentes viven en `src/fonts/` y los iconos en `src/icons/`, nunca en `public/`, para que lleven hash.
+- **`index.html` precarga solo** `content/navigation.json`, `collection.json` y DM Sans. Si cambia una ruta, cámbiala también en `scripts/check-build.mjs`.
+- **Cada `fetch` coincide con su preload:** URL relativa a `document.baseURI`, sin parámetros y sin opciones `cache`, `mode` ni `credentials`. Si no, se descarga dos veces.
+- **Sin peticiones en cadena:** lo que hace falta al cargar se pide a la vez en `boot()`. Lo demás, al usarlo: una sección al señalarla, las frases y los trazos al abrir un kanji, la hoja del buscador al enfocar la caja y el audio al pulsarlo.
+- Si un cambio aumenta de forma apreciable estos tamaños, dilo y justifícalo:
 
 | Archivo | Tamaño |
 | --- | --- |
-| `dm-sans.woff2` | 21 KB |
-| `noto-sans-jp.woff2` | 84 KB (94 KB mientras las frases de los contadores usaban kanji ajenos a la web) |
-| `noto-serif-jp.woff2` | 195 KB (218 KB mientras las frases de los contadores usaban kanji ajenos a la web) |
-| JS (gzip) | 23 KB (40 KB mientras el JS llevaba la tabla de pronunciaciones del vocabulario) |
-| CSS (gzip) | 8,6 KB, incluidos los dos temas |
+| JS inicial (gzip) | 39 KB |
+| CSS (gzip) | 20 KB |
+| Acceso a la cuenta (gzip, aparte) | 27 KB |
+| Hoja del buscador (gzip, aparte) | 14 KB |
+| `dm-sans.woff2`, `noto-sans-jp.woff2`, `noto-serif-jp.woff2` | 21, 84 y 196 KB |
 
-## Tema claro y oscuro
+- GitHub Pages guarda los archivos 10 minutos: tras publicar, puede verse el contenido anterior ese tiempo.
 
-- **Los colores solo se usan a través de variables.** Están definidas en `src/style.css`: los valores claros en `:root` y los oscuros en `:root[data-theme='dark']`. No escribas colores literales en las reglas. Cada variable nueva necesita valor claro y oscuro.
-- **Dos excepciones intencionadas:** `::selection` y `dialog::backdrop` tienen una regla explícita por tema, porque esos pseudoelementos no heredan bien las variables en navegadores antiguos.
-- **`--accent` es para texto; `--accent-fill` es para fondos** con `--on-accent` encima. En claro coinciden; en oscuro no, porque un verde legible como texto es demasiado claro como fondo.
-- **Los valores claros son el diseño original.** Al pasar el CSS a variables se comprobó que el modo claro queda idéntico píxel a píxel. No los cambies al retocar el oscuro.
-- **Contraste:** en oscuro, cada color de texto debe tener al menos 4,5:1 sobre su fondo (WCAG AA). El mínimo actual es 4,6, el del texto de ejemplo del buscador.
-- **Sombra de las superficies de estudio:** las filas de kanji, las listas de contadores y de palabras, las fichas de Vocabulario y las tablas de kana llevan `--card-shadow`. Se añadió en noviembre de 2026, en los dos temas, porque el blanco de `--surface` apenas se distinguía de `--page`; es uno de los dos cambios deliberados al diseño claro original; el otro es el sombreado de la columna del kanji (ver «Fichas de los 80 kanji»). En los dos temas lleva un filo de 1 px y una sombra en dos capas. En oscuro, donde una sombra negra sola casi no se ve, el filo es claro y hay además un brillo en el borde superior; se compararon también solo más sombra, solo el filo claro y un halo claro alrededor. En claro, el filo es algo más oscuro que el fondo, de un tono parecido al borde de los filtros. Se probó a dar también relieve al claro (luz desde arriba, o el borde superior más oscuro con más sombra) y se prefirió el filo uniforme. Si añades una superficie de estudio, dale la misma sombra. Las tablas de kana están en un contenedor con desplazamiento horizontal, que recortaría la sombra: tiene 8 px de relleno a los lados y 16 px debajo, compensados con márgenes negativos para que las tablas no se muevan.
-- **En oscuro, el contenido de estudio va en blanco puro (`#fff`),** por legibilidad: un blanco grisáceo cansaba al leer. Incluye kanji, palabras, lecturas en kana y significados, a través de `--text`, `--reading`, `--reading-ending`, `--meaning`, `--meaning-strong`, `--chip-text`, `--table-label`, `--title-soft`, `--dialog-example` y `--guide-example`. Las etiquetas, el rōmaji, las notas y los textos de ayuda siguen en gris para mantener la jerarquía. Si añades texto de estudio nuevo, usa una de esas variables. Excepción: en la ventana y en la vista a pantalla completa de un kanji, y en las frases de los contadores, los verbos y los adjetivos y adverbios, las traducciones y su botón «Significado» van en amarillo (`--translation-*`), pedido en noviembre de 2026. En claro es un dorado oscuro (`#7f5e00`: 5,6:1 sobre la página y al menos 4,7:1 sobre los fondos del botón), porque un amarillo vivo no se lee sobre fondo claro; en oscuro, `#f2cf63` (11,7:1).
-- **Cómo se aplica el tema:**
-  - un script en línea en `index.html` lee la preferencia y pone `data-theme` en `<html>` antes de pintar, para que no haya un destello del tema equivocado;
-  - `src/theme.ts` gestiona el botón;
-  - si cambias la clave (`80kanjis-theme`) o sus valores (`light`/`dark`), cámbialos en los dos sitios;
-  - sin preferencia guardada, la página sigue al sistema, también en vivo;
-  - elegir el mismo tema que el sistema borra la preferencia.
-- **El script en línea debe seguir siendo mínimo,** síncrono y sin peticiones de red: bloquea el análisis del HTML.
-- **Almacenamiento del navegador:** las preferencias públicas usan únicamente `80kanjis-theme`, `80kanjis-difficulty` y `80kanjis-flashcards`. Por decisión explícita de diciembre de 2026, la cuenta opcional puede conservar la sesión hasta siete días en `localStorage`, solo en `80kanjis.auth.session`, con `80kanjis.auth.epoch` como marca no secreta de invalidación entre pestañas. Las transacciones OAuth (estado, nonce, verificador PKCE y destino de vuelta) son temporales y usan solo `sessionStorage` con el prefijo `80kanjis.auth.tx.`. El único acceso nativo de autenticación está en `src/auth/storage.ts`, con adaptadores restringidos para OIDC; no añadas otros accesos. `check:build` audita los accesos del código propio y las pruebas verifican las claves escritas. Se mantienen prohibidos IndexedDB, cookies de aplicación y cualquier persistencia de progreso o marcas personales no aprobada. El secreto de Google y las credenciales de AWS o del control plane nunca entran en el frontend. La autenticación se activa solo después de completar `docs/LOGIN.md`; Cognito gestiona sus propias cookies en su dominio.
-- **Cabecera en móvil:** el adorno «日本語 — ESPAÑOL» se oculta por debajo de 430 px para que quepan los botones de tema y de información. Si añades algo a la cabecera, comprueba que cabe entre 320 y 1000 px de ancho.
+## Colores y temas
 
-## Anillos de foco
+- Usa siempre variables de `src/style.css`, cada una con valor claro y oscuro. Al retocar un tema, no cambies el otro. Solo `::selection` y `dialog::backdrop` llevan colores literales por tema.
+- `--accent` es para texto; `--accent-fill`, para fondos con `--on-accent` encima.
+- Contraste mínimo en los dos temas: 4,5:1 en el texto y 3:1 en los bordes de la caja y del desplegable. Si cambias `--search-panel` o `--well`, vuelve a medir lo que va encima.
+- El contenido de estudio (kanji, palabras, lecturas, significados) usa `--text`, `--reading`, `--meaning` o sus variantes, que en oscuro son blanco puro. Las traducciones que se adivinan van en amarillo (`--translation-*`).
+- Toda superficie de estudio lleva `--card-shadow`.
+- Colores de los kanji: verde, el propio; azul, otro de los 80; rojo, de apoyo. Los que no tienen ficha quedan en el color del texto y no se pulsan.
+- El tema se aplica en un script en línea de `index.html`, mínimo y síncrono, y se cambia en `src/theme.ts`: los dos comparten clave y valores. `index.html` repite los dos valores de `--page`.
+- La ficha de madera es la marca: solo el 八 (cabecera y ayuda) y el 見 (buscador), con el mismo peso y tamaño de trazo. El favicon, el `apple-touch-icon` y la portada del audio son planos.
+- La casilla de papel cuadriculado es solo para kanji grandes: la presentación, el resultado elegido, la ventana y la pantalla completa. No la uses en listas.
 
-Los anillos de foco (el borde de un botón, el sombreado de un kanji) son para quien navega con el teclado. Los navegadores los muestran también cuando un script mueve el foco, como al abrir o cerrar una ventana o la vista a pantalla completa, y Safari, en el iPhone y en el Mac, después de cada toque o clic, porque un botón pulsado no recibe el foco. Se quitó en noviembre de 2026, a petición, porque aparecían al navegar sin teclado.
+## Interacción y accesibilidad
 
-- `src/input-modality.ts` pone `data-input` en `<html>`: `pointer` al cargar y con cada clic o toque, y `keyboard` con Tab, o con las flechas, Inicio, Fin, Re Pág, Av Pág, Intro o Espacio dentro de unas pestañas o del desplegable de dificultad. Las demás teclas no lo cambian: Escape o las flechas de la vista a pantalla completa no hacen aparecer un anillo.
-- Con `pointer`, una regla al final de `src/style.css` quita el `outline` de todo lo que tenga `:focus-visible`, también el anillo por defecto del navegador. Los indicadores que no son un `outline` del propio control (el fondo de `.kanji-detail-trigger`, la sombra de `.kanji-link`, el borde del interruptor de flashcards y la opción activa del desplegable) llevan `:where(:root:not([data-input='pointer']))` en su propia regla; el `:where()` mantiene su especificidad, de la que depende, por ejemplo, que el botón Info conserve su anillo. Si añades un indicador de foco que no sea un `outline`, hazlo igual.
-- El foco se sigue moviendo como antes, para el teclado y los lectores de pantalla; solo cambia lo que se ve.
-- El buscador conserva su halo con el foco también tras un clic: es un campo de texto.
+- **Foco:** los anillos son solo para el teclado (`src/input-modality.ts`). Un indicador que no sea un `outline` lleva `:where(:root:not([data-input='pointer']))` en su regla. Si redibujas algo que tenía el foco, dáselo a un elemento cercano.
+- **Táctil:** con puntero táctil, toda zona pulsable mide al menos 44 px; si el botón es más pequeño a la vista, amplíala con `::after`. Los campos de texto usan 16 px o más, o iOS amplía la página.
+- **Movimiento:** toda animación tiene su versión quieta con `prefers-reduced-motion`.
+- **Lectores de pantalla:** el japonés lleva `lang="ja"`; lo decorativo y lo tapado, `aria-hidden`; lo que solo cambia a la vista se anuncia en un `role="status"`. Una tabla convertida en rejilla conserva sus roles ARIA explícitos.
+- Dentro de un `summary` no pongas botones ni elementos de bloque.
+- Mientras se compone texto en japonés (`isComposing`), ningún atajo responde.
+- Las pestañas, el desplegable y la lista de resultados siguen los patrones de WAI-ARIA. Escape borra la búsqueda o cierra la ventana abierta.
+- **Todo lo que va en una casilla se escribe trazo a trazo** al aparecer y al pulsarlo; con el teclado, la palabra entera. Usa `writtenKanji()` para un kanji y `writeWord()` para una palabra. Pulsar una casilla nunca abre otra cosa.
+- Solo el 見 del buscador se hunde como un botón; el 八 de la cabecera, no.
 
-## Móvil
+## Texto japonés
 
-Revisa cualquier cambio de interfaz entre 320 y 430 px de ancho, con emulación táctil, además del escritorio.
+- Las frases solo se parten en los espacios entre bloques: `word-break: keep-all`, y cada bloque con botones en un `.kanji-sentence-block`. No uses `overflow-wrap: anywhere` en las tablas de contadores.
+- Un bloque de una forma verbal o de adjetivo mide como máximo 228 px a 320 px de ancho. Los adjetivos な se escriben `では ありません`, con espacio.
+- Las cuatro formas van en el orden de clase: afirmativo arriba y negativo abajo, presente a la izquierda y pasado a la derecha.
+- Una palabra escrita solo en hiragana no repite su lectura (`lexiconTerm()`).
+- El japonés dentro de texto en DM Sans necesita `font-family: var(--japanese)` o `var(--japanese-reading)`; si no, sale con la fuente del sistema.
 
-- **Menú:** la página de los kanji se llama «Kanjis» en el menú (antes «80 kanjis», cambiado en noviembre de 2026); el título de la página y la marca siguen diciendo «80 kanjis». Vocabulario y Kana van juntos a la derecha, separados del resto por una raya (`placement: "support"`); Vocabulario pasó allí en noviembre de 2026. Por debajo de 680 px el menú se reparte en varias líneas para que se vean todas las secciones, y los dos quedan al final de la última, alineados a la derecha. En el teléfono las entradas llevan 7 px de relleno a cada lado (6 px por debajo de 370 px), reducido en noviembre de 2026 para que desde 390 px (iPhone 12 a 17) las cuatro primeras quepan en la primera línea, sea cual sea la sección activa, cuya negrita ensancha su entrada: a 402 px, el ancho del iPhone 17, sobran al menos 15 px; a 390 px, solo 3 px con «Adjetivos y adverbios» activa. Más estrecho, Adjetivos y adverbios baja a la segunda línea, con Vocabulario y Kana. Con 6 px, el menú sigue en dos líneas a 320 px aunque Adjetivos y adverbios esté en negrita; con 7 px pasaba a tres. Entre 370 y 390 px no se usan 6 px: a 375 px las cuatro cabrían por 2 px solo en algunas secciones, y el menú cambiaría de forma al pasar de una a otra. Si añades una sección o alargas un nombre, comprueba con cada sección activa que no pasa a tres líneas.
-- **Filtros de grupo:** en el teléfono ocupan todo el ancho y se desplazan hasta el borde de la pantalla; el contador de resultados va debajo. La página de kanji no tiene grupos: su barra solo muestra el contador y cómo se decide la dificultad de una fila. En las secciones con fichas (`layout: "cards"`, ahora solo Vocabulario) los grupos se reparten en varias líneas, sin desplazamiento, y en el teléfono son más compactos (36 px de alto, 13 px de texto). Con los diez temas actuales ocupan nueve líneas a 320 px, ocho a 375 px, siete a 430 px y tres en escritorio.
-- **Dificultad:** un solo desplegable para toda la web, con el título «Dificultad», flotando a la derecha del título de cada página (`src/difficulty-selector.ts`). Sustituyó en noviembre de 2026 a las filas de cada sección, porque había que elegir el nivel otra vez en cada una, y después a una fila de botones bajo el menú. La elección vale para todas las secciones y se guarda en el navegador; la dirección la lleva en `?difficulty=`, y una dirección con un nivel válido manda y se guarda, para que un enlace compartido abra en su nivel. Kana no tiene dificultades y oculta el desplegable. Está hecho a mano porque un `<select>` nativo no deja dar color a sus opciones: el botón lleva el tono del nivel elegido y sus puntos, y cada opción su tono (`--easy-tint`, `--medium-tint`, `--hard-tint` y `--difficulty-all-tint` para «Todas»), sus puntos y su cuenta; la elegida se rellena. La opción que no filtra se llama «Todas», en concordancia con el título «Dificultad»; en los filtros de grupo sigue siendo «Todo». «Sin completar» usa los puntos atenuados de una entrada sin marcar. Sigue el patrón de combobox de solo selección de WAI-ARIA: el botón tiene `role="combobox"` y conserva el foco, y la opción activa se indica con `aria-activedescendant`. Las flechas, Inicio, Fin, Re Pág y Av Pág mueven la opción activa; Intro o Espacio eligen; Escape cierra sin cambiar; el tabulador elige la activa y sigue, y una letra salta a la opción que empieza por ella. Un clic o un toque fuera cierra la lista. Las cuentas son las de la página abierta y se combinan con la búsqueda y con el grupo (`filterByGroupAndDifficulty()`). En la página de kanji cuenta filas enteras y puede mostrar «Sin completar», que solo existe allí: en las demás secciones esa elección vuelve a «Todas». El botón no muestra la cuenta, para que el título quepa a su lado: a 320 px, «80 kanjis. 240 palabras.» y «Adjetivos y adverbios» ocupan dos líneas. La lista se abre bajo el botón, alineada a su derecha y por encima del contenido, con al menos 200 px de ancho en el teléfono; con puntero táctil, el botón y las opciones miden 44 px de alto. El buscador y lo que sigue (`.collection`, `.study-collection`) despejan el flotante.
-- **Buscador:** el texto de ayuda se asigna con `fitPlaceholder()` (`src/search-placeholder.ts`), con una versión larga y una corta. Se muestra la larga solo si cabe, medida con la fuente real. La corta tiene que caber a 320 px; evita caracteres fuera de Latin‑1, como «ō», que DM Sans no incluye.
-- **Controles táctiles:** con puntero táctil, los botones Audio/Info miden 30 px de alto a la vista, pero un `::after` invisible amplía su zona táctil a 44 px. No los conviertas en cajas de 44 px.
-- **Fichas de los 80 kanji:** en el teléfono (≤600 px) cada tarjeta es una lista. El kanji, sus significados, Info y la dificultad forman la cabecera, sombreada; debajo van las tres palabras, sin columnas ni líneas entre ellas. Así la lectura queda en la misma línea que la palabra a partir de 360 px. Se eligió frente al 2×2 (lecturas que saltaban de línea y orden de lectura confuso) aunque alarga la página un 22 %. En tablets se mantiene el 2×2 y en escritorio las cuatro columnas. Se hace solo con CSS (`display: contents` y grid), sin tocar el HTML. El botón de información dice «Info kanji 01» y sustituye a la etiqueta «KANJI 01»; mide lo que su texto y va en azul (`--info-*`, el tono de los kanji de la colección) para distinguirlo de los de Audio, en verde. La primera columna (la cabecera en el teléfono) va sombreada hasta los bordes de la tarjeta (`--kanji-column`), sin la raya que la separaba de la primera palabra, y se pulsa entera: un `::after` de su botón Info la cubre y abre el kanji a pantalla completa, con el kanji grande, los significados y la dificultad incluidos. Por eso el kanji grande ya no es un botón, y cada fila tiene un tabulador menos. Al pasar el ratón el sombreado se oscurece y el botón Info toma su tono de hover. Se pidió en noviembre de 2026. En tablets el sombreado ocupa la celda de arriba a la izquierda y baja por el hueco entre filas hasta la raya de la segunda. A 320 px deja 89 px a los significados, y ninguno de los 80 kanji parte una palabra. El kanji mide 56 px (49 px en el teléfono) y, en escritorio y tablets, queda 8 px antes del borde de su columna. Los puntos de dificultad de las cuatro columnas van a la derecha, no centrados en su caja. En escritorio y tablets acaban 8 px antes del borde de su columna, para separarse de la línea entre columnas, y quedan 2 px por encima del centro del botón Info o Audio de su lado; en el teléfono, en el borde, bajo esos botones.
-- **Terminaciones de los contadores:** van alineadas a la derecha, junto al número de formas, que lleva encima los puntos de dificultad del contador, como en las fichas de kanji. En escritorio, su columna mide 260 px, lo justo para que las tres de las centenas (241 px) quepan en una línea; con 220 px pasaban a dos. Por debajo de 900 px pasan a su propia fila y ocupan todo el ancho, también bajo el símbolo, para que tres terminaciones (〜ひゃく, 〜ぴゃく, 〜びゃく) quepan en una línea a 320 px.
-- **Tablas de contadores:** escritura, lectura, ejemplo y frase, en ese orden. La escritura (alineada a la derecha, en una columna de 112 px que cabe 三十一日) y la lectura (alineada a la izquierda) se leen como una pareja. El ejemplo y la frase ponen el japonés, su lectura y su traducción uno debajo de otro, como los ejemplos léxicos; la frase, un poco más pequeña. La escritura nunca se parte (`nowrap`), y las lecturas solo saltan de línea entre variantes, en el « · », y los ejemplos entre bloques, gracias a `word-break: keep-all` con `overflow-wrap: break-word`. No uses `overflow-wrap: anywhere` en esas celdas: deja que la tabla las estreche y parte las palabras japonesas. Las cuatro columnas solo caben por encima de 900 px. Por debajo, la tabla pasa a ser una rejilla: el ejemplo y la frase bajan bajo la lectura, uno al lado del otro, y en el teléfono (≤600 px) uno debajo del otro. A 320 px ni siquiera cabrían tres columnas: さんじゅういちにち y su ejemplo, しちがつ さんじゅういちにち, ya suman más que el ancho. La columna de la escritura, compartida con `subgrid`, mide lo que la escritura más larga de esa tabla. Sin cabecera visible, una raya fina a la izquierda (`--action-border`) distingue la frase del ejemplo. `display: grid` y `contents` pueden borrar la semántica de tabla en algunos lectores de pantalla, así que `renderCounter()` pone los roles ARIA (`table`, `rowgroup`, `row`, `columnheader`, `rowheader`, `cell`) de forma explícita; no los quites.
-- **Kanji de los contadores:** en la escritura, los ejemplos, las frases y las notas, los kanji de los 80 van en azul y los de apoyo en rojo, como botones que abren su ventana (`renderText()`, en `src/kanji-ui.ts`); se pidió en noviembre de 2026. Los demás (枚, 冊, 匹, 卵…) quedan en el color del texto, porque no tienen ficha. El símbolo del resumen (〜本) no se enlaza: un botón dentro de un `summary` sería un control dentro de otro, y su kanji ya está en cada fila. Van al tamaño del texto, no un 8 % más grandes, y cada bloque entre espacios va en un `.kanji-sentence-block`, como las frases de la vista a pantalla completa. Con eso no cambia ninguna línea a 320, 430, 768, 900 ni 1280 px; a 375 px pasan a dos líneas tres frases y una nota (「今日は ようじが 三つ あります。」…) que cabían por menos de una décima de píxel y solo como texto sin marcar. La cabecera de cada fila lleva `aria-label` con la escritura, para que cada celda se anuncie con «一本» y no con los nombres de sus botones.
-- **Significado y audio de los contadores** (y de los verbos, los adjetivos y los adverbios, ver «Formas de los adjetivos y los verbos»)**:** la traducción del ejemplo y la de la frase se ven como arena, con el botón «Significado», el mismo efecto y los mismos colores que en la ventana de un kanji (`src/meaning-ui.ts`, compartido con `src/kanji-ui.ts`); se pidió en noviembre de 2026. Al plegar y volver a desplegar un contador, o al buscar, vuelven a ocultarse. Solo la frase tiene Audio, detrás de «Significado». Los botones van a la derecha de la traducción y bajan bajo ella, a la derecha, cuando le dejarían menos de 9em: en escritorio caben al lado casi siempre; en el teléfono, solo con traducciones cortas. Son algo más pequeños que en la ventana (26 px de alto, 30 px con puntero táctil y una zona invisible de 44 px), porque cada fila lleva dos. Por debajo de 380 px se estrechan un poco para que «Significado» y Audio quepan en una línea en los 161 px de una frase de las fechas, junto a 三十一日, a 320 px. Comparten el reproductor con la ventana de los kanji: suena un solo audio a la vez, y se para al buscar, al cambiar de filtro, al abrir un kanji o al plegar su contador, porque su botón «Parar» desaparece. Los errores se anuncian en un aviso propio de la página (`.audio-status`). La capa de arena dibuja granos hasta 4 px fuera del texto, así que a 320 px puede asomar 4 px por el borde derecho de la celda; no es desbordamiento de la página.
-- **Palabra y lectura en las filas léxicas** (Verbos, Adjetivos y adverbios): la lectura va a la derecha de la palabra, sobre su línea base, como en el vocabulario de la página de kanji, y el rōmaji debajo de las dos. Si no caben juntas, la lectura baja a la línea siguiente: a 1280 px solo le pasa a 答え合わせをします; a 375 px, a 13 de las 78 entradas con lectura. Las fichas de Vocabulario siguen con la lectura debajo.
-- **Filas léxicas con ejemplos:** una entrada con `examples` se despliega como un contador (`details`, con + / −). El `summary` solo admite contenido de frase, así que esas filas usan `span` en lugar de `h3` y `p`. Si alguna entrada de la lista se despliega, todas las filas reservan la columna del + para que significados y etiquetas queden alineados. La dificultad va encima de la etiqueta del grupo, las dos alineadas a la derecha, como los puntos de un contador encima de su número de formas. En el teléfono el + queda arriba a la derecha, junto a la palabra, con la dificultad justo antes; la etiqueta baja a la izquierda (`.lexicon-meta` pasa a `display: contents`) y los ejemplos van en una columna. Las frases solo saltan de línea en los espacios entre bloques (`word-break: keep-all`), igual que las lecturas de los contadores.
-- **Formas de los adjetivos y los verbos:** los ejemplos con `form` se colocan en una tabla de 2 × 2 (afirmativo arriba, negativo abajo; presente a la izquierda, pasado a la derecha), con el nombre de la forma encima de cada frase. En el teléfono van en una columna, en el mismo orden: presente y pasado afirmativos, y luego presente y pasado negativos. Es el orden en que se trabajan en clase; no lo cambies. A 320 px la columna de la frase mide 236 px y el bloque más largo, 「面倒くさくなかったです。」, 228 px: un bloque más ancho se parte por cualquier sitio y puede dejar el 「。」 solo en una línea. Por eso los adjetivos な escriben `では ありません`, con espacio. Los verbos usan la misma tabla, con 〜ます, 〜ました, 〜ません y 〜ませんでした; sus bloques más largos, 「あいさつしませんでした。」 y 「召し上がりませんでした。」, también miden 228 px. Si añades un adjetivo o un verbo largo, comprueba sus frases a 320 px. En Verbos, pedido en noviembre de 2026, las cuatro frases funcionan como las de los contadores: sus kanji de los 80 y de apoyo son botones azules y rojos que abren su ventana (no los de la palabra del `summary`, por la misma razón que el símbolo de un contador), la traducción es arena con «Significado», y cada frase tiene Audio. Ni enlazar los kanji ni los botones cambian ninguna línea de las frases a 320, 375, 430, 768 ni 1280 px. Los botones bajan bajo la traducción en el teléfono y en tabletas (en la rejilla de 2 × 2 no caben al lado) y van a su lado en escritorio. Adjetivos y adverbios funcionan igual desde noviembre de 2026, también los dos ejemplos de cada adverbio, que no tienen forma; tampoco ahí cambia ninguna línea. Cada sección se activa en `src/main.ts` (`sentenceAudio`), con su carpeta de audio; Vocabulario y Kana no lo tienen.
-- **Fichas léxicas** (`layout: "cards"`): un masonry en el que cada ficha conserva su altura. `src/masonry.ts` calcula las columnas a partir de `--card-min` y `--card-gap`, que define el CSS, y coloca cada ficha en la columna más corta con `position: absolute` y `transform`, así que el orden se lee de izquierda a derecha. Un `ResizeObserver` vuelve a colocarlas cuando cambia el ancho o llegan las fuentes. No se usa CSS nativo (`grid-lanes`/`masonry`), que aún no está en todos los navegadores, ni `columns`, que ordena de arriba abajo. El ancho mínimo es de 180 px en escritorio, 150 px por debajo de 900 px y 132 px en el teléfono, para que a 320 px quepan dos columnas (2 × 132 px más el hueco caben en 284 px). La traducción (`meaning`) va en el color del contenido de estudio y el matiz (`note`: registro, uso o contexto) debajo, más pequeño y en `--text-soft`, que da más contraste que el `--body-soft` de las filas (5,6:1 frente a 4,5:1 en claro). Solo un espacio de 12 px separa el japonés del significado; el cambio de tipografía hace el resto. Se probaron una línea a todo el ancho, un marco tintado, una raya corta y el rōmaji en la misma línea que la lectura: las tres primeras recargaban la ficha con tantas en pantalla, y la cuarta mezclaba dos disposiciones en el teléfono, porque el rōmaji salta de línea en unas fichas y en otras no. El tema cierra la ficha como un pie fino, a todo el ancho, bajo una línea clara (`--table-line`), y solo aparece con «Todo»: con un tema seleccionado, el filtro ya lo nombra. Una franja tintada para el pie se probó y se descartó, porque `--row-highlight` es casi igual que `--page` y la etiqueta parecía fuera de la ficha. El margen interior de la ficha está en `--card-pad`, que usa el pie para llegar a los bordes. La dificultad va en la esquina superior derecha, en una franja sobre la palabra (el margen superior pasó de 12 a 15 px, y de 10 a 14 en el teléfono), y no a su lado: a su lado, クラスルーム dejaría de caber en una línea a 320 px. Para un lector de pantalla va después del significado. Con «Todo», las fichas salen en orden aleatorio, mezclado una vez por visita, así que buscar no las reordena; con un tema seleccionado, siguen el orden del JSON. Una entrada escrita solo en hiragana (あさ, でんわをかけます) no repite la lectura, como los ejemplos sin kanji; las de katakana sí la muestran (バス, ばす). Lo decide `lexiconTerm()`, también en las filas y en las flashcards. La escritura y la lectura solo saltan de línea en los espacios y después de «／», y los significados después de «/»: `slashed()` añade un `<wbr>` tras cada barra y el CSS usa `word-break: keep-all`. Por debajo de 380 px el margen interior y la escritura se reducen para que 8 kana de lectura (はんとけいまわり) y 6 de escritura (クラスルーム) quepan en una línea.
-- **Flashcards** (pedido en noviembre de 2026): el interruptor «Flashcards» convierte las fichas léxicas en tarjetas que se giran.
-  - Va en la cabecera, a la izquierda del desplegable de dificultad y alineado con su botón: es un `float` antes del título. En el teléfono (≤600 px) no cabe junto al título, y `renderStudyPage()` lo pasa a su propia línea bajo la descripción.
-  - La cara delantera muestra la escritura, la lectura y el rōmaji, sin el significado. Al pulsar la ficha, gira (`rotateY`, 0,5 s; con movimiento reducido cambia sin giro) y la trasera muestra la misma escritura con el significado, en el amarillo de las traducciones que se adivinan (`--translation-text`), y la nota debajo. La dificultad y el pie del tema van en las dos caras.
-  - La cara delantera tiene un fondo verde suave (`--flashcard-front`, pedido en noviembre de 2026), salvo el pie del tema, que sigue en `--surface`; la trasera queda en blanco, así que una ficha girada se ve de un vistazo. Sobre ese fondo el rōmaji pasa a `--text-soft`: con `--faint` bajaría a 3,7:1 en claro. En oscuro, el tinte (`#213028`) deja todo el texto por encima de 6:1.
-  - Las dos caras comparten una celda de rejilla: la ficha mide lo que la más alta y el masonry no se mueve al girarla. La ficha (`.lexicon-card--flash`) no es una superficie; lo son sus caras, con `--card-shadow`, y el margen superior que comparten está en `--card-pad-top`.
-  - Un botón transparente sobre toda la ficha la gira, con `aria-pressed`, y solo la cara visible queda expuesta a los lectores de pantalla (`aria-hidden` en la otra). Bajo los filtros, «Pulsa una ficha para darle la vuelta.» explica el gesto.
-  - Buscar, filtrar o cambiar de modo vuelve a poner todas las fichas boca arriba.
-  - El modo se guarda en el navegador (`80kanjis-flashcards`, con el valor `on`; apagarlo borra la clave), pedido en noviembre de 2026, y la dirección lo muestra (`?mode=flashcards`). Como con la dificultad, una dirección que pide flashcards manda y se guarda; sin ella, vale lo guardado. Si cambias la clave, cámbiala también en `scripts/check-build.mjs`.
-- **Ventana de un kanji:** los 80 kanji muestran su vocabulario o sus frases en dos pestañas, «Vocabulario» y «Frases», con el patrón de pestañas de WAI-ARIA: las flechas, Inicio y Fin cambian de pestaña, y solo la activa recibe el tabulador. La pestaña elegida se mantiene al abrir otro kanji durante la visita, pero no se guarda en el navegador. La ventana mide 640 px, para que casi todas las frases quepan en una línea, y se ancla arriba en lugar de centrarse: así, al cambiar de pestaña o de kanji cambia la altura sin que las pestañas se muevan bajo el cursor. Las frases solo saltan de línea en los espacios entre bloques (`word-break: keep-all`); a 320 px las más largas ocupan tres líneas. Solo se destaca el kanji de la ventana, con el tono de `--accent` y sin efecto al pasar el ratón: las frases no son botones, para que un lector de pantalla las lea seguidas. Los kanji de apoyo no tienen frases ni pestañas y conservan los 560 px. Cada palabra del vocabulario lleva a la derecha, centrados en la línea de la palabra, el botón «Significado» y su Audio, también en los kanji de apoyo: los significados se ocultan como en la vista a pantalla completa (ver más abajo), con la misma organización y los mismos colores. Usa el mismo reproductor que las fichas (`setupKanjiDetails(source, pronunciation)`): suena un solo audio a la vez, y se para al cerrar la ventana o al abrir otro kanji, porque su botón desaparece. Los errores de reproducción se anuncian en un aviso dentro de la ventana: el de la página queda inerte detrás del modal. Las frases también tienen «Significado» y Audio (ver «Audio»), bajo la lectura, a la derecha, con la traducción a su izquierda (en el teléfono, debajo): en los 584 px de la ventana no caben al lado de la frase (ver más abajo), y así la frase y su lectura conservan todo el ancho. Cambiar de pestaña para el audio.
-- **Kanji a pantalla completa:** el kanji de una fila se abre a pantalla completa desde cualquier punto de su primera columna (el kanji grande, sus significados, «Info kanji 01» o su dificultad) y desde el kanji verde de sus palabras. Los kanji azules y rojos siguen abriendo la ventana. Se añadió en noviembre de 2026 como prueba: sin `page` en las opciones de `setupKanjiDetails()`, la columna y el kanji verde vuelven a abrir la ventana.
-  - Además, cada ventana de un kanji, de los 80 o de apoyo y en cualquier página que la tenga (la de kanji, Contadores, Verbos y Adjetivos y adverbios), lleva en la cabecera «Pantalla completa», pedido en noviembre de 2026: cierra la ventana y abre ese kanji a pantalla completa. Si la vista ya estaba abierta debajo, cambia a ese kanji y sustituye la dirección, como las flechas. En el teléfono (≤600 px) solo se ve el icono, en una caja de 44 px como la ×; a 375 px, «KANJI AVANZADO · DE APOYO» pasa a dos líneas a su lado. La ventana «Sobre la colección» no lo lleva.
-  - Es un `<dialog>` modal del tamaño de la pantalla (`kanji-focus`, en `src/kanji-ui.ts`) con el mismo contenido que la ventana y la misma pestaña elegida. Por ser modal, la ventana de un kanji azul o rojo se abre encima, y la página de debajo no se desplaza (`:root:has(.kanji-focus[open])`), así que al volver sigue donde estaba.
-  - Un kanji de apoyo se ve en rojo, como en su ventana, y sin flechas ni posición: no está en la lista. Tampoco hay flechas en las otras secciones, donde el botón de la barra dice el nombre de la sección («Contadores», «Verbos»…: `backLabel`).
-  - En la barra, «Todos los kanji» cierra la vista, igual que Escape. Las flechas pasan al kanji anterior o siguiente de los que hay en pantalla, con la búsqueda y la dificultad activas y en el orden de la colección (`kanjiNeighbours()`, en `src/lib/kanji-sequence.ts`). También ← y → del teclado, salvo en las pestañas y en las lecturas, que ya las usan. Cada flecha muestra el kanji al que lleva; al final de la lista queda atenuada con `aria-disabled`, no con `disabled`, para que el foco no se pierda. El foco se queda en la flecha y un aviso oculto anuncia el kanji nuevo.
-  - Al cerrar, la página muestra la fila del último kanji visto y pone el foco en su botón Info; si no se ha cambiado de kanji, vuelve al botón que la abrió (si se abrió desde una ventana, al que abrió la ventana). Un kanji de apoyo no tiene fila: el foco vuelve a ese botón.
-  - El kanji va en la dirección (`?kanji=水`). Abrir añade una entrada al historial y cambiar de kanji la sustituye, así que Atrás, también el gesto de iOS, vuelve a la lista. Un enlace o una recarga abren la vista; si el filtro deja fuera ese kanji, el contador dice «Fuera de la lista» y las flechas llevan a los más cercanos de la lista. Un carácter que no es de los 80 ni de apoyo se quita de la dirección. En esas secciones también vale (`?section=verbs&kanji=見`). Volver atrás desde la vista no redibuja las filas: `popstate` en `src/main.ts`, y en `src/content-ui.ts` para las otras secciones, solo vuelve a pintar si cambian la búsqueda, el grupo o la dificultad, para no perder el foco ni cerrar los contadores abiertos.
-  - Dentro de la vista, el kanji verde no es un botón. En sus frases, a diferencia de las de la ventana, los kanji azules y rojos son botones que abren la ventana, como en el vocabulario; se pidió así en noviembre de 2026, aunque un lector de pantalla ya no lee la frase de corrido. Van al tamaño de la frase, no un 8 % más grandes como en las palabras, para no cambiar sus líneas.
-  - Los significados del vocabulario y de las frases se ven como arena, para intentar adivinarlos (se pidió en noviembre de 2026), en la vista y también en la ventana de un kanji, con la misma organización y los mismos colores. Cada palabra y cada frase lleva el botón «Significado», con un ojo, en una columna entre el japonés y Audio, más grande que Audio: 32 px de alto, o 36 px con puntero táctil y una zona invisible hasta 44 px. El botón y las traducciones van en amarillo (ver «Tema claro y oscuro»); el botón está relleno mientras la traducción está oculta y solo conserva el borde cuando se ve. La etiqueta no cambia: el estado va en `aria-pressed` y en el ojo (tachado cuando se ve el significado), y el `title` dice «Mostrar significado» u «Ocultar significado». El texto oculto lleva `aria-hidden`, para que un lector de pantalla tampoco lo lea antes de tiempo. Al cambiar de kanji vuelven a ocultarse; al cambiar de pestaña, no. Se siguen viendo los significados del propio kanji y, en la vista, los de las flechas.
-  - La arena es un filtro SVG (`#meaning-gravel`, en `src/kanji-ui.ts`): las palabras se funden en montoncitos (desenfoque y un umbral bajo), un ruido fino los corta en granos de borde nítido y otro canal del mismo ruido da a cada grano su tono. Usa el color del texto, así que vale para los dos temas, y ninguna palabra se lee. Su opacidad depende del tema (`--translation-sand-opacity`): 60 % en claro, donde con más parecería arena mojada, y 90 % en oscuro, donde con menos se vería oliva. Antes fue un `blur(5px)`, que se veía como una mancha suave, y después gravilla gris de guijarros más grandes (`baseFrequency` 0,34), que pasó a ser arena al poner las traducciones en amarillo. También se probaron granos dispersos con `feDisplacementMap`, que parecían garabatos y dejaban adivinar palabras como «planta acuática». El filtro va en una copia del texto (`.meaning-gravel`, oculta para los lectores de pantalla) puesta encima, porque un filtro SVG no puede pasar de forma gradual a «sin filtro» y dos capas sí pueden fundirse. `setupFocusView()` añade el filtro a la página antes de que exista ningún significado: sin él, esa copia mostraría el texto claro.
-  - Al mostrar, la arena se desvanece en 0,35 s mientras el texto se enfoca. Al ocultar, el texto claro se deshace en humo, letra a letra y de izquierda a derecha, y deja la arena detrás: una máscara de borde suave la descubre de izquierda a derecha, justo detrás de las letras del humo, desde los 0,1 s y durante 0,7 s (el humo dura algo más de un segundo). Antes aparecía entera de golpe cuando el humo ya se había ido, y empezando a los 0,35 s quedaba un vacío entre el humo y la arena. La máscara (`meaning-gravel-in`) va sincronizada con `smokeStagger` y `smokeLetter`: si cambias uno, ajusta la otra. La copia con la arena mide lo que el texto, para que la máscara recorra solo las palabras, y lleva 4 px de relleno para no recortar los granos que el filtro dibuja fuera de las letras. Sus líneas coinciden con las del texto en los 813 significados, a 320, 375 y 1280 px. Las letras del humo son otra copia oculta para los lectores de pantalla, que se quita al terminar. Con movimiento reducido no hay humo ni transición.
-  - En la vista y en la ventana, una línea separa las frases, como las palabras del vocabulario, y ya no llevan la raya de la izquierda. Sin los 16 px de esa raya, a 375 px hay 26 frases menos en dos líneas.
-  - Dónde va el botón lo decide el ancho de la columna de estudio (container query `kanji-study`), no el de la pantalla: en su columna mientras el japonés cabe al lado; si no, bajo el japonés, a la derecha, con el significado a su izquierda en la misma línea; y en el teléfono (columna de menos de 480 px en las frases y de 420 px en las palabras), en una línea propia, con el significado debajo. Con los botones solos en su línea y el significado una línea más abajo, a 620 px cada pieza quedaba por su lado. Las frases necesitan 640 px: con el botón al lado, 7 de las 480 pasan a dos líneas a 1280 px y 1 a 768 px, y con menos sitio serían muchas más (230 a 1000 px). Las palabras necesitan 420 px, para que 玉手ばこ y su lectura sigan en una línea. Así, en la vista, las frases van en columna desde 1148 px y entre 704 y 900 px, y las palabras, desde 456 px. La ventana sigue la misma regla con el ancho de su contenido (`.kanji-dialog-body`): las palabras van en columna en escritorio, y las frases, con 584 px como mucho, siempre bajo la lectura. Si cambias el botón o esos anchos, vuelve a medir las frases.
-  - Un botón deja partir la línea a su lado aunque haya `word-break: keep-all`, y las frases se partían dentro de un bloque (面白｜いです). Por eso cada bloque entre espacios va en un `.kanji-sentence-block` con `white-space: nowrap`. Se comprobaron las 480 frases: a 320 y 375 px solo se parten en los espacios, ninguna pasa de dos líneas y ningún bloque es más ancho que la línea. Si añades una frase con un bloque muy largo, compruébala a 320 px.
-  - Los kanji de las frases que no son de los 80 ni de apoyo (101 distintos, en 311 de las 480 frases: 行, 買, 冊, 食…) quedan en el color del texto y no se pueden pulsar, porque no tienen ficha. Para que se puedan consultar habría que añadirlos a `supportingKanji`.
-  - Por encima de 900 px, el kanji (168 px) y sus lecturas van a la izquierda, y el vocabulario y las frases, algo más grandes que en la ventana, a la derecha. Por debajo, una columna de 640 px como la ventana. La barra mide lo mismo que el contenido. A 430 px o menos, las flechas no muestran el kanji vecino; por debajo de 370 px el botón dice solo «Todos» (un lector de pantalla oye «Todos los kanji»). A 320 px, con controles táctiles de 44 px, quedan 32 px libres entre el botón y las flechas; si añades algo a la barra, compruébalo.
-- **Kana:** las columnas se estrechan a 84 px (104 px en las combinaciones) para mostrar más sílabas sin cambiar el orden tradicional de la tabla.
+## Medidas que hay que conservar
+
+- **Cabecera:** cabe entre 320 y 1000 px.
+- **Menú:** dos líneas como mucho entre 320 y 430 px, con cualquier sección activa. Si cambia de alto, actualiza `.section-nav:empty`, que reserva su sitio.
+- **Buscador:** está en el mismo sitio en todas las secciones. La caja y el desplegable comparten `--search-height`. El texto de ayuda más corto cabe en 124 px y todos empiezan por «Busca».
+- **Portada:** la primera fila de kanji se ve sin desplazarse a 1280 × 800 y a 375 × 812.
+- **Hoja del buscador:** mide lo mismo con cualquier búsqueda, así que nada salta al escribir. En escritorio, `--body-height` es 8 × `--row-height` y la cabecera del elegido mide 96 px. Compruébala con かい力, 高校／高等学校, 召し上がります e いえ de 320 a 1280 px.
+- **Ventana de un kanji:** se ancla arriba, para que las pestañas no se muevan al cambiar de contenido. A 320 px ningún significado parte una palabra.
+
+## Buscador
+
+- La lista de la sección es exacta; solo la hoja perdona letras y erratas (`src/lib/fuzzy.ts`).
+- En la hoja, una coincidencia peor nunca adelanta a una mejor (igual, empieza así, lo contiene, letras en orden). Los desempates solo ordenan dentro de cada clase.
+- El foco se queda en la caja. Intro no hace nada hasta que se elige un resultado.
+- Los tests de `related.ts` usan el contenido real: si cambias el orden, revisa qué búsquedas cambian antes de tocar un test.
+
+## Significados tapados
+
+- La arena es un filtro SVG (`#meaning-gravel`) que tiene que estar en la página antes que cualquier significado: llama a `setupMeaningFilter()`.
+- La máscara `meaning-gravel-in` va sincronizada con `smokeStagger` y `smokeLetter` (`src/meaning-ui.ts`): si cambias uno, ajusta la otra.
+- El texto tapado lleva `aria-hidden` y vuelve a taparse al cambiar de kanji.
+
+## Cuenta
+
+- Es una página aparte (`?view=account`), no una sección: se entra y se sale recargando. El estudio funciona igual sin ella.
+- En producción está desactivada (`src/auth/public-config.json`). No la actives sin completar la lista de `docs/LOGIN.md`.
+- Solo `src/auth/storage.ts` toca el almacenamiento: `80kanjis.auth.session` y `80kanjis.auth.epoch` en `localStorage`, y `80kanjis.auth.tx.*` en `sessionStorage`. Nada de cookies ni IndexedDB.
+- Un parámetro nuevo en la dirección del estudio se añade también a `safeReturnTo()` (`src/auth/policy.ts`), o se pierde al volver.
+- **Política de seguridad (CSP):** la web compilada prohíbe los estilos en línea, y en `npm run dev` no se nota. No escribas `style="…"` en HTML ni uses `setAttribute('style', …)`: usa `element.style.setProperty()`. Vite tampoco puede incrustar imágenes (`assetsInlineLimit: 0`).
 
 ## Audio
 
-Todo el audio de la web es voz generada con AivisSpeech, con la voz morioki: un MP3 por cada una de las 232 palabras del vocabulario (`public/audio/words/`), otro por cada una de las 480 frases de las ventanas de los kanji (`public/audio/sentences/`) otro por cada una de las 266 frases de los contadores, su última columna (`public/audio/counters/`; los ejemplos no tienen audio, pedido así en noviembre de 2026), otro por cada una de las 236 frases de los verbos, las cuatro formas de cada uno (`public/audio/verbs/`), y otro por cada una de las 250 de los adjetivos y los adverbios: las cuatro formas de cada adjetivo y los dos ejemplos de cada adverbio (`public/audio/modifiers/`). Los genera `scripts/generate-audio.py`:
-
 ```sh
-python3 -m pip install lameenc   # una vez; si pip no deja (Python de Homebrew), en un entorno virtual
-npm run audio                    # solo lo nuevo o cambiado; --all para todo
+python3 -m pip install lameenc
+npm run audio            # solo lo nuevo o cambiado
 ```
 
-- **Si cambias, añades o quitas una palabra de `collection.json`, una frase de `kanji-sentences.json` o una frase de `counters.json`, `verbs.json` o `modifiers.json` (también el `value` de una forma, el `form` de una frase o el `id` de la entrada, que les dan nombre), regenera el audio** y confirma los MP3 y los `generation.json` junto con el JSON. `npm run check:content` falla si una palabra o una frase no tiene audio, si su audio se generó a partir de otra escritura o lectura, o si sobra o se alteró un archivo.
-- **El nombre sale del texto:**
-  - el de una palabra, de sus caracteres (`4e00-3064.mp3`: 一つ);
-  - el de una frase, del kanji y de la posición (`4e00-s1.mp3`: primera frase sencilla de 一; `4e00-a4.mp3`: cuarta avanzada);
-  - el de una frase de un contador, del contador y del número (`hon-3.mp3`: la de 三本; `hon-q.mp3`: la de la pregunta, 何本);
-  - el de una frase de un verbo o un adjetivo, de su `id` y de su forma (`verb-okimasu-past-negative.mp3`: 起きませんでした); la de un adverbio, que no tiene forma, de su posición (`adverb-totemo-1.mp3`).
+- Necesita macOS con Apple Silicon. El script descarga el motor AivisSpeech y la voz morioki en versiones fijas.
+- La síntesis no es determinista: `--all` cambia todos los archivos. Úsalo solo para renovar todo el audio.
+- Los nombres de los archivos se calculan en `src/lib/audio.ts` y en `scripts/generate-audio.py`: cambia los dos.
+- **Si el motor lee mal algo,** corrígelo en el script, por este orden: `DICTIONARY` (palabras y frases), `WORD_SPELLINGS` (solo palabras, nunca un homófono) y `REPLACEMENTS` (solo frases, con el contexto justo para no tocar otras). Los números con contador se corrigen con cifras: 8本.
+- El script comprueba la lectura, pero no el acento ni las pausas. Tras una corrección, compara el campo `kana` de los `generation.json` antes y después: solo debe cambiar lo que querías, y ningún grupo (`/`) debe empezar en mitad de un bloque.
+- No uses `tempoDynamicsScale` ni `pitchScale`. La velocidad es 0,89.
+- Toda la página usa un único elemento de audio, que conserva el último archivo: si se vacía, el botón de la pantalla de bloqueo del iPhone deja de funcionar. Por lo mismo, no registres manejadores de la Media Session: los botones se ponen al día con los eventos `play` y `pause` del elemento.
+- Ningún nativo ha revisado el audio. Dudosos: きゅうふん en 「今 ごご 一時 九分です。」, ななにん, さんば, じゅっぱ, なんば y なんぞく.
 
-  Lo calculan `wordAudioFile()`, `sentenceAudioFile()`, `counterSentenceAudioFile()` y `exampleAudioFile()` (`src/lib/audio.ts`) y `word_file()`, `sentence_file()`, `counter_file()` y `example_file()` en el script: si cambias uno, cambia el otro. Por eso los JSON no llevan un campo de audio y la web no pide nada hasta que se pulsa un botón.
-- **La voz:** morioki, estilo ノーマル, de AivisHub, con licencia ACML 1.0.
-  - **Licencia y crédito:** permite este uso y el crédito es opcional; aun así, figura como «AivisSpeech: morioki» en `public/audio/CREDITS.txt` y en la ventana de información.
-  - **Por qué esta voz:** en noviembre de 2026 sustituyó, tras una comparación a ciegas, a VOICEVOX Nemo (女声1) y a las grabaciones de Tofugu y WaniKani. Suena más natural y, con una sola voz, una palabra suena igual sola que en sus frases.
-  - **Velocidad:** va a `speedScale` 0,89 para conservar el ritmo de la voz anterior, que se consideró adecuado para el nivel; a 1,0 habla un 12 % más rápido.
-  - **Otros ajustes:** no tiene más estilos, y en el estilo normal el motor ignora `intonationScale`. `tempoDynamicsScale` no cambia nada medible y `pitchScale` empeora el sonido: no los uses.
-- **El motor y la voz se fijan como las fuentes:**
-  - el script descarga AivisSpeech Engine `1.2.0` para macOS con Apple Silicon y el modelo morioki `1.0.0`, comprueba sus SHA-256 y los guarda en `tmp/aivisspeech/`;
-  - arranca el motor con su propia carpeta de usuario (`HOME`), así que no toca ninguna instalación de AivisSpeech;
-  - la primera vez, el motor descarga además su modelo BERT y sus voces por defecto (algo más de 1 GB en total);
-  - antes de arrancarlo, el script borra el diccionario de usuario, porque borrar palabras por la API deja cargada la última.
-- **La síntesis no es determinista:** el mismo texto da cada vez un audio algo distinto.
-  - Por eso el script solo regenera las palabras y frases nuevas o cambiadas, y las que el motor leería de otra forma, por ejemplo tras cambiar el diccionario.
-  - `--all` lo rehace todo y cambia todos los archivos: úsalo solo si quieres renovar todo el audio.
-  - Cambiar el motor, la voz, la velocidad o el codificador también lo rehace todo.
-- **Antes de sintetizar, el script comprueba la lectura:**
-  - lo que diría el motor debe coincidir con la lectura en kana de cada palabra y cada frase (en las frases, con は y へ finales como partículas, también la へ de へも y へは, como en どこへも; en todo, con las vocales largas igualadas);
-  - si no coincide, no escribe nada y lista lo que falla;
-  - el motor pronuncia las moras de esa consulta y respeta su acento, así que lo que se comprueba es lo que suena;
-  - el texto lo usa para la entonación: por eso es mejor corregir con el diccionario que pasar a kana.
-- **Las correcciones están en el script, revisadas:**
-  - **Diccionario de usuario (`DICTIONARY`), para palabras y frases:** lectura y acento para las palabras que el motor lee mal (日本人, こん虫, でん車, 竹林, はは, 草はら, 三歳, 千年…). Una palabra del vocabulario con entrada en el diccionario se genera con su propia escritura, así que suena igual sola que en sus frases.
-  - **Escrituras estándar (`WORD_SPELLINGS`), solo para palabras:** la escritura estándar de las palabras escritas en parte en kana (火じ → 火事, 一ぴき → 一匹), para que el motor las lea solas con su lectura y el acento de su diccionario. Son las que usaban las grabaciones anteriores, emparejadas con la misma palabra y lectura; nunca un homófono.
-  - **Sustituciones (`REPLACEMENTS`), solo para frases:**
-    - donde una palabra del diccionario estropearía otras frases: 下で, porque 下 partiría 川下 y 下手; 「 いしゃです」, porque いしゃ partiría かいしゃ;
-    - o donde el diccionario no basta: 描きます, かれは, 「わたしは えが」;
-    - números con contador que el motor lee mal (はちほん, ととき, さんぶ, みそか, とつきとおか): el número en cifras (8本, 10時, 3分, 30日, 10月 10日), con el que el motor aplica sus propias reglas de cambios de sonido y de acento. Solo en esas frases, con contexto (「三分です」, 「二月 十四日」): 三分の一 es さんぶんのいち, y un `十四日` suelto convertía 二十四日 en «二14日»;
-    - palabras en hiragana que el motor corta mal aunque acierte las moras (きの / う, に / わに, あ / さごじ, わたしはえ / いご, にさつか / しました, ちち / はうたが, え / きのひとは): en kanji (昨日, 庭, 朝, 英語, 貸しました, 歌, 駅). Con el contexto justo: una sustitución de `えいご` sin «は » delante tocaba 「三週間 えいごを 勉強しました。」, que ya sonaba bien, y regeneraba su audio publicado; se recuperó del commit;
-    - 先しゅう, que el motor lee さきしゅう: 先週.
-  - **Acento de una palabra nueva del diccionario:** el del diccionario del motor para la escritura estándar (正解, 電車). Con un número delante (三歳, 十本, 千年), el motor aplica su propia regla: comprueba el resultado en `generation.json`.
-  - **Comprobación a mano:** la comprobación automática no ve el acento ni cómo se agrupan las palabras. Al añadir una corrección, compara la lectura con acento (`kana` en los `generation.json`) de todas las palabras y frases antes y después, y comprueba que solo cambian las que querías corregir. Busca también los grupos (`/` en `kana`) que empiezan dentro de un bloque de la lectura: así salieron きの / うまんがを y あ / さごじに. Los números compuestos (ニ'ジュウ / シチ'ニチニ, ジュウ' / イチ'ジニ) los parte siempre el motor, también en cifras; se dejaron así, como en las frases de los kanji.
-  - **Pendiente de oído:** en 「今 ごご 一時 九分です。」 el motor solo agrupa bien いちじ / きゅうふん con el minuto en kana, y entonces dice きゅうふん sin la caída de キュ'ウフン. Las lecturas ななにん, さんば, じゅっぱ, なんば y なんぞく llevan el acento que el motor da a su otra lectura. まあまあ va en el diccionario con acento [1] (マ'アマア): sin él, el motor la partía en まあ / まあ. えいご suena distinto según la frase: con la sustitución, tras は, como 英語 sin caída (エエゴ, el de su diccionario); en kana, en las demás, con caída en la primera mora (エ'イゴ).
-- **No han tenido revisión de un nativo.**
-  - Como todo el audio es generado, los botones no llevan ninguna marca: su título dice solo «Escuchar …», y la ventana de información explica el origen.
-  - Los créditos están en `public/audio/CREDITS.txt`.
-- **Reproductor del sistema:** al reproducir, `src/pronunciation-ui.ts` rellena la Media Session como la de un pódcast: título, el texto que suena; artista, «80kanjis audios»; portada, `src/icons/now-playing.png` (1024 px, 31 KB). Es lo que muestran la pantalla de bloqueo y el Centro de control del iPhone y los controles multimedia de los navegadores de escritorio; sin ella, el iPhone mostraba el título de la página y el favicon. Pausar desde ahí equivale a «Parar». Al parar, los datos no se borran: el reproductor del sistema se queda con el último audio y su portada, como un pódcast en pausa; si se borraban, el iPhone volvía al título de la página y al `apple-touch-icon`. Toda la página usa un único elemento de audio, que conserva el último archivo al terminar o al parar, y vuelve a su principio: así, el botón de reproducir del sistema, también con el iPhone bloqueado, puede volver a reproducir el último audio, aunque su botón ya no esté en la página. Dos intentos anteriores no lo conseguían, y no hay que repetirlos (noviembre de 2026):
-  - **Vaciar el elemento al terminar:** antes se creaba un elemento por audio y se vaciaba al terminar, y el botón del sistema no tenía nada que reproducir.
-  - **Registrar manejadores de la Media Session** (`setActionHandler`) para reproducir o pausar: con el iPhone bloqueado y nada sonando, iOS duerme la página y esos manejadores no se ejecutan. Sin ellos, el sistema reproduce y pausa el elemento por sí mismo, y los botones de la página se ponen al día con sus eventos `play` y `pause`. Así lo resuelven otras webs; está pendiente de comprobar en un iPhone. iOS puede no reanudar el audio de una web tras mucho rato en pausa en segundo plano (WebKit, error 261858). La portada se descarga al reproducir el primer audio, no al cargar.
-  - **La portada** (pedida en noviembre de 2026): sobre `#175c45`, «AUDIOS — 音声» arriba, el 八 del sello de la cabecera grande a la derecha, y «80kanjis.» con una onda de audio abajo, en las fuentes y los colores de la web. El `apple-touch-icon` (180 px) es solo el sello: el 八 en Noto Serif JP 500 y `#fffaf1`, centrado según su glifo y al 56 % del lado. Las dos van a sangre: el sistema redondea las esquinas.
-  - **Las dos se generan** con `npm run icons` (`scripts/render-icons.py`), que las dibuja con Google Chrome a partir de las fuentes recortadas; necesita Playwright para Python (`python3 -m pip install playwright`). La salida es determinista. Si cambian el sello, los colores o las fuentes, regenéralas y revísalas.
-- **Peso:** MP3 de 32 kbps en mono, unos 5 KB por palabra (1,2 MB en total) y 11 KB por frase (5,3 MB las de los kanji, 3 MB las de los contadores y 2,6 MB las de los verbos y 2,7 MB las de los adjetivos y adverbios). No afecta a la carga inicial: cada archivo se descarga al pulsar su botón.
-
-## Fuentes recortadas
-
-Cada familia es un único WOFF2 con solo los caracteres que usa la web. Los genera `scripts/subset-fonts.py`:
+## Trazos
 
 ```sh
-python3 -m pip install fonttools brotli   # una vez
+python3 -m pip install fonttools brotli numpy
+npm run strokes            # todos; npm run strokes -- 水火, solo esos
+```
+
+- La forma sale de Noto Serif JP 500 y el orden, de KanjiVG, en una versión fija. No edites los JSON de `public/strokes/` a mano.
+- Hay un archivo por cada carácter que puede salir en una casilla, kanji o kana. `squareCharacters()` (`src/lib/site-vocabulary.ts`) y `written_characters()` (`scripts/build-strokes.py`) los reúnen: cambia los dos.
+- Mira cómo se escribe cada carácter nuevo o cambiado: el script detecta tinta sin destapar y trazos en otra dirección, pero no si un trazo se lleva un contorno de otro. Si Noto dibuja un trazo lejos de su sitio en KanjiVG, corrígelo en `MOVED`.
+- Los números de la portada llevan sus trazos en `src/home-intro.ts`, para no esperar a la red. Si cambias una máscara, comprueba que el kanji terminado queda entero.
+
+## Fuentes
+
+```sh
+python3 -m pip install fonttools brotli
 npm run fonts
 ```
 
-- El script descarga las fuentes originales de google/fonts desde un commit fijo (`REVISION`), comprueba su SHA-256 y las guarda en `tmp/font-sources/`, que Git ignora.
-- Incluye los caracteres de estos archivos y los lista en `src/fonts/characters.txt`:
-  - los valores de texto de `public/collection.json` y `public/content/*.json`, salvo `study.schema.json`;
-  - el texto literal de `index.html`, `src/style.css` y `src/**/*.ts`, salvo los tests.
-- DM Sans incluye además ASCII, Latin‑1 y la puntuación tipográfica habitual, para lo que se escriba en el buscador.
-- `npm run check:content` falla si alguno de esos caracteres no está en `characters.txt`. No edites `characters.txt` a mano: ejecuta `npm run fonts` e incluye en el commit los `.woff2` y `characters.txt` regenerados.
-- La salida es determinista. Si `npm run fonts` cambia los `.woff2` sin que haya caracteres nuevos, han cambiado las fuentes o las herramientas: revísalo antes de confirmarlo.
-- Para actualizar la versión de las fuentes, cambia `REVISION` y los hashes a propósito y revisa el resultado en el navegador.
-- El script y el chequeo de `scripts/check-content.ts` deben leer los mismos archivos. Si cambias uno, cambia el otro.
+- Cada fuente contiene solo los caracteres de `public/collection.json`, `public/content/*.json`, `index.html`, `src/style.css` y `src/**/*.ts` sin tests. Lo que falte sale con la fuente del sistema. `check:content` falla si falta alguno; no edites `characters.txt` a mano.
+- El script no ve el texto generado al ejecutarse ni los escapes en TypeScript: escribe el carácter tal cual.
+- `scripts/subset-fonts.py` y `scripts/check-content.ts` tienen que leer los mismos archivos.
+- Si los `.woff2` cambian sin caracteres nuevos, han cambiado las fuentes o las herramientas: averigua por qué antes de confirmarlos.
+- Pesos disponibles: DM Sans, de 400 a 700; Noto Sans JP, 400; Noto Serif JP, de 400 a 600. No hay cursivas. Para añadir un peso, cambia `FONTS` en el script y el `@font-face`; para una función OpenType, añádela a `options.layout_features`.
+- Para mostrar japonés que no está en el contenido (texto del usuario o datos externos), añade otro `@font-face` con `unicode-range`: no amplíes las fuentes actuales.
 
-## Limitaciones de glifos
+## Créditos
 
-Ninguna rompe la página, pero todas degradan la tipografía. Tenlas en cuenta antes de añadir funciones o contenido.
-
-### Qué caracteres quedan fuera
-
-- **Todo carácter que no estaba al generar las fuentes** se dibuja con una fuente del sistema, glifo a glifo. Una misma palabra puede mezclar dos tipografías, y el resultado depende del sistema operativo: Hiragino en macOS, Yu Gothic o Meiryo en Windows, Noto CJK en Android.
-- **Texto que el script no ve:**
-  - lo que escribe el usuario (el buscador usa DM Sans, que nunca tuvo glifos japoneses);
-  - datos de APIs o de archivos fuera de `public/content/`;
-  - texto generado al ejecutarse (`String.fromCharCode`, rangos de kana);
-  - caracteres escritos como escapes (`'あ'`) en TypeScript, porque el script lee el texto literal: escribe el carácter tal cual. En los JSON los escapes sí cuentan, porque el script los interpreta.
-- **Contenido sustituido sin recompilar.** El README permite sustituir `collection.json` en el CDN sin recompilar. Sigue valiendo para los datos, pero si el JSON trae caracteres nuevos hay que ejecutar `npm run fonts`, recompilar y desplegar.
-- **Glifos que la familia no tiene**, como emojis, kanji muy raros o símbolos ausentes en Noto JP y DM Sans. El recorte no puede añadirlos; `npm run fonts` los avisa con `Warning: no font has …`.
-- **Japonés dentro de texto en DM Sans**, como `日本語` en la cabecera o `一歩ずつ` al final de la colección. Siempre ha usado la fuente del sistema. Para que use Noto, el elemento necesita `font-family: var(--japanese)` o `var(--japanese-reading)`.
-
-### Pesos y estilos
-
-| Familia | Uso | Pesos incluidos |
-| --- | --- | --- |
-| DM Sans | Texto general | 400–700 variable; tamaño óptico fijo (`opsz` 14), como lo servía Google |
-| Noto Sans JP | Lecturas (`--japanese-reading`) | Solo 400 |
-| Noto Serif JP | Kanji y palabras (`--japanese`) | 400–600 variable |
-
-Con `font-synthesis: none`, el navegador no inventa pesos ni cursivas:
-
-- un peso fuera del rango usa el más cercano: 700 en Noto Serif JP se ve como 600, y una lectura en negrita se ve en 400;
-- `font-style: italic` se ve recta, porque ninguna familia incluye cursiva.
-
-Para añadir un peso, cambia el eje en `FONTS` (`scripts/subset-fonts.py`) y el `font-weight` del `@font-face` en `src/style.css`.
-
-### Funciones OpenType
-
-- **Se conservan** las predeterminadas de fontTools, que cubren lo que el navegador aplica por defecto: `kern`, `liga`, `calt`, `ccmp`, `locl`, `frac`/`numr`/`dnom`, `palt`/`halt` y las verticales `vert`/`vrt2`/`vkrn`/`vpal`/`vhal`. La escritura vertical del diálogo de kanji (`writing-mode: vertical-rl`) funciona.
-- **Se eliminan** en DM Sans `case`, `ordn`, `sups`, `ss01`–`ss08` y `aalt`; en las japonesas, `jp78`/`jp83`/`jp90`, `nlck`, `fwid`/`hwid`/`pwid`, `hist`, `dlig`, `aalt` y `ruby`. En esta versión de Noto, `ruby` solo cambia 5 marcas tonales de bopomofo, así que las lecturas en `<rt>` no cambian aunque Firefox la active.
-- Por tanto, no tienen efecto `font-variant-east-asian`, `font-variant-position: super` ni los `font-feature-settings` de esas funciones. Para usarlas, añádelas a `options.layout_features` en el script y regenera.
-- `font-variant-numeric: tabular-nums` (en los contadores de resultados) no hace nada: DM Sans no tiene `tnum`, tampoco cuando se servía desde Google.
-
-## Si estos límites estorban
-
-Opciones con su coste aproximado. Mide antes de decidir.
-
-- **Mostrar texto japonés abierto** (lo que escribe el usuario o datos externos): añade otro `@font-face` con el mismo `font-family`, un `unicode-range` amplio y una versión más completa de la fuente. Declara el subset después, con un `unicode-range` generado desde `characters.txt`. Así el navegador solo descarga la fuente grande cuando aparece un carácter que el subset no tiene.
-- **Ampliar el subset con un conjunto fijo**, por ejemplo kana y los 2.136 jōyō kanji. El tamaño crece casi en proporción a los glifos: unos 0,25 KB por glifo en Noto Serif JP 400–600 y 0,11 KB en Noto Sans JP 400, es decir, unos 600 KB y 260 KB.
-- **Aligerar Noto Serif JP:** con el rango 400–500 pesa 174 KB y solo con 400, 108 KB. Cambia el aspecto de los kanji grandes, que usan 500.
-- **Volver a Google Fonts:** con `<link rel="preconnect">` y `<link rel="stylesheet">` en `index.html`, nunca con `@import` en el CSS. Cubre cualquier carácter, a cambio de depender de un tercero y descargar más.
+Los exigen las licencias: KANJIDIC2 (CC BY-SA 4.0) y KanjiVG (CC BY-SA 3.0). No los quites de la ventana de ayuda ni de `public/data/CREDITS.txt`, `public/strokes/CREDITS.txt` y `public/audio/CREDITS.txt`.

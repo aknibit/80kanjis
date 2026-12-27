@@ -17,6 +17,8 @@ export default defineConfig(async ({ command, mode, isPreview }) => {
     // Relative URLs support /80kanjis/ on GitHub Pages and other CDN subdirectories.
     base: './',
     build: {
+      // Never as data: URLs, which the content security policy does not allow.
+      assetsInlineLimit: 0,
       rollupOptions: {
         input: {
           index: fileURLToPath(new URL('./index.html', import.meta.url)),
