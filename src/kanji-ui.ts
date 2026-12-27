@@ -4,6 +4,7 @@ import { kanjiNeighbours, kanjiParameter } from './lib/kanji-sequence.ts';
 import { vocabularyItemId } from './lib/study-catalog.ts';
 import { sentenceAudioFile, type SentenceGroup } from './lib/audio.ts';
 import { contextText, isNarrowed, paintContext, type ListContext } from './list-context.ts';
+import { warmStrokes, writtenKanji } from './kanji-writing.ts';
 import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { ContentExample, KanjiSentences, KanjiSentencesDocument } from './content-types.ts';
@@ -266,9 +267,8 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     const opening: KanjiOpening = view === 'focus' ? 'none' : 'dialog';
     const advanced = reference.kind === 'advanced';
     const hero = node('div', 'kanji-dialog-hero');
-    const glyph = node('span', 'kanji-dialog-character', character);
-    glyph.lang = 'ja';
-    glyph.setAttribute('aria-hidden', 'true');
+    const glyph = writtenKanji(character);
+    glyph.classList.add('kanji-dialog-character');
     const summary = node('div', 'kanji-dialog-summary');
     const title = node('h2', '', reference.definition.meanings.join(' · '));
     title.id = `${prefix}-title`;
@@ -485,7 +485,10 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       intro.append(node('p', 'eyebrow', eyebrow(reference)), ...details.summary);
       const study = node('div', 'kanji-focus-study');
       study.append(...details.study);
+      // The arrows of the keyboard only work with the focus in the view, which may be on something of the last kanji.
+      const focused = content.contains(document.activeElement);
       content.replaceChildren(intro, study, details.source);
+      if (focused) back.focus({ preventScroll: true });
       // The arrows step through the rows of the kanji page; support kanji and other pages have no list to step through.
       const listed = reference.kind === 'collection' ? page : undefined;
       steps.hidden = context.hidden = !listed;
@@ -499,6 +502,8 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       position.textContent = !listed ? '' : neighbours.index === -1 ? 'Fuera de la lista' : `${neighbours.index + 1} de ${onScreen.length}`;
       paintStep(previous, 'previous', neighbours.previous);
       paintStep(next, 'next', neighbours.next);
+      warmStrokes(neighbours.previous);
+      warmStrokes(neighbours.next);
       document.title = `${character} · 80kanjis`;
       view.scrollTop = 0;
       return true;
@@ -711,6 +716,8 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     open,
     renderWord,
     renderLinked,
+    /** Whether it is one of the 80 or a support kanji, for its colour; nothing if it has no window. */
+    kindOf: (character: string) => references.get(character)?.kind,
     renderText,
     createInfoButton,
     /** After going back or forward in the history: open, change or close the full-screen view as the address says. */

@@ -274,7 +274,7 @@ export function parseStudyDocument(input: string, expectedKind?: ContentKind): S
   return data as unknown as StudyDocument;
 }
 
-async function fetchFile(file: string): Promise<string> {
+export async function fetchFile(file: string): Promise<string> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
   try {

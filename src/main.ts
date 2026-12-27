@@ -4,17 +4,19 @@
  * the page again, so nothing goes blank in between.
  */
 import { loadCollection } from './lib/collection.ts';
-import { audioSource, counterAudioDirectory, modifierAudioDirectory, verbAudioDirectory } from './lib/audio.ts';
+import { counterAudioDirectory, modifierAudioDirectory, verbAudioDirectory } from './lib/audio.ts';
 import { loadKanjiSentences, loadNavigation, loadStudyDocument, resolveSection, sectionHref } from './lib/content.ts';
 import { kanjiParameter } from './lib/kanji-sequence.ts';
 import type { NavigationDocument, NavigationSection, StudyDocument } from './content-types.ts';
 import type { CollectionDocument } from './types.ts';
+import { createAboutDialog } from './about-dialog.ts';
 import { createKanjiPage, kanjiPageShell, kanjiSearchHints, kanjiSearchLabel, showKanjiPageError } from './kanji-page.ts';
 import { createStudyPage, studySearchHints } from './content-ui.ts';
 import { setupDifficultySelector } from './difficulty-selector.ts';
 import { setupKanjiDetails, type KanjiDetails } from './kanji-ui.ts';
 import { setupPronunciation } from './pronunciation-ui.ts';
-import { closeIcon, createSearchBar, type SearchSetup } from './search-bar.ts';
+import { createHomeIntro } from './home-intro.ts';
+import { createSearchBar, type SearchSetup } from './search-bar.ts';
 import { setupThemeToggle } from './theme.ts';
 import { trackInputModality } from './input-modality.ts';
 import type { RelatedSheet } from './search-related.ts';
@@ -39,7 +41,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <span class="language-pair"><span lang="ja">日本語</span><span class="language-line"></span>ESPAÑOL</span>
       <div class="header-actions">
         <button class="theme-button" id="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false">${moonIcon}${sunIcon}</button>
-        <button class="about-button" id="open-about" type="button" aria-label="Sobre esta colección">?</button>
+        <button class="about-button" id="open-about" type="button" aria-label="Ayuda" aria-haspopup="dialog">?</button>
       </div>
     </div>
   </header>
@@ -49,36 +51,10 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <p id="view-announcement" class="visually-hidden" role="status"></p>
   </main>
   <footer class="site-footer shell"><span><strong>80kanjis.</strong> Una pequeña colección, un gran comienzo. <span class="site-version">v${version}</span></span><a href="#top">Volver arriba <span aria-hidden="true">↑</span></a></footer>
-
-  <dialog id="about-dialog" aria-labelledby="about-title">
-    <div class="dialog-header"><span class="eyebrow">SOBRE LA COLECCIÓN</span><button id="close-about" class="clear-button" type="button" aria-label="Cerrar información">${closeIcon}</button></div>
-    <h2 id="about-title">Un pequeño paso cada día.</h2>
-    <p>Una herramienta de consulta y estudio: kanji, contadores, kana, verbos, vocabulario, adjetivos y adverbios. Las nuevas secciones reúnen los apuntes organizados del primer curso y las tablas de referencia indicadas en cada página.</p>
-    <p>80 kanji y tres ejemplos por carácter, con lecturas en hiragana y significados en español, a partir de <cite>80 kanjis x 3 palabras.pdf</cite>.</p>
-    <p>Busca por carácter, palabra, lectura o significado. Puedes escribir sin tildes y usar hiragana o katakana. Las lecturas se muestran siempre junto a las palabras.</p>
-    <p>La búsqueda filtra la página en la que estás. Debajo de la caja aparece, además, lo que hay en toda la web y en todos los niveles: una lista con lo más parecido y, al lado, el resultado elegido en grande, con palabras y frases que lo usan. Recórrela con las flechas del teclado o pulsando; «Ver en…» o Intro te llevan a él, y «Ver todo» abre todas sus frases y palabras a pantalla completa. Perdona letras que falten y erratas, y puedes escribir en letras latinas (mizu, o solo mi) o un verbo en español (comer): encuentra las frases aunque digan «comí». La búsqueda se mantiene al cambiar de sección.</p>
-    <p>La dificultad que elijas junto al buscador vale para todas las secciones, y este navegador la recuerda para la próxima visita.</p>
-    <p>Los filtros conservan la fila entera: Difícil si cualquier entrada es difícil; Medio si hay alguna media y ninguna difícil; Fácil solo si las cuatro son fáciles. Sin completar agrupa las filas que solo tienen entradas fáciles o sin marcar y todavía no están completas.</p>
-    <p>En las fichas, uno, dos o tres puntos destacados indican fácil, medio y difícil. Tres puntos atenuados indican que la dificultad está sin marcar.</p>
-    <p>En el vocabulario, el kanji de la fila aparece en verde, los otros de los 80 en azul y los avanzados en rojo. Pulsa el kanji verde o cualquier punto de la primera columna de la fila, la sombreada, para verlo a pantalla completa y pasar al anterior o al siguiente de la lista, con las flechas del teclado o de la barra superior; los azules y los rojos abren una ventana con su significado y ejemplos. «Avanzado» indica que está fuera de los 80 principales. En los contadores, los verbos y los adjetivos y adverbios, los kanji también aparecen en azul o en rojo y abren su ventana, y las traducciones de las frases se ocultan como en las ventanas, para que intentes adivinarlas. Cada ventana tiene un botón para ver el kanji a pantalla completa.</p>
-    <p>En el vocabulario, el interruptor Flashcards oculta el significado en el reverso de cada ficha: pulsa una para darle la vuelta. Este navegador recuerda si lo dejas activado.</p>
-    <p class="dialog-note">Se conserva la escritura del documento, con las conversiones revisadas a kanji de la colección y los de apoyo 個, 色 y 庭. 時 y 前 ya aparecían en el vocabulario original y también se pueden consultar como kanji de apoyo. Los ejemplos marcados como duplicados se han completado con su lectura y significado de la misma colección.</p>
-    <p class="dialog-note">Los significados de los 80 kanji se han revisado y ampliado. Sus lecturas principales se han contrastado con <a href="https://www.edrdg.org/wiki/KANJIDIC_Project.html" target="_blank" rel="noopener">KANJIDIC2, de EDRDG y Jim Breen</a> y <a href="https://www.kanjipedia.jp/" target="_blank" rel="noopener">KanjiPedia</a>. Las aportaciones derivadas de KANJIDIC2 se ofrecen bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="data/CREDITS.txt" target="_blank" rel="noopener">Fuentes y criterios de revisión</a>.</p>
-    <p class="dialog-note">Pronunciación: todos los audios, de las palabras y de las frases, se han generado con <a href="${audioSource.url}" target="_blank" rel="noopener">${audioSource.name}</a> y la voz <a href="${audioSource.voiceUrl}" target="_blank" rel="noopener">${audioSource.voice}</a>, bajo la licencia <a href="${audioSource.licenseUrl}" target="_blank" rel="noopener">${audioSource.license}</a>. Están pendientes de revisión por un hablante nativo. <a href="audio/CREDITS.txt" target="_blank" rel="noopener">Créditos de los audios</a>.</p>
-    <div class="dialog-shortcut"><kbd>/</kbd> Buscar <kbd>Esc</kbd> Borrar la búsqueda o cerrar esta ventana</div>
-  </dialog>
-
 `;
 
 setupThemeToggle(document.querySelector<HTMLButtonElement>('#theme-toggle')!);
-const aboutDialog = document.querySelector<HTMLDialogElement>('#about-dialog')!;
-document.querySelector('#open-about')!.addEventListener('click', () => aboutDialog.showModal());
-document.querySelector('#close-about')!.addEventListener('click', () => aboutDialog.close());
-aboutDialog.addEventListener('click', (event) => {
-  if (event.target !== aboutDialog) return;
-  const bounds = aboutDialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) aboutDialog.close();
-});
+document.querySelector('#app')!.append(createAboutDialog(document.querySelector('#open-about')!));
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
   const node = document.createElement(tag);
@@ -102,20 +78,21 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const kanjiPage = kanjiPageShell();
 const difficulty = setupDifficultySelector();
-const searchBar = createSearchBar(difficulty.element);
+const searchBar = createSearchBar(difficulty.element, createHomeIntro());
 // The sentences, the rows and the kanji dialog share one player, so only one audio plays at a time. Each Audio button
 // gets the status of its own page or dialog.
 const pronunciation = setupPronunciation(kanjiPage.querySelector('#audio-status')!);
 
 // The bar and the introduction are there before any data: what is typed meanwhile, or comes in the address, waits in the
 // box. Other sections name what they search as soon as the navigation arrives.
-searchBar.use(requestedSection === 'kanji' ? searchSetup(home) : { label: 'Buscar', hints: ['Busca…'], leveled: requestedSection !== 'kana' });
+const anySection: SearchSetup = { label: 'Buscar', hints: ['Busca…'], leveled: requestedSection !== 'kana' };
+searchBar.use(requestedSection === 'kanji' ? searchSetup(home) : anySection);
 searchBar.input.value = queryInUrl();
 host.before(searchBar.element);
 host.append(requestedSection === 'kanji' ? kanjiPage : element('p', 'collection-status', 'Cargando la sección…'));
 
 function searchSetup({ kind, label }: NavigationSection): SearchSetup {
-  return kind === 'kanji' ? { label: kanjiSearchLabel, hints: kanjiSearchHints, leveled: true }
+  return kind === 'kanji' ? { label: kanjiSearchLabel, hints: kanjiSearchHints, leveled: true, intro: true }
     : { label: `Buscar en ${label}`, hints: studySearchHints[kind], leveled: kind !== 'kana' };
 }
 
@@ -188,7 +165,7 @@ async function loadRelated({ sections }: NavigationDocument) {
   if (missing) relatedRequest = undefined;
 }
 function wantRelated() {
-  if (navigation) relatedRequest ??= loadRelated(navigation).catch(() => { relatedRequest = undefined; });
+  if (navigation) relatedRequest ??= loadRelated(navigation).catch(() => { relatedRequest = undefined; updateRelated(); });
 }
 // What failed is asked for again on the next focus, not on every key.
 searchBar.input.addEventListener('focus', wantRelated);
@@ -204,7 +181,11 @@ function followWord(pushed = true) {
 let relatedTimer: ReturnType<typeof setTimeout> | undefined;
 function updateRelated() {
   clearTimeout(relatedTimer);
-  if (showing) relatedSheet?.update(searchBar.input.value, current?.section, showing.otherLevels());
+  if (!showing) return;
+  const query = searchBar.input.value;
+  relatedSheet?.update(query, current?.section, showing.otherLevels());
+  // The introduction of the home page keeps its room until the results are there to take it, or will not come.
+  searchBar.foldIntro(query.trim() !== '' && (relatedSheet !== undefined || !relatedRequest));
 }
 /** The page has drawn something else. The sheet waits for a pause in the typing, except to fold away. */
 function drawn() {
@@ -371,7 +352,7 @@ async function go(section: NavigationSection | undefined,
   const change = () => {
     if (host.firstElementChild !== view.element) host.replaceChildren(view.element);
     document.title = view.title;
-    if (section) searchBar.use(searchSetup(section));
+    searchBar.use(section ? searchSetup(section) : anySection);
     if (!first) searchBar.input.value = queryInUrl();
     take(view, first);
     if (first) return;

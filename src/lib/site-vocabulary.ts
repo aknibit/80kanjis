@@ -1,4 +1,4 @@
-import type { ContentExample, CounterDocument, KanjiSentencesDocument, LexiconDocument } from '../content-types.ts';
+import type { ContentExample, CounterDocument, KanjiSentencesDocument, LexiconDocument, StudyDocument } from '../content-types.ts';
 import type { CollectionDocument, Difficulty } from '../types.ts';
 
 /** What a word contributes to a sentence; the kanji sentences check that the advanced ones use all three. */
@@ -355,4 +355,18 @@ export function kanjiSentenceProblems(document: KanjiSentencesDocument, collecti
     }
   }
   return problems;
+}
+
+/**
+ * Every character that a square of paper can show (search-related.ts, kanji-ui.ts): the kanji that open and how each word,
+ * counter and kana is written. scripts/build-strokes.py collects the same ones: change both together.
+ */
+export function squareCharacters(collection: CollectionDocument, documents: readonly StudyDocument[]): string[] {
+  const texts = [
+    ...[...collection.kanji, ...collection.supportingKanji ?? []].map(({ character }) => character),
+    ...collection.vocabulary.map(({ written }) => written),
+    ...documents.flatMap((data): string[] => (data.kind === 'kana'
+      ? data.entries.flatMap(({ hiragana, katakana }) => [hiragana, katakana]) : data.entries.map(({ written }) => written))),
+  ];
+  return [...new Set(texts.flatMap((text) => [...text]))].filter((character) => !/[\s／〜]/u.test(character)).sort();
 }

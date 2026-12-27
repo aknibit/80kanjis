@@ -1,0 +1,20 @@
+# Kanji strokes
+
+Each JSON file has a kanji or a kana of the site: the shapes of its glyph and the lines along which they are written, in
+order. scripts/build-strokes.py makes them from two sources, whose licences apply to their own part.
+
+strokes — KanjiVG, by Ulrich Apel.
+https://kanjivg.tagaini.net/
+Release r20260714: https://github.com/KanjiVG/kanjivg/releases/tag/r20260714
+Copyright (C) 2009-2013 Ulrich Apel.
+License: Creative Commons Attribution-ShareAlike 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+Changes: only the characters of the site; the lines were moved and bent to run along the glyphs below, simplified, and
+given a width. The order and the direction of the strokes are those of KanjiVG. The changed lines are available under
+the same licence. No endorsement is implied.
+
+shapes — Noto Serif JP, weight 500.
+https://github.com/google/fonts/tree/main/ofl/notoserifjp
+License: SIL Open Font License 1.1 (OFL-NotoSerifJP.txt in src/fonts/ of the repository).
+https://openfontlicense.org/
+Changes: the outlines of the glyphs, as SVG paths.

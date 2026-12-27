@@ -1,6 +1,6 @@
 /**
- * The kanji page, where the site opens: the 80 kanji with their words, under a short introduction. The introduction comes
- * after the search, which so stays where it is in every section, and folds away while there is something to find.
+ * The kanji page, where the site opens: the 80 kanji with their words. Its introduction is in the search panel
+ * (home-intro.ts).
  */
 import { collectionRows } from './lib/collection.ts';
 import { collectionDifficulties, difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
@@ -28,19 +28,10 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
   return node;
 }
 
-/** With a search, the results come right under the box. The introduction stays there for screen readers. */
-function foldIntro(page: HTMLElement, query: string) {
-  page.classList.toggle('is-searching', query.trim() !== '');
-}
-
-/** The page before its collection arrives: the introduction and an empty list. */
+/** The page before its collection arrives: an empty list. */
 export function kanjiPageShell(): HTMLElement {
   const page = element('div', 'kanji-page');
   page.innerHTML = `
-    <div class="intro-fold"><section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">80 kanjis.<span> 240 palabras.</span></h1>
-      <p class="intro-description">Infinidad de ejemplos para aprender a tu ritmo. <span>Cada kanji trae sus lecturas, tres palabras y seis frases con audio.</span></p>
-    </section></div>
     <section class="collection" id="collection" aria-label="Colección de kanji" tabindex="-1">
       <div class="collection-toolbar collection-toolbar--count">
         <span id="result-count" role="status" aria-live="polite" aria-atomic="true">80 de 80 kanji</span>
@@ -58,7 +49,6 @@ export function kanjiPageShell(): HTMLElement {
       </div>
       <p class="collection-end" id="collection-end"><span></span><span lang="ja">一歩ずつ</span> Paso a paso, palabra a palabra.<span></span></p>
     </section>`;
-  foldIntro(page, queryInUrl());
   return page;
 }
 
@@ -186,7 +176,6 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
     emptyState.hidden = results.length > 0;
     collectionEnd.hidden = results.length === 0;
     grid.hidden = results.length === 0;
-    foldIntro(page, input.value);
     drawn = wanted();
     onDrawn();
   }
