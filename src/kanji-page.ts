@@ -102,34 +102,6 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
     const headingId = `${entry.id}-item-${blockIndex}`;
     block.setAttribute('aria-labelledby', headingId);
 
-    const meta = element('div', 'study-meta');
-    const identity = element('div', 'study-identity');
-    // The kanji's Info button already reads «Info kanji 01», so only words carry a type label.
-    if (item.type === 'kanji') identity.append(kanjiDetails.createInfoButton(item.character, positions.get(entry.id)!));
-    else identity.append(element('span', 'study-type', 'Vocabulario'));
-    meta.append(identity);
-
-    const content = element('div', 'study-content');
-    if (item.type === 'kanji') {
-      // Not a button of its own: the Info button covers the whole column, the large kanji included.
-      const character = element('h3', 'kanji-character', item.character);
-      character.id = headingId;
-      character.lang = 'ja';
-      const meanings = element('ul', 'kanji-meanings');
-      meanings.setAttribute('aria-label', `Significados de ${item.character}`);
-      meanings.append(...item.meanings.map((meaning) => element('li', 'meaning-chip', meaning)));
-      content.append(character, meanings);
-    } else {
-      const japanese = element('div', 'word-japanese');
-      japanese.lang = 'ja';
-      const written = element('h3', 'word-written');
-      written.id = headingId;
-      written.append(kanjiDetails.renderWord(item.written, entry.character));
-      const reading = element('span', 'word-reading', item.reading);
-      japanese.append(written, reading);
-      content.append(japanese, element('p', 'study-meaning', item.meanings.join(' · ')));
-    }
-    const controls = element('div', 'study-controls');
     const value = getDifficulty(item.id);
     const label = value === null ? 'Sin marcar' : difficultyLabels[value];
     const badge = element('span', 'difficulty-badge');
@@ -138,10 +110,36 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
     badge.title = label;
     badge.setAttribute('role', 'img');
     badge.setAttribute('aria-label', `Dificultad de ${item.type === 'kanji' ? item.character : item.written}: ${label}`);
+
+    if (item.type === 'vocabulary') {
+      // The word leads its column; at its right, its difficulty and, under it, its audio, which is only an icon.
+      const written = element('h3', 'word-written');
+      written.id = headingId;
+      written.append(kanjiDetails.renderWord(item, entry.character));
+      const side = element('div', 'study-side');
+      side.append(badge, pronunciation.createButton(item, audioStatus));
+      block.append(written, element('p', 'study-meaning', item.meanings.join(' · ')), side);
+      return block;
+    }
+
+    const meta = element('div', 'study-meta');
+    const controls = element('div', 'study-controls');
     controls.append(badge);
-    if (item.type === 'vocabulary') identity.prepend(pronunciation.createButton(item, audioStatus));
-    meta.append(controls);
-    block.append(meta, content);
+    meta.append(kanjiDetails.createInfoButton(item.character, positions.get(entry.id)!), controls);
+    const content = element('div', 'study-content');
+    // Not a button of its own: the Info button covers the whole column, the large kanji included.
+    const character = element('h3', 'kanji-character', item.character);
+    character.id = headingId;
+    character.lang = 'ja';
+    const meanings = element('ul', 'kanji-meanings');
+    meanings.setAttribute('aria-label', `Significados de ${item.character}`);
+    meanings.append(...item.meanings.map((meaning) => element('li', 'meaning-chip', meaning)));
+    content.append(character, meanings);
+    // What is in the columns at its right. The row already says it to screen readers.
+    const next = element('p', 'study-next', 'Vocabulario');
+    next.setAttribute('aria-hidden', 'true');
+    next.insertAdjacentHTML('beforeend', arrowIcon);
+    block.append(meta, content, next);
     return block;
   }
 

@@ -12,9 +12,11 @@ import type { KanjiDetails } from './kanji-ui.ts';
 import { canWrite, writeWord } from './kanji-writing.ts';
 import { sectionHref } from './lib/content.ts';
 import { difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
+import { createReadingSplitter } from './lib/furigana.ts';
 import type { Related, RelatedDetail, RelatedEntry, RelatedIndex, RelatedResult, RelatedSentence } from './lib/related.ts';
 import { contextText, paintContext } from './list-context.ts';
 import { setupMeaningFilter } from './meaning-ui.ts';
+import { layPaper, squaredWord } from './paper.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { Difficulty } from './types.ts';
 import type { OtherLevels } from './view.ts';
@@ -161,8 +163,8 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   }
 
   /**
-   * How it is written, a character in each square, as on the paper to practise writing (genkou youshi), where it is written
-   * stroke by stroke (kanji-writing.ts). The kanji with a window keep their colour; «Ver todo» has the way to it.
+   * How it is written, on squared paper (paper.ts) and stroke by stroke (kanji-writing.ts). The kanji with a window keep
+   * their colour; «Ver todo» has the way to it.
    */
   function squares(entry: RelatedEntry): HTMLElement {
     const details = kanji();
@@ -173,26 +175,13 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       written.setAttribute('aria-label', `Volver a escribir ${entry.written}`);
     }
     const filled: { element: HTMLElement; character: string }[] = [];
-    // Two ways to write it, or a phrase, in as many pieces: the line only breaks between them.
-    const pieces = (entry.kind === 'kana' ? `${entry.written} ${entry.reading}` : entry.written).split(/(?<=[\s／])/u);
-    const inSquares = (text: string) => [...text].filter((character) => !/[\s／〜]/u.test(character)).length;
-    for (const text of pieces) {
-      const piece = node('span', 'related-piece');
-      for (const character of text.trim()) {
-        // 〜 and ／ are not written: they stand between.
-        if (/[／〜]/u.test(character)) { piece.append(node('span', 'related-between', character)); continue; }
-        const square = node('span', 'related-square');
-        const kind = entry.kind === 'kanji' ? undefined : details?.kindOf(character);
-        if (kind) square.dataset.kind = kind;
-        filled.push({ element: square, character });
-        piece.append(square);
-      }
-      if (written.firstChild) written.append(document.createElement('wbr'));
-      written.append(piece);
-    }
-    // How many share the line, and the longest piece where it has to break: style.css sizes the squares with them.
-    written.style.setProperty('--all', String(pieces.reduce((sum, piece) => sum + inSquares(piece), 0)));
-    written.style.setProperty('--letters', String(Math.max(...pieces.map(inSquares))));
+    layPaper(written, entry.kind === 'kana' ? `${entry.written} ${entry.reading}` : entry.written, (character) => {
+      const square = node('span');
+      const kind = entry.kind === 'kanji' ? undefined : details?.kindOf(character);
+      if (kind) square.dataset.kind = kind;
+      filled.push({ element: square, character });
+      return square;
+    });
     writeWord(written, filled);
     return written;
   }
@@ -398,7 +387,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     if (phone.matches) return stripSize;
     drawnColumns = columns();
     // Without sentences, their room is for more words.
-    return drawnColumns * (detailed?.sentences.length ? 1 : 3);
+    return drawnColumns * (detailed?.sentences.length ? 1 : 2);
   }
   const wordPages = pages<RelatedEntry>('Palabras', wordsPerPage, (page) => {
     wordList.replaceChildren(...page.map(drawWord));
@@ -413,19 +402,11 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   function drawWord(entry: RelatedEntry): HTMLElement {
     const item = node('li', 'related-word');
     const link = way(entry, 'related-word-link');
-    const heading = node('span', 'related-word-heading');
-    const written = japanese('span', 'related-word-written', entry.written);
-    written.style.setProperty('--letters', String([...entry.written].length));
-    heading.append(written);
+    const written = node('span', 'related-word-written');
+    written.append(squaredWord(entry.written, { reading: entry.reading, split: kanji()?.split ?? createReadingSplitter() }));
+    link.append(written, slashed('span', 'related-word-meaning', entry.meaning));
     const level = levelDots(entry.difficulty);
-    if (level) heading.append(level);
-    link.append(heading);
-    if (entry.reading !== entry.written) {
-      const reading = slashed('span', 'related-word-reading', entry.reading);
-      reading.lang = 'ja';
-      link.append(reading);
-    }
-    link.append(slashed('span', 'related-word-meaning', entry.meaning));
+    if (level) link.append(level);
     item.append(link);
     return item;
   }
@@ -565,7 +546,9 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       parts.replaceChildren(heading(made.length === 1 ? 'Su kanji' : 'Sus kanji', made.length), listOf('related-parts-list', made.map((part) => {
         const item = node('li', '');
         const button = way(part, 'related-chip');
-        button.append(japanese('span', 'related-part', part.written), part.meaning);
+        const square = japanese('span', 'related-part', '');
+        layPaper(square, part.written);
+        button.append(square, part.meaning);
         item.append(button);
         return item;
       })));

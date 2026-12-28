@@ -6,6 +6,8 @@ import { difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
 import { counterSentenceAudioFile, exampleAudioFile } from './lib/audio.ts';
 import { setupMasonry } from './masonry.ts';
 import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
+import { pairReadings, type SplitReading } from './lib/furigana.ts';
+import { layPaper, squaredWord } from './paper.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
 import type { SearchBar } from './search-bar.ts';
@@ -69,6 +71,8 @@ export const studySearchHints: Record<StudyDocument['kind'], SearchHints> = {
 export interface StudyTools {
   /** The kanji dialog: the kanji of the page's sentences become blue and red buttons that open it. */
   readonly kanji?: KanjiDetails;
+  /** How the reading of a word goes over its kanji. */
+  readonly split: SplitReading;
   /**
    * The audio of the sentences, in the counters and the verbs: the player, shared with the kanji dialog, and the
    * folder of public/audio/ with the recordings. Those sections also hide the translations of their sentences as sand.
@@ -82,9 +86,12 @@ export interface StudyTools {
 type WriteJapanese = (written: string) => Node | string;
 const plainText: WriteJapanese = (written) => written;
 
-/** How a page shows the sentences of its entries. */
+/** How a page shows the words and the sentences of its entries. */
 interface SentenceTools {
   readonly write: WriteJapanese;
+  readonly split: SplitReading;
+  /** A word on squared paper, with its reading, and its kanji as buttons if the page has them. */
+  readonly word: (written: string, reading: string) => Node;
   /** Whether their translations are sand, with a «Significado» button, as in the kanji dialog. */
   readonly veiled: boolean;
   /** The Audio button of a sentence, from its file in the section's folder. */
@@ -137,7 +144,9 @@ function renderCounter(entry: CounterEntry, tools: SentenceTools): HTMLElement {
   const name = node('span', 'counter-name');
   const heading = node('span', 'counter-heading');
   heading.append(node('span', 'counter-title', entry.title), node('span', 'counter-description', entry.description));
-  name.append(japanese('span', 'counter-symbol', entry.written), heading);
+  const symbol = node('span', 'counter-symbol');
+  symbol.append(squaredWord(entry.written));
+  name.append(symbol, heading);
   // The most common endings, as chips in their own column; CSS prefixes each with 〜, like the counter symbol.
   const endings = node('span', 'counter-endings');
   const endingList = japanese('span', 'counter-ending-list', '');
@@ -156,11 +165,11 @@ function renderCounter(entry: CounterEntry, tools: SentenceTools): HTMLElement {
   // Phones lay the table out as a grid, which can drop its semantics in some screen readers; explicit roles keep them.
   const table = node('table', 'counter-table');
   table.setAttribute('role', 'table');
-  table.append(node('caption', 'visually-hidden', `${entry.title}: escritura, lecturas, ejemplos y frases`));
+  table.append(node('caption', 'visually-hidden', `${entry.title}: escritura con su lectura, ejemplos y frases`));
   const head = node('thead');
   const headers = node('tr');
   head.setAttribute('role', 'rowgroup'); headers.setAttribute('role', 'row');
-  for (const label of ['Escritura', 'Lectura', 'Ejemplo', 'Frase']) {
+  for (const label of ['Escritura y lectura', 'Ejemplo', 'Frase']) {
     const cell = node('th', '', label);
     cell.scope = 'col';
     cell.setAttribute('role', 'columnheader');
@@ -169,22 +178,20 @@ function renderCounter(entry: CounterEntry, tools: SentenceTools): HTMLElement {
   head.append(headers);
   const rows = node('tbody');
   rows.setAttribute('role', 'rowgroup');
-  // Each row is headed by its writing, which pairs with the reading next to it.
+  // Each row is headed by its writing, with its reading over it and, under it, the other one if it has two.
   const row = (className: string, value: number | 'question',
     item: { written: string; readings: readonly string[]; example: CounterExample; sentence: CounterExample }, special = false) => {
     const line = node('tr', className);
     line.setAttribute('role', 'row');
-    const written = japanese('th', 'counter-written', '');
-    written.append(write(item.written));
+    const written = node('th', 'counter-written');
+    const [first, ...others] = item.readings;
+    written.append(tools.word(item.written, first), ...otherReadings(others));
+    if (special) written.append(node('span', 'special-reading', 'Lectura especial'));
     written.scope = 'row';
     written.setAttribute('role', 'rowheader');
     // Each cell of the row is announced with its header: 一本, not the names of the buttons of its kanji.
-    if (write !== plainText) written.setAttribute('aria-label', item.written);
-    const reading = node('td', 'counter-reading-cell');
-    reading.setAttribute('role', 'cell');
-    reading.append(japanese('span', 'word-reading', item.readings.join(' · ')));
-    if (special) reading.append(node('span', 'special-reading', 'Lectura especial'));
-    line.append(written, reading, renderCounterExample(item.example, 'example', tools),
+    if (write !== plainText) written.setAttribute('aria-label', `${item.written}, ${item.readings.join(' o ')}${special ? ', lectura especial' : ''}`);
+    line.append(written, renderCounterExample(item.example, 'example', tools),
       renderCounterExample(item.sentence, 'sentence', tools, counterSentenceAudioFile(entry.id, value)));
     return line;
   };
@@ -217,26 +224,29 @@ function saveFlashcards(on: boolean) {
   }
 }
 
-/** The writing of a lexicon entry, which may wrap after each slash. */
-function lexiconWritten(entry: LexiconEntry, tag: 'h3' | 'span'): HTMLElement {
-  const written = slashed(tag, 'lexicon-written', entry.written);
-  written.lang = 'ja';
+/** The readings of a word that do not go over it: 十本 is じゅっぽん and also じっぽん. */
+function otherReadings(readings: readonly string[]): HTMLElement[] {
+  if (readings.length === 0) return [];
+  const line = node('span', 'other-readings', 'También ');
+  line.append(japanese('span', 'word-reading', readings.join(' · ')));
+  return [line];
+}
+
+/** The writing of a lexicon entry, on squared paper, with its reading. */
+function lexiconWritten(entry: LexiconEntry, tag: 'h3' | 'span', split: SplitReading): HTMLElement {
+  const written = node(tag, 'lexicon-written');
+  written.append(squaredWord(entry.written, { reading: entry.reading, split }));
   return written;
 }
 
 /**
- * The writing of an entry with its reading and romaji under it. A word in hiragana (あさ, でんわをかけます) is its own
- * reading, as in the examples; katakana keeps it (バス, ばす).
+ * The writing of an entry, with its reading over it and its romaji under it. A word in hiragana (あさ, でんわをかけます) is
+ * its own reading, as in the examples; katakana keeps it (バス, ばす).
  */
-function lexiconTerm(entry: LexiconEntry, block: 'div' | 'span', line: 'p' | 'span', heading: 'h3' | 'span'): HTMLElement {
+function lexiconTerm(entry: LexiconEntry, block: 'div' | 'span', line: 'p' | 'span', heading: 'h3' | 'span', split: SplitReading): HTMLElement {
   const term = node(block, 'lexicon-term');
-  term.append(lexiconWritten(entry, heading));
-  if (entry.written.replace(/\s/gu, '') !== entry.reading.replace(/\s/gu, '')) {
-    const reading = slashed(line, 'word-reading', entry.reading);
-    reading.lang = 'ja';
-    term.append(reading);
-  }
-  term.append(node(line, 'entry-romaji', entry.romaji));
+  term.append(lexiconWritten(entry, heading, split), ...otherReadings(pairReadings(entry.written, entry.reading).more),
+    node(line, 'entry-romaji', entry.romaji));
   return term;
 }
 
@@ -248,26 +258,33 @@ function lexiconExplanation(entry: LexiconEntry, block: 'div' | 'span', line: 'p
   return explanation;
 }
 
+/** The foot of a card: its group, unless the filter already names it, and its difficulty at the right. */
+function cardFoot(entry: LexiconEntry, group: string | undefined): HTMLElement {
+  const foot = node('span', 'lexicon-foot');
+  if (group !== undefined) foot.append(node('span', 'entry-group', group));
+  foot.append(difficultyBadge(entry.difficulty, 'lexicon-difficulty'));
+  return foot;
+}
+
 /**
  * A card as a flashcard: the front shows the word with its reading and romaji, and pressing the card turns it over
  * to the meaning and its note, under the same writing. Both faces share the card's place, so it is as tall as the
  * taller one and the masonry does not move when it turns. Only the face in view is exposed to screen readers; the
  * button that turns it covers the whole card and comes last, after the word it belongs to.
  */
-function renderFlashcard(entry: LexiconEntry, group: string | undefined): HTMLElement {
+function renderFlashcard(entry: LexiconEntry, group: string | undefined, split: SplitReading): HTMLElement {
   const card = node('li', 'lexicon-card lexicon-card--flash');
   card.dataset.entryId = entry.id;
   const face = (side: 'front' | 'back', ...content: HTMLElement[]) => {
     const result = node('div', `flashcard-face flashcard-${side}`);
     const body = node('div', 'flashcard-content');
     body.append(...content);
-    result.append(body, difficultyBadge(entry.difficulty, 'lexicon-difficulty'));
-    if (group !== undefined) result.append(node('span', 'entry-group', group));
+    result.append(body, cardFoot(entry, group));
     return result;
   };
   const writing = node('div', 'lexicon-term');
-  writing.append(lexiconWritten(entry, 'h3'));
-  const front = face('front', lexiconTerm(entry, 'div', 'p', 'h3'));
+  writing.append(lexiconWritten(entry, 'h3', split));
+  const front = face('front', lexiconTerm(entry, 'div', 'p', 'h3', split));
   const back = face('back', writing, lexiconExplanation(entry, 'div', 'p'));
   back.setAttribute('aria-hidden', 'true');
   const faces = node('div', 'flashcard');
@@ -298,25 +315,23 @@ function renderWord(entry: LexiconEntry, group: string | undefined, card: boolea
   const opens = Boolean(entry.examples?.length);
   const block = opens ? 'span' : 'div';
   const line = opens ? 'span' : 'p';
-  const term = lexiconTerm(entry, block, line, opens ? 'span' : 'h3');
+  const term = lexiconTerm(entry, block, line, opens ? 'span' : 'h3', tools.split);
   const explanation = lexiconExplanation(entry, block, line);
-  const tags = group === undefined ? [] : [node('span', 'entry-group', group)];
-  // Its difficulty: in the upper-right corner of a card, read after the meaning; in a row, above the group tag, like
-  // the dots of a counter above its number of forms.
-  let extras = [difficultyBadge(entry.difficulty, 'lexicon-difficulty'), ...tags];
+  // Its difficulty and its group: in the foot of a card; in a row, the dots above the tag, like those of a counter above
+  // its number of forms.
+  const extras = card ? cardFoot(entry, group) : node('span', 'lexicon-meta');
   if (!card) {
-    const meta = node('span', 'lexicon-meta');
-    meta.append(...extras);
-    extras = [meta];
+    extras.append(difficultyBadge(entry.difficulty, 'lexicon-difficulty'));
+    if (group !== undefined) extras.append(node('span', 'entry-group', group));
   }
   if (!opens) {
-    row.append(term, explanation, ...extras);
+    row.append(term, explanation, extras);
     return row;
   }
   row.classList.add('lexicon-row--opens');
   const details = node('details', 'lexicon-details');
   const summary = node('summary', 'lexicon-summary');
-  summary.append(term, explanation, ...extras);
+  summary.append(term, explanation, extras);
   const body = node('div', 'lexicon-body');
   // The four forms of an adjective read as a table: present above past, affirmative to the left of negative.
   const list = node('ul', entry.examples![0].form ? 'lexicon-examples lexicon-examples--forms' : 'lexicon-examples');
@@ -346,9 +361,11 @@ function renderKana(entry: KanaEntry): HTMLElement {
   const item = node('div', 'kana-entry');
   item.dataset.entryId = entry.id;
   const letters = node('div', 'kana-letters');
-  const hiragana = japanese('span', 'kana-hiragana', entry.hiragana);
+  const hiragana = japanese('span', 'kana-hiragana', '');
+  layPaper(hiragana, entry.hiragana);
   hiragana.setAttribute('aria-label', `Hiragana: ${entry.hiragana}`);
-  const katakana = japanese('span', 'kana-katakana', entry.katakana);
+  const katakana = japanese('span', 'kana-katakana', '');
+  layPaper(katakana, entry.katakana);
   katakana.setAttribute('aria-label', `Katakana: ${entry.katakana}`);
   letters.append(hiragana, katakana);
   item.append(letters, node('span', 'entry-romaji', entry.romaji));
@@ -423,7 +440,7 @@ function renderSources(data: StudyDocument): HTMLElement {
 
 /** A section of study content, which draws itself when it shows. */
 export function createStudyPage(data: StudyDocument, section: NavigationSection, searchBar: SearchBar,
-  difficulty: DifficultySelector, { kanji, audio, onDrawn }: StudyTools): View {
+  difficulty: DifficultySelector, { kanji, split, audio, onDrawn }: StudyTools): View {
   const pronunciation = audio?.pronunciation;
   // The hidden meanings wear this filter; it is in the page before any.
   if (audio) setupMeaningFilter();
@@ -433,6 +450,8 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
   audioStatus.setAttribute('aria-live', 'polite');
   const sentenceTools: SentenceTools = {
     write: kanji ? (written) => kanji.renderText(written) : plainText,
+    split,
+    word: (written, reading) => (kanji ? kanji.renderWord({ written, reading }) : squaredWord(written, { reading, split })),
     veiled: Boolean(audio),
     audio: audio && ((file, written) => audio.pronunciation.createSentenceButton(`${audio.directory}:${file}`, written, file,
       audioStatus, audio.directory)),
@@ -578,7 +597,7 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
       for (const entry of entries) {
         const group = tagged ? groups.get(entry.group)! : undefined;
         fragment.append('forms' in entry ? renderCounter(entry, sentenceTools)
-          : flashcards ? renderFlashcard(entry as LexiconEntry, group)
+          : flashcards ? renderFlashcard(entry as LexiconEntry, group, split)
             : renderWord(entry as LexiconEntry, group, cards, sentenceTools));
       }
     }

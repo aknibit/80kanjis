@@ -33,7 +33,7 @@ const content = `
         ${kanji('年', 'collection', '<b>Azul:</b> otro de los 80. Abre una ventana con su significado y ejemplos.')}
         ${kanji('個', 'advanced', '<b>Rojo:</b> avanzado, fuera de los 80. También abre su ventana.')}
       </ul>
-      <p>Cada ventana se amplía a pantalla completa. Lo que va en una casilla se escribe trazo a trazo, en su orden: púlsalo para repetirlo. En las frases de las demás secciones, azul y rojo significan lo mismo.</p>`)}
+      <p>Cada ventana se amplía a pantalla completa. Su kanji grande y la palabra elegida en el buscador se escriben trazo a trazo, en su orden: púlsalos para repetirlo. En las frases de las demás secciones, azul y rojo significan lo mismo.</p>`)}
     ${topic('Dificultad', `
       <ul class="about-levels" role="list">${dots('easy')}${dots('medium')}${dots('hard')}${dots(null)}</ul>
       <p>El nivel que eliges junto al buscador vale para todas las secciones, y este navegador lo recuerda.</p>

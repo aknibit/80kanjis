@@ -1,11 +1,13 @@
 import { difficultyLabels } from './lib/difficulty.ts';
-import { createKanjiReferences, wordKanjiParts, type KanjiReference } from './lib/kanji-reference.ts';
+import { createReadingSplitter } from './lib/furigana.ts';
+import { createKanjiReferences, wordKanjiParts, type KanjiReference, type WordPart } from './lib/kanji-reference.ts';
 import { kanjiNeighbours, kanjiParameter } from './lib/kanji-sequence.ts';
 import { vocabularyItemId } from './lib/study-catalog.ts';
 import { sentenceAudioFile, type SentenceGroup } from './lib/audio.ts';
 import { contextText, isNarrowed, paintContext, type ListContext } from './list-context.ts';
 import { warmStrokes, writtenKanji } from './kanji-writing.ts';
 import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
+import { squaredWord } from './paper.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { ContentExample, KanjiSentences, KanjiSentencesDocument } from './content-types.ts';
 import type { CollectionDocument, KanjiReadings } from './types.ts';
@@ -168,6 +170,12 @@ function address(character: string | null): URL {
   return url;
 }
 
+/** A word and how it is read. */
+interface WordReading {
+  readonly written: string;
+  readonly reading: string;
+}
+
 export type KanjiDetails = ReturnType<typeof setupKanjiDetails>;
 
 /**
@@ -180,6 +188,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
   // The page under the dialogs, which changes with the section (`use`).
   let page: KanjiPage | undefined;
   const references = createKanjiReferences(source);
+  const split = createReadingSplitter(source);
   const dialog = node('dialog', 'kanji-dialog');
   dialog.id = 'kanji-dialog';
   dialog.setAttribute('aria-labelledby', 'kanji-dialog-title');
@@ -297,13 +306,10 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     const wordStatus = audioStatus();
     for (const word of reference.vocabulary) {
       const example = node('li', '');
-      const japanese = node('div', 'kanji-dialog-word');
-      japanese.lang = 'ja';
-      const written = node('span', 'kanji-dialog-written');
-      written.append(renderParts(word.written, character, opening));
-      japanese.append(written, node('span', 'word-reading', word.reading));
+      const written = node('div', 'kanji-dialog-written');
+      written.append(renderSquares(word, character, opening));
       const meaning = node('p', '', word.meaning);
-      example.append(japanese, meaning);
+      example.append(written, meaning);
       const audio = pronunciation?.createButton({ id: vocabularyItemId(word.written), written: word.written }, wordStatus);
       example.append(itemControls(meaning, audio));
       examples.append(example);
@@ -634,20 +640,30 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     return button;
   }
 
-  /** The kanji of a word as buttons; `target`, the kanji of the row or of the open dialog, opens as `opening` says. */
+  /** A kanji of a word as a button; `target`, the kanji of the row or of the open dialog, opens as `opening` says. */
+  function renderKanji({ text, kind }: WordPart, target: string | undefined, opening: KanjiOpening): HTMLElement {
+    const className = `kanji-link kanji-link--${kind}`;
+    // The kanji the full-screen view already shows keeps its colour (green, or red for a support kanji), without
+    // being a button.
+    if (opening === 'none') return text === target ? node('span', `${className} kanji-link--current`, text) : createTrigger(text, className);
+    return createTrigger(text, className, kind === 'target' ? opening : 'dialog');
+  }
+
+  /** The kanji of a sentence as buttons, in its text. */
   function renderParts(written: string, target: string | undefined, opening: KanjiOpening): DocumentFragment {
     const fragment = document.createDocumentFragment();
     for (const part of wordKanjiParts(written, references, target)) {
-      const className = `kanji-link kanji-link--${part.kind}`;
-      if (part.kind === 'text') fragment.append(part.text);
-      // The kanji the full-screen view already shows keeps its colour (green, or red for a support kanji), without
-      // being a button.
-      else if (opening === 'none') {
-        fragment.append(part.text === target ? node('span', `${className} kanji-link--current`, part.text)
-          : createTrigger(part.text, className));
-      } else fragment.append(createTrigger(part.text, className, part.kind === 'target' ? opening : 'dialog'));
+      fragment.append(part.kind === 'text' ? part.text : renderKanji(part, target, opening));
     }
     return fragment;
+  }
+
+  /** A word on squared paper, with its reading, whose kanji are buttons too. */
+  function renderSquares({ written, reading }: WordReading, target: string | undefined, opening: KanjiOpening): DocumentFragment {
+    return squaredWord(written, { reading, split, button: (character) => {
+      const [part] = wordKanjiParts(character, references, target);
+      return part.kind === 'text' ? undefined : renderKanji(part, target, opening);
+    } });
   }
 
   /**
@@ -667,12 +683,15 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     };
   }
 
-  /** A word of a row: its own kanji, in green, opens the full-screen view if there is one, and the rest the dialog. */
-  function renderWord(written: string, target?: string): DocumentFragment {
-    return renderParts(written, target, 'focus');
+  /**
+   * A word of a row, on squared paper: its own kanji, in green, opens the full-screen view if there is one, and the rest
+   * the dialog.
+   */
+  function renderWord(word: WordReading, target?: string): DocumentFragment {
+    return renderSquares(word, target, 'focus');
   }
 
-  /** A word of the search bar: its kanji open their window, wherever the page is. */
+  /** Part of a sentence of the search bar: its kanji open their window, wherever the page is. */
   function renderLinked(written: string): DocumentFragment {
     return renderParts(written, undefined, 'dialog');
   }
@@ -714,6 +733,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     },
     /** Open the window of a kanji; closing it gives the focus back to `trigger`. */
     open,
+    split,
     renderWord,
     renderLinked,
     /** Whether it is one of the 80 or a support kanji, for its colour; nothing if it has no window. */

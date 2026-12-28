@@ -358,8 +358,9 @@ export function kanjiSentenceProblems(document: KanjiSentencesDocument, collecti
 }
 
 /**
- * Every character that a square of paper can show (search-related.ts, kanji-ui.ts): the kanji that open and how each word,
- * counter and kana is written. scripts/build-strokes.py collects the same ones: change both together.
+ * Every character that can be written stroke by stroke in its square (search-related.ts, kanji-ui.ts): the kanji that
+ * open and how each word, counter and kana is written. scripts/build-strokes.py collects the same ones: change both
+ * together.
  */
 export function squareCharacters(collection: CollectionDocument, documents: readonly StudyDocument[]): string[] {
   const texts = [

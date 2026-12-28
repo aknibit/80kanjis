@@ -380,7 +380,7 @@ def write(job):
 
 
 def written_characters():
-    """What the squares of the site can show: the kanji that open and every entry of the sections, but not 〜 nor ／."""
+    """What can be written stroke by stroke: the kanji that open and every entry of the sections, but not 〜 nor ／."""
     read = lambda file: json.loads((ROOT / 'public' / file).read_text('utf-8'))
     collection = read('collection.json')
     texts = [entry['character'] for entry in collection['kanji'] + collection['supportingKanji']]

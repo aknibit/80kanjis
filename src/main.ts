@@ -6,6 +6,7 @@
 import { loadCollection } from './lib/collection.ts';
 import { counterAudioDirectory, modifierAudioDirectory, verbAudioDirectory } from './lib/audio.ts';
 import { loadKanjiSentences, loadNavigation, loadStudyDocument, resolveSection, sectionHref } from './lib/content.ts';
+import { createReadingSplitter } from './lib/furigana.ts';
 import { kanjiParameter } from './lib/kanji-sequence.ts';
 import type { NavigationDocument, NavigationSection, StudyDocument } from './content-types.ts';
 import type { CollectionDocument } from './types.ts';
@@ -110,11 +111,14 @@ function studyDocument(section: NavigationSection): Promise<StudyDocument> {
   return documents.get(section.id)!();
 }
 
-/** What a section needs from the network. Without the collection, sentences still show, only without links to the kanji. */
+/**
+ * What a section needs from the network. Without the collection, which says how each kanji is read, the words still show,
+ * with their reading over all their kanji, and the sentences without links to them.
+ */
 async function dataOf(section: NavigationSection): Promise<{ content?: StudyDocument; source: CollectionDocument | null }> {
   if (section.kind === 'kanji') return { source: await collection() };
   const [content, source] = await Promise.all([studyDocument(section),
-    sentenceAudio.has(section.id) ? collection().catch(() => null) : null]);
+    section.kind === 'kana' ? null : collection().catch(() => null)]);
   return { content, source };
 }
 
@@ -208,10 +212,10 @@ async function viewOf(section: NavigationSection): Promise<View> {
   const directory = sentenceAudio.get(section.id);
   const view = content
     ? createStudyPage(content, section, searchBar, difficulty,
-      { kanji: directory ? details : undefined, audio: directory ? { pronunciation, directory } : undefined, onDrawn: drawn })
+      { kanji: directory ? details : undefined, split: details?.split ?? createReadingSplitter(), audio: directory ? { pronunciation, directory } : undefined, onDrawn: drawn })
     : createKanjiPage(kanjiPage, source!, searchBar, difficulty, pronunciation, details!, homeTitle, drawn);
-  // Without its links to the kanji, a section is built again next time, in case the collection arrives.
-  if (!directory || details) views.set(section.id, view);
+  // Without the collection, a section is built again next time, in case it arrives.
+  if (section.kind === 'kana' || details) views.set(section.id, view);
   return view;
 }
 
@@ -429,7 +433,7 @@ window.addEventListener('pagehide', () => { window.history.scrollRestoration = '
 
 async function boot() {
   // Request the collection alongside the navigation instead of after it; index.html preloads both.
-  if (requestedSection === 'kanji' || sentenceAudio.has(requestedSection)) void collection().catch(() => {});
+  if (requestedSection !== 'kana') void collection().catch(() => {});
   try {
     navigation = await loadNavigation();
   } catch (error) {

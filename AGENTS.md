@@ -48,6 +48,7 @@ npm run check:build
 | `src/search-bar.ts`, `src/home-intro.ts` | El panel del buscador y la presentación que muestra vacío en la portada |
 | `src/lib/related.ts`, `src/search-related.ts` | La hoja de resultados: qué sale y cómo se dibuja |
 | `src/kanji-ui.ts`, `src/kanji-writing.ts` | La ventana y la vista a pantalla completa de un kanji, y su escritura trazo a trazo |
+| `src/paper.ts`, `src/lib/furigana.ts` | Las palabras en papel cuadriculado y el reparto de su lectura |
 | `src/lib/` | Lógica sin DOM, con sus tests al lado (añade los nuevos a `test` en `package.json`) |
 
 - Usa lo que ya existe: un solo buscador, un desplegable de dificultad, un reproductor y una ventana de kanji para toda la web. No crees otros en una sección.
@@ -66,7 +67,7 @@ npm run check:build
 
 | Archivo | Tamaño |
 | --- | --- |
-| JS inicial (gzip) | 34 KB |
+| JS inicial (gzip) | 36 KB |
 | CSS (gzip) | 20 KB |
 | Hoja del buscador (gzip, aparte) | 14 KB |
 | `dm-sans.woff2`, `noto-sans-jp.woff2`, `noto-serif-jp.woff2` | 21, 84 y 196 KB |
@@ -83,7 +84,8 @@ npm run check:build
 - Colores de los kanji: verde, el propio; azul, otro de los 80; rojo, de apoyo. Los que no tienen ficha quedan en el color del texto y no se pulsan.
 - El tema se aplica en un script en línea de `index.html`, mínimo y síncrono, y se cambia en `src/theme.ts`: los dos comparten clave y valores. `index.html` repite los dos valores de `--page`.
 - La ficha de madera es la marca: solo el 八 (cabecera y ayuda) y el 見 (buscador), con el mismo peso y tamaño de trazo. El favicon, el `apple-touch-icon` y la portada del audio son planos.
-- La casilla de papel cuadriculado es solo para kanji grandes: la presentación, el resultado elegido, la ventana y la pantalla completa. No la uses en listas.
+- **Cuadrícula:** toda palabra y todo kana se escribe en papel cuadriculado, un carácter por casilla, con `squaredWord()` o `layPaper()` (`src/paper.ts`). Van sin ella los 80 kanji de la portada, la lista de resultados del buscador, las frases y las lecturas. La guía discontinua es solo de las casillas grandes: en una pequeña, 二 parece 三.
+- **Lectura sobre las casillas:** la reparte `src/lib/furigana.ts` con las lecturas on y kun de `collection.json`; si no bastan, va sobre todo el grupo. No repartas ninguna a mano. Mide 11 px o más y nunca se pisa con la de al lado: si falta sitio, da a la palabra una línea propia antes que encoger la casilla.
 
 ## Interacción y accesibilidad
 
@@ -94,7 +96,7 @@ npm run check:build
 - Dentro de un `summary` no pongas botones ni elementos de bloque.
 - Mientras se compone texto en japonés (`isComposing`), ningún atajo responde.
 - Las pestañas, el desplegable y la lista de resultados siguen los patrones de WAI-ARIA. Escape borra la búsqueda o cierra la ventana abierta.
-- **Todo lo que va en una casilla se escribe trazo a trazo:** al aparecer, en 3 segundos como mucho; al pulsarlo, despacio y sin límite, para seguir el orden y la dirección (`strokeTimes(…, true)`). Con el teclado se repite la palabra entera. Usa `writtenKanji()` para un kanji y `writeWord()` para una palabra. Pulsar una casilla nunca abre otra cosa.
+- **Trazo a trazo solo se escriben** la presentación, el kanji grande de su ventana y de su pantalla completa, y el resultado elegido del buscador y su vista: al aparecer, en 3 segundos como mucho; al pulsarlo, despacio y sin límite, para seguir el orden y la dirección (`strokeTimes(…, true)`). Con el teclado se repite la palabra entera. Usa `writtenKanji()` para un kanji y `writeWord()` para una palabra. Pulsar una de esas casillas nunca abre otra cosa. Las demás son fijas, y las de un kanji con ficha son el botón que la abre.
 - Solo el 見 del buscador se hunde como un botón; el 八 de la cabecera, no.
 
 ## Texto japonés
@@ -102,7 +104,7 @@ npm run check:build
 - Las frases solo se parten en los espacios entre bloques: `word-break: keep-all`, y cada bloque con botones en un `.kanji-sentence-block`. No uses `overflow-wrap: anywhere` en las tablas de contadores.
 - Un bloque de una forma verbal o de adjetivo mide como máximo 228 px a 320 px de ancho. Los adjetivos な se escriben `では ありません`, con espacio.
 - Las cuatro formas van en el orden de clase: afirmativo arriba y negativo abajo, presente a la izquierda y pasado a la derecha.
-- Una palabra escrita solo en hiragana no repite su lectura (`lexiconTerm()`).
+- Una palabra escrita solo en hiragana no repite su lectura (`squaredWord()`).
 - El japonés dentro de texto en DM Sans necesita `font-family: var(--japanese)` o `var(--japanese-reading)`; si no, sale con la fuente del sistema.
 
 ## Medidas que hay que conservar
@@ -151,7 +153,7 @@ npm run strokes            # todos; npm run strokes -- 水火, solo esos
 ```
 
 - La forma sale de Noto Serif JP 500 y el orden, de KanjiVG, en una versión fija. No edites los JSON de `public/strokes/` a mano.
-- Hay un archivo por cada carácter que puede salir en una casilla, kanji o kana. `squareCharacters()` (`src/lib/site-vocabulary.ts`) y `written_characters()` (`scripts/build-strokes.py`) los reúnen: cambia los dos.
+- Hay un archivo por cada carácter que puede escribirse trazo a trazo, kanji o kana. `squareCharacters()` (`src/lib/site-vocabulary.ts`) y `written_characters()` (`scripts/build-strokes.py`) los reúnen: cambia los dos.
 - Mira cómo se escribe cada carácter nuevo o cambiado: el script detecta tinta sin destapar y trazos en otra dirección, pero no si un trazo se lleva un contorno de otro. Si Noto dibuja un trazo lejos de su sitio en KanjiVG, corrígelo en `MOVED`.
 - Los números de la portada llevan sus trazos en `src/home-intro.ts`, para no esperar a la red. Si cambias una máscara, comprueba que el kanji terminado queda entero.
 
