@@ -24,7 +24,45 @@ Una sección léxica puede declarar `layout: "cards"` en el menú, como Vocabula
 
 En Kana, los tres grupos comparten las mismas once columnas por familia de sonidos: vocales, k/g, s/z, t/d, n, h/b/p, m, y, r, w y ん, desde la derecha. Así, か・が・きゃ・ぎゃ quedan en la misma columna. `position.row` avanza hacia abajo dentro de cada grupo: los básicos y dakuten usan a・i・u・e・o; handakuten ocupa un segundo bloque de cinco filas en la columna h/b/p. Las combinaciones usan bloques ya・yu・yo, seguidos de las variantes con dakuten y handakuten en sus mismas columnas. Se admiten hasta quince filas y se conservan los huecos de や・ゆ・よ y わ・を. Se comprueba que no haya posiciones duplicadas dentro de un grupo. Los tres grupos comparten el desplazamiento horizontal, también al filtrar o buscar.
 
+## La colección de los 80 kanji
+
+`public/collection.json` guarda los 80 kanji en su orden, cada uno con sus tres palabras. Una palabra se define una sola vez, aunque salga en varias filas, así que todas comparten su lectura, su significado y su dificultad.
+
+```json
+{
+  "version": 1,
+  "kanji": [
+    {
+      "character": "一",
+      "meanings": ["uno"],
+      "onyomi": ["イチ", "イツ"],
+      "kunyomi": ["ひと", "ひと.つ"],
+      "difficulty": "easy",
+      "vocabulary": ["一つ", "一ぴき", "一年生"],
+      "sourceUrl": "https://www.edrdg.org/wiki/KANJIDIC_Project.html"
+    }
+  ],
+  "vocabulary": [
+    { "written": "一つ", "reading": "ひとつ", "meaning": "una cosa", "difficulty": "easy" }
+  ]
+}
+```
+
+- `difficulty` es obligatoria en cada kanji y cada palabra: `easy`, `medium`, `hard` o `null` (Sin marcar).
+- Las lecturas on van en katakana y las kun, en hiragana. Un punto separa el okurigana (`み.る`). Uno de los dos grupos puede estar vacío, pero no los dos. Son una selección práctica: la lectura completa de cada palabra manda sobre ellas.
+- `note`, en español, es opcional. `sourceUrl` es obligatoria y usa HTTPS.
+- `supportingKanji` describe los kanji de apoyo, que salen en las palabras y no son de los 80 (個, 色, 庭, 時 y 前). No tienen fila ni dificultad. Todo kanji escrito en una palabra tiene que estar en `kanji` o en `supportingKanji`.
+- `kanjiReview` registra la versión del diccionario con que se revisaron los significados y las lecturas.
+- El archivo usa dos espacios de sangría, un campo por línea y un orden estable, para que `git diff` se lea bien.
+
 ## Procedencia
+
+Los 80 kanji y sus palabras vienen de **80 kanjis x 3 palabras.pdf**, que no está en el repositorio. Se conservan su orden, su escritura y sus lecturas, con estas excepciones:
+- Los siete huecos marcados `duplicado` se completan con la palabra que les corresponde en otra parte del PDF: 一年生, 小石, 左右, 右手, 女子, 名人 y 小学校.
+- Se escriben con su kanji 月見, 川上, 川下, 木の上, 休日 y 力もち (en el PDF, con カ de katakana), y también 個, 色 en 音色 y 庭 en 庭木, 中庭 y 校庭.
+- Se corrigieron la redacción, los acentos o las mayúsculas de 30 traducciones.
+
+Los significados y las lecturas de los 80 kanji se revisaron con KANJIDIC2 y KanjiPedia. Los criterios y la forma de actualizarlos están en `public/data/CREDITS.txt`.
 
 La importación inicial del 16 de noviembre de 2026 usa las notas temáticas de **日本語 / Primer curso organizado**, que ya documentan correcciones del archivo original. Se conservan sus lecturas, traducciones y distinciones de uso. Las redacciones personales y el archivo de apuntes sin corregir no se han importado.
 
@@ -180,8 +218,8 @@ El 28 de diciembre de 2026 se marcó la dificultad de las 1332 frases con el cri
    - **Sus trampas.** Sin ninguna, fácil. Medio: un segundo sentido o un matiz (かれ: él; novio, ごはん), un préstamo acortado (パソコン, デパート), una pareja que se confunde (さむい/つめたい), una partícula propia (会います, すき) o una forma que engaña al conjugar (いい, かっこいい, きれい). Difícil: una lectura especial de kanji que se estudian (八百屋), un uso que depende de con quién se habla o de quién es (しゅじん, かない, 僕, くれます, 召し上がります) o un adjetivo な que parece い y además lleva が (きらい). Los kanji ajenos al curso no cuentan: 鸚鵡 se juzga como おうむ, porque la lectura siempre se ve.
    - **Su nivel del JLPT,** que solo puede subirla. N5 no cambia nada; N4 y N3 la suben al menos a medio; N2, N1 y las palabras demasiado raras para estar en las listas, a difícil. Las palabras de las hojas de clase de noviembre (`class-handouts`) cuentan como N5; las nuevas hojas de cálculo de diciembre (`course-spreadsheet`) sí usan el JLPT para subir la dificultad, por decisión expresa en la revisión del PR. Los préstamos que se reconocen al oírlos no suben. Que una palabra haya que memorizarla sin pista tampoco la sube, porque eso ya lo mide el JLPT: 宿題 y ぎゅうにゅう son N5, no tienen trampa y son fáciles.
 7. Cada contador lista en `endings` sus terminaciones en hiragana (por ejemplo `["ほん", "ぽん", "ぼん"]`), que se muestran en su cabecera. Van de más a menos frecuentes: una forma o la pregunta cuenta una vez si alguna de sus lecturas termina así. La validación rechaza una terminación que ninguna lectura use o un orden que no respete esa frecuencia. Las lecturas irregulares, como ひとり o ついたち, no necesitan terminación propia.
-8. Si añades un kanji a la colección, añade también sus seis frases en `kanji-sentences.json`, en la misma posición. Cada frase tiene `written`, `reading` y `meaning`, con los bloques separados por espacios como en los ejemplos léxicos; `simple` lleva dos y `advanced`, cuatro. Cada frase tiene su audio en `public/audio/sentences/`: si cambias, añades o mueves una frase, ejecuta `npm run audio` (con `lameenc` instalado) e incluye los MP3 y `generation.json` en el commit. `npm run check:content` falla si el audio de alguna frase no corresponde a su texto y su lectura. Si el motor leyera mal una palabra, el script se detiene y lista las frases: corrígela en su diccionario (ver AGENTS.md).
-9. Si el texto usa un carácter que no aparecía antes (un kanji, un kana o un símbolo nuevo), ejecuta `npm run fonts` e incluye en el commit los archivos regenerados de `src/fonts/`. Las fuentes solo contienen los caracteres del contenido; consulta las limitaciones en [AGENTS.md](AGENTS.md). Si añades un kanji a `collection.json`, ejecuta también `npm run strokes`, que genera sus trazos en `public/strokes/`.
+8. Si añades un kanji a la colección, añade también sus seis frases en `kanji-sentences.json`, en la misma posición. Cada frase tiene `written`, `reading` y `meaning`, con los bloques separados por espacios como en los ejemplos léxicos; `simple` lleva dos y `advanced`, cuatro. Cada frase tiene su audio en `public/audio/sentences/`: si cambias, añades o mueves una frase, ejecuta `npm run audio` (con `lameenc` instalado) e incluye los MP3 y `generation.json` en el commit. `npm run check:content` falla si el audio de alguna frase no corresponde a su texto y su lectura. Si el motor leyera mal una palabra, el script se detiene y lista las frases: corrígela como explica la cabecera de `scripts/generate-audio.py`.
+9. Si el texto usa un carácter que no aparecía antes (un kanji, un kana o un símbolo nuevo), ejecuta `npm run fonts` e incluye en el commit los archivos regenerados de `src/fonts/`. Las fuentes solo contienen los caracteres del contenido; consulta las limitaciones en la cabecera de `scripts/subset-fonts.py`. Si añades un kanji a `collection.json`, ejecuta también `npm run strokes`, que genera sus trazos en `public/strokes/`.
 10. Cada contexto usa palabras del nivel de lo que muestra o más fáciles. Los ejemplos de una entrada fácil, las frases de un kanji fácil y el ejemplo y la frase de cada forma de un contador fácil solo usan palabras fáciles; los de uno medio, fáciles y medias; los de uno difícil, cualquiera. Cuentan todas las palabras de la web: sustantivos, verbos, adjetivos, adverbios y contadores (las horas, como 七時, son medias). No cuentan la propia entrada, las formas del propio contador ni, en las frases de un kanji, la palabra que lo escribe: 川, 虫, 田, 雨 y 口 son fáciles, pero ninguna palabra con ellos lo es. Una palabra que está en dos listas cuenta con su nivel más fácil: 早い es fácil en la colección, aunque 早い／速い sea medio. Las guías no ilustran ninguna entrada y quedan fuera. Si cambias la dificultad de una palabra, `npm run check:content` dice qué frases dejan de cumplir la regla.
 11. Las frases y los ejemplos solo usan estructuras de las lecciones 1 a 10 de *Minna no Nihongo*, el nivel de la clase. Lo propuso la profesora en noviembre de 2026. Lo que viene del material importado puede ignorar ese límite: los 80 kanji y sus palabras, los contadores y las entradas y guías de las notas y las hojas de clase. Así:
     - los contadores y las duraciones (三冊, 二つ, 二週間) valen en cualquier sección;
@@ -228,7 +266,7 @@ Ejemplo de una entrada léxica:
 }
 ```
 
-Las dificultades de los 80 kanji siguen asociadas a `collection.json` y sus identificadores originales. Cada palabra del vocabulario de `collection.json` y cada frase de `kanji-sentences.json` tienen un audio generado: si cambias, añades o quitas una, ejecuta `npm run audio` (ver «Audio» en [AGENTS.md](AGENTS.md)). Las otras secciones no tienen audios. Contadores, Verbos, Vocabulario y Adjetivos y adverbios guardan la dificultad de cada entrada en su propio archivo; Kana no tiene.
+Las dificultades de los 80 kanji siguen asociadas a `collection.json` y sus identificadores originales. Tienen un audio generado cada palabra de `collection.json`, cada frase de los kanji y cada frase de Contadores, Verbos y Adjetivos y adverbios: si cambias, añades o quitas una, ejecuta `npm run audio` (ver la cabecera de `scripts/generate-audio.py`). Vocabulario y Kana no tienen audio. Contadores, Verbos, Vocabulario y Adjetivos y adverbios guardan la dificultad de cada entrada en su propio archivo; Kana no tiene.
 
 Para añadir otra sección léxica, crea un archivo con `kind: "lexicon"` y añádelo al menú. No requiere otro componente de presentación. Los tipos nuevos de contenido sí necesitan su definición y su vista.
 

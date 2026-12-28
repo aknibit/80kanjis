@@ -8,6 +8,15 @@ adding characters; `npm run check:content` fails until the subsets cover them.
 
     python3 -m pip install fonttools brotli
     npm run fonts
+
+It reads the source as text, so it misses what the code builds at run time and
+escapes: write the character itself. Never edit characters.txt by hand. If a
+WOFF2 changes without new characters, the font sources or the tools did: find
+out why before committing it.
+
+A new weight needs its axis in FONTS and its @font-face; an OpenType feature,
+options.layout_features. Japanese that is not in the content (typed by the user,
+external data) needs another @font-face with unicode-range, not a larger subset.
 """
 
 import hashlib

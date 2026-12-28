@@ -34,8 +34,18 @@ Antes de sintetizar, el script comprueba que lo que leería el motor coincide co
 lectura en kana de cada palabra y cada frase. Si no coincide, no escribe nada y las
 lista: corrígelas con una palabra del diccionario (DICTIONARY), una escritura estándar
 (WORD_SPELLINGS, solo para palabras) o una sustitución (REPLACEMENTS, solo para frases).
-El motor respeta el acento del diccionario, pero la comprobación no lo ve: revísalo al
-añadir palabras.
+El motor respeta el acento del diccionario, pero la comprobación no lo ve, ni las pausas:
+revísalos al añadir palabras.
+
+Al corregir una lectura:
+- Prueba por este orden: DICTIONARY, WORD_SPELLINGS (nunca con un homófono) y REPLACEMENTS
+  (con el contexto justo para no tocar otras frases). Un número con contador, en cifras: 8本.
+- Compara el campo «kana» de los generation.json antes y después: solo debe cambiar lo que
+  querías, y ningún grupo (/) debe empezar en mitad de un bloque.
+- No uses tempoDynamicsScale ni pitchScale.
+
+Ningún nativo ha revisado el audio. Dudosos: きゅうふん en 「今 ごご 一時 九分です。」, ななにん,
+さんば, じゅっぱ, なんば y なんぞく.
 """
 
 from __future__ import annotations
