@@ -74,12 +74,12 @@ test('contrast: the ratios of WCAG', () => {
 });
 
 test('contrast: what is studied reaches 7:1 wherever it is written', () => {
-  atLeast(7, ['text', 'reading', 'meaning'], [...papers, 'kanji-column', 'strip-background', 'record', 'record-header', 'record-paper', 'flashcard-paper', 'flashcard-strip', 'chip-bg']);
+  atLeast(7, ['text', 'reading', 'meaning'], [...papers, 'list', 'list-lead', 'list-hover', 'strip-background', 'record', 'record-header', 'record-paper', 'flashcard-paper', 'flashcard-strip', 'chip-bg']);
 });
 
 test('contrast: every other text reaches 4.5:1', () => {
-  atLeast(4.5, ['text-soft', 'muted'], [...papers, 'hover', 'count-bg', 'kbd-bg', 'chip-bg', 'record', 'search-panel']);
-  atLeast(4.5, ['accent'], [...papers, 'accent-soft', 'accent-wash', 'action-bg', 'strip-background', 'record-header', 'record-paper']);
+  atLeast(4.5, ['text-soft', 'muted'], [...papers, 'hover', 'count-bg', 'kbd-bg', 'chip-bg', 'list', 'list-lead', 'list-hover', 'record', 'search-panel']);
+  atLeast(4.5, ['accent'], [...papers, 'list', 'list-lead', 'list-hover', 'accent-soft', 'accent-wash', 'action-bg', 'strip-background', 'record-header', 'record-paper']);
   atLeast(4.5, ['kanji-collection', 'kanji-advanced'], [...papers, 'record', 'record-paper', 'mark-background']);
   atLeast(4.5, ['info-text'], ['info-bg']);
   atLeast(4.5, ['translation-text'], [...papers, 'translation-bg']);
@@ -98,8 +98,8 @@ test('contrast: the text on the search panel reaches 4.5:1 also over its waves',
 });
 
 test('contrast: the focus ring, the dots of the difficulty and the outline of the search reach 3:1', () => {
-  atLeast(3, ['focus-ring'], [...papers, 'record', 'search-panel']);
-  atLeast(3, ['easy', 'medium', 'hard', 'no-difficulty'], papers);
+  atLeast(3, ['focus-ring'], [...papers, 'list', 'list-lead', 'list-hover', 'record', 'search-panel']);
+  atLeast(3, ['easy', 'medium', 'hard', 'no-difficulty'], [...papers, 'list', 'list-lead', 'list-hover']);
   for (const level of ['easy', 'medium', 'hard']) atLeast(3, [level], [`${level}-tint`]);
   atLeast(3, ['search-line', 'easy-line', 'medium-line', 'hard-line'], ['search-panel', 'surface']);
 });

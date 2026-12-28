@@ -73,7 +73,8 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const kanjiPage = kanjiPageShell();
 const difficulty = setupDifficultySelector();
-const searchBar = createSearchBar(difficulty.element, createHomeIntro());
+const intro = createHomeIntro(difficulty.value !== 'all');
+const searchBar = createSearchBar(difficulty.element, intro.element);
 // The sentences, the rows and the kanji dialog share one player, so only one audio plays at a time. Each Audio button
 // gets the status of its own page or dialog.
 const pronunciation = setupPronunciation(kanjiPage.querySelector('#audio-status')!);
@@ -226,7 +227,7 @@ async function viewOf(section: NavigationSection): Promise<View> {
   const view = content
     ? createStudyPage(content, section, searchBar, difficulty,
       { kanji: directory ? details : undefined, split: details?.split ?? createReadingSplitter(), audio: directory ? { pronunciation, directory } : undefined, onDrawn: drawn })
-    : createKanjiPage(kanjiPage, source!, searchBar, difficulty, pronunciation, details!, homeTitle, drawn);
+    : createKanjiPage(kanjiPage, source!, searchBar, intro, difficulty, pronunciation, details!, homeTitle, drawn);
   // Without the collection, a section is built again next time, in case it arrives.
   if (section.kind === 'kana' || details) views.set(section.id, view);
   return view;
@@ -236,7 +237,10 @@ async function viewOf(section: NavigationSection): Promise<View> {
 function errorView(section: NavigationSection | undefined, error: unknown): View {
   const nothing = () => {};
   const page = section?.kind === 'kanji' ? kanjiPage : element('div', 'study-page');
-  if (section?.kind === 'kanji') showKanjiPageError(kanjiPage);
+  if (section?.kind === 'kanji') {
+    showKanjiPageError(kanjiPage);
+    intro.show();
+  }
   else {
     const back = element('a', 'section-link', 'Volver a Kanjis');
     back.href = sectionHref(home, document.baseURI);

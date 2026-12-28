@@ -29,7 +29,7 @@ const content = `
       <p>La página muestra solo lo que coincide. Bajo la caja sale lo de toda la web, del nivel que elijas: <b>Ver en…</b> te lleva al resultado elegido y <b>Ver todo</b> reúne sus palabras y sus frases. También está en la ficha que abre cada verbo, adjetivo y adverbio. La búsqueda se mantiene al cambiar de sección.</p>`)}
     ${topic('Kanji', `
       <ul class="about-legend" role="list">
-        ${kanji('水', 'own', '<b>Verde:</b> el de la fila. Púlsalo, o pulsa su columna sombreada, para verlo a pantalla completa y pasar al anterior o al siguiente.')}
+        ${kanji('水', 'own', '<b>Verde:</b> el de la fila. Pulsa la fila en cualquier parte para verlo a pantalla completa y pasar al anterior o al siguiente.')}
         ${kanji('年', 'collection', '<b>Azul:</b> otro de los 80. Abre una ventana con su significado y ejemplos.')}
         ${kanji('個', 'advanced', '<b>Rojo:</b> avanzado, fuera de los 80. También abre su ventana.')}
       </ul>

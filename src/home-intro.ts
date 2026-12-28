@@ -1,18 +1,33 @@
 /**
- * The introduction of the home page, inside the search panel: 80 and 240 in kanji, on the squared paper to practise
- * writing (genkou youshi) that the search also uses for its words, each beside what it says in Spanish, and what every
- * kanji brings. It takes the place of the results while the box is empty (search-bar.ts).
+ * The introduction of the home page, inside the search panel: how many kanji there are at the chosen level, and how many
+ * words, in kanji (lib/numerals.ts), on the squared paper to practise writing (genkou youshi) that the search also uses
+ * for its words, each beside what it says in Spanish, and what every kanji brings. It takes the place of the results
+ * while the box is empty (search-bar.ts).
  *
  * The kanji are glyphs of Noto Serif JP 500, as the 見 of the box: drawn, not text, so they can be written stroke by
- * stroke from the first paint, before the font arrives. The five are among the 80.
+ * stroke. Those of 80 and 240, with every level, are here, to write them from the first paint, before the font arrives;
+ * those of the other numbers come from public/strokes/, when their level is chosen.
  */
+import { strokesOf } from './kanji-writing.ts';
+import { numeral } from './lib/numerals.ts';
+
+/** The kanji of the collection, for the first paint, which does not wait for it; and the words that each one has. */
+const total = 80;
+const wordsOfEach = 3;
 
 /** A line that uncovers a stroke of the glyph: its width, its path, the seconds that it takes and whether it goes on
     with the one before, without lifting the pen. */
 type Stroke = readonly [width: number, path: string, seconds: number, goesOn?: true];
 
-/** Its strokes in writing order (the first of 十 in two pieces: its end is thicker), and its outline. */
-const glyphs: Readonly<Record<string, { readonly strokes: readonly Stroke[]; readonly outline: string }>> = {
+/** Strokes in writing order, and the outline that they uncover. */
+interface Ink {
+  readonly strokes: readonly Stroke[];
+  readonly outline: string;
+  readonly join?: 'round';
+}
+
+/** Each one is a single outline (the first stroke of 十 is in two pieces: its end is thicker). */
+const opening: Readonly<Record<string, Ink>> = {
   八: {
     strokes: [[150, 'M380 285C365 560 270 800 30 945', .26], [156, 'M270 126H640C660 480 760 760 985 915', .36]],
     outline: 'M283 129H639V159H292ZM585 129H559L598 72L700 149Q689 160 667 167Q646 173 615 176Q631 279 657 379Q683 478 725 566Q767 654 827 726Q888 797 971 846L966 858Q937 864 915 885Q893 906 882 931Q784 848 725 733Q665 617 633 470Q601 323 585 145ZM313 292 443 317Q441 326 432 333Q423 340 406 341Q384 475 339 590Q293 705 222 794Q150 883 48 940L36 928Q117 865 175 769Q232 673 267 552Q301 431 313 292Z',
@@ -39,32 +54,48 @@ const glyphs: Readonly<Record<string, { readonly strokes: readonly Stroke[]; rea
     one ends (`overlap`) and each kanji soon after the one before, without waiting for it (`next`, in seconds). */
 const flourish = { pace: .65, overlap: .7, next: .12 };
 
-/** The two numbers: each kanji with how it reads in them, and what they count. `at` is when the first is written. */
-const figures = [
-  { written: [['八', 'はち'], ['十', 'じゅう']], number: 80, what: 'kanjis', at: .05 },
-  { written: [['二', 'に'], ['百', 'ひゃく'], ['四', 'よん'], ['十', 'じゅう']], number: 240, what: 'palabras', at: .25 },
-] as const;
-
-/** A square of the paper and, over it, the narrow one for how the kanji reads. */
-function cell(reading: string, kanji: string): string {
-  return `<span class="intro-cell"><span class="intro-reading">${reading}</span><span class="intro-square">${kanji}</span></span>`;
+/** What can be written already: those above and, once they arrive, those of public/strokes/, with an outline for each stroke. */
+const glyphs = new Map<string, readonly Ink[]>(Object.entries(opening).map(([character, ink]) => [character, [ink]]));
+async function load(character: string) {
+  const { shapes, strokes } = await strokesOf(character);
+  // At the pace of the ones above.
+  glyphs.set(character, strokes.map(({ line, width, length, shapes: own }) => ({
+    strokes: [[width, line, length / 3700]], outline: own.map((shape) => shapes[shape]).join(''), join: 'round' })));
 }
+/** With a slower connection the kanji show already written, as in kanji-writing.ts. */
+const patience = 700;
 
-function figureHtml({ written, number, what, at }: typeof figures[number]): string {
-  const squares = written.map(([character, reading], place) => {
-    const { strokes, outline } = glyphs[character];
-    let time = at + place * flourish.next;
-    const id = `intro-ink-${number}-${place}`;
+/** The two numbers, and what they count. `at` is when the first kanji is written. */
+const figuresOf = (kanji: number) => [
+  { number: kanji, what: kanji === 1 ? 'kanji' : 'kanjis', at: .05 },
+  { number: kanji * wordsOfEach, what: 'palabras', at: .25 },
+];
+type Figure = ReturnType<typeof figuresOf>[number];
+
+let drawings = 0;
+function drawing(inks: readonly Ink[], from: number): string {
+  const id = `intro-ink-${++drawings}`;
+  let time = from;
+  return `<svg viewBox="0 0 1000 1000" focusable="false">${inks.map(({ strokes, outline, join }, index) => {
     const lines = strokes.map(([width, path, seconds, goesOn]) => {
-      const line = `<path pathLength="1" stroke-width="${width}" d="${path}" data-at="${time.toFixed(2)}" data-for="${seconds}"${goesOn ? ' data-goes-on' : ''}/>`;
+      const line = `<path pathLength="1" stroke-width="${width}" d="${path}" data-at="${time.toFixed(2)}" data-for="${seconds.toFixed(2)}"${goesOn ? ' data-goes-on' : ''}/>`;
       time += seconds * flourish.pace * flourish.overlap;
       return line;
     }).join('');
-    return cell(reading, `<svg viewBox="0 0 1000 1000" focusable="false">
-      <mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><g class="ink" fill="none" stroke="#fff">${lines}</g></mask>
-      <path mask="url(#${id})" fill="currentColor" d="${outline}"/></svg>`);
+    return `<mask id="${id}-${index}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1100" height="1100"><g class="ink" fill="none" stroke="#fff"${join ? ` stroke-linejoin="${join}"` : ''}>${lines}</g></mask>
+      <path mask="url(#${id}-${index})" fill="currentColor" d="${outline}"/>`;
+  }).join('')}</svg>`;
+}
+
+/** The squares wait empty while something is still to come. A kanji that did not arrive is text. */
+function figureHtml({ number, what, at }: Figure, waiting: boolean): string {
+  // A square of the paper and, over it, the narrow one for how the kanji reads.
+  const squares = numeral(number).map(([character, reading], place) => {
+    const inks = glyphs.get(character);
+    const kanji = waiting ? '' : inks ? drawing(inks, at + place * flourish.next) : `<span class="intro-glyph">${character}</span>`;
+    return `<span class="intro-cell"><span class="intro-reading">${reading}</span><span class="intro-square">${kanji}</span></span>`;
   }).join('');
-  return `<span class="intro-figure"><span class="intro-paper" lang="ja" aria-hidden="true">${squares}</span>
+  return `<span class="intro-figure">${squares && `<span class="intro-paper" lang="ja" aria-hidden="true">${squares}</span>`}
     <span class="intro-count"><strong>${number}</strong> ${what}<span class="visually-hidden">.</span></span></span>`;
 }
 
@@ -91,17 +122,52 @@ function slowly(svg: SVGElement) {
   }
 }
 
-export function createHomeIntro(): HTMLElement {
+export interface HomeIntro {
+  readonly element: HTMLElement;
+  /** How many kanji there are at the chosen level: they are written again when that changes. */
+  show(kanji?: number): void;
+}
+
+/** `narrowed` when the page opens at a level: the numbers wait for the collection, which says how many it has. */
+export function createHomeIntro(narrowed: boolean): HomeIntro {
   const intro = document.createElement('section');
   intro.className = 'intro';
   intro.setAttribute('aria-labelledby', 'page-title');
   intro.innerHTML = `
-    <h1 id="page-title">${figures.map(figureHtml).join(' ')}</h1>
+    <h1 id="page-title"></h1>
     <div class="intro-text">
       <p class="intro-lead">Tres palabras y seis frases con audio por cada kanji.</p>
       <p>Pulsa uno de la lista para verlo entero o busca arriba, en español o en japonés.</p>
     </div>`;
-  intro.querySelectorAll('svg').forEach(inTurn);
+  const title = intro.querySelector('h1')!;
+  let shown: number | undefined;
+
+  function draw(kanji: number, waiting = false) {
+    const figures = figuresOf(kanji);
+    intro.style.setProperty('--squares', String(figures.reduce((sum, { number }) => sum + numeral(number).length, 0)));
+    title.innerHTML = figures.map((figure) => figureHtml(figure, waiting)).join(' ');
+    title.querySelectorAll('svg').forEach(inTurn);
+  }
+
+  function show(kanji = total) {
+    if (kanji === shown) return;
+    shown = kanji;
+    title.classList.remove('is-waiting');
+    const missing = [...new Set(figuresOf(kanji).flatMap(({ number }) => numeral(number).map(([character]) => character)))]
+      .filter((character) => !glyphs.has(character));
+    draw(kanji, missing.length > 0);
+    if (missing.length === 0) return;
+    const late = new Promise((resolve) => { setTimeout(resolve, patience); });
+    // The level may have changed again meanwhile.
+    void Promise.race([Promise.allSettled(missing.map(load)), late]).then(() => { if (shown === kanji) draw(kanji); });
+  }
+
+  if (narrowed) {
+    // They keep the room of the ones that will come.
+    draw(total, true);
+    title.classList.add('is-waiting');
+  } else show();
+
   // A pressed kanji is written again. Only for the pointer: with the keyboard, the same kanji are in the list below.
   intro.addEventListener('click', (event) => {
     const svg = event.target instanceof Element ? event.target.closest('.intro-square')?.querySelector('svg') : null;
@@ -114,5 +180,5 @@ export function createHomeIntro(): HTMLElement {
   new ResizeObserver(() => {
     if (intro.offsetWidth === 0) intro.querySelectorAll('svg').forEach(inTurn);
   }).observe(intro);
-  return intro;
+  return { element: intro, show };
 }

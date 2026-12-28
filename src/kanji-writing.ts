@@ -11,7 +11,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const patience = 700;
 
 const requests = new Map<string, Promise<KanjiStrokes>>();
-function strokesOf(character: string): Promise<KanjiStrokes> {
+export function strokesOf(character: string): Promise<KanjiStrokes> {
   let request = requests.get(character);
   if (!request) {
     request = fetchFile(`${strokesDirectory}/${strokesFile(character)}`).then((text) => parseStrokes(text, character));

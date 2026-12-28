@@ -47,7 +47,7 @@ npm run check:build
 | --- | --- |
 | Una palabra o frase con audio, su lectura, el `id` de su entrada o el `value` o `form` que le da nombre | `npm run audio` |
 | Una palabra, un contador o un kana nuevo | `npm run strokes` |
-| Los kanji de `collection.json` | `npm run strokes`; añade sus seis frases y revisa las cifras de `src/home-intro.ts` |
+| Los kanji de `collection.json` | `npm run strokes`; añade sus seis frases y revisa `total` en `src/home-intro.ts` |
 | Texto con un carácter nuevo, en `public/` o en `src/` | `npm run fonts` |
 | El sello, sus colores o las fuentes | `npm run icons` |
 
@@ -84,7 +84,7 @@ npm run check:build
 - **Texto, en cuatro tonos y sin más variantes:** `--text` para kanji y palabras; `--reading` y `--meaning` para lecturas y significados; `--text-soft` para explicaciones y controles; `--muted` para lo auxiliar, nunca sobre las olas del buscador. En oscuro no hay blanco puro.
 - **Contraste mínimo:** 7:1 en lo que se estudia, 4,5:1 en el resto y 3:1 en foco, puntos de dificultad, caja y desplegable. `contrast.test.ts` mide los pares que conoce: añade los nuevos, y mide a mano lo que va sobre `--well`.
 - **Acento:** `--accent` es para texto; `--accent-fill`, para fondos con `--on-accent` encima.
-- **Bordes:** `--control-border` en lo que se pulsa; `--line` en lo que solo separa. Toda superficie de estudio lleva `--card-shadow`.
+- **Bordes:** `--control-border` en lo que se pulsa; `--line` en lo que solo separa. Un listado nuevo va sobre `--list`, sin caja en cada fila: las separa `--list-line`, y `--list-lead` marca la primera columna. Toda superficie de estudio lleva `--card-shadow`.
 - **Colores de los kanji:** verde, el propio; azul, otro de los 80; rojo, de apoyo. Los que no tienen ficha llevan el color del texto y no se pulsan. El amarillo es de los significados que se adivinan.
 - **Marca:** solo el 八 y el 見 son fichas de madera, con el mismo peso y tamaño de trazo. El favicon, el `apple-touch-icon` y la portada del audio son planos. La flashcard es una sola cartulina, sin fondos verdes.
 

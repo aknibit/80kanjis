@@ -34,22 +34,22 @@ npm run dev
 
 - The kanji are the home page. Counters, verbs, and adjectives and adverbs follow in the menu, with vocabulary and kana apart at the end. Each section loads its own content file when it is needed.
 - Changing section does not reload the page: the search bar stays and what is under it fades into the next section. Each one is kept as it was left, and Back and Forward work.
-- **Kanji:** a card for each kanji, with its meanings and three words.
+- **Kanji:** a row for each kanji, with its meanings and three words.
 - **Counters, verbs, adjectives and adverbs:** rows that open to a record. A counter shows its notes and a table with the writing, an example and a sentence for each number, and how to ask for the number. A verb or an adjective shows its four polite forms; an adverb, two examples.
 - **Vocabulary:** cards by topic, in random order under «Todo». «Flashcards» turns them into cards to flip, with the meaning on the back.
 - **Kana:** hiragana and katakana side by side, in the order of a Japanese chart, from right to left.
 
 ### Search
 
-- There is one search bar for the whole site, marked with 見 («ver, mirar»), which clicks like a button. It takes Spanish, with or without accents, kanji, kana and romaji. On the home page, while it is empty, it shows an introduction, except on phones.
+- There is one search bar for the whole site, marked with 見 («ver, mirar»), which clicks like a button. It takes Spanish, with or without accents, kanji, kana and romaji. On the home page, while it is empty, it shows an introduction, except on phones: how many kanji and words the chosen level has, written in kanji.
 - **The section** shows exactly what matches: every word typed has to be in the same entry.
 - **The sheet under the box** shows what the whole site has: a list of results and, beside it, the one picked, with its related words and sentences. It forgives missing letters and typos, and goes through the Japanese, so «comer» finds 食べます and the sentences that say «comí».
 - «Ver en…» goes to the result in its section, and «Ver todo» opens a full-screen view of the word, with its kanji, its words and all its sentences.
 
 ### Kanji
 
-- In a word, green is the kanji of the row, blue is another of the 80 and red is a support kanji, outside the 80. All of them open.
-- A kanji of the home page opens full screen, with steps to the previous and the next of the list on screen. The others open a window, which can also go full screen.
+- In a word, green is the kanji of the row, blue is another of the 80 and red is a support kanji, outside the 80.
+- A row of the home page opens its kanji full screen, wherever it is pressed, with steps to the previous and the next of the list on screen. Any other kanji opens a window, which can also go full screen.
 - Both show its meanings, its on and kun readings, the words of the collection that use it and, for the 80, six sentences.
 - The large kanji, the introduction and the word picked in the search are written stroke by stroke. Pressing them writes them again, slowly.
 

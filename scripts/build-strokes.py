@@ -14,8 +14,8 @@ It stops if a line would leave part of its kanji uncovered, or goes in other dir
 characters that change all the same: nothing else checks that a stroke got the right contours. If Noto draws a stroke far
 from its place in KanjiVG, move it in MOVED; never edit the JSON files by hand.
 
-The kanji of the home page's introduction are not here: they carry their strokes in src/home-intro.ts. If you
-change a mask there, check that the finished kanji is whole.
+The home page's introduction carries its own strokes for 80 and 240, in src/home-intro.ts, and takes from here those of
+the other numbers. If you change a mask there, check that the finished kanji is whole.
 """
 
 import gzip

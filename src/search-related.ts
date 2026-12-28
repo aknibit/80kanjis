@@ -734,7 +734,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     if (changed('star', [entry, query, difficulty.value, Boolean(kanji())])) {
       hush(star);
       layStar(star, entry, audioStatus);
-      // It covers the whole star, as the Info button of a kanji does its column.
+      // It covers the whole star (style.css).
       const more = node('button', 'related-more');
       more.type = 'button';
       more.innerHTML = expandIcon;

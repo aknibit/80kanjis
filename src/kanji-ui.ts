@@ -115,8 +115,8 @@ function renderSentences(sentences: KanjiSentences, kanji: SentenceKanji, level:
 type KanjiTab = 'vocabulary' | 'sentences';
 const kanjiTabs: Readonly<Record<KanjiTab, string>> = { vocabulary: 'Vocabulario', sentences: 'Frases' };
 
-/** How a word's own kanji opens: in the dialog, in the full-screen view, or not at all (the kanji the view shows). */
-type KanjiOpening = 'dialog' | 'focus' | 'none';
+/** How a word's own kanji opens: in the dialog, or not at all (the kanji the view shows, or the one of its row). */
+type KanjiOpening = 'dialog' | 'none';
 /** Where a kanji's details are shown: the dialog or the full-screen view. Both can be open at once. */
 type KanjiView = 'dialog' | 'focus';
 
@@ -133,8 +133,8 @@ export interface KanjiPage {
 /** The page that uses the dialogs. */
 export interface KanjiDetailsPage {
   /**
-   * The kanji page: the green kanji of its rows, the large kanji and «Info kanji 01» open the full-screen view, whose
-   * arrows step through the kanji on screen. Without it, they open the dialog.
+   * The kanji page: its rows open the full-screen view, whose arrows step through the kanji on screen. Without it, they
+   * open the dialog.
    */
   readonly page?: KanjiPage;
   /** What the full-screen view's back button says on a page without rows of kanji: where it goes back to. */
@@ -164,7 +164,7 @@ export type KanjiDetails = ReturnType<typeof setupKanjiDetails>;
 
 /**
  * One native dialog for every kanji and for the whole visit; the source owns all reference content. Its words share
- * the page's audio player, and its sentences are the ones of the chosen `level`. Its header opens the same kanji in a full-screen view. With a `page`, the green kanji of a row opens that view
+ * the page's audio player, and its sentences are the ones of the chosen `level`. Its header opens the same kanji in a full-screen view. With a `page`, a row opens that view
  * directly, and its arrows step through the kanji on screen.
  */
 export function setupKanjiDetails(source: CollectionDocument, loadSentences: () => Promise<KanjiSentencesDocument>,
@@ -520,7 +520,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
 
     /**
      * Back on the page: at the button that opened the view while it shows the same kanji; otherwise, on the kanji page,
-     * at the row of the last kanji seen, on its Info button. A support kanji has no row: the opener again, if it is there.
+     * at the row of the last kanji seen, on its button. A support kanji has no row: the opener again, if it is there.
      */
     function returnFocus() {
       const row = shown === openedWith && opener?.isConnected ? null : page?.row(shown);
@@ -627,10 +627,10 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
   /** A kanji of a word as a button; `target`, the kanji of the row or of the open dialog, opens as `opening` says. */
   function renderKanji({ text, kind }: WordPart, target: string | undefined, opening: KanjiOpening): HTMLElement {
     const className = `kanji-link kanji-link--${kind}`;
-    // The kanji the full-screen view already shows keeps its colour (green, or red for a support kanji), without
-    // being a button.
-    if (opening === 'none') return text === target ? node('span', `${className} kanji-link--current`, text) : createTrigger(text, className);
-    return createTrigger(text, className, kind === 'target' ? opening : 'dialog');
+    // The kanji the full-screen view already shows, or the one its row opens, keeps its colour (green, or red for a
+    // support kanji), without being a button.
+    if (opening === 'none' && text === target) return node('span', `${className} kanji-link--current`, text);
+    return createTrigger(text, className);
   }
 
   /** The square of each kanji with a window, which opens it. */
@@ -646,25 +646,16 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     return squaredWord(written, { reading, split, button: linkedKanji(target, opening) });
   }
 
-  /**
-   * A word of a row, on squared paper: its own kanji, in green, opens the full-screen view if there is one, and the rest
-   * the dialog.
-   */
+  /** A word of a row, on squared paper: its own kanji, in green, is the one that the row opens; the rest open the dialog. */
   function renderWord(word: WordReading, target?: string): DocumentFragment {
-    return renderSquares(word, target, 'focus');
+    return renderSquares(word, target, 'none');
   }
 
-  /**
-   * «Info kanji 01», which opens the full-screen view; on the kanji page it covers the whole kanji column of its row
-   * (style.css). The visible label leads the accessible name, so voice control can say it.
-   */
-  function createInfoButton(character: string, position: number): HTMLButtonElement {
-    const button = createTrigger(character, 'study-action info-button', 'focus');
-    const label = `Info kanji ${String(position).padStart(2, '0')}`;
-    const detail = `pronunciaciones e información de ${character}${page ? ' a pantalla completa' : ''}`;
-    button.innerHTML = `<svg class="study-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/><path d="M10.5 11H12v6m-1.5 0h3"/></svg><span class="study-action-label">${label}</span>`;
-    button.title = `Ver ${detail}`;
-    button.setAttribute('aria-label', `${label}: ${detail}`);
+  /** The large kanji of a row of the kanji page, which opens the full-screen view for the whole row (kanji-page.ts). */
+  function createRowButton(character: string): HTMLButtonElement {
+    const button = createTrigger(character, 'row-button', 'focus');
+    // What it says is beside it.
+    button.removeAttribute('title');
     return button;
   }
 
@@ -709,7 +700,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     /** Whether it is one of the 80 or a support kanji, for its colour; nothing if it has no window. */
     kindOf: (character: string) => references.get(character)?.kind,
     renderText,
-    createInfoButton,
+    createRowButton,
     /** After going back or forward in the history: open, change or close the full-screen view as the address says. */
     followUrl: () => focusView.follow(true),
     /** On load: open the full-screen view of the kanji in the address, if any. */
