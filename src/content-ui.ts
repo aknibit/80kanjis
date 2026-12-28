@@ -236,6 +236,16 @@ function cardFoot(entry: LexiconEntry, group: string | undefined): HTMLElement {
   return foot;
 }
 
+/** The patterns of the flashcards, traditional ones of Japanese paper and cloth: src/icons/, and style.css draws them. */
+const patterns = ['asanoha', 'hishi', 'kagome', 'kanoko', 'kikko', 'sakura', 'seigaiha', 'shippo', 'tatewaku', 'yagasuri'] as const;
+
+/** A number from an id, the same on every visit, that does not follow the order of the ids (FNV-1a, its high bits). */
+function dealt(id: string): number {
+  let hash = 0x811c9dc5;
+  for (const character of id) hash = Math.imul(hash ^ character.codePointAt(0)!, 0x01000193);
+  return hash >>> 16;
+}
+
 /**
  * A card as a flashcard: the front shows the word with its reading and romaji, and pressing the card turns it over
  * to the meaning and its note, under the same writing. Both faces share the card's place, so it is as tall as the
@@ -245,6 +255,10 @@ function cardFoot(entry: LexiconEntry, group: string | undefined): HTMLElement {
 function renderFlashcard(entry: LexiconEntry, group: string | undefined, split: SplitReading): HTMLElement {
   const card = node('li', 'lexicon-card lexicon-card--flash');
   card.dataset.entryId = entry.id;
+  // Its pattern and the side it comes from, one of three: a word always has the same card.
+  const deal = dealt(entry.id);
+  card.dataset.pattern = patterns[deal % patterns.length];
+  card.style.setProperty('--from', `${(deal % 3) * 50}%`);
   const face = (side: 'front' | 'back', ...content: HTMLElement[]) => {
     const result = node('div', `flashcard-face flashcard-${side}`);
     const body = node('div', 'flashcard-content');
@@ -583,6 +597,7 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
       }
     }
     flashHint.hidden = !flashcards;
+    results.classList.toggle('study-results--flash', flashcards);
     results.replaceChildren(fragment);
     empty.hidden = entries.length > 0; results.hidden = entries.length === 0;
     placeCards?.();

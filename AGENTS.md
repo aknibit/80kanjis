@@ -81,7 +81,7 @@ npm run check:build
 - `--accent` es para texto; `--accent-fill`, para fondos con `--on-accent` encima.
 - Contraste mínimo en los dos temas: 4,5:1 en el texto y 3:1 en los bordes de la caja y del desplegable. Si cambias `--search-panel` o `--well`, vuelve a medir lo que va encima.
 - El contenido de estudio (kanji, palabras, lecturas, significados) usa `--text`, `--reading`, `--meaning` o sus variantes, que en oscuro son blanco puro. Las traducciones que se adivinan van en amarillo (`--translation-*`).
-- Toda superficie de estudio lleva `--card-shadow`.
+- Toda superficie de estudio lleva `--card-shadow`. La flashcard es una sola cartulina, sin fondos verdes.
 - Colores de los kanji: verde, el propio; azul, otro de los 80; rojo, de apoyo. Los que no tienen ficha quedan en el color del texto y no se pulsan.
 - El tema se aplica en un script en línea de `index.html`, mínimo y síncrono, y se cambia en `src/theme.ts`: los dos comparten clave y valores. `index.html` repite los dos valores de `--page`.
 - La ficha de madera es la marca: solo el 八 (cabecera y ayuda) y el 見 (buscador), con el mismo peso y tamaño de trazo. El favicon, el `apple-touch-icon` y la portada del audio son planos.

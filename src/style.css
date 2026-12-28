@@ -31,7 +31,13 @@
   --hover-warm: #f0eee7;
   --count-bg: #eeeee7;
   --row-highlight: #f5f7f3;
-  --flashcard-front: #f2f7f3;
+  /* The flashcards: a warm card, a little deeper under its pattern, whose lines show through --flashcard-veil, with its
+     own squares and strip of readings, which are green elsewhere. */
+  --flashcard-paper: #fefcf7;
+  --flashcard-shade: #f6efdf;
+  --flashcard-veil: 77%;
+  --flashcard-square: #fff;
+  --flashcard-strip: #f7f2e6;
   /* The kanji column of each row: shaded, darker under the pointer, which opens the kanji anywhere on it. */
   --kanji-column: #f5f6f1;
   --kanji-column-hover: #eef0e9;
@@ -109,6 +115,7 @@
      on their own background; the drop-down takes the one of the chosen level. */
   --search-panel: linear-gradient(100deg, #dfece4, #eaf1e9 55%, #f3eedd);
   --search-edge: inset 0 0 0 1px #175c4514, inset 0 1px 0 #ffffffb3;
+  --seigaiha: url('./icons/seigaiha.svg');
   --search-wave: #175c45;
   --search-wave-strength: .2;
   --search-line: #5f8776;
@@ -178,7 +185,11 @@
   --hover-warm: #29302a;
   --count-bg: #252b26;
   --row-highlight: #212823;
-  --flashcard-front: #213028;
+  --flashcard-paper: #211f1d;
+  --flashcard-shade: #2f2d28;
+  --flashcard-veil: 74%;
+  --flashcard-square: #1a1a18;
+  --flashcard-strip: #2f2f2b;
   --kanji-column: #151a16;
   --kanji-column-hover: #101311;
   /* The lit top edge of --card-shadow, which the shade would cover. */
@@ -370,7 +381,7 @@ button svg { width: 20px; height: 20px; }
 /* Seigaiha, the waves of Japanese cloth and paper, rising from the foot of the panel and fading out. They come up a
    little while the box has the focus. Without mask support there are no waves. */
 @supports (mask-composite: intersect) {
-  .search-bar::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--search-wave); opacity: var(--search-wave-strength); mask: url('./icons/seigaiha.svg') 50% 100%, linear-gradient(to top, #000, transparent min(85%, var(--wave-height))); mask-composite: intersect; pointer-events: none; transition: opacity .4s; }
+  .search-bar::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--search-wave); opacity: var(--search-wave-strength); mask: var(--seigaiha) 50% 100%, linear-gradient(to top, #000, transparent min(85%, var(--wave-height))); mask-composite: intersect; pointer-events: none; transition: opacity .4s; }
   .search-bar:has(.search-box:focus-within)::before { opacity: calc(var(--search-wave-strength) * 1.5); }
 }
 .search-form { position: relative; flex: 1; min-width: 0; }
@@ -851,7 +862,7 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 .about-dialog { width: 680px; max-width: min(680px, calc(100vw - 32px)); padding: 0; }
 .about-hero { position: relative; isolation: isolate; display: flex; align-items: center; gap: 28px; padding: 34px 36px 36px; background: var(--search-panel); }
 @supports (mask-composite: intersect) {
-  .about-hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--search-wave); opacity: var(--search-wave-strength); mask: url('./icons/seigaiha.svg') 50% 100%, linear-gradient(to top, #000, transparent 88px); mask-composite: intersect; }
+  .about-hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--search-wave); opacity: var(--search-wave-strength); mask: var(--seigaiha) 50% 100%, linear-gradient(to top, #000, transparent 88px); mask-composite: intersect; }
 }
 .about-hero .brand-seal { --tile-width: 124px; --tile-height: 132px; --tile-rest: 9px; border-radius: 20px; font-size: 86px; line-height: 1; box-shadow: 0 5px 14px var(--tile-cast), 0 18px 34px -14px var(--tile-cast); text-shadow: 0 -2px 0 var(--carve-shade), 0 2px 0 var(--carve-light); }
 .about-hero h2 { margin: 0; font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -2.2px; }
@@ -1146,19 +1157,47 @@ button.kanji-square:hover { border-color: var(--accent); }
    same writing with the meaning and its note on the back, in the yellow of the meanings to guess. The card itself is
    no surface: each face is, and both share one grid cell, so the card is as tall as the taller face and the masonry
    does not move when it turns. A transparent button over the whole card turns it. */
+.study-results--flash { --card-gap: 14px; }
 .lexicon-card.lexicon-card--flash { overflow: visible; padding: 0; background: none; box-shadow: none; perspective: 1200px; }
 .flashcard { display: grid; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.4, .2, .2, 1); }
 .lexicon-card--flash.is-turned .flashcard { transform: rotateY(180deg); }
-.flashcard-face { position: relative; grid-area: 1 / 1; display: flex; flex-direction: column; overflow: hidden; padding: var(--card-pad); border-radius: 10px; background: var(--surface); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+/* One piece of card, the same on both sides, without blocks of colour. The word is on a pattern of Japanese paper and
+   cloth, which comes from the top, at --from, and stops at the foot, so that the line of the topic and the difficulty
+   shows. content-ui.ts deals them. They are plain backgrounds, not masks, which are slow with so many cards. */
+.flashcard-face { --surface: var(--flashcard-square); --strip-background: var(--flashcard-strip); position: relative; grid-area: 1 / 1; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--flashcard-paper); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+[data-pattern='asanoha'] { --pattern: url('./icons/asanoha.svg'); }
+[data-pattern='hishi'] { --pattern: url('./icons/hishi.svg'); }
+[data-pattern='kagome'] { --pattern: url('./icons/kagome.svg'); }
+[data-pattern='kanoko'] { --pattern: url('./icons/kanoko.svg'); }
+[data-pattern='kikko'] { --pattern: url('./icons/kikko.svg'); }
+[data-pattern='sakura'] { --pattern: url('./icons/sakura.svg'); }
+[data-pattern='seigaiha'] { --pattern: var(--seigaiha); }
+[data-pattern='shippo'] { --pattern: url('./icons/shippo.svg'); }
+[data-pattern='tatewaku'] { --pattern: url('./icons/tatewaku.svg'); }
+[data-pattern='yagasuri'] { --pattern: url('./icons/yagasuri.svg'); }
 .flashcard-back { transform: rotateY(180deg); }
-/* The front is softly tinted, so a card turned to its meaning shows at a glance; the topic footer keeps the white of
-   the surface. */
-.flashcard-front { background: var(--flashcard-front); }
-.flashcard-front .lexicon-foot:has(.entry-group) { background: var(--surface); }
-.flashcard-content { flex-grow: 1; }
-.flashcard-content .lexicon-term { --line: calc(100cqi - 2 * var(--card-pad)); }
-.flashcard-back .lexicon-meaning { color: var(--translation-text); }
-.flashcard-turn { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
+/* Both faces show only while the card turns; then, just the one in view. backface-visibility is not enough: Safari fades
+   from one section to the next with a flat picture of the page, which ignores it, and the backs came out mirrored. */
+.flashcard-face { transition: visibility .5s; }
+.lexicon-card--flash:not(.is-turned) .flashcard-back, .lexicon-card--flash.is-turned .flashcard-front { visibility: hidden; }
+/* In the middle, so that a front with a long back does not leave a hole under its word. */
+.flashcard-content { display: flex; flex-direction: column; flex-grow: 1; justify-content: center; padding: 22px var(--card-pad) 18px; background: radial-gradient(ellipse 115% 130% at var(--from) 0, color-mix(in srgb, var(--flashcard-paper) var(--flashcard-veil), transparent), color-mix(in srgb, var(--flashcard-paper) 93%, transparent)), var(--pattern) var(--from) 0, var(--flashcard-shade); text-align: center; }
+/* At the top of its line, whose descent would leave the foot of the card between two pixels, as squares that do not
+   measure whole ones would. */
+.flashcard-content .paper { justify-content: center; vertical-align: top; }
+@supports (width: round(down, 1px, 1px)) {
+  .flashcard-content .paper { --square: round(down, min(var(--square-max), var(--line) / var(--width)), 1px); }
+}
+.flashcard-content .lexicon-term { --square-max: 60px; --line: calc(100cqi - 2 * var(--card-pad)); }
+/* On the back the meaning comes first, and the word is there to go with it. No smaller, or the readings go under 11 px. */
+.flashcard-back .lexicon-term { --square-max: 46px; }
+.flashcard-back .lexicon-meaning { color: var(--translation-text); font-size: 21px; font-weight: 500; line-height: 27px; text-wrap: balance; }
+.flashcard-back .entry-note { margin-top: 5px; line-height: 20px; text-wrap: balance; }
+/* The topic and the difficulty, on the bare card. There is a pixel more over the capitals than under the baseline,
+   as the pattern ends more softly than the card, and the dots are level with the small letters. */
+.flashcard-face .lexicon-foot { gap: 8px; min-height: 30px; margin: 0; padding: 8px calc(var(--card-pad) - 3px) 5px var(--card-pad); border: 0; }
+.flashcard-face .entry-group { padding-block-end: 1px; line-height: 16px; }
+.flashcard-turn { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; }
 .flashcard-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px 6px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--text-soft); font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
 .flashcard-toggle:hover { background: var(--hover); }
 .flashcard-toggle:has(input:checked) { color: var(--text); }
