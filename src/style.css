@@ -595,7 +595,7 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-view .kanji-focus-bar-content, .related-view-body { max-width: 1180px; }
 .related-view-body { display: grid; grid-template-columns: minmax(0, 392px) minmax(0, 1fr); gap: 28px 64px; align-items: start; padding-block: 28px 64px; }
 /* Beside many sentences the word stays in sight (--stay, search-related.ts). */
-.related-view-intro { position: sticky; top: var(--stay, 92px); display: grid; gap: 26px; min-width: 0; }
+.related-view-intro { position: sticky; top: var(--stay, 92px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; min-width: 0; }
 .related-view-top { container: related-detail / inline-size; border-radius: 18px; background: var(--surface); box-shadow: var(--card-shadow), var(--search-shadow); }
 .related-view .related-star { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px; border-radius: 18px; }
 .related-view .related-star .related-star-written { --square: clamp(30px, calc((100cqi - 60px) / var(--letters)), 116px); }
@@ -607,7 +607,8 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-view-heading { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--text-soft); }
 .related-view-heading .filter-count { padding: 1px 7px; border-radius: 4px; background: var(--count-bg); color: var(--text-soft); font-weight: 500; }
 .related-parts-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.related-parts .related-chip { min-height: 38px; }
+/* The meanings of a kanji can be longer than a phone is wide: 本, 文. */
+.related-parts .related-chip { max-width: 100%; min-height: 38px; padding-block: 4px; text-align: start; white-space: normal; }
 .related-part { --square: 28px; color: var(--kanji-collection); }
 .related-view-words { container: related / inline-size; }
 /* All of them, with their whole meaning. */
@@ -1351,7 +1352,8 @@ button.kanji-square:hover { border-color: var(--accent); }
   .related-around > .related-group { padding-block: 6px 9px; }
   .related-around .related-heading { margin-bottom: 2px; }
   .related-correction { padding: 0; }
-  .related-around .related-words, .related-view .related-words { flex-wrap: nowrap; margin: 0 -14px; padding: 0 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: 6px; scrollbar-width: none; }
+  /* Positioned, so that the hidden texts of its words stay in it and do not widen the window. */
+  .related-around .related-words, .related-view .related-words { position: relative; flex-wrap: nowrap; margin: 0 -14px; padding: 0 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: 6px; scrollbar-width: none; }
   .related-title-more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   .related-view .related-words { margin-inline: -18px; padding: 0 10px; }
   .related-all-sentences { padding-inline: 14px; }

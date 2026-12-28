@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { collectionDocument } from '../../tests/collection-fixture.ts';
 import { kanjiSentencesFile, loadKanjiSentences, parseKanjiSentences, parseNavigation, parseStudyDocument } from './content.ts';
-import { createSiteVocabulary, exampleProblems, harderWords, kanjiSentenceProblems, levelProblems, readSentence, sentenceDifficulty, sentenceLevels } from './site-vocabulary.ts';
+import { createSiteVocabulary, readSentence } from './sentence-words.ts';
+import { exampleProblems, harderWords, kanjiSentenceProblems, levelProblems, sentenceDifficulty, sentenceLevels, wordLinks } from './site-vocabulary.ts';
 import type { CounterDocument, KanjiSentencesDocument, LexiconDocument } from '../content-types.ts';
 
 const root = new URL('../../public/', import.meta.url);
@@ -83,6 +84,42 @@ test('adjectives, adverbs and counters are recognised from the words the sentenc
   assert.deepEqual(uses('ひよこが 五わ います。', 'ひよこが ごわ います。'), ['counter']);
   // かっこいい conjugates like いい: かっこよかった.
   assert.deepEqual(uses('ダンスは かっこよかったです。', 'ダンスは かっこよかったです。'), ['adjective']);
+});
+
+test('a sentence uses the word it says, and not another one with the same kanji or the same kana', () => {
+  const owners = (written: string, reading = written) => readSentence({ written, reading }, vocabulary).words.flatMap((word) => word.owners).sort();
+  // The verb of an expression is it only after its object: します alone is neither テニスをします nor 答え合わせをします.
+  assert.deepEqual(owners('テニスを しました。'), ['verb-shimasu', 'verb-tenisu-o-shimasu', 'vocab-tenisu']);
+  assert.deepEqual(owners('宿題を します。', 'しゅくだいを します。'), ['verb-shimasu', 'vocab-shukudai']);
+  assert.deepEqual(owners('写真を 三枚 撮りました。', 'しゃしんを さんまい とりました。'), ['mai', 'verb-shashin-o-torimasu', 'vocab-shashin']);
+  // The noun and the verb: what follows tells them apart.
+  assert.deepEqual(owners('準備を 始めます。', 'じゅんびを はじめます。'), ['verb-hajimemasu', 'vocab-junbi']);
+  assert.deepEqual(owners('晩ご飯を 準備しました。', 'ばんごはんを じゅんびしました。'), ['verb-junbi-shimasu', 'vocab-bangohan']);
+  assert.deepEqual(owners('今日は 休みです。', 'きょうは やすみです。'), ['vocab-kyou', 'vocab-yasumi']);
+  assert.deepEqual(owners('今日は 休みました。', 'きょうは やすみました。'), ['verb-yasumimasu', 'vocab-kyou']);
+  // よく is the adverb; いい, only in its own forms.
+  assert.deepEqual(owners('よく 食べます。', 'よく たべます。'), ['adverb-yoku', 'verb-tabemasu']);
+  assert.deepEqual(owners('天気は よくないです。', 'てんきは よくないです。'), ['modifier-ii-yoi', 'word:天気']);
+  // 円けい ends in い and is a noun: 円 is not one of its forms.
+  assert.deepEqual(owners('二百円です。', 'にひゃくえんです。'), ['hundreds', 'vocab-en']);
+  // In 覚えて います, います is part of the form.
+  assert.deepEqual(owners('覚えて います。', 'おぼえて います。'), ['verb-oboete-imasu']);
+});
+
+test('a sentence also says the words that a phrase is made of, and in which blocks', () => {
+  const words = (written: string, reading: string) => readSentence({ written, reading }, vocabulary).words;
+  assert.deepEqual(words('白い犬が います。', 'しろいいぬが います。')[0].parts, ['modifier-shiroi', 'vocab-inu']);
+  assert.deepEqual(words('日本ごは 難しいです。', 'にほんごは むずかしいです。')[0].parts, []);
+  const [photo] = words('写真を 撮りました。', 'しゃしんを とりました。');
+  assert.deepEqual([photo.owners, photo.parts, photo.blocks], [['verb-shashin-o-torimasu'], ['vocab-shashin'], [0, 1]]);
+  assert.deepEqual(words('写真を 三枚 撮りました。', 'しゃしんを さんまい とりました。').at(-1)!.blocks, [0, 2]);
+});
+
+test('without one of the sections, the rest of the sentence still says its words', () => {
+  const partial = createSiteVocabulary(collectionDocument, documents.filter((data): data is LexiconDocument => data.kind === 'lexicon'), undefined);
+  const { problems, words } = readSentence({ written: '本を 三冊 読みました。', reading: 'ほんを さんさつ よみました。' }, partial);
+  assert.equal(problems.length, 1);
+  assert.deepEqual(words.map((word) => word.written), ['本', '読みます']);
 });
 
 test('the examples of the sections and the counters also only use words of the site', () => {
@@ -168,6 +205,25 @@ test('the publishing check reports missing kanji, repeated sentences and advance
   const plain = { ...first, advanced: [first.simple[0], first.simple[1], first.advanced[2], first.advanced[3]] };
   const problems = changed([plain, ...sentences.entries.slice(1)]).join('\n');
   assert.match(problems, /no usa ningún adjetivo, adverbio ni contador/);
+});
+
+test('an entry that is a word of the 80 kanji is linked to it, and only to it', () => {
+  const lexicons = documents.filter((data): data is LexiconDocument => data.kind === 'lexicon');
+  const { problems, apart } = wordLinks(collectionDocument, lexicons);
+  assert.deepEqual(problems, []);
+  assert.ok(apart.every((pair) => / y /u.test(pair)));
+  const changed = (id: string, sameAs: string | undefined) => {
+    const data = structuredClone(lexicons) as any[];
+    data.flatMap((document) => document.entries).find((item: { id: string }) => item.id === id).sameAs = sameAs;
+    return wordLinks(collectionDocument, data).problems;
+  };
+  assert.deepEqual(changed('modifier-aoi', undefined), ['modifier-aoi es la palabra 青い de los kanji: enlázala con sameAs.']);
+  assert.match(changed('modifier-genki', 'word:元気')[0], /no es la misma palabra o no existe/);
+  assert.match(changed('verb-yasumimasu', 'word:見る')[0], /no es la misma palabra/);
+  assert.deepEqual(changed('modifier-tanoshii', 'word:青い').length, 2, 'another word, and 青い twice');
+  const broken = structuredClone(lexicons[0]) as any;
+  broken.entries[0].sameAs = '休む';
+  assert.throws(() => parseStudyDocument(JSON.stringify(broken)), /Palabra enlazada/);
 });
 
 test('the sentences load from one relative file with default caching, and fail clearly when it is missing', async (t) => {

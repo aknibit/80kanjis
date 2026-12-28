@@ -4,7 +4,6 @@
  * the page again, so nothing goes blank in between.
  */
 import { loadCollection } from './lib/collection.ts';
-import { counterAudioDirectory, modifierAudioDirectory, verbAudioDirectory } from './lib/audio.ts';
 import { loadKanjiSentences, loadNavigation, loadStudyDocument, resolveSection, sectionHref } from './lib/content.ts';
 import { createReadingSplitter } from './lib/furigana.ts';
 import { kanjiParameter } from './lib/kanji-sequence.ts';
@@ -64,11 +63,6 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
   return node;
 }
 
-// The sections whose sentences have audio, with its folder in public/audio/. Their translations are sand, as in the
-// kanji dialog, and their kanji open that dialog, so they also need the collection, which index.html preloads.
-const sentenceAudio: ReadonlyMap<string, string> = new Map([
-  ['counters', counterAudioDirectory], ['verbs', verbAudioDirectory], ['modifiers', modifierAudioDirectory],
-]);
 const home: NavigationSection = { id: 'kanji', label: 'Kanjis', kind: 'kanji', file: 'collection.json' };
 const requestedSection = new URL(window.location.href).searchParams.get('section') || 'kanji';
 const homeTitle = document.title;
@@ -157,7 +151,7 @@ async function loadRelated({ sections }: NavigationDocument) {
     import('./search-related.ts'), import('./lib/related.ts'), optional(collection()), optional(kanjiSentences()),
     ...sections.filter((section) => section.kind !== 'kanji').map(async (section) => {
       const data = await optional(studyDocument(section));
-      return data && { section, data, audio: sentenceAudio.get(section.id) };
+      return data && { section, data };
     }),
   ]);
   if (source) detailsOf(source);
@@ -226,7 +220,9 @@ async function viewOf(section: NavigationSection): Promise<View> {
   const known = views.get(section.id);
   if (known) return known;
   const details = source ? detailsOf(source) : undefined;
-  const directory = sentenceAudio.get(section.id);
+  // In a section whose sentences have audio, the translations are sand, as in the kanji dialog, and the kanji open that
+  // dialog, so it also needs the collection, which index.html preloads.
+  const directory = section.audio;
   const view = content
     ? createStudyPage(content, section, searchBar, difficulty,
       { kanji: directory ? details : undefined, split: details?.split ?? createReadingSplitter(), audio: directory ? { pronunciation, directory } : undefined, onDrawn: drawn })

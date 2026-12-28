@@ -10,6 +10,7 @@ import { expandIcon, japanese, node, slashed } from './content-ui.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
 import { canWrite, writeWord } from './kanji-writing.ts';
+import { wordAudioDirectory } from './lib/audio.ts';
 import { sectionHref } from './lib/content.ts';
 import { difficultyBadge } from './difficulty-badge.ts';
 import { difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
@@ -194,7 +195,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       reading.lang = 'ja';
       line.append(reading);
     } else line.append(meaning);
-    if (entry.spoken) line.append(pronunciation.createButton({ id: entry.id as `word:${string}`, written: entry.written }, status));
+    if (entry.recording) line.append(pronunciation.createSentenceButton(entry.id, entry.written, entry.recording, status, wordAudioDirectory));
     const level = levelDots(entry.difficulty);
     if (level) line.append(level);
     explanation.append(line);

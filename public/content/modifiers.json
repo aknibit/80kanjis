@@ -43,7 +43,8 @@
     },
     {
       "id": "adverb",
-      "label": "Adverbios"
+      "label": "Adverbios",
+      "use": "adverb"
     }
   ],
   "guides": [
@@ -1391,6 +1392,7 @@
       "group": "i",
       "difficulty": "medium",
       "sourceId": "class-handouts",
+      "sameAs": "word:青い",
       "examples": [
         {
           "written": "この ボールペンは 青いです。",
@@ -1431,6 +1433,7 @@
       "group": "i",
       "difficulty": "easy",
       "sourceId": "class-handouts",
+      "sameAs": "word:大きい",
       "examples": [
         {
           "written": "わたしの 町は 大きいです。",
@@ -1471,6 +1474,7 @@
       "group": "i",
       "difficulty": "easy",
       "sourceId": "class-handouts",
+      "sameAs": "word:小さい",
       "examples": [
         {
           "written": "この カメラは 小さいです。",
@@ -1925,21 +1929,21 @@
           "reading": "シャツの あせは きもち わるかったです。",
           "meaning": "El sudor en la camisa era desagradable.",
           "form": "past-affirmative",
-          "difficulty": "medium"
+          "difficulty": "hard"
         },
         {
           "written": "蛇は ぜんぜん 気もち わるくないです。",
           "reading": "へびは ぜんぜん きもち わるくないです。",
           "meaning": "Las serpientes no son nada desagradables.",
           "form": "present-negative",
-          "difficulty": "medium"
+          "difficulty": "hard"
         },
         {
           "written": "日本の 生ものは 気もち わるくなかったです。",
           "reading": "にほんの なまものは きもち わるくなかったです。",
           "meaning": "La comida cruda de Japón no era desagradable.",
           "form": "past-negative",
-          "difficulty": "medium"
+          "difficulty": "hard"
         }
       ]
     },
@@ -2270,36 +2274,37 @@
       "romaji": "taihen",
       "meaning": "duro/serio; muy según construcción",
       "group": "na",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "sourceId": "vocabulary-note",
+      "sameAs": "word:大へん",
       "examples": [
         {
-          "written": "先生の しごとは 大変です。",
-          "reading": "せんせいの しごとは たいへんです。",
-          "meaning": "El trabajo de profesor es duro.",
+          "written": "ははの しごとは 大変です。",
+          "reading": "ははの しごとは たいへんです。",
+          "meaning": "El trabajo de mi madre es duro.",
           "form": "present-affirmative",
-          "difficulty": "medium"
+          "difficulty": "easy"
         },
         {
-          "written": "先しゅうの 試験は 大変でした。",
-          "reading": "せんしゅうの しけんは たいへんでした。",
-          "meaning": "El examen de la semana pasada fue duro.",
+          "written": "先しゅうの 授業は 大変でした。",
+          "reading": "せんしゅうの じゅぎょうは たいへんでした。",
+          "meaning": "La clase de la semana pasada fue dura.",
           "form": "past-affirmative",
-          "difficulty": "medium"
+          "difficulty": "easy"
         },
         {
-          "written": "運動は 大変では ありません。",
-          "reading": "うんどうは たいへんでは ありません。",
-          "meaning": "El ejercicio no es duro.",
+          "written": "日本の 旅行は 大変では ありません。",
+          "reading": "にほんの りょこうは たいへんでは ありません。",
+          "meaning": "Viajar por Japón no es duro.",
           "form": "present-negative",
-          "difficulty": "medium"
+          "difficulty": "easy"
         },
         {
           "written": "宿題は 大変では ありませんでした。",
           "reading": "しゅくだいは たいへんでは ありませんでした。",
           "meaning": "Los deberes no fueron duros.",
           "form": "past-negative",
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       ]
     },
@@ -2352,6 +2357,7 @@
       "group": "na",
       "difficulty": "easy",
       "sourceId": "vocabulary-note",
+      "sameAs": "word:げん気",
       "examples": [
         {
           "written": "家族は みんな 元気です。",
@@ -3116,6 +3122,7 @@
       "group": "na",
       "difficulty": "easy",
       "sourceId": "course-spreadsheet",
+      "sameAs": "word:本とう",
       "examples": [
         {
           "written": "それは ぜんぶ ほんとうです。",

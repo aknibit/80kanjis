@@ -1,4 +1,4 @@
-import type { ContentExample, CounterDocument, KanjiSentencesDocument, LexiconDocument } from '../content-types.ts';
+import type { ContentExample, CounterDocument, KanjiSentencesDocument, LexiconDocument, StudyDocument } from '../content-types.ts';
 
 /**
  * Every word of the vocabulary, every kanji sentence and every sentence of the counters, the verbs, the adjectives and
@@ -16,12 +16,12 @@ export const audioSource = {
   licenseUrl: 'https://github.com/Aivis-Project/ACML/blob/master/ACML-1.0.md',
 } as const;
 
-/** Where the audio lives, inside public/audio/. */
+/**
+ * Where the audio of the kanji lives, inside public/audio/: their words and their sentences. The other sections say
+ * their own folder in content/navigation.json.
+ */
 export const wordAudioDirectory = 'words';
 export const sentenceAudioDirectory = 'sentences';
-export const counterAudioDirectory = 'counters';
-export const verbAudioDirectory = 'verbs';
-export const modifierAudioDirectory = 'modifiers';
 
 export type SentenceGroup = 'simple' | 'advanced';
 
@@ -87,6 +87,11 @@ export function counterSentenceAudio(document: CounterDocument): SpokenText[] {
 export function exampleAudio(document: LexiconDocument): SpokenText[] {
   return document.entries.flatMap((entry) => (entry.examples ?? []).map((example, index) => ({
     file: exampleAudioFile(entry.id, example, index), written: example.written, reading: example.reading })));
+}
+
+/** The sentences of a section, which all have audio. */
+export function sectionAudio(document: StudyDocument): SpokenText[] {
+  return document.kind === 'counters' ? counterSentenceAudio(document) : document.kind === 'lexicon' ? exampleAudio(document) : [];
 }
 
 /**

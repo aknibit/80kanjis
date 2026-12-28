@@ -6,6 +6,7 @@ A Japanese study site in Spanish: 80 kanji with their words and sentences, plus 
 | --- | --- |
 | This file | What the site does, and how to run and publish it |
 | [CONTENIDO.md](CONTENIDO.md) | The content: files, format, sources, level, and how to add or review entries (in Spanish) |
+| [CONTENIDO-HISTORIAL.md](CONTENIDO-HISTORIAL.md) | Where the content comes from and what each review decided (in Spanish) |
 | [AGENTS.md](AGENTS.md) | The rules for changing the code (in Spanish) |
 
 ## Run it

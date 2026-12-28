@@ -272,6 +272,7 @@
       "group": "essentials",
       "difficulty": "easy",
       "sourceId": "verbs-note",
+      "sameAs": "word:休む",
       "examples": [
         {
           "written": "あしたは しごとを 休みます。",
@@ -552,6 +553,7 @@
       "group": "essentials",
       "difficulty": "easy",
       "sourceId": "verbs-note",
+      "sameAs": "word:見る",
       "examples": [
         {
           "written": "家族の 写真を 見ます。",
@@ -1605,21 +1607,21 @@
           "reading": "しゅくだいの こたえあわせを しました。",
           "meaning": "Corregí las respuestas de los deberes.",
           "form": "past-affirmative",
-          "difficulty": "medium"
+          "difficulty": "hard"
         },
         {
           "written": "今日は 答え合わせを しません。",
           "reading": "きょうは こたえあわせを しません。",
           "meaning": "Hoy no corregimos las respuestas.",
           "form": "present-negative",
-          "difficulty": "medium"
+          "difficulty": "hard"
         },
         {
           "written": "きのうは 試験の 答え合わせを しませんでした。",
           "reading": "きのうは しけんの こたえあわせを しませんでした。",
           "meaning": "Ayer no corregimos las respuestas del examen.",
           "form": "past-negative",
-          "difficulty": "medium"
+          "difficulty": "hard"
         }
       ]
     },
@@ -2405,21 +2407,21 @@
           "reading": "ばんごはんを じゅんびしました。",
           "meaning": "Preparé la cena.",
           "form": "past-affirmative",
-          "difficulty": "medium"
+          "difficulty": "hard"
         },
         {
           "written": "ちちは あさごはんを 準備しません。",
           "reading": "ちちは あさごはんを じゅんびしません。",
           "meaning": "Mi padre no prepara el desayuno.",
           "form": "present-negative",
-          "difficulty": "medium"
+          "difficulty": "hard"
         },
         {
           "written": "旅行の にもつを 準備しませんでした。",
           "reading": "りょこうの にもつを じゅんびしませんでした。",
           "meaning": "No preparé el equipaje del viaje.",
           "form": "past-negative",
-          "difficulty": "medium"
+          "difficulty": "hard"
         }
       ]
     },

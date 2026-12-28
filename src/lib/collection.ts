@@ -34,6 +34,9 @@ export function parseCollection(text: string): CollectionDocument {
   for (const word of value.vocabulary) {
     if (!object(word) || !nonempty(word.written) || !nonempty(word.reading) || !nonempty(word.meaning)
       || !isDifficulty(word.difficulty)) throw new Error('Hay una palabra incompleta o con dificultad no válida.');
+    // 円けい ends in い and is not an adjective, so the words that conjugate say so.
+    if (word.inflection !== undefined && !(word.inflection === 'verb' ? /[うくぐすつぬぶむる]$/u : word.inflection === 'i-adjective' ? /い$/u : /^$/u)
+      .test(word.written)) throw new Error(`${word.written} no se conjuga como indica.`);
     if (words.has(word.written)) throw new Error(`Palabra repetida: ${word.written}.`);
     words.add(word.written);
   }

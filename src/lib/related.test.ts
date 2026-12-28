@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { collectionDocument, kanji } from '../../tests/collection-fixture.ts';
-import { counterAudioDirectory, modifierAudioDirectory, verbAudioDirectory } from './audio.ts';
 import { difficulties, filterByGroupAndDifficulty, kanjiSentencesFile, parseKanjiSentences, parseNavigation, parseStudyDocument, searchContent } from './content.ts';
 import { collectionDifficulties } from './difficulty.ts';
 import { createRelatedIndex, resultLimit, slips, type RelatedEntry, type RelatedResult } from './related.ts';
@@ -15,9 +14,8 @@ import type { Difficulty } from '../types.ts';
 const root = new URL('../../public/', import.meta.url);
 const read = (file: string) => readFile(new URL(file, root), 'utf8');
 const navigation = parseNavigation(await read('content/navigation.json'));
-const audio = new Map([['counters', counterAudioDirectory], ['verbs', verbAudioDirectory], ['modifiers', modifierAudioDirectory]]);
 const sections = await Promise.all(navigation.sections.filter((section) => section.kind !== 'kanji')
-  .map(async (section) => ({ section, data: parseStudyDocument(await read(section.file), section.kind), audio: audio.get(section.id) })));
+  .map(async (section) => ({ section, data: parseStudyDocument(await read(section.file), section.kind) })));
 const sentences = parseKanjiSentences(await read(kanjiSentencesFile), collectionDocument.kanji.map((entry) => entry.character));
 const index = createRelatedIndex({ collection: collectionDocument, sentences, sections });
 
@@ -79,7 +77,8 @@ test('what was asked for goes before what only has its letters, and there is a l
     const steps = index.find(query)!.results.map(({ marks }) => Number(marks.some((at, place) => place > 0 && at !== marks[place - 1] + 1)));
     assert.deepEqual(steps, [...steps].sort(), query);
   }
-  assert.deepEqual(written('ver').slice(0, 3), ['見ます', '見る', '見']);
+  // 見る is 見ます, and of the same level: once is enough.
+  assert.deepEqual(written('ver').slice(0, 3), ['見ます', '見', '見える']);
   assert.ok(written('ver').includes('みどり') && written('ver').indexOf('みどり') > 2);
   for (const query of ['a', 'c', 's', 'ma', 'sh', 'la']) assert.ok(written(query).length <= resultLimit && written(query).length > 30, query);
   assert.ok(!written('l').slice(0, page).includes('先しゅう'), 'an article is not a beginning');
@@ -220,6 +219,52 @@ test('all there is about a word: its kanji, its words and every sentence that us
   assert.equal(entry.written, '難しい');
   assert.deepEqual(alone.sentences.map((sentence) => sentence.file).sort(), hard.sentences.map((sentence) => sentence.file).sort());
   assert.equal(index.about('nothing'), null);
+});
+
+test('the sentences of a word use that word, not another one written with its kanji', () => {
+  const said = (id: string) => index.about(id)!.detail.sentences.map((sentence) => sentence.written.replace(/\s/gu, ''));
+  // Without the other words, it is still there: 日本ごの 本を 読みました。
+  for (const [id, word, others] of [['vocab-hon', '本', /日本|本だな|本名|え本/gu], ['vocab-ima', '今', /今日|今年|今月/gu], ['vocab-tabi', '旅', /旅行/gu],
+    ['vocab-kuruma', '車', /でん車|じてん車|じどう車/gu], ['verb-arimasu', 'あり', /ではありません/gu], ['vocab-ka', 'か', /かなり|かなしい|かのじょ/gu]] as const) {
+    for (const sentence of said(id)) assert.ok(sentence.replace(others, '').includes(word), `${id}: ${sentence}`);
+  }
+  assert.deepEqual(said('vocab-fude'), [], '筆 is only in 鉛筆, which does not sound like it');
+  assert.ok(said('vocab-hon').length > 15 && said('verb-arimasu').length > 90);
+  assert.ok(said('modifier-shiroi').includes('白い犬がいます。'), 'a phrase says its words');
+  // No sentence says 年: it has the ones of the words that contain it and sound like it, but not 一年生 nor 十年.
+  assert.ok(said('vocab-toshi').length > 0 && said('vocab-toshi').every((sentence) => /年上|年より|お年玉|今年/u.test(sentence)));
+  // Written in kana, しま would be in every します.
+  assert.deepEqual(said('vocab-shima'), []);
+});
+
+test('the same word in two sections shares its sentences and, if it sounds the same, its recording', () => {
+  const about = (id: string) => index.about(id)!;
+  const said = (id: string) => about(id).detail.sentences.map((sentence) => sentence.written).sort();
+  for (const [one, other] of [['modifier-genki', 'word:げん気'], ['verb-yasumimasu', 'word:休む'], ['verb-mimasu', 'word:見る'], ['modifier-aoi', 'word:青い']]) {
+    assert.ok(said(one).length > 0);
+    assert.deepEqual(said(one), said(other), one);
+  }
+  assert.equal(about('modifier-genki').entry.recording, about('word:げん気').entry.recording);
+  assert.equal(about('modifier-aoi').entry.recording, '9752-3044.mp3');
+  assert.equal(about('verb-yasumimasu').entry.recording, undefined, '休む does not sound like 休みます');
+  assert.equal(about('modifier-hayai').entry.recording, undefined);
+  // Once with one level, twice with two.
+  for (const query of ['見る', 'ver']) assert.equal(written(query).filter((word) => ['見る', '見ます'].includes(word)).length, 1, query);
+  const both = (data: typeof sections) => createRelatedIndex({ collection: collectionDocument, sentences, sections: data }).find('げんき')!.results
+    .map(({ entry }) => entry.written).filter((word) => ['元気', 'げん気'].includes(word));
+  assert.deepEqual(both(sections), ['元気']);
+  const apart = structuredClone(sections) as any[];
+  apart.flatMap(({ data }) => data.entries).find((entry: { id: string }) => entry.id === 'modifier-genki').difficulty = 'hard';
+  assert.deepEqual(both(apart).sort(), ['げん気', '元気']);
+});
+
+test('every sentence of an entry has the blocks that say it marked', () => {
+  const ids = [...collectionDocument.kanji.map(({ character }) => `kanji:${character}`), ...collectionDocument.vocabulary.map((word) => `word:${word.written}`),
+    ...sections.filter(({ data }) => data.kind !== 'kana').flatMap(({ data }) => data.entries.map(({ id }) => id))];
+  for (const id of ids) {
+    const { sentences: said, marks } = index.about(id)!.detail;
+    for (const { written: sentence } of said) assert.ok(sentence.split(' ').some(marks), `${id}: ${sentence}`);
+  }
 });
 
 test('an entry of a section with two names knows which one is its own', () => {

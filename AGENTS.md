@@ -8,6 +8,7 @@ Reglas para modificar 80kanjis, una web estática (TypeScript y Vite, sin framew
 | --- | --- |
 | Qué hace cada función | [README.md](README.md) |
 | Formato, nivel y dificultad del contenido | [CONTENIDO.md](CONTENIDO.md) |
+| De dónde salió el contenido y qué se decidió en cada revisión, con su fecha | [CONTENIDO-HISTORIAL.md](CONTENIDO-HISTORIAL.md) |
 | Cómo se usa y se corrige un generador | La cabecera de su script, en `scripts/` |
 | Por qué una línea es como es | Un comentario a su lado |
 | Lo que se puede comprobar | Un test o `scripts/check-*` |
@@ -57,10 +58,13 @@ npm run check:build
 | `src/main.ts` | Lo que permanece toda la visita (cabecera, menú, buscador, dificultad, reproductor, ventanas de los kanji) y el cambio de sección |
 | `src/view.ts` | El contrato que cumple cada sección: `src/kanji-page.ts` es la portada y `src/content-ui.ts`, las demás |
 | `src/lib/related.ts`, `src/search-related.ts` | La hoja de resultados del buscador: qué sale y cómo se dibuja |
+| `src/lib/sentence-words.ts` | Qué palabras usa una frase, leída con su lectura |
 | `src/paper.ts`, `src/sentence-ui.ts` | Cómo se dibujan una palabra y una frase en toda la web |
 | `src/lib/` | Lógica sin DOM, con sus tests al lado (añade los nuevos a `test` en `package.json`) |
 
 - Hay un solo buscador, un desplegable de dificultad, un reproductor y una ventana de kanji para toda la web. No crees otros en una sección.
+- `check:content` y el buscador leen las frases con la misma lógica, `readSentence()`. No busques una palabra en una frase por sus caracteres: 今 no está en 今日.
+- Lo que distingue a una sección (su audio, su presentación) se declara en `navigation.json`, no con su `id` en el código.
 - Una sección no escucha eventos de `window` ni de `document`, y en `hide()` cancela sus temporizadores.
 - Todo lo que cambia lo que se ve va en la dirección: `section`, `q`, `difficulty`, `group`, `mode`, `kanji`, `word`. Abrir una vista añade una entrada al historial; moverse dentro de ella la sustituye.
 - El navegador solo guarda `80kanjis-theme`, `80kanjis-difficulty` y `80kanjis-flashcards`. Guardar algo más es una decisión de producto: pregunta.
@@ -72,7 +76,7 @@ npm run check:build
 - Las fuentes van en `src/fonts/` y los iconos en `src/icons/`, nunca en `public/`, para que lleven hash.
 - `index.html` precarga solo `content/navigation.json`, `collection.json` y DM Sans. El `fetch` de cada uno usa una URL relativa a `document.baseURI`, sin parámetros ni opciones `cache`, `mode` o `credentials`: si no coincide con su preload, se descarga dos veces.
 - Lo que hace falta al cargar se pide a la vez en `boot()`. Lo demás, al usarlo: una sección al señalarla, las frases y los trazos al abrir un kanji, la hoja del buscador al enfocar la caja y el audio al pulsarlo.
-- Tamaños de referencia, con gzip: JS inicial, 36 KB; CSS, 20; hoja del buscador, 14. Fuentes: 21, 84 y 196 KB. Si un cambio los aumenta de forma apreciable, dilo y justifícalo.
+- Tamaños de referencia, con gzip: JS inicial, 36 KB; CSS, 20; hoja del buscador, 17. Fuentes: 21, 84 y 196 KB. Si un cambio los aumenta de forma apreciable, dilo y justifícalo.
 
 ## Colores y temas
 

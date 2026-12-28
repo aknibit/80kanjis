@@ -12,19 +12,22 @@
       "id": "counters",
       "label": "Contadores",
       "file": "content/counters.json",
-      "kind": "counters"
+      "kind": "counters",
+      "audio": "counters"
     },
     {
       "id": "verbs",
       "label": "Verbos",
       "file": "content/verbs.json",
-      "kind": "lexicon"
+      "kind": "lexicon",
+      "audio": "verbs"
     },
     {
       "id": "modifiers",
       "label": "Adjetivos y adverbios",
       "file": "content/modifiers.json",
-      "kind": "lexicon"
+      "kind": "lexicon",
+      "audio": "modifiers"
     },
     {
       "id": "vocabulary",

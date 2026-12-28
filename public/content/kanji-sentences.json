@@ -1473,13 +1473,13 @@
           "written": "げん気ですか。",
           "reading": "げんきですか。",
           "meaning": "¿Qué tal estás?",
-          "difficulty": "medium"
+          "difficulty": "easy"
         },
         {
           "written": "ははは げん気です。",
           "reading": "ははは げんきです。",
           "meaning": "Mi madre está bien.",
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       ],
       "advanced": [
@@ -2912,7 +2912,7 @@
           "written": "その 質問は 本とうに 難しかったです。",
           "reading": "その しつもんは ほんとうに むずかしかったです。",
           "meaning": "Esa pregunta fue difícil de verdad.",
-          "difficulty": "medium"
+          "difficulty": "easy"
         },
         {
           "written": "おいしい ビールを 二本 飲みました。",
@@ -3096,7 +3096,7 @@
           "written": "さかなは 卵を たくさん 生みます。",
           "reading": "さかなは たまごを たくさん うみます。",
           "meaning": "Los peces ponen muchos huevos.",
-          "difficulty": "medium"
+          "difficulty": "hard"
         }
       ]
     },

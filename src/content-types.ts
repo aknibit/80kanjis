@@ -1,4 +1,4 @@
-import type { Difficulty } from './types.ts';
+import type { Difficulty, VocabularyItemId } from './types.ts';
 
 export type ContentKind = 'counters' | 'kana' | 'lexicon';
 
@@ -10,6 +10,8 @@ export interface NavigationSection {
   readonly placement?: 'primary' | 'support';
   /** Lexicon only: compact cards in as many columns as fit, one list per group, with wrapping filters. */
   readonly layout?: 'cards';
+  /** The folder of public/audio/ with the recordings of its sentences. Every section with sentences has one. */
+  readonly audio?: string;
 }
 
 export interface NavigationDocument {
@@ -33,6 +35,8 @@ export interface ContentGroup {
   readonly id: string;
   readonly label: string;
   readonly inflection?: Inflection;
+  /** Its entries are adverbs, which the advanced sentences of a kanji have to use. */
+  readonly use?: 'adverb';
 }
 
 /** Polite affirmative or negative, present or past, in the order of the course: たのしいです, たのしかったです, たのしくないです, たのしくなかったです. */
@@ -139,6 +143,8 @@ export interface LexiconEntry extends EntryBase {
   /** How hard the word is to learn: its own traps, raised by its JLPT level. The page filters by it alongside the group. */
   readonly difficulty: Difficulty;
   readonly note?: string;
+  /** The word of the collection that is this same one, also when it writes it in another way: 元気 and げん気. */
+  readonly sameAs?: VocabularyItemId;
   /** Simple sentences that use the entry with vocabulary from the site; the row opens to show them. */
   readonly examples?: readonly StudySentence[];
 }

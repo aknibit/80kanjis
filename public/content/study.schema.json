@@ -109,6 +109,10 @@
             "na-adjective",
             "verb"
           ]
+        },
+        "use": {
+          "description": "Solo en un grupo léxico que no se conjuga: sus entradas son adverbios, que las frases avanzadas de los kanji tienen que usar.",
+          "const": "adverb"
         }
       },
       "required": [
@@ -383,6 +387,17 @@
               },
               "layout": {
                 "const": "cards"
+              },
+              "audio": {
+                "description": "La carpeta de public/audio/ con las grabaciones de sus frases. La lleva toda sección con frases.",
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "not": {
+                  "enum": [
+                    "words",
+                    "sentences"
+                  ]
+                }
               }
             },
             "required": [
@@ -919,6 +934,11 @@
                 "type": "string",
                 "minLength": 1,
                 "pattern": "\\S"
+              },
+              "sameAs": {
+                "description": "La palabra de collection.json que es esta misma, aunque allí se escriba de otra forma: word:げん気 en 元気. Comparten las frases y, si suenan igual, la grabación.",
+                "type": "string",
+                "pattern": "^word:\\S+$"
               },
               "examples": {
                 "type": "array",

@@ -2321,27 +2321,27 @@
     },
     {
       "file": "modifier-taihen-present-affirmative.mp3",
-      "written": "先生の しごとは 大変です。",
-      "reading": "せんせいの しごとは たいへんです。",
-      "sourceText": "先生の しごとは 大変です。",
-      "kana": "センセ'エノ/シゴトワ'/タイヘンデ'ス",
-      "sha256": "09dbb831ff2a7fe30de8336a6e4445784e779112c8b68a62a4dfe90bdc505539"
+      "written": "ははの しごとは 大変です。",
+      "reading": "ははの しごとは たいへんです。",
+      "sourceText": "ははの しごとは 大変です。",
+      "kana": "ハ'ハノ/シゴトワ'/タイヘンデ'ス",
+      "sha256": "bb81ebd47a27c0f1333e6f01e5f14b8e3b2cc15a8dfc334b30dc00a33c6dbf52"
     },
     {
       "file": "modifier-taihen-past-affirmative.mp3",
-      "written": "先しゅうの 試験は 大変でした。",
-      "reading": "せんしゅうの しけんは たいへんでした。",
-      "sourceText": "先週の 試験は 大変でした。",
-      "kana": "センシュウノ'/シケ'ンワ/タイヘンデ'シタ",
-      "sha256": "e563bf84c04d6d213bf51acfb9b9a1f59bddfd3dbb7a4f24aa86a40cd1fd8c8d"
+      "written": "先しゅうの 授業は 大変でした。",
+      "reading": "せんしゅうの じゅぎょうは たいへんでした。",
+      "sourceText": "先週の 授業は 大変でした。",
+      "kana": "センシュウノジュ'ギョオワ/タイヘンデ'シタ",
+      "sha256": "4a049d74c4ff60d69309d6fdec9014e6575cb80df9ee843b5b3554414eb1c1ac"
     },
     {
       "file": "modifier-taihen-present-negative.mp3",
-      "written": "運動は 大変では ありません。",
-      "reading": "うんどうは たいへんでは ありません。",
-      "sourceText": "運動は 大変では ありません。",
-      "kana": "ウンドオワ'/タイヘンデ'ワアリマセン",
-      "sha256": "ee04193a479eae3db9e9204a2a4fb7a8ed5339e1a74001424f53ac8f213a3200"
+      "written": "日本の 旅行は 大変では ありません。",
+      "reading": "にほんの りょこうは たいへんでは ありません。",
+      "sourceText": "日本の 旅行は 大変では ありません。",
+      "kana": "ニホ'ンノ/リョコオワ'/タイヘンデ'ワアリマセン",
+      "sha256": "569b8d810de77ef18126dcfd25a62de746baf53af879d7bb4ef69bf4ba2e273a"
     },
     {
       "file": "modifier-taihen-past-negative.mp3",

@@ -1,5 +1,6 @@
 import type { ContentEntry, ContentExample, ContentKind, CounterExample, ExampleForm, Inflection, KanjiSentencesDocument, NavigationDocument, NavigationSection, StudyDocument } from '../content-types.ts';
 import type { Difficulty } from '../types.ts';
+import { sentenceAudioDirectory, wordAudioDirectory } from './audio.ts';
 import { romajiOf } from './romaji.ts';
 import { normalizeSearch } from './search.ts';
 
@@ -158,10 +159,16 @@ export function parseNavigation(input: string): NavigationDocument {
   check(data.version === 1, 'Versión de navegación no compatible.');
   array(data.sections, 1);
   for (const value of data.sections) {
-    const section = record(value, ['id', 'label', 'kind', 'file'], ['placement', 'layout']);
+    const section = record(value, ['id', 'label', 'kind', 'file'], ['placement', 'layout', 'audio']);
     id(section.id); text(section.label); text(section.file);
     check(section.placement === undefined || section.placement === 'primary' || section.placement === 'support', 'Ubicación de menú no válida.');
     check(section.layout === undefined || (section.layout === 'cards' && section.kind === 'lexicon'), 'Solo las secciones léxicas admiten la presentación en fichas.');
+    if (section.audio !== undefined) {
+      id(section.audio);
+      // Those two are the words and the sentences of the kanji.
+      check((section.kind === 'counters' || section.kind === 'lexicon') && section.audio !== wordAudioDirectory && section.audio !== sentenceAudioDirectory,
+        'Carpeta de audio no válida.');
+    }
     if (section.kind === 'kanji') {
       check(section.id === 'kanji' && section.file === 'collection.json', 'La colección de kanji debe conservar su fuente.');
       check(section.placement !== 'support', 'La página de entrada debe estar en el menú principal.');
@@ -171,6 +178,7 @@ export function parseNavigation(input: string): NavigationDocument {
     }
   }
   unique(data.sections);
+  unique(data.sections.filter((section) => (section as RecordValue).audio !== undefined), 'audio');
   check((data.sections[0] as RecordValue).id === 'kanji', 'Kanjis debe ser la primera sección.');
   return data as unknown as NavigationDocument;
 }
@@ -198,10 +206,12 @@ export function parseStudyDocument(input: string, expectedKind?: ContentKind): S
     if (source.type === 'reference' || source.url !== undefined) https(source.url);
   }
   for (const value of data.groups) {
-    const group = record(value, ['id', 'label'], ['inflection']);
+    const group = record(value, ['id', 'label'], ['inflection', 'use']);
     id(group.id); text(group.label);
     check(group.inflection === undefined || (data.kind === 'lexicon' && inflections.includes(group.inflection as Inflection)),
       'Solo un grupo léxico puede declarar cómo se conjuga, y debe ser como adjetivos い o な.');
+    check(group.use === undefined || (data.kind === 'lexicon' && group.use === 'adverb' && group.inflection === undefined),
+      'Solo un grupo léxico que no se conjuga puede ser de adverbios.');
   }
   unique(data.sources); unique(data.groups); unique(data.guides); unique(data.entries);
   const sources = new Set(data.sources.map((source) => (source as RecordValue).id));
@@ -220,7 +230,7 @@ export function parseStudyDocument(input: string, expectedKind?: ContentKind): S
       ? record(value, [...common, 'written', 'difficulty', 'endings', 'title', 'description', 'type', 'forms', 'question', 'notes'])
       : data.kind === 'kana'
         ? record(value, [...common, 'hiragana', 'katakana', 'romaji', 'position'])
-        : record(value, [...common, 'written', 'reading', 'romaji', 'meaning', 'difficulty'], ['note', 'examples']);
+        : record(value, [...common, 'written', 'reading', 'romaji', 'meaning', 'difficulty'], ['note', 'sameAs', 'examples']);
     id(entry.id);
     check(groups.has(entry.group), `Grupo desconocido en ${entry.id}.`);
     check(sources.has(entry.sourceId), `Fuente desconocida en ${entry.id}.`);
@@ -273,6 +283,8 @@ export function parseStudyDocument(input: string, expectedKind?: ContentKind): S
       check(kanaReading.test(entry.reading), 'La lectura debe estar en hiragana.');
       check(difficulties.includes(entry.difficulty as Difficulty), `Dificultad desconocida en ${entry.id}.`);
       if (entry.note !== undefined) text(entry.note);
+      // That the word exists and is the same one is checked before publishing (site-vocabulary.ts).
+      check(entry.sameAs === undefined || /^word:\S+$/u.test(String(entry.sameAs)), `Palabra enlazada no válida en ${entry.id}.`);
       const inflection = groupInflections.get(entry.group);
       if (entry.examples !== undefined && inflection) {
         // An adjective or a verb shows its four polite forms, in order, each closing its sentence in writing and in the

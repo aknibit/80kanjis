@@ -5,13 +5,11 @@
     npm run audio                    # solo lo nuevo o cambiado
     npm run audio -- --all           # todo
 
-Escribe un MP3 por palabra del vocabulario (public/collection.json) en public/audio/words/,
-uno por frase de los kanji (public/content/kanji-sentences.json) en public/audio/sentences/
-uno por frase de los contadores (la columna «Frase» de public/content/counters.json) en
-public/audio/counters/, uno por cada una de las cuatro formas de los verbos
-(public/content/verbs.json) en public/audio/verbs/ y uno por cada ejemplo de los adjetivos
-y los adverbios (public/content/modifiers.json) en public/audio/modifiers/, cada carpeta con
-su registro en generation.json. El nombre de una
+Escribe un MP3 por palabra de los kanji (public/collection.json) en public/audio/words/, uno
+por frase de los kanji (public/content/kanji-sentences.json) en public/audio/sentences/ y uno
+por frase de cada sección que declara su carpeta en public/content/navigation.json (`audio`):
+la columna «Frase» de los contadores y los ejemplos de las palabras. Cada carpeta lleva su
+registro en generation.json. El nombre de una
 palabra sale de sus caracteres (4e00-3064.mp3 es 一つ); el de una frase de un kanji, del
 kanji y de su posición (4e00-s1.mp3 es la primera básica de 一), y el de una frase de un
 contador, del contador y del número (hon-3.mp3 es la de 三本; hon-q.mp3, la de la pregunta),
@@ -66,14 +64,13 @@ import urllib.parse
 import urllib.request
 import uuid
 import wave
+from functools import partial
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COLLECTION = ROOT / 'public/collection.json'
 SENTENCES = ROOT / 'public/content/kanji-sentences.json'
-COUNTERS = ROOT / 'public/content/counters.json'
-VERBS = ROOT / 'public/content/verbs.json'
-MODIFIERS = ROOT / 'public/content/modifiers.json'
+NAVIGATION = ROOT / 'public/content/navigation.json'
 AUDIO = ROOT / 'public/audio'
 WORK = ROOT / 'tmp/aivisspeech'
 
@@ -390,9 +387,9 @@ def sentences() -> list[dict]:
             for index, sentence in enumerate(entry[group])]
 
 
-def counter_sentences() -> list[dict]:
+def counter_sentences(path: Path) -> list[dict]:
     """Only the sentences of the counters, the last column of their tables: their examples have no audio."""
-    document = json.loads(COUNTERS.read_text(encoding='utf-8'))
+    document = json.loads(path.read_text(encoding='utf-8'))
     return [{'file': counter_file(entry['id'], value), 'written': sentence['written'],
              'reading': sentence['reading'], 'text': source_text(sentence['written']),
              'expected': expected_sounds(sentence['reading'])}
@@ -410,10 +407,13 @@ def lexicon_sentences(path: Path) -> list[dict]:
             for entry in document['entries'] for index, example in enumerate(entry.get('examples', []))]
 
 
-KINDS = {'words': words, 'sentences': sentences, 'counters': counter_sentences,
-         'verbs': lambda: lexicon_sentences(VERBS), 'modifiers': lambda: lexicon_sentences(MODIFIERS)}
-LABELS = {'words': 'las palabras', 'sentences': 'las frases de los kanji', 'counters': 'las frases de los contadores',
-          'verbs': 'las frases de los verbos', 'modifiers': 'las frases de los adjetivos y los adverbios'}
+KINDS = {'words': words, 'sentences': sentences}
+LABELS = {'words': 'las palabras de los kanji', 'sentences': 'las frases de los kanji'}
+for section in json.loads(NAVIGATION.read_text(encoding='utf-8'))['sections']:
+    if 'audio' in section:
+        read = {'counters': counter_sentences, 'lexicon': lexicon_sentences}[section['kind']]
+        KINDS[section['audio']] = partial(read, ROOT / 'public' / section['file'])
+        LABELS[section['audio']] = f"las frases de {section['label']}"
 
 
 # --- Engine and voice ----------------------------------------------------------------
