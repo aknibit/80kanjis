@@ -2,7 +2,7 @@
  * What the whole site has about the search, on a sheet that unfolds under the box, inside its panel: a list of results,
  * the closest first, and beside it the one picked, in large, with its words and its sentences (lib/related.ts). The list
  * goes a page at a time, with the arrows of the keyboard from the box, a click or a tap; nothing leaves the page until
- * «Ver en…» or Enter. «Ver todo» shows everything about the one picked, over the whole window, as the view of a kanji does.
+ * «Ver en…» or Enter. With a level chosen in the drop-down, all of it is of that level. «Ver todo» shows everything about the one picked, over the whole window, as the view of a kanji does.
  * It comes in a file of its own, which main.ts asks for with its data when the box takes the focus.
  */
 import type { NavigationSection } from './content-types.ts';
@@ -11,6 +11,7 @@ import type { DifficultySelector } from './difficulty-selector.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
 import { canWrite, writeWord } from './kanji-writing.ts';
 import { sectionHref } from './lib/content.ts';
+import { difficultyBadge } from './difficulty-badge.ts';
 import { difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
 import { createReadingSplitter } from './lib/furigana.ts';
 import type { Related, RelatedDetail, RelatedEntry, RelatedIndex, RelatedResult, RelatedSentence } from './lib/related.ts';
@@ -18,9 +19,8 @@ import { contextText, paintContext } from './list-context.ts';
 import { setupMeaningFilter } from './meaning-ui.ts';
 import { layPaper, squaredWord } from './paper.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
-import { renderSentence } from './sentence-ui.ts';
+import { otherSentences, renderSentence } from './sentence-ui.ts';
 import type { Difficulty } from './types.ts';
-import type { OtherLevels } from './view.ts';
 
 /** What the sheet uses of the page around it. */
 export interface RelatedTools {
@@ -38,7 +38,7 @@ export interface RelatedSheet {
   /** Look in this index from now on: the first one, or a more complete one if something did not load. */
   use(index: RelatedIndex): void;
   /** Show what there is about the search, or fold away when there is nothing. */
-  update(query: string, section: NavigationSection | undefined, otherLevels: OtherLevels): void;
+  update(query: string, section: NavigationSection | undefined): void;
   /**
    * Open, change or close the view with everything as the address says (`?word=`). `pushed` unless the site opens on it:
    * then closing it goes back in the history.
@@ -67,16 +67,7 @@ function wordAddress(id: string | null): URL {
 }
 const levelNames = Object.entries(difficultyLabels) as [Difficulty, string][];
 
-function levelDots(difficulty: Difficulty | null): HTMLElement | null {
-  if (difficulty === null) return null;
-  const badge = node('span', 'difficulty-badge related-level');
-  badge.innerHTML = difficultyIcon(difficulty);
-  badge.dataset.difficulty = difficulty;
-  badge.title = `Dificultad: ${difficultyLabels[difficulty]}`;
-  badge.setAttribute('role', 'img');
-  badge.setAttribute('aria-label', badge.title);
-  return badge;
-}
+const levelDots = (difficulty: Difficulty | null) => (difficulty === null ? null : difficultyBadge(difficulty, 'related-level'));
 
 export function setupRelated({ host, input, sections, difficulty, pronunciation, kanji }: RelatedTools): RelatedSheet {
   setupMeaningFilter();
@@ -107,7 +98,9 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   audioStatus.setAttribute('role', 'status');
   around.append(words, sentences);
   detail.append(star, around);
-  sheet.append(correction, list, detail, foot);
+  // In their place, when all there is is of another level.
+  const nothing = node('div', 'related-nothing');
+  sheet.append(correction, list, detail, nothing, foot);
   fold.append(sheet);
   host.append(fold, announcement);
   host.setAttribute('role', 'region');
@@ -122,9 +115,10 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   let chosen = 0;
   let picked = false;
   let shown: Related | null = null;
+  let level: Difficulty | null = null;
   let detailed: RelatedDetail | undefined;
   // What each part was drawn from: while someone types, only what changes moves.
-  const drawn = { correction: '', results: '', star: '', words: '', sentences: '', foot: '' };
+  const drawn = { correction: '', nothing: '', results: '', star: '', words: '', sentences: '', foot: '' };
   let announceTimer: ReturnType<typeof setTimeout> | undefined;
 
   function changed(part: keyof typeof drawn, value: unknown): boolean {
@@ -392,6 +386,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   }
   const wordPages = pages<RelatedEntry>('Palabras', wordsPerPage, (page) => {
     wordList.replaceChildren(...page.map(drawWord));
+    shareRow(wordList);
     wordList.scrollLeft = 0;
     // The whole meaning on hover, only where it is cut: over the others it would hide the word.
     for (const meaning of wordList.querySelectorAll<HTMLElement>('.related-word-meaning')) {
@@ -399,6 +394,18 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     }
   });
   words.append(headed(wordsTitle, wordPages.pager), wordList);
+
+  /** The columns of some words, for each number of them that style.css can choose. All are the same, but one with a long
+      word is as wide as its squares need to measure 27 px, or as its share of the row if they do not all fit. */
+  function shareRow(list: HTMLElement) {
+    const needs = [...list.querySelectorAll<HTMLElement>('.paper')].map((paper) => Number(paper.style.getPropertyValue('--width')) * 27 + 26);
+    for (const count of [2, 3, 4]) {
+      const columns = Array.from({ length: count }, (_, column) => Math.max(0, ...needs.filter((_, place) => place % count === column)));
+      const all = columns.reduce((sum, need) => sum + need, 0) || 1;
+      list.style.setProperty(`--related-tracks-${count}`, columns
+        .map((need) => `minmax(min(${need}px, (100% - ${(count - 1) * 8}px) * ${Math.floor(need / all * 1e4) / 1e4}), 1fr)`).join(' '));
+    }
+  }
 
   function drawWord(entry: RelatedEntry): HTMLElement {
     const item = node('li', 'related-word');
@@ -520,7 +527,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       button.title = label;
     }
 
-    function show(entry: RelatedEntry, { kanji: made, words: related, sentences: used, marks }: RelatedDetail) {
+    function show(entry: RelatedEntry, { kanji: made, words: related, sentences: used, otherSentences: others, marks }: RelatedDetail) {
       hush(view);
       // The arrows of the keyboard only work with the focus in the view, which may be on something of the last word.
       const focused = body.contains(document.activeElement);
@@ -540,17 +547,20 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
         return item;
       })));
       allWords.hidden = related.length === 0;
-      allWords.replaceChildren(heading(entry.kind === 'kana' ? 'Palabras que empiezan así' : 'Palabras relacionadas', related.length), listOf('related-words', related.map(drawWord)));
-      said.replaceChildren(heading('Frases', used.length), status, used.length > 0
-        ? listOf('related-all-sentences', used.map((sentence) => drawSentence(sentence, status, marks)))
-        : node('p', 'related-view-empty', 'Todavía no hay frases que la usen.'));
+      const cards = listOf('related-words', related.map(drawWord));
+      shareRow(cards);
+      allWords.replaceChildren(heading(entry.kind === 'kana' ? 'Palabras que empiezan así' : 'Palabras relacionadas', related.length), cards);
+      const allOf = (list: readonly RelatedSentence[]) => listOf('related-all-sentences', list.map((sentence) => drawSentence(sentence, status, marks)));
+      said.replaceChildren(heading('Frases', used.length), status, used.length > 0 ? allOf(used)
+        : node('p', 'related-view-empty', level === null || others.length === 0 ? 'Todavía no hay frases que la usen.' : `No hay frases de dificultad ${difficultyLabels[level]} que la usen.`));
+      if (others.length > 0) said.append(otherSentences(others.length, () => allOf(others)));
       // The arrows go through the results of the search, if it is one of them.
       const place = shown?.results.findIndex((result) => result.entry.id === entry.id) ?? -1;
       steps.hidden = place < 0 || shown!.results.length < 2;
       // The search it comes from, also when it is its only result.
       context.hidden = place < 0;
       if (place >= 0) {
-        const from = { what: shown!.results.length === 1 ? 'Resultado de' : 'Resultados de', query };
+        const from = { what: `${shown!.results.length === 1 ? 'Resultado' : 'Resultados'}${level === null ? ' de' : ''}`, level: level ?? 'all' as const, query };
         paintContext(context, from);
         steps.setAttribute('aria-label', contextText(from));
       }
@@ -637,7 +647,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
         if (!index || (view.open && id === entryId)) return;
         const place = shown?.results.findIndex((result) => result.entry.id === id) ?? -1;
         if (place >= 0) pick(place);
-        const found = place >= 0 ? { entry: shown!.results[place].entry, detail: detailed! } : index.about(id, difficulty.value);
+        const found = place >= 0 ? { entry: shown!.results[place].entry, detail: detailed! } : index.about(id, level);
         if (!found) {
           history.replaceState(history.state, '', wordAddress(null));
           if (view.open) view.close();
@@ -656,7 +666,20 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
 
   const everything = setupEverything();
 
-  function drawFoot(section: NavigationSection | undefined, otherLevels: OtherLevels) {
+  /** The drop-down shows what a button of the sheet did, and takes the focus of that button, which is gone. */
+  function choose(choice: Difficulty | 'all') {
+    difficulty.select(choice);
+    difficulty.element.querySelector('button')!.focus({ preventScroll: true });
+  }
+
+  function drawNothing() {
+    const button = node('button', 'other-sentences-button', 'Ver todas las dificultades');
+    button.type = 'button';
+    button.addEventListener('click', () => choose('all'));
+    nothing.replaceChildren(node('p', '', `No hay nada de dificultad ${difficultyLabels[level!]} con «${query}».`), button);
+  }
+
+  function drawFoot(section: NavigationSection | undefined, { levels, sections: counts }: Related) {
     const groups: HTMLElement[] = [];
     const group = (label: string, chips: readonly HTMLElement[]) => {
       if (chips.length === 0) return;
@@ -668,24 +691,20 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       list.append(name, ...chips);
       groups.push(list);
     };
-    group('Aquí, con otra dificultad', levelNames.filter(([level]) => otherLevels[level]).map(([level, label]) => {
+    group('Con otra dificultad', levelNames.filter(([other]) => other !== level && levels.get(other)).map(([other, label]) => {
       const chip = node('button', 'related-chip');
       chip.type = 'button';
-      chip.dataset.difficulty = level;
-      chip.innerHTML = difficultyIcon(level);
-      chip.append(label, node('span', 'filter-count', String(otherLevels[level])));
-      chip.addEventListener('click', () => {
-        difficulty.select(level);
-        // This button is gone; the drop-down shows what it did.
-        difficulty.element.querySelector('button')!.focus({ preventScroll: true });
-      });
+      chip.dataset.difficulty = other;
+      chip.innerHTML = difficultyIcon(other);
+      chip.append(label, node('span', 'filter-count', String(levels.get(other))));
+      chip.addEventListener('click', () => choose(other));
       return chip;
     }));
-    group('También en', sections.filter(({ id }) => id !== section?.id && shown?.sections.get(id)).map(({ id, label, kind }) => {
+    group('También en', sections.filter(({ id }) => id !== section?.id && counts.get(id)).map(({ id, label, kind }) => {
       const chip = node('a', 'related-chip', label);
-      // The count is of every level, so the link shows them all.
-      chip.href = sectionAddress(id, query, kind !== 'kana' && difficulty.value !== 'all');
-      chip.append(node('span', 'filter-count', String(shown!.sections.get(id))));
+      // In Kana the choice does not count, but it would in the section of the link.
+      chip.href = sectionAddress(id, query, kind !== 'kana' && level === null && difficulty.value !== 'all');
+      chip.append(node('span', 'filter-count', String(counts.get(id))));
       return chip;
     }));
     foot.replaceChildren(...groups);
@@ -695,10 +714,11 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   function announce() {
     clearTimeout(announceTimer);
     announceTimer = setTimeout(() => {
-      if (!shown) { announcement.textContent = ''; return; }
+      const ofLevel = level === null ? '' : ` de dificultad ${difficultyLabels[level]}`;
+      if (!shown) { announcement.textContent = sheet.classList.contains('is-empty') ? `No hay nada${ofLevel} con «${query}».` : ''; return; }
       const [{ entry }] = shown.results;
       const total = shown.results.length;
-      announcement.textContent = `${shown.corrected ? `No hay nada con «${typed}»; esto es de «${query}». ` : ''}En toda la web: ${total} ${total === 1 ? 'resultado' : 'resultados'}. El primero, ${entry.written}, ${entry.meaning}.`;
+      announcement.textContent = `${shown.corrected ? `No hay nada con «${typed}»; esto es de «${query}». ` : ''}En toda la web: ${total} ${total === 1 ? 'resultado' : 'resultados'}${ofLevel}. El primero, ${entry.written}, ${entry.meaning}.`;
     }, 900);
   }
 
@@ -709,8 +729,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     const { entry } = result;
     detailed = shown.detail(result);
     // The addresses depend on the search and on the level, also when the entries stay the same.
-    const level = difficulty.value;
-    if (changed('star', [entry, query, level, Boolean(kanji())])) {
+    if (changed('star', [entry, query, difficulty.value, Boolean(kanji())])) {
       hush(star);
       layStar(star, entry, audioStatus);
       // It covers the whole star, as the Info button of a kanji does its column.
@@ -724,7 +743,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       more.addEventListener('click', () => everything.open());
       star.querySelector('.related-star-actions')!.prepend(more);
     }
-    if (changed('words', [detailed.words, query, level])) {
+    if (changed('words', [detailed.words, query, difficulty.value])) {
       words.hidden = detailed.words.length === 0;
       // Phones only have room for the first word of the title.
       wordsTitle.replaceChildren('Palabras', node('span', 'related-title-more', entry.kind === 'kana' ? ' que empiezan así' : ' relacionadas'));
@@ -739,33 +758,37 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
 
   function update(...state: Parameters<RelatedSheet['update']>) {
     last = state;
-    const [text, section, otherLevels] = state;
+    const [text, section] = state;
     if (!index) return;
-    const before = typed;
+    const before = [typed, level].join();
     typed = text.trim();
-    shown = typed ? index.find(typed, difficulty.value) : null;
-    query = shown?.query ?? typed;
-    const open = shown !== null;
+    level = difficulty.level;
+    const found = typed ? index.find(typed, level) : null;
+    shown = found?.results.length ? found : null;
+    query = found?.query ?? typed;
+    const open = found !== null;
     host.classList.toggle('is-open', open);
+    sheet.classList.toggle('is-empty', open && !shown);
     host.inert = !open;
     input.setAttribute('aria-expanded', String(open));
-    if (typed !== before) announce();
+    if ([typed, level].join() !== before) announce();
     if (!shown) {
       hush(host);
       input.removeAttribute('aria-activedescendant');
-      return;
     }
-    const level = difficulty.value;
+    if (!found) return;
     const hadFocus = host.contains(document.activeElement);
-    if (changed('correction', [typed, query])) drawCorrection(shown.corrected);
-    // Another search, or another order: from the first again.
-    if (changed('results', shown.results)) {
-      chosen = 0;
-      picked = false;
-      resultPages.start(shown.results);
-    }
-    drawDetail();
-    if (changed('foot', [section?.id, otherLevels, [...shown.sections], query, level])) drawFoot(section, otherLevels);
+    if (changed('correction', [typed, query])) drawCorrection(found.corrected);
+    if (shown) {
+      // Another search, or another order: from the first again.
+      if (changed('results', shown.results)) {
+        chosen = 0;
+        picked = false;
+        resultPages.start(shown.results);
+      }
+      drawDetail();
+    } else if (changed('nothing', [query, level])) drawNothing();
+    if (changed('foot', [section?.id, [...found.levels], [...found.sections], query, difficulty.value])) drawFoot(section, found);
     // The page changed because of a link or a button of the sheet, which is not there any more.
     if (hadFocus && document.activeElement === document.body) input.focus({ preventScroll: true });
   }

@@ -1,14 +1,14 @@
 /**
- * What the whole site has about a search: a list of results of every section and every level, the closest first, and,
- * for the one picked, the words and the sentences around it. A page only looks in itself and for the text as it is; this
+ * What the whole site has about a search: a list of results of every section, the closest first, and, for the one
+ * picked, the words and the sentences around it; with a level chosen, only what is of that level. A page only looks in itself and for the text as it is; this
  * forgives letters and slips, and goes through the Japanese, so «comer» finds 食べます and, with it, the sentences that
  * say «comí» or «como». The search bar shows it under the box (search-related.ts). Nothing here touches the page.
  */
-import type { ContentExample, CounterEntry, KanaEntry, KanjiSentencesDocument, LexiconEntry, NavigationSection, StudyDocument } from '../content-types.ts';
+import type { CounterEntry, KanaEntry, KanjiSentencesDocument, LexiconEntry, NavigationSection, StudyDocument, StudySentence } from '../content-types.ts';
 import type { CollectionDocument, Difficulty, Kanji } from '../types.ts';
 import { counterSentenceAudioFile, exampleAudioFile, sentenceAudioDirectory, sentenceAudioFile } from './audio.ts';
 import { collectionRows } from './collection.ts';
-import { searchContent } from './content.ts';
+import { difficulties, searchContent } from './content.ts';
 import { fit, type Fit } from './fuzzy.ts';
 import { loosely, romajiOf, spelledHere } from './romaji.ts';
 import { getRowDifficulty, matchesRowDifficulty, type RowDifficultyFilter } from './row-difficulty.ts';
@@ -36,7 +36,7 @@ export interface RelatedEntry {
   readonly spoken: boolean;
 }
 
-export interface RelatedSentence extends ContentExample {
+export interface RelatedSentence extends StudySentence {
   /** Its recording: the folder of public/audio/ and the file. */
   readonly directory: string;
   readonly file: string;
@@ -61,6 +61,8 @@ export interface RelatedDetail {
   readonly words: readonly RelatedEntry[];
   /** The sentences that use it, first the ones that also say what was searched. */
   readonly sentences: readonly RelatedSentence[];
+  /** The ones that the chosen level leaves out. */
+  readonly otherSentences: readonly RelatedSentence[];
   /** Whether a block of a sentence, between spaces, is what they are about. */
   marks(block: string): boolean;
 }
@@ -69,9 +71,11 @@ export interface Related {
   /** What was looked for: the search, or the closest one to it that finds something (agau, agua). */
   readonly query: string;
   readonly corrected: boolean;
-  /** The closest first, `resultLimit` at most. */
+  /** The closest first, `resultLimit` at most. None when everything there is is of another level. */
   readonly results: readonly RelatedResult[];
-  /** How many matches each section shows for the same search, whatever its level. */
+  /** With a level chosen, how many results there are of each one. */
+  readonly levels: ReadonlyMap<Difficulty, number>;
+  /** How many matches each section shows for the same search and level. */
   readonly sections: ReadonlyMap<string, number>;
   detail(result: RelatedResult): RelatedDetail;
 }
@@ -95,10 +99,10 @@ export interface RelatedAddress {
 }
 
 export interface RelatedIndex {
-  /** What there is about a search, or null when there is nothing. The chosen level goes first among equals. */
-  find(query: string, level?: RowDifficultyFilter): Related | null;
-  /** An entry by its id, with what is around it and no search: what an address asks for. */
-  about(id: string, level?: RowDifficultyFilter): { readonly entry: RelatedEntry; readonly detail: RelatedDetail } | null;
+  /** What there is about a search, only of a level if there is one, or null when there is nothing of any. */
+  find(query: string, level?: Difficulty | null): Related | null;
+  /** An entry by its id, of any level, with what is around it and no search: what an address asks for. */
+  about(id: string, level?: Difficulty | null): { readonly entry: RelatedEntry; readonly detail: RelatedDetail } | null;
   addressOf(entry: RelatedEntry, query: string, level: RowDifficultyFilter): RelatedAddress;
 }
 
@@ -298,7 +302,12 @@ interface IndexedSentence {
   readonly owner: string;
   /** The order of its owner: simple before advanced. */
   readonly order: number;
+  /** One of the four forms of a verb or an adjective, which are always together. */
+  readonly form: boolean;
 }
+
+/** Kana have no level, so no level leaves them out. */
+const atLevel = ({ kind, difficulty }: RelatedEntry, level: Difficulty | null) => level === null || kind === 'kana' || difficulty === level;
 
 const levels: Record<Difficulty, number> = { easy: .2, medium: .1, hard: 0 };
 const ease = (difficulty: Difficulty | null) => (difficulty === null ? 0 : levels[difficulty]);
@@ -402,14 +411,14 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
   };
   // Many entries share a sentence: it shows once.
   const seen = new Set<string>();
-  const addSentence = (example: ContentExample, directory: string, file: string, owner: string, order: number) => {
+  const addSentence = (example: StudySentence, directory: string, file: string, owner: string, order: number) => {
     if (seen.has(example.written)) return;
     seen.add(example.written);
     const written = normalizeSearch(example.written);
     const blocks = normalizeSearch(example.reading).split(/\s+/u);
-    contexts.push({ sentence: { written: example.written, reading: example.reading, meaning: example.meaning, directory, file },
+    contexts.push({ sentence: { written: example.written, reading: example.reading, meaning: example.meaning, difficulty: example.difficulty, directory, file },
       spanish: spanish(example.meaning), written, compact: written.replace(/\s/gu, ''),
-      blocks, romaji: blocks.map(romajiOf), owner, order });
+      blocks, romaji: blocks.map(romajiOf), owner, order, form: example.form !== undefined });
   };
 
   if (collection) {
@@ -507,7 +516,7 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
 
   /** Among the results of one step: the closest, the easiest and the ones that are a word on their own. */
   const strength = ({ item, quality: value }: Found) => value + item.bonus;
-  function rank(terms: readonly Term[], level: RowDifficultyFilter = 'all'): Found[] {
+  function rank(terms: readonly Term[]): Found[] {
     let syllables = 0;
     const found = entries.flatMap((item) => {
       let value = quality(terms, item);
@@ -521,7 +530,7 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
     const asked = found.filter(({ item, quality: value }) => value >= exact && item.entry.kind === 'word');
     const part = ({ item: { entry }, quality: value }: Found) => value >= exact && entry.kind === 'kanji'
       && asked.some(({ item }) => item.entry.written !== entry.written && item.kanji.includes(entry.written));
-    const order = new Map(found.map((one) => [one, strength(one) + (level !== 'all' && one.item.entry.difficulty === level ? .5 : 0) - Number(part(one)) * .6]));
+    const order = new Map(found.map((one) => [one, strength(one) - Number(part(one)) * .6]));
     return found.sort((a, b) => stepOf(b.quality) - stepOf(a.quality) || order.get(b)! - order.get(a)!
       || a.item.entry.written.length - b.item.entry.written.length);
   }
@@ -530,9 +539,9 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
     && (one.kind !== other.kind || one.reading === other.reading);
 
   /** The entries whose sentences say it most, when no entry does: «hoja» is in the ones of 〜枚. */
-  function speakers(terms: readonly Term[]): Found[] {
+  function speakers(terms: readonly Term[], level: Difficulty | null): Found[] {
     const owners = new Map<string, number>();
-    for (const item of contexts) if (all(terms, item, sentenceMatch) >= good) owners.set(item.owner, (owners.get(item.owner) ?? 0) + 1);
+    for (const item of contexts) if ((level === null || item.sentence.difficulty === level) && all(terms, item, sentenceMatch) >= good) owners.set(item.owner, (owners.get(item.owner) ?? 0) + 1);
     // The sentences of a kanji are about anything; the ones of a counter, about what it counts.
     const telling = entries.filter(({ entry }) => owners.has(entry.id) && entry.kind !== 'kanji');
     return (telling.length > 0 ? telling : entries.filter(({ entry }) => owners.has(entry.id))).map((item) => ({ item, quality: match.contains }))
@@ -607,11 +616,11 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
   }
 
   /** Up to three sentences of each word, the simplest first: the first of every word, then the second… */
-  function samplesOf(words: readonly RelatedEntry[]) {
+  function samplesOf(words: readonly RelatedEntry[], level: Difficulty | null) {
     const uses = words.map(usesOf);
     const used = new Set<IndexedSentence>();
     const turns: IndexedSentence[][] = [[], [], []];
-    const simple = [...contexts].sort((a, b) => a.order - b.order || a.compact.length - b.compact.length);
+    const simple = contexts.filter(({ sentence }) => level === null || sentence.difficulty === level).sort((a, b) => a.order - b.order || a.compact.length - b.compact.length);
     for (const own of uses) {
       let turn = 0;
       for (const item of simple) {
@@ -625,16 +634,16 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
     return { uses, sentences: turns.flat() };
   }
 
-  function wordsAround(star: IndexedEntry, level: RowDifficultyFilter): RelatedEntry[] {
+  function wordsAround(star: IndexedEntry, level: Difficulty | null): RelatedEntry[] {
     const kana = star.entry.kind === 'kana';
     const related = entries.flatMap((item) => {
       const { entry } = item;
-      if (item === star || entry.kind === 'kanji' || entry.kind === 'kana' || sameAs(entry, star.entry)) return [];
+      if (item === star || entry.kind === 'kanji' || entry.kind === 'kana' || !atLevel(entry, level) || sameAs(entry, star.entry)) return [];
       const score = kana ? Number(entry.kind === 'word' && item.readings.some((reading) => reading.startsWith(star.written[0])))
         // Another way to say it: いえ and 家.
         : closeness(star, item) + (item.spanish.meanings.some((meaning) => star.spanish.meanings.includes(meaning)) ? 3 : 0);
-      return score > 0 ? [{ entry, score: score + item.bonus, chosen: level !== 'all' && entry.difficulty === level }] : [];
-    }).sort((a, b) => Number(b.chosen) - Number(a.chosen) || b.score - a.score || a.entry.written.length - b.entry.written.length);
+      return score > 0 ? [{ entry, score: score + item.bonus }] : [];
+    }).sort((a, b) => b.score - a.score || a.entry.written.length - b.entry.written.length);
     const words: RelatedEntry[] = [];
     // The same word can be in two sections: once is enough.
     for (const { entry } of related) if (!words.some((word) => sameAs(word, entry))) words.push(entry);
@@ -659,66 +668,78 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
   }
 
   /** What is around an entry, for a search or for none; `first` when it is the first result of one. */
-  function surroundings(star: IndexedEntry, level: RowDifficultyFilter, terms: readonly Term[], others: readonly IndexedEntry[], first: boolean): RelatedDetail {
+  function surroundings(star: IndexedEntry, level: Difficulty | null, terms: readonly Term[], others: readonly IndexedEntry[], first: boolean): RelatedDetail {
     const words = wordsAround(star, level);
-    let { uses, sentences: spoken } = star.entry.kind === 'kana' ? samplesOf(words.slice(0, 16)) : sentencesOf(star, others.filter((item) => item !== star), terms);
+    let { uses, sentences: spoken } = star.entry.kind === 'kana' ? samplesOf(words.slice(0, 16), level) : sentencesOf(star, others.filter((item) => item !== star), terms);
     // Nothing uses it, but it was asked for: the sentences that say it in Spanish.
     if (spoken.length === 0 && first) spoken = contexts.filter((item) => all(terms, item, sentenceMatch) >= good);
+    // The four forms of a verb or an adjective say nothing by halves: its own ones stay, whatever their level.
+    const stays = ({ sentence, owner, form }: IndexedSentence) => level === null || sentence.difficulty === level || (form && owner === star.entry.id);
     return {
       kanji: star.entry.kind === 'kanji' ? [] : star.kanji.flatMap((character) => entries.filter(({ entry }) => entry.kind === 'kanji' && entry.written === character)).map(({ entry }) => entry),
       words,
-      sentences: spoken.map(({ sentence }) => sentence),
+      sentences: spoken.filter(stays).map(({ sentence }) => sentence),
+      otherSentences: spoken.filter((item) => !stays(item)).map(({ sentence }) => sentence),
       marks: (block) => {
         const text = normalizeSearch(block);
         return uses.some((own) => own?.test(text)) || terms.some((term) => !latin.test(term.text) && term.text.length > 1 && text.includes(term.text));
       },
     };
   }
-  function about(id: string, level: RowDifficultyFilter = 'all') {
+  function about(id: string, level: Difficulty | null = null) {
     const star = entries.find(({ entry }) => entry.id === id);
     return star ? { entry: star.entry, detail: surroundings(star, level, [], [], false) } : null;
   }
 
-  function find(search: string, level: RowDifficultyFilter = 'all'): Related | null {
+  function find(search: string, level: Difficulty | null = null): Related | null {
     let query = search.trim();
     const typed = parse(query);
     if (typed.length === 0) return null;
     let terms = typed;
-    let found = rank(terms, level);
+    let found = rank(terms);
     const clear = () => found.some(({ quality: value }) => value >= fits.start);
     const closer = clear() ? null : correct(terms);
     if (closer !== null) {
       query = closer;
       terms = parse(query);
-      found = rank(terms, level);
+      found = rank(terms);
     }
     // «beber agua» is no entry, but each of its words is, and there are sentences with both. A number leads only alone.
-    let others: readonly IndexedEntry[] = [];
+    const apart = clear() || terms.length < 2 ? [] : terms.map((term) => rank([term])).filter((group) => group.length > 0);
+    const leading = (groups: readonly (readonly Found[])[]) => [...groups]
+      .sort(([a], [b]) => Number(lone.test(a.item.entry.written)) - Number(lone.test(b.item.entry.written)) || strength(b) - strength(a));
+    const others = leading(apart).map(([first]) => first.item);
     const speaking = new Set<IndexedEntry>();
-    if (!clear()) {
-      const apart = terms.length < 2 ? [] : terms.map((term) => rank([term], level).filter(({ quality: value }, index) => index === 0 || (index < 4 && value >= exact)))
-        .filter((group) => group.length > 0)
-        .sort(([a], [b]) => Number(lone.test(a.item.entry.written)) - Number(lone.test(b.item.entry.written)) || strength(b) - strength(a));
-      others = apart.map(([first]) => first.item);
-      const said = apart.length > 0 ? [] : speakers(terms);
-      for (const { item } of said) speaking.add(item);
-      found = [...apart.map(([first]) => first), ...apart.flatMap((group) => group.slice(1)), ...said, ...found];
+    /** The entries of a level that are a result, or those of all of them. */
+    function pickedAt(only: Difficulty | null): IndexedEntry[] {
+      const groups = leading(apart.map((group) => group.filter(({ item }) => atLevel(item.entry, only))
+        .filter(({ quality: value }, index) => (index === 0 && (only === null || value >= good)) || (index < 4 && value >= exact)))
+        .filter((group) => group.length > 0));
+      const said = clear() || apart.length > 0 ? [] : speakers(terms, only);
+      if (only === level) for (const { item } of said) speaking.add(item);
+      const picked: IndexedEntry[] = [];
+      for (const { item } of [...groups.map(([first]) => first), ...groups.flatMap((group) => group.slice(1)), ...said, ...found]) {
+        if (picked.length === resultLimit) break;
+        if (atLevel(item.entry, only) && !picked.some((other) => other === item || sameAs(other.entry, item.entry))) picked.push(item);
+      }
+      return picked;
     }
-    const picked: IndexedEntry[] = [];
-    for (const { item } of found) {
-      if (picked.length === resultLimit) break;
-      if (!picked.some((other) => other === item || sameAs(other.entry, item.entry))) picked.push(item);
-    }
-    if (picked.length === 0) return null;
+    const picked = pickedAt(level);
+    if (picked.length === 0 && (level === null || pickedAt(null).length === 0)) return null;
     const results = picked.map((item): RelatedResult => (speaking.has(item) ? { entry: item.entry, on: 'sentence', text: item.entry.meaning, marks: [] }
       : explain(item, terms, closer === null ? terms : typed)));
+    const levels = new Map(level === null ? [] : difficulties
+      .map((one) => [one, (one === level ? picked : pickedAt(one)).filter(({ entry }) => entry.difficulty === one).length] as const));
 
     const counts = new Map<string, number>();
     // One Latin letter is in almost everything: it only says something in Kana.
     const letter = terms.length === 1 && terms[0].text.length === 1 && latin.test(terms[0].text);
-    if (collection && !letter) counts.set('kanji', searchRows(query).length);
+    if (collection && !letter) counts.set('kanji', searchRows(query).filter((row) => matchesRowDifficulty(rowLevel(row), level ?? 'all')).length);
     for (const { section, data } of sections) {
-      if (!letter || data.kind === 'kana') counts.set(section.id, searchContent<StudyDocument['entries'][number]>(data.entries, query).length);
+      if (!letter || data.kind === 'kana') {
+        counts.set(section.id, searchContent<StudyDocument['entries'][number]>(data.entries, query)
+          .filter((entry) => level === null || !('difficulty' in entry) || entry.difficulty === level).length);
+      }
     }
 
     const details = new Map<string, RelatedDetail>();
@@ -730,7 +751,7 @@ export function createRelatedIndex({ collection, sentences, sections }: RelatedS
       details.set(entry.id, result);
       return result;
     }
-    return { query, corrected: closer !== null, results, sections: counts, detail };
+    return { query, corrected: closer !== null, results, levels, sections: counts, detail };
   }
 
   const ratings = new Map<string, Difficulty | null>(entries.filter(({ entry }) => entry.section === 'kanji').map(({ entry }) => [entry.id, entry.difficulty]));

@@ -11,6 +11,7 @@
  */
 import { difficultyIcon } from './lib/difficulty.ts';
 import { initialRowDifficultyFilter, parseRowDifficultyFilter, rowDifficultyFilters, type RowDifficultyFilter } from './lib/row-difficulty.ts';
+import type { Difficulty } from './types.ts';
 
 type DifficultyChoice = RowDifficultyFilter;
 
@@ -19,6 +20,8 @@ export interface DifficultySelector {
   readonly element: HTMLElement;
   /** The current choice. */
   readonly value: DifficultyChoice;
+  /** The level that filters what shows: none with Todas or Sin completar, nor where there is no drop-down to see it (Kana). */
+  readonly level: Difficulty | null;
   /** Follow the choice from a section while it shows; `describedBy` is the id of an optional hint. */
   connect(onChange: () => void, describedBy?: string): void;
   disconnect(): void;
@@ -193,6 +196,7 @@ export function setupDifficultySelector(): DifficultySelector {
   return {
     element: host,
     get value() { return value; },
+    get level() { return listener === undefined || value === 'all' || value === 'unrated' ? null : value; },
     connect(onChange, describedBy) {
       listener = onChange;
       if (describedBy) trigger.setAttribute('aria-describedby', describedBy);

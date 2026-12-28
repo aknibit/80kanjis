@@ -10,6 +10,7 @@ test('says what the arrows go through: all, a level, a search or both', () => {
     [{ what: 'Kanjis', query: 'agua' }, 'Kanjis con «agua»'],
     [{ what: 'Kanjis', level: 'medium', query: 'agua' }, 'Kanjis de dificultad Medio con «agua»'],
     [{ what: 'Resultados de', query: 'fu' }, 'Resultados de «fu»'],
+    [{ what: 'Resultados', level: 'easy', query: 'fu' }, 'Resultados de dificultad Fácil con «fu»'],
   ] as const) assert.equal(contextText(context), expected);
   assert.equal(isNarrowed({ what: 'Los 80 kanji', level: 'all', query: '' }), false);
   assert.equal(isNarrowed({ what: 'Kanjis', level: 'hard' }), true);

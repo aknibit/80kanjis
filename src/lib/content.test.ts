@@ -149,7 +149,7 @@ test('each counter form and question has a Japanese example and an everyday sent
   // 十 in the general series is read とお, and the 1st of the month ついたち, not いちにち.
   assert.equal(counters.entries.find((entry) => entry.id === 'tsu')!.forms[9].example.reading, 'とおまで かぞえる');
   assert.equal(counters.entries.find((entry) => entry.id === 'dates')!.forms[0].example.reading, 'いちがつ ついたち');
-  assert.deepEqual(hon.forms[0].sentence, { written: '鉛筆を 一本 ください。', reading: 'えんぴつを いっぽん ください。', meaning: 'Un lápiz, por favor.' });
+  assert.deepEqual(hon.forms[0].sentence, { written: '鉛筆を 一本 ください。', reading: 'えんぴつを いっぽん ください。', meaning: 'Un lápiz, por favor.', difficulty: 'medium' });
   for (const entry of counters.entries) {
     for (const item of [...entry.forms, entry.question]) {
       for (const sample of [item.example, item.sentence]) {
@@ -174,7 +174,11 @@ test('each counter form and question has a Japanese example and an everyday sent
     (data) => { delete data.entries[6].question.sentence; },
     (data) => { data.entries[6].forms[0].sentence.written = '鉛筆を 二本 貸して ください。'; },
     (data) => { data.entries[6].forms[0].sentence.reading = 'えんぴつを いっぽん ください'; },
-    (data) => { data.entries[6].forms[0].sentence = { ...data.entries[6].forms[0].example }; },
+    (data) => { data.entries[6].forms[0].sentence = { ...data.entries[6].forms[0].example, difficulty: 'medium' }; },
+    // The sentence says how hard it is; the example, which is not one, does not.
+    (data) => { delete data.entries[6].forms[0].sentence.difficulty; },
+    (data) => { data.entries[6].question.sentence.difficulty = 'fácil'; },
+    (data) => { data.entries[6].forms[0].example.difficulty = 'medium'; },
   ];
   for (const change of changes) {
     const data = structuredClone(counters); change(data);
@@ -429,6 +433,9 @@ test('malformed study data, broken references and inconsistent readings fail bef
     (data) => { data.entries[0].examples[0].reading = data.entries[0].examples[0].written; },
     (data) => { data.entries[0].examples[0].meaning = ' '; },
     (data) => { data.entries[0].examples[0].romaji = 'kyuujitsu'; },
+    (data) => { delete data.entries[0].examples[0].difficulty; },
+    (data) => { data.entries[0].examples[0].difficulty = null; },
+    (data) => { data.guides[0].examples[0].difficulty = 'easy'; },
     (data) => { data.entries[0].examples[0] = { ...data.entries[1].examples[0] }; },
   ];
   for (const change of changes) {

@@ -4,10 +4,13 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { collectionDocument, kanji } from '../../tests/collection-fixture.ts';
 import { counterAudioDirectory, modifierAudioDirectory, verbAudioDirectory } from './audio.ts';
-import { kanjiSentencesFile, parseKanjiSentences, parseNavigation, parseStudyDocument, searchContent } from './content.ts';
+import { difficulties, filterByGroupAndDifficulty, kanjiSentencesFile, parseKanjiSentences, parseNavigation, parseStudyDocument, searchContent } from './content.ts';
+import { collectionDifficulties } from './difficulty.ts';
 import { createRelatedIndex, resultLimit, slips, type RelatedEntry, type RelatedResult } from './related.ts';
-import { rowDifficultyFilters, type RowDifficultyFilter } from './row-difficulty.ts';
+import { getRowDifficulty, rowDifficultyFilters, type RowDifficultyFilter } from './row-difficulty.ts';
 import { createKanjiSearch, normalizeSearch } from './search.ts';
+import { createStudyCatalog } from './study-catalog.ts';
+import type { Difficulty } from '../types.ts';
 
 const root = new URL('../../public/', import.meta.url);
 const read = (file: string) => readFile(new URL(file, root), 'utf8');
@@ -126,7 +129,7 @@ test('every entry that is what was asked for is there, with what tells them apar
   assert.deepEqual(written('かみ').slice(0, 2), ['かみ', '上']);
 });
 
-test('results, words and sentences come once, and the chosen level goes first among equals', () => {
+test('results, words and sentences come once', () => {
   const once = (entries: readonly RelatedEntry[]) => entries.map((entry) => `${entry.kind}:${entry.written}:${entry.reading}`);
   for (const query of queries) {
     const { results } = index.find(query)!;
@@ -138,9 +141,60 @@ test('results, words and sentences come once, and the chosen level goes first am
     assert.equal(new Set(said).size, said.length, query);
   }
   assert.ok(around('lunes').slice(0, 6).every((word) => word.endsWith('よう日')));
-  const medium = index.find('fu', 'medium')!.results.map(({ entry }) => entry);
-  assert.equal(medium[0].written, 'ふ', 'the level does not go before the closest');
-  assert.equal(medium[1].difficulty, 'medium');
+});
+
+test('with a level, the results, the words and the sentences are of that level, in the same order', () => {
+  for (const query of queries) {
+    const everything = index.find(query)!;
+    assert.equal(everything.levels.size, 0);
+    for (const level of difficulties) {
+      const related = index.find(query, level)!;
+      assert.equal(related.query, everything.query, 'the level does not correct the search');
+      const listed = related.results.map(({ entry }) => entry);
+      assert.ok(listed.every((entry) => entry.difficulty === level || entry.kind === 'kana'), `${query}, ${level}`);
+      assert.equal(related.levels.get(level), listed.filter((entry) => entry.kind !== 'kana').length);
+      for (const other of difficulties) assert.equal(related.levels.get(other), index.find(query, other)!.levels.get(other), 'each one counts what choosing it shows');
+      for (const result of related.results.slice(0, page)) {
+        const { words, sentences: said, otherSentences: others } = related.detail(result);
+        assert.ok(words.every((entry) => entry.difficulty === level), `${query}: words of ${result.entry.written}`);
+        const examples = new Set(sections.flatMap(({ data }) => (data.kind === 'lexicon' ? data.entries : []))
+          .find(({ id }) => id === result.entry.id)?.examples?.map(({ written: text }) => text));
+        assert.ok(said.every((sentence) => sentence.difficulty === level || examples.has(sentence.written)), `${query}: sentences of ${result.entry.written}`);
+        assert.ok(others.every((sentence) => sentence.difficulty !== level));
+      }
+    }
+  }
+  // «comer» is easy and its respectful form is hard: each one shows at its level.
+  assert.deepEqual(['easy', 'hard'].map((level) => index.find('comer', level as Difficulty)!.results[0].entry.written), ['食べます', '召し上がります']);
+  assert.equal(index.find('fu', 'medium')!.results[0].entry.written, 'ふ', 'kana have no level: none leaves them out');
+});
+
+test('no level splits the four forms of a verb or an adjective', () => {
+  let mixed = 0;
+  for (const { data } of sections) {
+    if (data.kind !== 'lexicon') continue;
+    for (const entry of data.entries.filter(({ examples }) => examples?.[0].form)) {
+      mixed += Number(new Set(entry.examples!.map(({ difficulty }) => difficulty)).size > 1);
+      for (const level of difficulties) {
+        const said = index.about(entry.id, level)!.detail.sentences.map((sentence) => sentence.written);
+        assert.ok(entry.examples!.every((example) => said.includes(example.written)), `${entry.written}, ${level}`);
+      }
+    }
+  }
+  assert.ok(mixed > 0, 'some have examples of several levels');
+});
+
+test('when all there is is of another level, it says how many there are of each', () => {
+  const empty = index.find('muzukashi', 'hard')!;
+  assert.deepEqual(empty.results, []);
+  assert.ok(empty.levels.get('easy')! > 0 && empty.levels.get('hard') === 0);
+  assert.equal(index.find('zzzz', 'easy'), null);
+  // The sentences that a level leaves out are there, apart.
+  const all = index.about('modifier-muzukashii')!.detail;
+  const easy = index.about('modifier-muzukashii', 'easy')!.detail;
+  assert.deepEqual(all.otherSentences, []);
+  assert.ok(easy.sentences.length > 0 && easy.otherSentences.length > 0);
+  assert.equal(easy.sentences.length + easy.otherSentences.length, all.sentences.length);
 });
 
 test('each result has its own sentences, which use it, and the blocks that do are marked', () => {
@@ -174,12 +228,23 @@ test('an entry of a section with two names knows which one is its own', () => {
   assert.equal(index.find('comer')!.results[0].entry.shelf, undefined);
 });
 
-test('each section counts what it shows for the same search', () => {
+test('each section counts what it shows for the same search and level', () => {
   const search = createKanjiSearch(kanji);
+  const ratings = collectionDifficulties(collectionDocument);
+  const rowLevels = new Map(createStudyCatalog(kanji).rows.map((row) => [row.id, getRowDifficulty(row, (id) => ratings.get(id) ?? null)]));
   for (const query of queries.filter((item) => item !== 'a')) {
     const counts = index.find(query)!.sections;
     assert.equal(counts.get('kanji'), search(query).length, query);
     for (const { section, data } of sections) assert.equal(counts.get(section.id), searchContent([...data.entries], query).length, `${query}, ${section.id}`);
+  }
+  for (const query of ['agua', '本', 'ver']) {
+    for (const level of difficulties) {
+      const counts = index.find(query, level)!.sections;
+      assert.equal(counts.get('kanji'), search(query).filter((row) => rowLevels.get(row.id) === level).length, query);
+      for (const { section, data } of sections) {
+        assert.equal(counts.get(section.id), filterByGroupAndDifficulty(searchContent([...data.entries], query), 'all', data.kind === 'kana' ? 'all' : level).entries.length, `${query}, ${section.id}`);
+      }
+    }
   }
   // One Latin letter is everywhere.
   assert.deepEqual([...index.find('a')!.sections.keys()], ['kana']);

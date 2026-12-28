@@ -13,7 +13,7 @@ Los archivos de `public/` son la fuente de la verdad publicada. El navegador los
 | Verbos | `public/content/verbs.json` | 62 entradas en forma ます, cada una con cuatro ejemplos (presente y pasado, afirmativo y negativo): primero los 20 verbos esenciales, luego los del curso y las expresiones; la dificultad de cada verbo |
 | Vocabulario | `public/content/vocabulary.json` | 446 entradas agrupadas en diez temas, cada una con su dificultad |
 | Adjetivos y adverbios | `public/content/modifiers.json` | 93 entradas: 52 adjetivos い y 24 な, cada uno con cuatro ejemplos (presente y pasado, afirmativo y negativo), y 17 adverbios con dos ejemplos; la dificultad de cada entrada |
-| Frases de los kanji | `public/content/kanji-sentences.json` | 480 frases para la ventana de cada uno de los 80 kanji: dos sencillas y cuatro con adjetivos, adverbios y contadores |
+| Frases de los kanji | `public/content/kanji-sentences.json` | 480 frases para la ventana de cada uno de los 80 kanji: dos básicas y cuatro con adjetivos, adverbios y contadores |
 | Esquema de edición | `public/content/study.schema.json` | Formato de los archivos nuevos para editores compatibles con JSON Schema |
 
 Cada archivo nuevo declara `version`, `kind`, `title`, `description`, `sources`, `groups`, `guides` y `entries`. La página muestra `description` al abrir «Notas para estudiar», y `title` solo a los lectores de pantalla, porque el menú ya nombra la sección. Los textos de estudio y sus clasificaciones viven en esos archivos, no en los componentes TypeScript.
@@ -38,7 +38,7 @@ Los verbos empiezan por el grupo `essentials`: los 20 verbos esenciales, en el o
 
 Los adjetivos y adverbios siguen el mismo criterio: sus ejemplos se escribieron para esta web el 16 de noviembre de 2026 y solo usan palabras de la propia web. Una palabra cuenta si es una entrada o una de las palabras de un kanji. No basta con que forme parte de otra (答え, en 答え合わせ) ni con que su kanji esté entre los 80 (川 o 水 solos): el 17 de noviembre se cambiaron tres frases por esos motivos. Cada lectura coincide con la que da la web para esa palabra. Cada adjetivo tiene cuatro, uno por forma cortés, en el orden en que se trabajan en clase: presente afirmativo, pasado afirmativo, presente negativo y pasado negativo. Las guías de conjugación siguen el mismo orden. Los negativos usan las formas del curso: 〜くないです y 〜くなかったです en los adjetivos い, y 〜では ありません y 〜では ありませんでした en los な, nunca じゃ. きれい y いい tienen ejemplos de sus formas negativas, que son las que más confunden (きれいでは ありません, よくないです). Los adverbios tienen dos ejemplos; las frases que tenían como nota (`とても おもしろいです。`) pasaron a ser ejemplos con traducción, y あまり y ぜんぜん conservan la nota de que se usan con una forma negativa. Ese día también se juntaron los adjetivos い: おいしい, まずい, あまい y いい estaban detrás de los な.
 
-Las frases de los kanji se escribieron para esta web el 18 de noviembre de 2026, con el mismo criterio que los ejemplos de verbos y adjetivos: solo usan palabras de la web, con su lectura y su grafía (子ども, 火じ, でん車). Cada kanji tiene dos frases sencillas y cuatro más elaboradas; cada una de esas cuatro usa un adjetivo, un adverbio o un contador, y entre las cuatro aparecen los tres. Una frase escribe su kanji como parte de una palabra. Por eso, hasta el 19 de noviembre, los únicos precios eran 百円 y 千円, y los meses, los de la colección (二月, 四月, 七月…). Ese día Vocabulario incorporó 円 y los doce meses. Las frases no se repiten entre kanji. Viven en un archivo aparte porque solo hacen falta al abrir una ventana: así la colección que se carga con la página sigue pesando lo mismo.
+Las frases de los kanji se escribieron para esta web el 18 de noviembre de 2026, con el mismo criterio que los ejemplos de verbos y adjetivos: solo usan palabras de la web, con su lectura y su grafía (子ども, 火じ, でん車). Cada kanji tiene dos frases básicas y cuatro más elaboradas; cada una de esas cuatro usa un adjetivo, un adverbio o un contador, y entre las cuatro aparecen los tres. Una frase escribe su kanji como parte de una palabra. Por eso, hasta el 19 de noviembre, los únicos precios eran 百円 y 千円, y los meses, los de la colección (二月, 四月, 七月…). Ese día Vocabulario incorporó 円 y los doce meses. Las frases no se repiten entre kanji. Viven en un archivo aparte porque solo hacen falta al abrir una ventana: así la colección que se carga con la página sigue pesando lo mismo.
 
 El 19 de noviembre de 2026 se incorporó el vocabulario de las hojas de clase de los temas 1 a 9 (fuente `class-handouts`):
 - 210 entradas nuevas: 174 en Vocabulario, 6 en Verbos y 30 en Adjetivos y adverbios;
@@ -163,6 +163,8 @@ El 25 de diciembre de 2026 se reescribieron esas 100 frases, porque muchas repet
 
 El vault no contiene una tabla completa de kana: esa sección se completa con la referencia de la Embajada de Japón indicada en su archivo. Los kana no usan la fuente de kanji decorativa: se presentan en Noto Sans JP para facilitar su reconocimiento.
 
+El 28 de diciembre de 2026 se marcó la dificultad de las 1332 frases con el criterio del punto 12 de «Editar o añadir entradas»: 479 fáciles, 609 medias y 244 difíciles. Ocho se subieron a mano de fácil a medio por una palabra que no es de la web: ねがい, きょうかしょ, しょうせつ, うさぎ, かめ, おこさん, ひなまつり y おろします. Es una propuesta calculada a partir de las palabras: ni la profesora ni otra persona la ha revisado.
+
 ## Editar o añadir entradas
 
 1. Edita el archivo de la sección. Conserva el `id` de una entrada existente, aunque corrijas su grafía o significado: será su identidad al usarla en un quiz u otra vista.
@@ -204,6 +206,12 @@ El vault no contiene una tabla completa de kana: esa sección se completa con la
     Sí valen la palabra de tiempo con は (きのうは, 日よう日は) y 〜が あります para horarios y obligaciones (授業が あります, しごとが ありました), como 約束が あります en la lección 9.
 
     Las frases no usan あなた: a la profesora no le gusta, y en japonés se evita si se sabe el nombre. La entrada de Vocabulario lo explica. `npm run check:content` no comprueba la gramática: revisa a mano cada frase nueva o cambiada.
+12. Cada frase declara su `difficulty` (`easy`, `medium` o `hard`): lo que cuesta entenderla. La llevan las frases de los kanji, los ejemplos de las entradas y la `sentence` de cada forma de un contador; no la llevan los ejemplos de las guías ni el `example` de un contador, que no es una frase. Se decide así:
+    - **Su palabra más difícil,** contando la propia entrada y el contador: 本を かします es difícil porque かします lo es. Una frase fácil solo tiene palabras fáciles.
+    - **Un nivel más si pide mucho a la vez.** Una fácil de cinco bloques o más pasa a media. Una media pasa a difícil con cuatro palabras medias, o con tres si tiene cinco bloques o más. No cuentan como bloque この, その ni あの, y では ありません cuenta con la palabra anterior.
+    - **Las palabras en kana que no son de la web** se juzgan a mano, con el criterio del punto 6: うさぎ es N3, y その うさぎは 四歳です es media.
+
+    La gramática no cuenta, porque todas las frases son de las lecciones 1 a 10. `npm run check:content` rechaza una frase más fácil que una de sus palabras y dice qué nivel le corresponde. También lista las ajustadas a mano, que son las que no siguen el criterio. Si bajas la dificultad de una palabra, sus frases aparecen en esa lista: bájalas también si ya no hay otra razón.
 
 Ejemplo de una entrada léxica:
 

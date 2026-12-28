@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { collectionDocument } from '../../tests/collection-fixture.ts';
 import { kanjiSentencesFile, loadKanjiSentences, parseKanjiSentences, parseNavigation, parseStudyDocument } from './content.ts';
-import { createSiteVocabulary, exampleProblems, harderWords, kanjiSentenceProblems, levelProblems, readSentence } from './site-vocabulary.ts';
+import { createSiteVocabulary, exampleProblems, harderWords, kanjiSentenceProblems, levelProblems, readSentence, sentenceDifficulty, sentenceLevels } from './site-vocabulary.ts';
 import type { CounterDocument, KanjiSentencesDocument, LexiconDocument } from '../content-types.ts';
 
 const root = new URL('../../public/', import.meta.url);
@@ -17,7 +17,7 @@ const characters = collectionDocument.kanji.map((entry) => entry.character);
 const input = await readFile(new URL(kanjiSentencesFile, root), 'utf8');
 const sentences = parseKanjiSentences(input, characters);
 
-const sentence = (written: string, reading: string) => ({ written, reading, meaning: 'Traducción.' });
+const sentence = (written: string, reading: string) => ({ written, reading, meaning: 'Traducción.', difficulty: 'easy' as const });
 const document = (entries: unknown[]) => JSON.stringify({ version: 1, kind: 'kanji-sentences', description: 'Frases.', entries });
 const entry = (kanji: string, written = `${kanji}つ あります。`) => ({
   kanji, simple: [sentence(written, 'ひとつ あります。'), sentence(written, 'ひとつ あります。')],
@@ -41,13 +41,15 @@ test('the dialog rejects sentences that do not show their kanji or do not match 
   assert.doesNotThrow(() => parseKanjiSentences(document([entry('一')]), characters));
   assert.throws(() => parseKanjiSentences(document([entry('個')]), characters), /no está en la colección/);
   assert.throws(() => parseKanjiSentences(document([entry('一'), entry('一')]), characters), /repetidas/);
-  assert.throws(() => parseKanjiSentences(document([{ ...entry('一'), simple: [sentence('一つ。', 'ひとつ。')] }]), characters), /dos frases sencillas/);
+  assert.throws(() => parseKanjiSentences(document([{ ...entry('一'), simple: [sentence('一つ。', 'ひとつ。')] }]), characters), /dos frases básicas/);
   assert.throws(() => parseKanjiSentences(document([entry('二', '一つ あります。')]), characters), /no lo escribe/);
   assert.throws(() => parseKanjiSentences(document([{ ...entry('一'), simple: [sentence('一つ あります。', 'ひとつあります。'), sentence('一つ。', 'ひとつ。')] }]), characters),
     /mismos bloques/);
   assert.throws(() => parseKanjiSentences(document([{ ...entry('一'), simple: [sentence('一つ。', '一つ。'), sentence('一つ。', 'ひとつ。')] }]), characters),
     /en kana/);
   assert.throws(() => parseKanjiSentences(document([{ ...entry('一'), extra: true }]), characters), /desconocidos/);
+  const unknown = { ...sentence('一つ。', 'ひとつ。'), difficulty: 'fácil' };
+  assert.throws(() => parseKanjiSentences(document([{ ...entry('一'), simple: [unknown, unknown] }]), characters), /Dificultad desconocida/);
 });
 
 test('a kanji counts only as part of a word of the site, read as the site reads it', () => {
@@ -123,6 +125,39 @@ test('each context only uses words as easy as what it illustrates, or easier', (
   river.simple[1] = sentence('川上で ともだちに 会いました。', 'かわかみで ともだちに あいました。');
   assert.deepEqual(levelProblems(collectionDocument, lexicons, counters, changed, vocabulary),
     ['Frases de 川 (fácil) · 川上で ともだちに 会いました。: 会います']);
+});
+
+test('a sentence is as hard as its hardest word, and one level more when it asks for a lot at once', () => {
+  const level = (written: string, reading: string) => Object.values(sentenceDifficulty({ written, reading }, vocabulary));
+  assert.deepEqual(level('水を 飲みます。', 'みずを のみます。'), ['easy', 'easy']);
+  assert.deepEqual(level('先生は 若いです。', 'せんせいは わかいです。'), ['medium', 'medium']);
+  assert.deepEqual(level('ともだちに 本を かします。', 'ともだちに ほんを かします。'), ['hard', 'hard']);
+  // Five blocks are a long sentence, without counting この or the two of ではありません.
+  assert.deepEqual(level('日よう日は ときどき ともだちと えいがを 見ます。', 'にちようびは ときどき ともだちと えいがを みます。'), ['easy', 'medium']);
+  assert.deepEqual(level('この 町の バスは 便利では ありません。', 'この まちの バスは べんりでは ありません。'), ['easy', 'easy']);
+  // Three medium words are still medium, unless the sentence is long; four are hard. An expression is one word.
+  assert.deepEqual(level('今日の 天気は あまり よくないです。', 'きょうの てんきは あまり よくないです。'), ['medium', 'medium']);
+  assert.deepEqual(level('山みちに 馬の 足あとが たくさん あります。', 'やまみちに うまの あしあとが たくさん あります。'), ['medium', 'hard']);
+  assert.deepEqual(level('かれの こたえは ぜんぜん おかしくなかったです。', 'かれの こたえは ぜんぜん おかしくなかったです。'), ['medium', 'hard']);
+  assert.deepEqual(level('赤ちゃんの へやで 音を たてませんでした。', 'あかちゃんの へやで おとを たてませんでした。'), ['medium', 'medium']);
+});
+
+test('no published sentence says it is easier than one of its words', () => {
+  const lexicons = documents.filter((data): data is LexiconDocument => data.kind === 'lexicon');
+  const counters = documents.find((data): data is CounterDocument => data.kind === 'counters')!;
+  const { counts, problems } = sentenceLevels(lexicons, counters, sentences, vocabulary);
+  assert.deepEqual(problems, []);
+  assert.ok(Object.values(counts).every((count) => count > 0));
+  // 先生 and 会います are medium: easy is rejected, and hard is a choice of whoever reviews it.
+  const changed = structuredClone(sentences) as any;
+  const list = changed.entries.find((item: { kanji: string }) => item.kanji === '先').simple;
+  assert.equal(list[0].written, 'おととい 先生に 会いました。');
+  const before = sentenceLevels(lexicons, counters, sentences, vocabulary).adjusted.length;
+  list[0].difficulty = 'easy';
+  assert.deepEqual(sentenceLevels(lexicons, counters, changed, vocabulary).problems, ['おととい 先生に 会いました。 es easy, pero le corresponde medium.']);
+  list[0].difficulty = 'hard';
+  assert.deepEqual(sentenceLevels(lexicons, counters, changed, vocabulary).problems, []);
+  assert.equal(sentenceLevels(lexicons, counters, changed, vocabulary).adjusted.length, before + 1);
 });
 
 test('the publishing check reports missing kanji, repeated sentences and advanced sentences without modifiers or counters', () => {

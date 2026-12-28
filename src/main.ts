@@ -126,7 +126,7 @@ let kanjiDetails: KanjiDetails | undefined;
 /** The kanji dialogs, there from the first time that something needs them. */
 function detailsOf(source: CollectionDocument): KanjiDetails {
   if (!kanjiDetails) {
-    kanjiDetails = setupKanjiDetails(source, kanjiSentences, pronunciation);
+    kanjiDetails = setupKanjiDetails(source, kanjiSentences, () => difficulty.level, pronunciation);
     if (showing) kanjiDetails.use(showing.kanji);
   }
   return kanjiDetails;
@@ -187,7 +187,7 @@ function updateRelated() {
   clearTimeout(relatedTimer);
   if (!showing) return;
   const query = searchBar.input.value;
-  relatedSheet?.update(query, current?.section, showing.otherLevels());
+  relatedSheet?.update(query, current?.section);
   // The introduction of the home page keeps its room until the results are there to take it, or will not come.
   searchBar.foldIntro(query.trim() !== '' && (relatedSheet !== undefined || !relatedRequest));
 }
@@ -230,8 +230,7 @@ function errorView(section: NavigationSection | undefined, error: unknown): View
     page.append(element('p', 'collection-status load-error', error instanceof Error ? error.message : 'No se pudo cargar esta sección.'), back);
   }
   return { element: page, title: section?.kind === 'kanji' || !section ? homeTitle : `${section.label} · 80kanjis`,
-    kanji: { backLabel: section?.label }, show: () => searchBar.disable(), sync: nothing, hide: nothing,
-    otherLevels: () => ({}), reveal: nothing };
+    kanji: { backLabel: section?.label }, show: () => searchBar.disable(), sync: nothing, hide: nothing, reveal: nothing };
 }
 
 let navigation: NavigationDocument | undefined;

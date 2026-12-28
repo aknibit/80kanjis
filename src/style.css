@@ -377,6 +377,8 @@ button svg { width: 20px; height: 20px; }
 /* The kanji of the introduction are written stroke by stroke when the home page shows (home-intro.ts). */
 @media (prefers-reduced-motion: no-preference) {
   .ink path { stroke-dasharray: 1 1; animation: ink var(--for) ease-out var(--at) backwards; }
+  /* As they are so quick, with the pull of a brush: all the speed at the start. */
+  .intro .ink path { animation-timing-function: cubic-bezier(.25, .7, .25, 1); }
   /* Pressed, to follow each stroke: at an even speed, without rushing its start. */
   .is-slow .ink path { animation-timing-function: ease-in-out; }
 }
@@ -525,10 +527,11 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-around .related-step { width: 28px; height: 26px; }
 /* The words of a page, in as many columns as fit: --related-columns also tells search-related.ts. Phones swipe through
    them in a strip instead. */
-.related-words { --related-columns: 2; display: grid; grid-template-columns: repeat(var(--related-columns), minmax(0, 1fr)); gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+/* The columns are the same, unless there is a long word: then its own is wider (search-related.ts). */
+.related-words { --related-columns: 2; display: grid; grid-template-columns: var(--related-tracks-2); gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
 .related-word { container: related-word / inline-size; position: relative; display: grid; min-width: 0; }
-@container related (min-width: 630px) { .related-words { --related-columns: 3; } }
-@container related (min-width: 860px) { .related-words { --related-columns: 4; } }
+@container related (min-width: 630px) { .related-words { --related-columns: 3; grid-template-columns: var(--related-tracks-3); } }
+@container related (min-width: 860px) { .related-words { --related-columns: 4; grid-template-columns: var(--related-tracks-4); } }
 .related-word-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 6px 8px; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; text-align: start; text-decoration: none; transition: border-color .15s, background-color .15s; }
 .related-word-link:hover { border-color: var(--action-hover-border); background: var(--action-bg); }
 .related-word-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -576,6 +579,12 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-around .sentence-body > .sentence-written { margin-block-end: 7px; }
 .related-around .sentence-body > .sentence-reading { font-size: 14px; line-height: 20px; }
 .related-around .sentence-body > .sentence-meaning { margin: 0; line-height: 19px; }
+/* All there is is of another level: it says so in the same room, so nothing jumps when the level changes. */
+.related-nothing { display: none; }
+.related-sheet.is-empty > :is(.related-list, .related-detail) { display: none; }
+.related-sheet.is-empty > .related-nothing { grid-area: 2 / 1 / auto / -1; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 28px 20px; border-radius: 18px; background: var(--well); box-shadow: var(--well-light); color: var(--text); text-align: center; }
+.related-sheet.is-empty > .related-foot { grid-column: 1 / -1; justify-content: safe center; }
+.related-nothing > p { margin: 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
 .related-foot { grid-area: 3 / 2; align-self: end; display: flex; gap: 20px; min-width: 0; padding-inline: 4px 2px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 .related-chips { flex: none; display: flex; align-items: center; gap: 6px; }
 .related-chips-label { margin-inline-end: 4px; font-size: 12px; color: var(--search-text); white-space: nowrap; }
@@ -625,7 +634,7 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-view-empty { margin: 0; font-size: 14px; color: var(--muted); }
 /* The page has nothing, but the sheet does. */
 .empty-state .empty-related { display: none; color: var(--text); }
-#main-content:has(.search-related.is-open) .empty-related { display: block; }
+#main-content:has(.search-related.is-open):not(:has(.related-sheet.is-empty)) .empty-related { display: block; }
 /* The entry that a link of the sheet was about lights up for a moment (view.ts). */
 .is-found:not(.lexicon-card) { position: relative; }
 .is-found::after { content: ''; position: absolute; z-index: 3; inset: 0; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 2px var(--accent); pointer-events: none; animation: found 2.2s ease-in forwards; }
@@ -763,8 +772,9 @@ h2 { margin: 0; font-size: 21px; font-weight: 550; letter-spacing: -.4px; }
   .sentence-body { --in-line: max(var(--fit, var(--letters)), round(nearest, tan(atan2(100cqi, var(--sentence-square))), 1)); --square: round(down, (100cqi - 1px) / var(--in-line), var(--pixel)); width: calc(var(--square) * var(--in-line) + 1px); }
   .sentence-squares { width: calc(var(--square) * var(--in-line)); margin-inline-end: -1px; }
 }
-/* With more air than in a word, since here the characters come one after another; in a small square they need the ink more. */
-.sentence-squares > .paper-piece { padding: 0; font-size: max(var(--square) * .68, min(var(--square) * .76, 18px)); white-space: nowrap; vertical-align: top; }
+.sentence-squares > .paper-piece { padding: 0; white-space: nowrap; vertical-align: top; }
+/* With more air than in the other words, since here there are many characters together; in a small square they need the ink more. */
+.sentence-squares > .paper-piece, .related-word-written > .paper { font-size: max(var(--square) * .68, min(var(--square) * .76, 18px)); }
 /* The sheet draws the lines, at the right and under each square: its character goes on the centre of the rest. */
 .sentence-squares .paper-square { margin: 0; padding: 0 1px calc(.09em + 1px) 0; border: 0; border-radius: 0; background: none; vertical-align: top; }
 /* The frame of a kanji that opens goes over the four lines around it, or over the edge, with the curve of its corners. */
@@ -931,9 +941,16 @@ button.kanji-square:hover { border-color: var(--accent); }
 .sentence-body > .sentence-reading { grid-column: 1; margin: 0; font-family: var(--japanese-reading); font-size: 15px; line-height: 1.5; letter-spacing: .04em; color: var(--reading); word-break: keep-all; }
 .sentence-body > .sentence-meaning { grid-column: 1; margin: 1px 0 0; font-size: 14px; line-height: 1.5; color: var(--meaning); }
 .sentence-body > .item-controls { grid-area: 2 / 2 / span 2; align-self: center; }
+/* The sentences that the chosen level leaves out, behind a button. */
+.other-sentences { margin-top: 18px; }
+.other-sentences-button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--surface-raised); color: var(--text); font: inherit; font-size: 14px; font-weight: 550; }
+.other-sentences-button:hover { background: var(--hover); }
+.other-sentences-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.other-sentences > .other-sentences-title { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--label); }
 /* The kanji of a note are buttons, and a line could break around them: each block between spaces stays whole. */
 .kanji-sentence-block { white-space: nowrap; }
 .kanji-dialog .kanji-sentence-status { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.kanji-dialog .kanji-dialog-audio-status + .kanji-sentence-status { margin-top: 14px; }
 /* Full-screen view of one of the 80 kanji, opened by its green kanji in a row: a modal dialog the size of the window,
    with the dialog's content and a bar to go back to the list or step to the previous or next kanji on screen. */
 :root:has(.kanji-focus[open]) { overflow: hidden; }
@@ -970,6 +987,16 @@ button.kanji-square:hover { border-color: var(--accent); }
 .meaning-button, .study-action.audio-button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 28px; padding: 0; border-radius: 8px; }
 .meaning-button-label, .audio-button .study-action-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .meaning-button svg, .audio-button .study-action-icon { flex: none; width: 17px; height: 17px; }
+/* The difficulty of a sentence goes before its buttons or, where it would leave little room for the reading, over them. */
+.sentence-difficulty { flex: none; width: auto; height: auto; padding: 0; }
+.sentence-difficulty .difficulty-icon { width: 24px; height: 12px; }
+@container (max-width: 460px) {
+  .sentence-body > .item-controls { flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; width: min-content; min-width: 84px; }
+  .sentence-difficulty { flex-basis: 100%; justify-content: flex-end; }
+  /* In the search, no taller than the two lines beside them, so that the sheet does not grow. */
+  .related-around .sentence-body > .item-controls { row-gap: 0; }
+  .related-around .sentence-difficulty { margin-top: -1px; }
+}
 .kanji-dialog-examples li > .item-controls { grid-column: 2; grid-row: 1; align-self: center; }
 /* Yellow, like the translations it shows; once they are shown, only its outline stays. */
 .meaning-button { border: 1px solid var(--translation-border); background: var(--translation-bg); color: var(--translation-text); }
@@ -1450,6 +1477,7 @@ button.kanji-square:hover { border-color: var(--accent); }
   .related-step { position: relative; }
   .related-step::after { content: ''; position: absolute; inset: -6px -2px; }
   .related-chip { min-height: 36px; }
+  .other-sentences-button { min-height: 44px; }
   .related-detail .related-star-actions { --action-height: 32px; }
   .related-correction-button { position: relative; }
   .related-correction-button::after { content: ''; position: absolute; inset: -11px -8px; }

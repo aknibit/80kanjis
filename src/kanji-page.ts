@@ -224,10 +224,6 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
       searchBar.disconnect();
       difficulty.disconnect();
     },
-    otherLevels() {
-      const { easy, medium, hard } = counts;
-      return difficulty.value === 'all' ? {} : { easy, medium, hard, [difficulty.value]: 0 };
-    },
     reveal(id) {
       const item = grid.querySelector<HTMLElement>(`[data-study-item-id="${CSS.escape(id)}"]`);
       if (item) lightUp(item);

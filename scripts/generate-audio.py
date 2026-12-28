@@ -13,7 +13,7 @@ public/audio/counters/, uno por cada una de las cuatro formas de los verbos
 y los adverbios (public/content/modifiers.json) en public/audio/modifiers/, cada carpeta con
 su registro en generation.json. El nombre de una
 palabra sale de sus caracteres (4e00-3064.mp3 es 一つ); el de una frase de un kanji, del
-kanji y de su posición (4e00-s1.mp3 es la primera sencilla de 一), y el de una frase de un
+kanji y de su posición (4e00-s1.mp3 es la primera básica de 一), y el de una frase de un
 contador, del contador y del número (hon-3.mp3 es la de 三本; hon-q.mp3, la de la pregunta),
 y el de un verbo o un adjetivo, de su id y de la forma (verb-okimasu-past-negative.mp3 es
 起きませんでした), o de su posición si no tiene forma (adverb-totemo-1.mp3),

@@ -47,6 +47,14 @@ export interface ContentExample {
   readonly form?: ExampleForm;
 }
 
+/**
+ * A sentence of an entry, a counter form or a kanji, with how hard it is to understand: never easier than its hardest
+ * word (site-vocabulary.ts). The samples of the guides and of the counters, which are not, have none.
+ */
+export interface StudySentence extends ContentExample {
+  readonly difficulty: Difficulty;
+}
+
 export interface ContentGuide {
   readonly id: string;
   readonly title: string;
@@ -75,6 +83,8 @@ interface EntryBase {
  * un lápiz. It writes the form, and its reading uses one of the form's readings.
  */
 export type CounterExample = Omit<ContentExample, 'form'>;
+/** A complete everyday sentence with the form: 鉛筆を 一本 貸して ください。 */
+export type CounterSentence = Omit<StudySentence, 'form'>;
 
 export interface CounterEntry extends EntryBase {
   readonly type: 'counter' | 'number';
@@ -92,14 +102,13 @@ export interface CounterEntry extends EntryBase {
     readonly readings: readonly string[];
     readonly special: boolean;
     readonly example: CounterExample;
-    /** A complete everyday sentence with the form: 鉛筆を 一本 貸して ください。 */
-    readonly sentence: CounterExample;
+    readonly sentence: CounterSentence;
   }[];
   readonly question: {
     readonly written: string;
     readonly readings: readonly string[];
     readonly example: CounterExample;
-    readonly sentence: CounterExample;
+    readonly sentence: CounterSentence;
   };
 }
 
@@ -131,7 +140,7 @@ export interface LexiconEntry extends EntryBase {
   readonly difficulty: Difficulty;
   readonly note?: string;
   /** Simple sentences that use the entry with vocabulary from the site; the row opens to show them. */
-  readonly examples?: readonly ContentExample[];
+  readonly examples?: readonly StudySentence[];
 }
 
 export interface LexiconDocument extends DocumentBase {
@@ -144,8 +153,8 @@ export type StudyDocument = CounterDocument | KanaDocument | LexiconDocument;
 /** Sentences for one of the 80 kanji: two simple ones, then four with adjectives, adverbs and counters. */
 export interface KanjiSentences {
   readonly kanji: string;
-  readonly simple: readonly ContentExample[];
-  readonly advanced: readonly ContentExample[];
+  readonly simple: readonly StudySentence[];
+  readonly advanced: readonly StudySentence[];
 }
 
 /** Loaded when a kanji dialog first opens, so the collection that loads with the page stays small. */

@@ -1,8 +1,7 @@
 import type { ContentEntry, ContentExample, ContentGroup, CounterEntry, CounterExample, ExampleForm, LexiconEntry, KanaEntry, NavigationSection, StudyDocument } from './content-types.ts';
-import type { Difficulty } from './types.ts';
 import { difficulties, filterByGroupAndDifficulty, searchContent, shuffled, type DifficultyFilter } from './lib/content.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
-import { difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
+import { difficultyBadge } from './difficulty-badge.ts';
 import { counterSentenceAudioFile, exampleAudioFile } from './lib/audio.ts';
 import { setupMasonry } from './masonry.ts';
 import { setupMeaningFilter } from './meaning-ui.ts';
@@ -44,18 +43,6 @@ const formLabels: Record<ExampleForm, string> = {
   'present-negative': 'Presente negativo',
   'past-negative': 'Pasado negativo',
 };
-
-/** The dots of the kanji cards, named for screen readers and in a tooltip. */
-function difficultyBadge(difficulty: Difficulty, className: string): HTMLElement {
-  const level = difficultyLabels[difficulty];
-  const badge = node('span', `difficulty-badge ${className}`);
-  badge.innerHTML = difficultyIcon(difficulty);
-  badge.dataset.difficulty = difficulty;
-  badge.title = `Dificultad: ${level}`;
-  badge.setAttribute('role', 'img');
-  badge.setAttribute('aria-label', `Dificultad: ${level}`);
-  return badge;
-}
 
 /**
  * What each kind of section can find, from the longest text to the shortest: the search box shows the first that fits.
@@ -618,11 +605,6 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
       pronunciation?.stop();
       searchBar.disconnect();
       difficulty.disconnect();
-    },
-    otherLevels() {
-      const { easy, medium, hard } = counts;
-      const chosen = leveled && difficulty.value !== 'unrated' ? difficulty.value : 'all';
-      return chosen === 'all' ? {} : { easy, medium, hard, [chosen]: 0 };
     },
     reveal(id) {
       const entry = results.querySelector<HTMLElement>(`[data-entry-id="${CSS.escape(id)}"]`);

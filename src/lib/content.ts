@@ -70,10 +70,17 @@ function array(value: unknown, min = 0): asserts value is unknown[] {
   check(Array.isArray(value) && value.length >= min && value.length <= 5000, 'Lista de contenido vacía o no válida.');
 }
 
-function examples(value: unknown, withForms = false): ContentExample[] {
+/** The level of a sentence. That it is not easier than its words is checked before publishing (site-vocabulary.ts). */
+function sentenceLevel(example: RecordValue): void {
+  check(difficulties.includes(example.difficulty as Difficulty), `Dificultad desconocida en la frase «${example.written}».`);
+}
+
+/** The samples of a guide or, with `leveled`, the sentences of an entry or a kanji, which also say how hard they are. */
+function examples(value: unknown, { withForms = false, leveled = false } = {}): ContentExample[] {
   array(value, 1);
   return value.map((item) => {
-    const example = record(item, ['written', 'reading', 'meaning'], withForms ? ['form'] : []);
+    const example = record(item, ['written', 'reading', 'meaning', ...(leveled ? ['difficulty'] : [])], withForms ? ['form'] : []);
+    if (leveled) sentenceLevel(example);
     text(example.written); text(example.reading); text(example.meaning);
     check(sentenceReading.test(example.reading), 'La lectura de un ejemplo debe estar en kana.');
     check(example.form === undefined || exampleForms.includes(example.form as ExampleForm), 'Forma de ejemplo desconocida.');
@@ -84,10 +91,11 @@ function examples(value: unknown, withForms = false): ContentExample[] {
 /**
  * The example or sentence of a counter form or question writes that form and reads it with one of its readings, in
  * the same blocks: 一本の 鉛筆 / いっぽんの えんぴつ for 一本, 鉛筆は 何本 ありますか。 for 何本. A sentence is complete:
- * it ends with 。, ？ or ！.
+ * it ends with 。, ？ or ！, and says how hard it is.
  */
 function counterExample(value: unknown, written: string, readings: readonly string[], complete = false): CounterExample {
-  const example = record(value, ['written', 'reading', 'meaning']);
+  const example = record(value, ['written', 'reading', 'meaning', ...(complete ? ['difficulty'] : [])]);
+  if (complete) sentenceLevel(example);
   text(example.written); text(example.reading); text(example.meaning);
   check(sentenceReading.test(example.reading), 'La lectura de un ejemplo debe estar en kana.');
   check(!complete || (/[。\uff1f\uff01]$/u.test(example.written) && /[。\uff1f\uff01]$/u.test(example.reading)),
@@ -250,7 +258,7 @@ export function parseStudyDocument(input: string, expectedKind?: ContentKind): S
       if (entry.examples !== undefined && inflection) {
         // An adjective or a verb shows its four polite forms, in order, each closing its sentence in writing and in the
         // reading: 起きます, 起きました, 起きません, 起きませんでした.
-        const list = examples(entry.examples, true);
+        const list = examples(entry.examples, { withForms: true, leveled: true });
         check(list.map((example) => example.form).join() === exampleForms.join(),
           `Los ejemplos de ${entry.id} deben mostrar, en orden, presente y pasado afirmativos, y presente y pasado negativos.`);
         for (const example of list) {
@@ -261,7 +269,7 @@ export function parseStudyDocument(input: string, expectedKind?: ContentKind): S
       if (entry.examples !== undefined && (!inflection || inflection === 'verb')) {
         // Each example shows the entry itself, conjugated or not: 起きます → 起きました, 写真を撮ります → 写真を 撮りました.
         const stems = entry.written.split('／').map((form) => form.replace(/\s/gu, '').replace(/ます$/u, ''));
-        for (const example of examples(entry.examples, inflection === 'verb')) {
+        for (const example of examples(entry.examples, { withForms: inflection === 'verb', leveled: true })) {
           check(stems.some((stem) => example.written.replace(/\s/gu, '').includes(stem)), `Un ejemplo de ${entry.id} no usa la entrada.`);
         }
       }
@@ -315,10 +323,10 @@ export function parseKanjiSentences(input: string, characters: readonly string[]
     check(known.has(entry.kanji), `Hay frases de un kanji que no está en la colección: ${entry.kanji}.`);
     check(!seen.has(entry.kanji), `Frases repetidas para ${entry.kanji}.`);
     seen.add(entry.kanji);
-    const simple = examples(entry.simple);
-    const advanced = examples(entry.advanced);
+    const simple = examples(entry.simple, { leveled: true });
+    const advanced = examples(entry.advanced, { leveled: true });
     check(simple.length === 2 && advanced.length === 4,
-      `${entry.kanji} debe tener dos frases sencillas y cuatro con adjetivos, adverbios y contadores.`);
+      `${entry.kanji} debe tener dos frases básicas y cuatro con adjetivos, adverbios y contadores.`);
     for (const sentence of [...simple, ...advanced]) {
       check(sentence.written.includes(entry.kanji), `Una frase de ${entry.kanji} no lo escribe: ${sentence.written}`);
       check(blocks(sentence.written) === blocks(sentence.reading), `La lectura de «${sentence.written}» no tiene los mismos bloques.`);

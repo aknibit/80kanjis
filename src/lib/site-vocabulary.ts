@@ -1,4 +1,4 @@
-import type { ContentExample, CounterDocument, KanjiSentencesDocument, LexiconDocument, StudyDocument } from '../content-types.ts';
+import type { ContentExample, CounterDocument, CounterSentence, KanjiSentencesDocument, LexiconDocument, StudyDocument } from '../content-types.ts';
 import type { CollectionDocument, Difficulty } from '../types.ts';
 
 /** What a word contributes to a sentence; the kanji sentences check that the advanced ones use all three. */
@@ -324,6 +324,57 @@ export function levelProblems(collection: CollectionDocument, lexicons: readonly
     }
   }
   return problems;
+}
+
+// この, その and あの say nothing on their own, and ではありません is written in two blocks only so that it fits.
+const pointers = /^(?:この|その|あの)$/u;
+const longSentence = 5;
+
+/**
+ * How hard a sentence is, from its words: `hardest`, the level of the hardest one, the entry included, which it cannot
+ * go below; and `suggested`, one level more when it asks for more at once. An easy one is medium from five blocks on, and
+ * a medium one is hard with four medium words, or with three from five blocks on. A person has the last word: a word in
+ * kana that the site does not teach does not count here.
+ */
+export function sentenceDifficulty(sentence: Pick<ContentExample, 'written' | 'reading'>, vocabulary: SiteVocabulary): {
+  readonly hardest: Difficulty; readonly suggested: Difficulty } {
+  // An expression and its verb are one word: 音を たてます.
+  const words: UsedWord[] = [];
+  for (const word of readSentence(sentence, vocabulary).words) {
+    if (!words.some(({ owners }) => owners.some((owner) => word.owners.includes(owner)))) words.push(word);
+  }
+  const count = (difficulty: Difficulty) => words.filter((word) => word.difficulty === difficulty).length;
+  const blocks = sentence.written.replace(/では ありません/gu, 'ではありません').split(/\s+/u).filter((block) => !pointers.test(block));
+  const long = blocks.length >= longSentence;
+  if (count('hard') > 0) return { hardest: 'hard', suggested: 'hard' };
+  if (count('medium') > 0) return { hardest: 'medium', suggested: count('medium') + Number(long) >= 4 ? 'hard' : 'medium' };
+  return { hardest: 'easy', suggested: long ? 'medium' : 'easy' };
+}
+
+/** Every sentence with a level: those of the entries, the counter forms and the kanji. */
+function leveledSentences(lexicons: readonly LexiconDocument[], counters: CounterDocument, sentences: KanjiSentencesDocument): CounterSentence[] {
+  return [
+    ...lexicons.flatMap((document) => document.entries.flatMap((entry) => entry.examples ?? [])),
+    ...counters.entries.flatMap((entry) => [...entry.forms, entry.question].map((item) => item.sentence)),
+    ...sentences.entries.flatMap((entry) => [...entry.simple, ...entry.advanced]),
+  ];
+}
+
+/**
+ * The levels of the sentences: how many there are of each; `problems`, the ones easier than one of their words; and
+ * `adjusted`, the ones that someone set apart from what their words suggest, to look at again when a word changes.
+ */
+export function sentenceLevels(lexicons: readonly LexiconDocument[], counters: CounterDocument, sentences: KanjiSentencesDocument, vocabulary: SiteVocabulary) {
+  const counts: Record<Difficulty, number> = { easy: 0, medium: 0, hard: 0 };
+  const problems: string[] = [];
+  const adjusted: string[] = [];
+  for (const sentence of leveledSentences(lexicons, counters, sentences)) {
+    const { hardest, suggested } = sentenceDifficulty(sentence, vocabulary);
+    counts[sentence.difficulty] += 1;
+    if (rank[sentence.difficulty] < rank[hardest]) problems.push(`${sentence.written} es ${sentence.difficulty}, pero le corresponde ${suggested}.`);
+    else if (sentence.difficulty !== suggested) adjusted.push(`${sentence.written} (${sentence.difficulty}; por sus palabras, ${suggested})`);
+  }
+  return { counts, problems, adjusted };
 }
 
 const useLabels: Record<WordUse, string> = { adjective: 'adjetivo', adverb: 'adverbio', counter: 'contador' };

@@ -7,7 +7,7 @@ import {
   sentenceAudioDirectory, verbAudioDirectory, wordAudio, wordAudioDirectory, type AudioEntry, type SpokenText,
 } from '../src/lib/audio.ts';
 import { parseStrokes, strokesDirectory, strokesFile } from '../src/lib/strokes.ts';
-import { createSiteVocabulary, exampleProblems, kanjiSentenceProblems, levelProblems, squareCharacters } from '../src/lib/site-vocabulary.ts';
+import { createSiteVocabulary, exampleProblems, kanjiSentenceProblems, levelProblems, sentenceLevels, squareCharacters } from '../src/lib/site-vocabulary.ts';
 import type { CounterDocument, LexiconDocument, StudyDocument } from '../src/content-types.ts';
 import type { CollectionDocument } from '../src/types.ts';
 
@@ -78,7 +78,12 @@ console.log('Ejemplos de las secciones: solo usan palabras de la web.');
 // Each context only uses words as easy as what it illustrates, or easier.
 const levelIssues = levelProblems(collection, lexicons, counters, sentences, vocabulary);
 if (levelIssues.length > 0) throw new Error(`Frases con palabras más difíciles que lo que muestran (${levelIssues.length}):\n${levelIssues.join('\n')}`);
-console.log('Niveles: cada frase usa palabras de su dificultad o más fáciles.');
+console.log('Niveles: cada frase usa palabras de la dificultad de lo que muestra o más fáciles.');
+// And it says how hard it is: at least as its hardest word.
+const { counts, problems: tooEasy, adjusted } = sentenceLevels(lexicons, counters, sentences, vocabulary);
+if (tooEasy.length > 0) throw new Error(`Frases con una dificultad menor que la de sus palabras (${tooEasy.length}):\n${tooEasy.join('\n')}`);
+console.log(`Dificultad de las frases: ${counts.easy} fáciles, ${counts.medium} medias y ${counts.hard} difíciles.`);
+if (adjusted.length > 0) console.log(`Ajustadas a mano (${adjusted.length}):\n${adjusted.map((line) => `  ${line}`).join('\n')}`);
 
 const contentFiles = (await readdir(new URL('content/', root))).filter((file) => file.endsWith('.json'));
 for (const file of contentFiles) {

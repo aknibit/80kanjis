@@ -35,10 +35,14 @@ const glyphs: Readonly<Record<string, { readonly strokes: readonly Stroke[]; rea
   },
 };
 
+/** When the page shows, they are written in about a second: faster than on their own (`pace`), each stroke before the last
+    one ends (`overlap`) and each kanji soon after the one before, without waiting for it (`next`, in seconds). */
+const flourish = { pace: .65, overlap: .7, next: .12 };
+
 /** The two numbers: each kanji with how it reads in them, and what they count. `at` is when the first is written. */
 const figures = [
-  { written: [['八', 'はち'], ['十', 'じゅう']], number: 80, what: 'kanjis', at: .15 },
-  { written: [['二', 'に'], ['百', 'ひゃく'], ['四', 'よん'], ['十', 'じゅう']], number: 240, what: 'palabras', at: .6 },
+  { written: [['八', 'はち'], ['十', 'じゅう']], number: 80, what: 'kanjis', at: .05 },
+  { written: [['二', 'に'], ['百', 'ひゃく'], ['四', 'よん'], ['十', 'じゅう']], number: 240, what: 'palabras', at: .25 },
 ] as const;
 
 /** A square of the paper and, over it, the narrow one for how the kanji reads. */
@@ -47,17 +51,15 @@ function cell(reading: string, kanji: string): string {
 }
 
 function figureHtml({ written, number, what, at }: typeof figures[number]): string {
-  let time: number = at;
   const squares = written.map(([character, reading], place) => {
     const { strokes, outline } = glyphs[character];
+    let time = at + place * flourish.next;
     const id = `intro-ink-${number}-${place}`;
     const lines = strokes.map(([width, path, seconds, goesOn]) => {
       const line = `<path pathLength="1" stroke-width="${width}" d="${path}" data-at="${time.toFixed(2)}" data-for="${seconds}"${goesOn ? ' data-goes-on' : ''}/>`;
-      time += seconds * .85;
+      time += seconds * flourish.pace * flourish.overlap;
       return line;
     }).join('');
-    // The pen moves to the next square.
-    time += .06;
     return cell(reading, `<svg viewBox="0 0 1000 1000" focusable="false">
       <mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><g class="ink" fill="none" stroke="#fff">${lines}</g></mask>
       <path mask="url(#${id})" fill="currentColor" d="${outline}"/></svg>`);
@@ -74,7 +76,7 @@ function setTimes(line: SVGElement, at: number, seconds: number) {
 /** In its turn in the number, when the home page shows. */
 function inTurn(svg: SVGElement) {
   svg.classList.remove('is-slow');
-  for (const line of svg.querySelectorAll<SVGElement>('.ink path')) setTimes(line, Number(line.dataset.at), Number(line.dataset.for));
+  for (const line of svg.querySelectorAll<SVGElement>('.ink path')) setTimes(line, Number(line.dataset.at), Number(line.dataset.for) * flourish.pace);
 }
 /** On its own, at once and slowly, to follow the order and the direction of its strokes, as in kanji-writing.ts. */
 function slowly(svg: SVGElement) {

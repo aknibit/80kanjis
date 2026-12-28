@@ -25,6 +25,7 @@ npm run check:build
 ## Contenido
 
 - **Nivel (lo pide la profesora):** frases y ejemplos solo usan estructuras de las lecciones 1 a 10 de *Minna no Nihongo*. Se permite además lo que ya trae el material importado, el pasado de adjetivos y nombres, には, にも, に de finalidad y de lugar, まだ con negativa y の sencillo. No uses あなた. La lista completa está en el punto 11 de «Editar o añadir entradas» de CONTENIDO.md. Ningún chequeo lo comprueba: revisa a mano cada frase nueva.
+- **Dificultad de una frase:** nunca menor que la de su palabra más difícil (punto 12). Si cambias la de una palabra, revisa las que `check:content` rechaza o lista.
 - No inventes caracteres ni escribas de memoria un orden de trazos o una lectura.
 - Confirma los archivos generados junto con lo que los cambia:
 
@@ -96,7 +97,7 @@ npm run check:build
 - Dentro de un `summary` no pongas botones ni elementos de bloque.
 - Mientras se compone texto en japonés (`isComposing`), ningún atajo responde.
 - Las pestañas, el desplegable y la lista de resultados siguen los patrones de WAI-ARIA. Escape borra la búsqueda o cierra la ventana abierta.
-- **Trazo a trazo solo se escriben** la presentación, el kanji grande de su ventana y de su pantalla completa, y el resultado elegido del buscador y su vista: al aparecer, en 3 segundos como mucho; al pulsarlo, despacio y sin límite, para seguir el orden y la dirección (`strokeTimes(…, true)`). Con el teclado se repite la palabra entera. Usa `writtenKanji()` para un kanji y `writeWord()` para una palabra. Pulsar una de esas casillas nunca abre otra cosa. Las demás son fijas, y las de un kanji con ficha son el botón que la abre.
+- **Trazo a trazo solo se escriben** la presentación, el kanji grande de su ventana y de su pantalla completa, y el resultado elegido del buscador y su vista: al aparecer, en 3 segundos como mucho (la presentación, en uno); al pulsarlo, despacio y sin límite, para seguir el orden y la dirección (`strokeTimes(…, true)`). Con el teclado se repite la palabra entera. Usa `writtenKanji()` para un kanji y `writeWord()` para una palabra. Pulsar una de esas casillas nunca abre otra cosa. Las demás son fijas, y las de un kanji con ficha son el botón que la abre.
 - **Botones de icono:** el ojo del significado y el altavoz del audio van sin texto, con su nombre en `title` y para lectores de pantalla.
 - Solo el 見 del buscador se hunde como un botón; el 八 de la cabecera, no.
 
@@ -121,6 +122,7 @@ npm run check:build
 
 - La lista de la sección es exacta; solo la hoja perdona letras y erratas (`src/lib/fuzzy.ts`).
 - En la hoja, una coincidencia peor nunca adelanta a una mejor (igual, empieza así, lo contiene, letras en orden). Los desempates solo ordenan dentro de cada clase.
+- El nivel elegido filtra toda la hoja y las frases de cada kanji, pero nunca separa los cuatro ejemplos de un verbo o adjetivo.
 - El foco se queda en la caja. Intro no hace nada hasta que se elige un resultado.
 - Los tests de `related.ts` usan el contenido real: si cambias el orden, revisa qué búsquedas cambian antes de tocar un test.
 

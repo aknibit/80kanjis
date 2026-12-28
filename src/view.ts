@@ -1,8 +1,4 @@
 import type { KanjiDetailsPage } from './kanji-ui.ts';
-import type { Difficulty } from './types.ts';
-
-/** How many more results a view would show for the search at each level that the difficulty leaves out. */
-export type OtherLevels = Partial<Record<Difficulty, number>>;
 
 /**
  * A section as main.ts shows it. The header, the menu, the search bar, the audio player and the kanji dialog are there
@@ -25,7 +21,6 @@ export interface View {
   sync(): void;
   /** It is about to leave the page: let go of all of that, with no timer left that could touch the next address. */
   hide(): void;
-  otherLevels(): OtherLevels;
   /** Go to one of its entries, which a link asked for: open it and light it up for a moment. */
   reveal(id: string): void;
 }

@@ -8,10 +8,10 @@ import { contextText, isNarrowed, paintContext, type ListContext } from './list-
 import { warmStrokes, writtenKanji } from './kanji-writing.ts';
 import { setupMeaningFilter } from './meaning-ui.ts';
 import { squaredWord } from './paper.ts';
-import { itemControls, renderSentence, type SentenceOptions } from './sentence-ui.ts';
+import { itemControls, otherSentences, renderSentence, type SentenceOptions } from './sentence-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
-import type { ContentExample, KanjiSentences, KanjiSentencesDocument } from './content-types.ts';
-import type { CollectionDocument, KanjiReadings } from './types.ts';
+import type { ContentExample, KanjiSentences, KanjiSentencesDocument, StudySentence } from './content-types.ts';
+import type { CollectionDocument, Difficulty, KanjiReadings } from './types.ts';
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
   const result = document.createElement(tag);
@@ -87,18 +87,28 @@ type SentenceKanji = (character: string) => HTMLElement | undefined;
 const highlightKanji = (kanji: string): SentenceKanji => (character) => (character === kanji
   ? node('span', 'kanji-link kanji-link--target kanji-link--current', character) : undefined);
 
-function renderSentences(sentences: KanjiSentences, kanji: SentenceKanji, audio?: SentenceAudio): DocumentFragment {
-  const fragment = document.createDocumentFragment();
-  for (const [group, label] of [['simple', 'Sencillas'], ['advanced', 'Con adjetivos, adverbios y contadores']] as const) {
-    const items = node('ul', 'kanji-sentence-list');
-    items.setAttribute('aria-label', `Frases ${label.toLowerCase()}`);
-    sentences[group].forEach((example, index) => {
-      const item = node('li', 'kanji-sentence');
-      item.append(renderSentence(example, { button: kanji, audio: audio?.(example, group, index) }));
-      items.append(item);
-    });
-    fragment.append(node('p', 'kanji-sentence-group', label), items);
-  }
+/** Its sentences, only of a level if there is one: then the others wait behind a button. */
+function renderSentences(sentences: KanjiSentences, kanji: SentenceKanji, level: Difficulty | null, audio?: SentenceAudio): DocumentFragment {
+  const listed = (shows: (example: StudySentence) => boolean) => {
+    const fragment = document.createDocumentFragment();
+    for (const [group, label] of [['simple', 'Básicas'], ['advanced', 'Con adjetivos, adverbios y contadores']] as const) {
+      const items = node('ul', 'kanji-sentence-list');
+      items.setAttribute('aria-label', `Frases ${label.toLowerCase()}`);
+      sentences[group].forEach((example, index) => {
+        if (!shows(example)) return;
+        const item = node('li', 'kanji-sentence');
+        item.append(renderSentence(example, { button: kanji, audio: audio?.(example, group, index) }));
+        items.append(item);
+      });
+      if (items.children.length > 0) fragment.append(node('p', 'kanji-sentence-group', label), items);
+    }
+    return fragment;
+  };
+  const fragment = listed(({ difficulty }) => level === null || difficulty === level);
+  if (level === null) return fragment;
+  if (fragment.children.length === 0) fragment.append(node('p', 'kanji-sentence-status', `No tiene frases de dificultad ${difficultyLabels[level]}.`));
+  const others = [...sentences.simple, ...sentences.advanced].filter(({ difficulty }) => difficulty !== level).length;
+  if (others > 0) fragment.append(otherSentences(others, () => listed(({ difficulty }) => difficulty !== level)));
   return fragment;
 }
 
@@ -154,11 +164,11 @@ export type KanjiDetails = ReturnType<typeof setupKanjiDetails>;
 
 /**
  * One native dialog for every kanji and for the whole visit; the source owns all reference content. Its words share
- * the page's audio player. Its header opens the same kanji in a full-screen view. With a `page`, the green kanji of a row opens that view
+ * the page's audio player, and its sentences are the ones of the chosen `level`. Its header opens the same kanji in a full-screen view. With a `page`, the green kanji of a row opens that view
  * directly, and its arrows step through the kanji on screen.
  */
 export function setupKanjiDetails(source: CollectionDocument, loadSentences: () => Promise<KanjiSentencesDocument>,
-  pronunciation?: PronunciationControls) {
+  level: () => Difficulty | null, pronunciation?: PronunciationControls) {
   // The page under the dialogs, which changes with the section (`use`).
   let page: KanjiPage | undefined;
   const references = createKanjiReferences(source);
@@ -316,7 +326,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       if (!panel.isConnected) return;
       const entry = all.get(character);
       const status = audioStatus();
-      if (entry) panel.replaceChildren(status, renderSentences(entry, kanji, pronunciation &&((example, group, index) =>
+      if (entry) panel.replaceChildren(status, renderSentences(entry, kanji, level(), pronunciation &&((example, group, index) =>
         pronunciation.createSentenceButton(`sentence:${character}:${group}:${index + 1}`, example.written,
           sentenceAudioFile(character, group, index), status))));
       else status.textContent = 'Este kanji todavía no tiene frases.';
