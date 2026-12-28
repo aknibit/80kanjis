@@ -77,15 +77,16 @@ npm run check:build
 
 ## Colores y temas
 
-- Usa siempre variables de `src/style.css`, cada una con valor claro y oscuro. Al retocar un tema, no cambies el otro. Solo `::selection` y `dialog::backdrop` llevan colores literales por tema.
+- Usa variables de `src/style.css`, con valor claro y oscuro. Al retocar un tema, no cambies el otro. Solo `::selection`, `dialog::backdrop` y `prefers-contrast` llevan colores literales por tema.
 - `--accent` es para texto; `--accent-fill`, para fondos con `--on-accent` encima.
-- Contraste mínimo en los dos temas: 4,5:1 en el texto y 3:1 en los bordes de la caja y del desplegable. Si cambias `--search-panel` o `--well`, vuelve a medir lo que va encima.
-- El contenido de estudio (kanji, palabras, lecturas, significados) usa `--text`, `--reading`, `--meaning` o sus variantes, que en oscuro son blanco puro. Las traducciones que se adivinan van en amarillo (`--translation-*`).
+- Contraste mínimo (`contrast.test.ts`; `--well`, a mano): 7:1 en lo que se estudia, 4,5:1 en el resto y 3:1 en foco, puntos de dificultad, caja y desplegable.
+- Cuatro tonos: `--text`, `--reading` y `--meaning`, `--text-soft` (explicaciones y controles) y `--muted` (lo auxiliar, nunca sobre las olas). En oscuro, sin blanco puro. Las traducciones que se adivinan van en amarillo (`--translation-*`).
+- Bordes: `--control-border` si se pulsa, `--line` si separa.
 - Toda superficie de estudio lleva `--card-shadow`. La flashcard es una sola cartulina, sin fondos verdes.
-- Colores de los kanji: verde, el propio; azul, otro de los 80; rojo, de apoyo. Los que no tienen ficha quedan en el color del texto y no se pulsan.
-- El tema se aplica en un script en línea de `index.html`, mínimo y síncrono, y se cambia en `src/theme.ts`: los dos comparten clave y valores. `index.html` repite los dos valores de `--page`.
+- Colores de los kanji: verde, el propio; azul, otro de los 80; rojo, de apoyo. Sin ficha, el color del texto, y no se pulsan.
+- El tema se aplica en un script en línea de `index.html`, mínimo y síncrono, y se cambia en `src/theme.ts`, con la misma clave y valores. `index.html` repite los dos valores de `--page`.
 - La ficha de madera es la marca: solo el 八 (cabecera y ayuda) y el 見 (buscador), con el mismo peso y tamaño de trazo. El favicon, el `apple-touch-icon` y la portada del audio son planos.
-- **Cuadrícula:** toda palabra y todo kana se escribe en papel cuadriculado, un carácter por casilla, con `squaredWord()` o `layPaper()` (`src/paper.ts`). Una frase se dibuja siempre con `renderSentence()` (`src/sentence-ui.ts`): una hoja con todas las casillas del ancho, sin huecos entre palabras, como se escribe en Japón, y debajo su lectura, siempre con espacios, y su significado. Van sin ella los 80 kanji de la portada, la lista de resultados del buscador, las notas y las lecturas. La guía discontinua es solo de las casillas grandes: en una pequeña, 二 parece 三.
+- **Cuadrícula:** toda palabra y todo kana se escribe en papel cuadriculado, un carácter por casilla, con `squaredWord()` o `layPaper()` (`src/paper.ts`). Una frase se dibuja siempre con `renderSentence()` (`src/sentence-ui.ts`): una hoja con todas las casillas del ancho, sin huecos entre palabras, y debajo su lectura, siempre con espacios, y su significado. Van sin ella los 80 kanji de la portada, la lista de resultados del buscador, las notas y las lecturas. La guía discontinua es solo de las casillas grandes: en una pequeña, 二 parece 三.
 - **Lectura sobre las casillas:** solo en las palabras; en las frases va debajo, seguida. La reparte `src/lib/furigana.ts` con las lecturas on y kun de `collection.json`; si no bastan, va sobre todo el grupo. No repartas ninguna a mano. Mide 11 px o más y nunca se pisa con la de al lado: si falta sitio, da a la palabra una línea propia antes que encoger la casilla.
 
 ## Interacción y accesibilidad

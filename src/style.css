@@ -18,19 +18,19 @@
 :root {
   color-scheme: light;
   /* Surfaces and lines */
-  --page: #f8f7f3;
+  --page: #f3f1ea;
   --surface: #fff;
   --surface-raised: #fffefa;
-  --line: #e4e5dd;
+  --line: #d9dad1;
   --rule: #dce0d2;
-  --line-strong: #c1c3b9;
-  --control-border: #c5c7bf;
+  /* The outline of what can be pressed, firmer than the lines that only separate, and the same under the pointer. */
+  --control-border: #a8ab9f;
+  --line-strong: #858a7b;
   --field-border: #d8dbcf;
   --table-line: #eeeee8;
-  --hover: #eeeee6;
-  --hover-warm: #f0eee7;
-  --count-bg: #eeeee7;
-  --row-highlight: #f5f7f3;
+  --hover: #e8e6dc;
+  --hover-warm: #e8e6dc;
+  --count-bg: #e8e6dc;
   /* The flashcards: a warm card, a little deeper under its pattern, whose lines show through --flashcard-veil, with its
      own squares and strip of readings, which are green elsewhere. */
   --flashcard-paper: #fefcf7;
@@ -46,30 +46,13 @@
   --kbd-border: #e6e8e0;
   --chip-bg: #fafaf8;
   --chip-border: #ddddda;
-  /* Text */
-  --text: #292c28;
-  --muted: #6f7368;
-  --text-soft: #626b59;
-  --reading-ending: #626c5b;
-  --placeholder: #72776b;
-  --kbd-text: #6d765f;
-  --count-text: #636c59;
-  --label: #6f7861;
-  --meaning: #6b7161;
-  --meaning-strong: #555e4d;
-  --chip-text: #555851;
-  --reading: #535d4b;
-  --faint: #7a8072;
-  --body-soft: #73796a;
-  --body-dialog: #646a5c;
-  --dialog-example: #646a5c;
-  --guide-example: #626b59;
-  --title-soft: #4b5545;
-  --table-label: #69715f;
-  --end-text: #717866;
-  --end-japanese: #7c856f;
-  --footer-text: #6f7567;
-  --footer-strong: #686e60;
+  /* Text, in four tones and no more, so that each one is told from the next: what is studied; its readings and meanings;
+     what explains it and the controls; and the least important, which never goes over the waves of the search panel. */
+  --text: #1f231e;
+  --reading: #343d30;
+  --meaning: #343d30;
+  --text-soft: #454e3d;
+  --muted: #5a6251;
   --ghost: #aab19f;
   --error: #9b4434;
   /* Accent: --accent colors text, --accent-fill sits behind --on-accent text */
@@ -78,7 +61,7 @@
   --accent-strong: #104533;
   --on-accent: #fffefa;
   --seal-text: #fffaf1;
-  --accent-soft: #e5eee8;
+  --accent-soft: #d6e5db;
   /* The two wooden tiles, 八 in the header and 見 in the search box: the face, around --accent-fill, its grain, the edge
      that gives them thickness, and the light and shade of the carving. */
   --tile-face: linear-gradient(165deg, #1f6b51, #175c45 45%, #124e3a);
@@ -88,20 +71,20 @@
   --tile-cast: #23281a4d;
   --carve-shade: #072a1d;
   --carve-light: #ffffff4d;
-  --accent-wash: #e3eee7;
-  --accent-tint: #d5e6de;
-  --focus-ring: #175c4590;
+  --accent-wash: #d6e5db;
+  --accent-tint: #c6dbce;
+  --focus-ring: #175c45;
   --action-bg: #edf3ef;
-  --action-border: #d3dfd7;
+  --action-border: #93b3a1;
   --action-hover-bg: #deebe3;
-  --action-hover-border: #9eb8a8;
+  --action-hover-border: #6f9782;
   /* The kanji's Info button is blue, like the collection kanji that also open its window. */
   --info-text: #1c6394;
   --info-strong: #134a70;
   --info-bg: #ecf2f7;
-  --info-border: #d0dde8;
+  --info-border: #8fb0cb;
   --info-hover-bg: #dde8f2;
-  --info-hover-border: #9db4c8;
+  --info-hover-border: #6a94b7;
   /* The translations of the full-screen view and their «Significado» button are yellow; hidden, the text is sand. */
   --translation-text: #7f5e00;
   --translation-bg: #fbf0cc;
@@ -113,17 +96,16 @@
   /* The search panel, the centre of every page: soft light, from the green of the menu's active section to a warm
      cream, so that the white box stands out rather than the panel, with waves at its foot. The lines outline the box and the drop-down at 3:1 or more, on the panel and
      on their own background; the drop-down takes the one of the chosen level. */
-  --search-panel: linear-gradient(100deg, #dfece4, #eaf1e9 55%, #f3eedd);
-  --search-edge: inset 0 0 0 1px #175c4514, inset 0 1px 0 #ffffffb3;
+  --search-panel: linear-gradient(100deg, #cadfd2, #d6e6da 55%, #ebdfbd);
+  --search-edge: inset 0 0 0 1px #175c4526, inset 0 1px 0 #ffffffb3;
   --seigaiha: url('./icons/seigaiha.svg');
   --search-wave: #175c45;
   --search-wave-strength: .2;
-  --search-line: #5f8776;
-  --easy-line: #46855a;
-  --medium-line: #917527;
-  --hard-line: #b5655b;
-  /* Text straight on the panel, waves included; the squares of the card; and the outline of --card-shadow. */
-  --search-text: #4b5545;
+  --search-line: #47735f;
+  --easy-line: #3d7a50;
+  --medium-line: #85691f;
+  --hard-line: #a9574d;
+  /* The rules on the panel and the ground of the result picked. */
   --search-rule: #175c4526;
   --search-picked: #ffffff99;
   /* The hollow of the result picked (.related-detail). */
@@ -154,7 +136,7 @@
   --kanji-collection: #1c6394;
   --kanji-advanced: #983a3f;
   --easy: #2f8f46;
-  --medium: #e2b515;
+  --medium: #b07500;
   --hard: #d3453d;
   --no-difficulty: #777;
   --medium-fill: #796023;
@@ -177,14 +159,13 @@
   --surface-raised: #212722;
   --line: #2c332d;
   --rule: #353d36;
-  --line-strong: #4b544c;
-  --control-border: #4b544c;
+  --control-border: #5a645b;
+  --line-strong: #7d887e;
   --field-border: #3b433c;
   --table-line: #2a312b;
   --hover: #262d27;
   --hover-warm: #29302a;
   --count-bg: #252b26;
-  --row-highlight: #212823;
   --flashcard-paper: #211f1d;
   --flashcard-shade: #2f2d28;
   --flashcard-veil: 74%;
@@ -198,29 +179,11 @@
   --kbd-border: #363e37;
   --chip-bg: #222823;
   --chip-border: #363c37;
-  --text: #fff;
-  --muted: #9ca192;
-  --text-soft: #a9b09e;
-  --reading-ending: #fff;
-  --placeholder: #8a9083;
-  --kbd-text: #9ba290;
-  --count-text: #a2a997;
-  --label: #979e8b;
-  --meaning: #fff;
-  --meaning-strong: #fff;
-  --chip-text: #fff;
-  --reading: #fff;
-  --faint: #8d9386;
-  --body-soft: #a2a898;
-  --body-dialog: #abb1a1;
-  --dialog-example: #fff;
-  --guide-example: #fff;
-  --title-soft: #fff;
-  --table-label: #fff;
-  --end-text: #90978a;
-  --end-japanese: #939c88;
-  --footer-text: #979d8f;
-  --footer-strong: #aab0a2;
+  --text: #f4f2ea;
+  --muted: #b0b6a6;
+  --text-soft: #c4c9ba;
+  --meaning: #f4f2ea;
+  --reading: #f4f2ea;
   --ghost: #4e564c;
   --error: #e9907e;
   --accent: #74c4a0;
@@ -238,11 +201,11 @@
   --carve-light: #ffffff40;
   --accent-wash: #1e3a2e;
   --accent-tint: #295442;
-  --focus-ring: #74c4a090;
+  --focus-ring: #74c4a0;
   --action-bg: #1b2b23;
-  --action-border: #2e4a3c;
+  --action-border: #3f6452;
   --action-hover-bg: #22392d;
-  --action-hover-border: #4d7a64;
+  --action-hover-border: #5b8c74;
   --info-text: #86b9e3;
   --info-strong: #b5d6f1;
   --info-bg: #1a2733;
@@ -263,7 +226,6 @@
   --easy-line: #4f8f62;
   --medium-line: #94803a;
   --hard-line: #b46a63;
-  --search-text: #c3cabb;
   --search-rule: #74c4a02e;
   --search-picked: #74c4a024;
   --well: #0a0f0c73;
@@ -303,6 +265,14 @@
   --card-shadow: 0 0 0 1px #ffffff1a, inset 0 1px 0 #ffffff0f, 0 2px 4px #00000080, 0 6px 16px #00000066;
 }
 
+/* For whoever asks their system for more contrast: each tone of text goes up one, and controls get a full outline. The
+   tones are written out, since one that pointed to the next would end up, through it, in --text. */
+@media (prefers-contrast: more) {
+  :root[data-theme] { --reading: var(--text); --meaning: var(--text); --control-border: var(--muted); --action-border: var(--accent); --info-border: var(--info-text); }
+  :root[data-theme='light'] { --text-soft: #343d30; --muted: #4a5342; }
+  :root[data-theme='dark'] { --text-soft: #f4f2ea; --muted: #c4c9ba; }
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; min-width: 320px; }
@@ -312,12 +282,14 @@ button { cursor: pointer; }
 a { color: inherit; }
 button { color: inherit; }
 button, input { border-radius: 0; }
+/* For whatever has no ring of its own, which would get the blue one of the browser; any other rule goes before it. */
+:where(:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
 button:disabled { cursor: wait; opacity: .6; }
 button svg { width: 20px; height: 20px; }
 [hidden] { display: none !important; }
-::selection { background: #d5e6de; color: #292c28; }
-:root[data-theme='dark'] ::selection { background: #295442; color: #f0eee6; }
+::selection { background: #d5e6de; color: #1f231e; }
+:root[data-theme='dark'] ::selection { background: #295442; color: #f4f2ea; }
 .shell { width: min(1232px, calc(100% - 96px)); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; z-index: 10; left: 16px; top: -80px; padding: 14px 20px; background: var(--surface); }
@@ -348,7 +320,7 @@ button svg { width: 20px; height: 20px; }
 .header-right { display: flex; align-items: center; gap: 30px; }
 .language-pair { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 1.6px; color: var(--muted); }
 .language-pair [lang='ja'] { letter-spacing: 2px; font-size: 14px; }
-.language-line { width: 24px; height: 1px; background: var(--line-strong); }
+.language-line { width: 24px; height: 1px; background: var(--control-border); }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .about-button, .theme-button { background: transparent; border: 1px solid var(--control-border); width: 44px; height: 44px; border-radius: 50%; font-size: 17px; color: var(--muted); }
 .about-button:hover, .theme-button:hover { color: var(--accent); border-color: var(--accent); }
@@ -405,12 +377,12 @@ button svg { width: 20px; height: 20px; }
 }
 @keyframes ink { from { stroke-dashoffset: 1; } }
 .search-box input { flex: 1; align-self: stretch; min-width: 0; border: 0; background: transparent; outline: none; padding: 0; font-size: 20px; color: var(--text); }
-.search-box input::placeholder { color: var(--placeholder); opacity: 1; }
+.search-box input::placeholder { color: var(--muted); opacity: 1; }
 .search-box input::-webkit-search-cancel-button { display: none; }
 .search-box input:focus-visible { outline: none; }
 /* The × while there is something to clear, and the «/» hint while there is not. */
 .search-box input:placeholder-shown + .clear-button, .search-box input:not(:placeholder-shown) + .clear-button + kbd { display: none; }
-kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; display: inline-grid; place-items: center; background: var(--kbd-bg); border: 1px solid var(--kbd-border); border-radius: 4px; color: var(--kbd-text); }
+kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; display: inline-grid; place-items: center; background: var(--kbd-bg); border: 1px solid var(--kbd-border); border-radius: 4px; color: var(--muted); }
 .clear-button { background: transparent; border: 0; width: 44px; height: 44px; display: inline-grid; place-items: center; flex-shrink: 0; border-radius: 5px; }
 .clear-button:hover { background: var(--hover-warm); }
 /* What the site is, under the empty box of the home page (home-intro.ts): 80 and 240 in kanji, on the squared paper of
@@ -428,7 +400,7 @@ kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; disp
 .intro-figure { display: flex; align-items: center; gap: 28px; }
 .intro-paper { display: flex; overflow: hidden; border: 1px solid var(--square-line); border-radius: 6px; background: color-mix(in srgb, var(--surface) 62%, transparent); box-shadow: var(--paper-shadow); }
 .intro-cell { width: var(--square); }
-.intro-reading { display: grid; place-items: center; height: 24px; padding-block-end: .1em; font-family: var(--japanese-reading); font-size: 13px; font-weight: 400; line-height: 1; letter-spacing: 0; color: var(--search-text); }
+.intro-reading { display: grid; place-items: center; height: 24px; padding-block-end: .1em; font-family: var(--japanese-reading); font-size: 13px; font-weight: 400; line-height: 1; letter-spacing: 0; color: var(--text-soft); }
 .intro-square { display: block; height: var(--square); border-top: 1px solid var(--square-line); }
 .intro-cell:not(:last-child) > .intro-square { border-inline-end: 1px solid var(--square-line); }
 .intro-square svg { display: block; width: 100%; height: 100%; padding: 11%; color: var(--text); }
@@ -439,7 +411,7 @@ kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; disp
 /* The space that the letters give up at the end would push the number to the right. */
 .intro-count strong { padding-inline-end: 2px; }
 /* Beside the numbers it ends where the drop-down above does. */
-.intro-text { max-width: 340px; margin-inline-start: auto; text-align: end; font-size: 15px; line-height: 1.55; color: var(--search-text); }
+.intro-text { max-width: 340px; margin-inline-start: auto; text-align: end; font-size: 15px; line-height: 1.55; color: var(--text-soft); }
 .intro-text p { margin: 0; text-wrap: pretty; }
 .intro-text .intro-lead { margin-bottom: 6px; font-size: 19px; font-weight: 500; line-height: 1.35; letter-spacing: -.2px; color: var(--text); }
 /* What the whole site has about the search (search-related.ts), unfolding under the box, on the panel itself: at the left,
@@ -468,18 +440,18 @@ kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; disp
 .related-result[aria-selected='true'] { border-radius: 8px 3px 3px 8px; background: var(--search-picked); }
 .related-result[aria-selected='true']::after { content: ''; position: absolute; top: calc(50% - 9px); left: 100%; width: 7px; height: 18px; background: inherit; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .related-result-written { overflow: hidden; font-family: var(--japanese); font-size: clamp(12.5px, calc(88px / var(--letters)), 21px); line-height: 1.5; color: var(--text); white-space: nowrap; }
-.related-result-text { overflow: hidden; font-size: 14px; color: var(--search-text); text-overflow: ellipsis; white-space: nowrap; }
+.related-result-text { overflow: hidden; font-size: 14px; color: var(--text-soft); text-overflow: ellipsis; white-space: nowrap; }
 .related-result .difficulty-icon { width: 24px; height: 12px; }
 /* The letters that were typed, which say why each result is there. */
 .related-hit { color: var(--accent); font-weight: 700; }
 .related-result-written .related-hit { font-weight: 500; }
 .related-list > .related-pager { grid-area: 3 / 1; align-self: end; justify-content: flex-end; padding-inline: 12px 0; }
-.related-list > .related-pager .related-place { margin-inline-end: auto; color: var(--search-text); }
+.related-list > .related-pager .related-place { margin-inline-end: auto; color: var(--text-soft); }
 /* The one picked, in a hollow of the panel, whose colour shows through: shade inside its upper edge and a line of light
    under the lower one. The shade goes over the star, which would cover it. */
 .related-detail { grid-area: 2 / 2; container: related-detail / inline-size; position: relative; min-width: 0; border-radius: 18px; background: var(--well); box-shadow: var(--well-light); }
 .related-detail::after { content: ''; position: absolute; z-index: 3; inset: 0; border-radius: inherit; box-shadow: var(--well-shade); pointer-events: none; }
-.related-detail .related-title { color: var(--search-text); }
+.related-detail .related-title { color: var(--text-soft); }
 .related-detail .related-star { background: linear-gradient(var(--well-star), transparent); }
 .related-star { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 22px; padding: 14px 24px; border-radius: 18px 18px 0 0; background: linear-gradient(var(--accent-wash), color-mix(in srgb, var(--accent-wash) 25%, var(--surface))); }
 .related-star p { margin: 0; }
@@ -541,7 +513,7 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 /* A line under the star; between the words and the sentences, their titles are enough. */
 .related-around > .related-group { padding-block: 10px; border-top: 1px solid var(--well-line); }
 .related-group--words:not([hidden]) + .related-group--sentences { border-top: 0; }
-.related-title { margin: 0; font-size: 12px; font-weight: 600; line-height: 20px; letter-spacing: 0; color: var(--label); }
+.related-title { margin: 0; font-size: 12px; font-weight: 600; line-height: 20px; letter-spacing: 0; color: var(--text-soft); }
 .related-heading { display: flex; align-items: center; gap: 12px; min-height: 32px; }
 .related-heading > .related-title { margin-inline-end: auto; white-space: nowrap; }
 .related-around .related-heading { min-height: 28px; margin-bottom: 4px; }
@@ -562,9 +534,9 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-word-written > .paper:has(> wbr) { --square: min(40px, (100cqi - 20px) / (var(--all) + 1)); flex-wrap: nowrap; }
 .related-word-sense { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .related-word-sense > .related-level .difficulty-icon { width: 24px; height: 12px; margin-inline-start: -2px; }
-.related-word-meaning { overflow: hidden; font-size: 14px; line-height: 19px; color: var(--meaning-strong); text-overflow: ellipsis; white-space: nowrap; }
+.related-word-meaning { overflow: hidden; font-size: 14px; line-height: 19px; color: var(--meaning); text-overflow: ellipsis; white-space: nowrap; }
 .related-pager { display: flex; align-items: center; gap: 4px; }
-.related-place { margin-inline-end: 6px; font-size: 12px; color: var(--count-text); }
+.related-place { margin-inline-end: 6px; font-size: 12px; color: var(--text-soft); }
 .related-step { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--action-border); border-radius: 6px; background: var(--action-bg); color: var(--accent); }
 .related-step svg { width: 16px; height: 16px; }
 .related-step:hover { border-color: var(--action-hover-border); background: var(--action-hover-bg); }
@@ -603,8 +575,8 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-nothing > p { margin: 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
 .related-foot { grid-area: 3 / 2; align-self: end; display: flex; gap: 20px; min-width: 0; padding-inline: 4px 2px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 .related-chips { flex: none; display: flex; align-items: center; gap: 6px; }
-.related-chips-label { margin-inline-end: 4px; font-size: 12px; color: var(--search-text); white-space: nowrap; }
-.related-chip { display: inline-flex; flex: none; align-items: center; gap: 7px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text-soft); font-size: 13px; text-decoration: none; white-space: nowrap; }
+.related-chips-label { margin-inline-end: 4px; font-size: 12px; color: var(--text-soft); white-space: nowrap; }
+.related-chip { display: inline-flex; flex: none; align-items: center; gap: 7px; min-height: 32px; padding: 0 10px; border: 1px solid var(--control-border); border-radius: 7px; background: var(--surface); color: var(--text-soft); font-size: 13px; text-decoration: none; white-space: nowrap; }
 .related-chip:hover { border-color: var(--line-strong); }
 .related-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .related-chip[data-difficulty='easy'] { border-color: var(--easy-tint); background: var(--easy-tint); color: var(--text); }
@@ -632,8 +604,8 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-view .related-star .related-star-note { font-size: 14px; }
 .related-view .related-star .related-star-actions { flex-direction: row; justify-content: flex-start; }
 .related-view .related-star .related-go { max-width: none; min-height: 34px; }
-.related-view-heading { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--label); }
-.related-view-heading .filter-count { padding: 1px 7px; border-radius: 4px; background: var(--count-bg); color: var(--count-text); font-weight: 500; }
+.related-view-heading { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--text-soft); }
+.related-view-heading .filter-count { padding: 1px 7px; border-radius: 4px; background: var(--count-bg); color: var(--text-soft); font-weight: 500; }
 .related-parts-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .related-parts .related-chip { min-height: 38px; }
 .related-part { --square: 28px; color: var(--kanji-collection); }
@@ -659,7 +631,7 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 @keyframes found { 55% { opacity: 1; } to { opacity: 0; } }
 .collection-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 24px 0 8px; gap: 12px; }
 .row-filters { display: flex; gap: 6px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
-.row-filter { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--text-soft); font-size: 14px; white-space: nowrap; }
+.row-filter { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--control-border); border-radius: 5px; background: transparent; color: var(--text-soft); font-size: 14px; white-space: nowrap; }
 .row-filter:hover { background: var(--hover); }
 .row-filter[aria-pressed='true'] { color: var(--on-accent); background: var(--accent-fill); border-color: var(--accent-fill); }
 /* The difficulty drop-down every section shares (difficulty-selector.ts), at the right of the search box and as tall as
@@ -702,7 +674,7 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .collection-status { margin: 0 0 14px; min-height: 18px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .load-error { color: var(--error); }
 h2 { margin: 0; font-size: 21px; font-weight: 550; letter-spacing: -.4px; }
-#result-count, .study-result-count { font-size: 12px; color: var(--count-text); padding: 7px 11px; border-radius: 4px; background: var(--count-bg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#result-count, .study-result-count { font-size: 12px; color: var(--text-soft); padding: 7px 11px; border-radius: 4px; background: var(--count-bg); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Each row is its own card; the page background shows through the gap between them. */
 .kanji-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -719,7 +691,7 @@ h2 { margin: 0; font-size: 21px; font-weight: 550; letter-spacing: -.4px; }
 .study-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: var(--study-control-height); margin-bottom: 4px; }
 .study-controls { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-shrink: 0; margin-left: auto; }
 /* At the foot of the kanji, what the columns at its right are; it ends where the kanji and the dots do. */
-.study-next { display: flex; align-items: center; gap: 6px; align-self: flex-end; margin: auto 8px 0 0; padding-top: 6px; font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: .8px; text-transform: uppercase; color: var(--label); }
+.study-next { display: flex; align-items: center; gap: 6px; align-self: flex-end; margin: auto 8px 0 0; padding-top: 6px; font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: .8px; text-transform: uppercase; color: var(--text-soft); }
 .study-next svg { width: 16px; height: 16px; }
 .study-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; justify-content: stretch; gap: 10px; }
 .kanji-character { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; font-family: var(--japanese); font-size: 56px; font-weight: 500; line-height: 1.1; margin: 0 8px 0 0; }
@@ -730,7 +702,7 @@ h2 { margin: 0; font-size: 21px; font-weight: 550; letter-spacing: -.4px; }
 .study-side .difficulty-icon { margin-inline-end: -3px; }
 .study-meaning { grid-column: 1 / -1; margin: 0; font-size: 15px; line-height: 1.5; color: var(--meaning); overflow-wrap: anywhere; }
 .kanji-meanings { grid-column: 1; grid-row: 1; align-self: start; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 4px; min-width: 0; list-style: none; margin: 0; padding: 0; }
-.meaning-chip { max-width: 100%; padding: 4px 8px; border: 1px solid var(--chip-border); border-radius: 5px; background: var(--chip-bg); color: var(--chip-text); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.meaning-chip { max-width: 100%; padding: 4px 8px; border: 1px solid var(--chip-border); border-radius: 5px; background: var(--chip-bg); color: var(--meaning); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 .word-written { container-type: inline-size; margin: 0; font-weight: 400; line-height: 1; }
 .word-written > .paper { --square: min(46px, calc(100cqi / var(--width))); }
 .kanji-detail-trigger { border: 0; padding: 0; border-radius: 3px; background: transparent; font: inherit; line-height: inherit; }
@@ -822,7 +794,7 @@ button.paper-square { display: inline-block; }
 .audio-status:empty { display: none; }
 .difficulty-badge { display: inline-flex; align-items: center; justify-content: center; padding: 0 2px; color: var(--no-difficulty); }
 .difficulty-icon { display: block; width: 36px; height: 18px; }
-.difficulty-icon circle { fill: currentColor; stroke: none; opacity: .18; }
+.difficulty-icon circle { fill: currentColor; stroke: none; opacity: .3; }
 .difficulty-icon .is-filled { opacity: 1; }
 .difficulty-badge[data-difficulty='easy'] { color: var(--easy); }
 .difficulty-badge[data-difficulty='medium'] { color: var(--medium); }
@@ -833,17 +805,17 @@ button.paper-square { display: inline-block; }
 /* The dots of the four columns end 8 px before the edge, a little apart from the rule between columns, and sit 2 px
    above the centre of the button beside them. */
 .study-controls { margin-right: 8px; transform: translateY(-2px); }
-.collection-end { margin: 40px 0 44px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: var(--end-text); }
+.collection-end { margin: 40px 0 44px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: var(--muted); }
 .collection-end > span:empty { width: 35px; height: 1px; background: var(--rule); }
-.collection-end > [lang='ja'] { color: var(--end-japanese); }
+.collection-end > [lang='ja'] { color: var(--muted); }
 .empty-state { text-align: center; border: 1px dashed var(--field-border); border-radius: 9px; padding: 48px 20px 58px; margin-bottom: 48px; }
 .empty-character { font-family: var(--japanese); font-size: 76px; color: var(--ghost); }
 .empty-state h3 { font-size: 24px; font-weight: 500; margin: 18px 0 10px; }
 .empty-state p { color: var(--muted); font-size: 16px; }
 .reset-button { border: 0; border-radius: 5px; background: var(--accent-wash); color: var(--accent); display: inline-flex; align-items: center; gap: 12px; padding: 14px 18px; min-height: 48px; font-size: 15px; margin-top: 14px; }
 .reset-button:hover { background: var(--accent-tint); }
-.site-footer { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-block: 25px 31px; font-size: 13px; color: var(--footer-text); }
-.site-footer strong { color: var(--footer-strong); font-weight: 550; margin-right: 9px; }
+.site-footer { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-block: 25px 31px; font-size: 13px; color: var(--muted); }
+.site-footer strong { color: var(--muted); font-weight: 550; margin-right: 9px; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
 .site-footer a:hover { color: var(--accent); }
 .site-footer a span { margin-left: 10px; }
@@ -856,7 +828,7 @@ dialog::backdrop { background: #252b2460; backdrop-filter: blur(3px); }
 .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
 .dialog-header .eyebrow { margin: 0; font-size: 12px; }
 dialog h2 { font-size: 29px; margin-bottom: 20px; }
-dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
+dialog p { color: var(--text-soft); font-size: 16px; line-height: 1.8; }
 /* Help (about-dialog.ts). Its cover is the search panel, waves included, with the wooden tile of the header in large: the
    carving, the relief and the edge grow with it. Under it, a topic a row, with its name at the left. */
 .about-dialog { width: 680px; max-width: min(680px, calc(100vw - 32px)); padding: 0; }
@@ -866,7 +838,7 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 }
 .about-hero .brand-seal { --tile-width: 124px; --tile-height: 132px; --tile-rest: 9px; border-radius: 20px; font-size: 86px; line-height: 1; box-shadow: 0 5px 14px var(--tile-cast), 0 18px 34px -14px var(--tile-cast); text-shadow: 0 -2px 0 var(--carve-shade), 0 2px 0 var(--carve-light); }
 .about-hero h2 { margin: 0; font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -2.2px; }
-.about-hero p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--search-text); }
+.about-hero p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--text-soft); }
 /* It stays at hand while the text scrolls under it. */
 .about-dialog > .clear-button { position: sticky; z-index: 1; top: 12px; margin: 12px 12px -56px auto; display: grid; border-radius: 50%; background: color-mix(in srgb, var(--surface-raised) 78%, transparent); }
 .about-dialog > .clear-button:hover { background: var(--hover-warm); }
@@ -874,10 +846,10 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 .about-topic { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 24px; padding-block: 18px; }
 .about-topic + .about-topic { border-top: 1px solid var(--line); }
 .about-topic h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--accent); }
-.about-topic p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--body-dialog); }
+.about-topic p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
 .about-topic :is(p, ul) + :is(p, ul) { margin-top: 8px; }
 .about-topic b { font-weight: 600; color: var(--text); }
-.about-legend, .about-levels { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.6; color: var(--body-dialog); }
+.about-legend, .about-levels { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
 .about-legend li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
 .about-legend li + li { margin-top: 6px; }
 .about-kanji { font-family: var(--japanese); font-size: 28px; line-height: 1; }
@@ -887,7 +859,7 @@ dialog p { color: var(--body-soft); font-size: 16px; line-height: 1.8; }
 .about-levels { display: flex; flex-wrap: wrap; gap: 4px 22px; color: var(--text); }
 .about-levels li { display: inline-flex; align-items: center; gap: 7px; }
 .about-levels .difficulty-badge { flex: none; width: auto; height: auto; padding: 0; }
-.about-keys { display: grid; gap: 6px; margin: 0; font-size: 15px; color: var(--body-dialog); }
+.about-keys { display: grid; gap: 6px; margin: 0; font-size: 15px; color: var(--text-soft); }
 .about-keys > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 12px; }
 .about-keys dt { display: flex; gap: 5px; }
 .about-keys dd { margin: 0; }
@@ -912,7 +884,7 @@ button.kanji-square:hover { border-color: var(--accent); }
 .kanji-dialog-character { --square: 112px; color: var(--kanji-collection); }
 .kanji-dialog-summary { min-width: 0; }
 .kanji-dialog h2 { margin: 0 0 8px; font-size: 26px; overflow-wrap: anywhere; }
-.kanji-dialog p { color: var(--body-dialog); }
+.kanji-dialog p { color: var(--text-soft); }
 .kanji-dialog .kanji-dialog-description { font-size: 14px; line-height: 1.6; margin: 0; }
 .kanji-dialog[data-kind='advanced'] .eyebrow, .kanji-dialog[data-kind='advanced'] .kanji-dialog-character { color: var(--kanji-advanced); }
 .kanji-dialog-readings { display: flex; flex-wrap: nowrap; gap: 24px; overflow-x: auto; padding: 14px 0 10px; margin: 18px 0 0; border-block: 1px solid var(--line); }
@@ -924,7 +896,7 @@ button.kanji-square:hover { border-color: var(--accent); }
 .kanji-reading { display: flex; flex: 0 0 auto; }
 .kanji-reading-text { writing-mode: vertical-rl; text-orientation: upright; line-height: 1.7; letter-spacing: .06em; white-space: nowrap; }
 .kanji-reading-root { color: var(--accent); font-weight: 500; }
-.kanji-reading-ending { color: var(--reading-ending); }
+.kanji-reading-ending { color: var(--reading); }
 .kanji-reading-writing { font-family: var(--japanese); font-size: 21px; }
 .kanji-reading ruby { ruby-position: over; }
 .kanji-reading rt { font-family: var(--japanese-reading); font-size: 11px; font-weight: 400; letter-spacing: .02em; }
@@ -937,7 +909,7 @@ button.kanji-square:hover { border-color: var(--accent); }
 .kanji-dialog-examples li > * { grid-column: 1; }
 .kanji-dialog-audio-status { margin: 12px 0 2px; }
 .kanji-dialog-written { --square: 44px; line-height: 1; }
-.kanji-dialog-examples p { font-size: 14px; line-height: 1.5; margin: 6px 0 0; color: var(--dialog-example); }
+.kanji-dialog-examples p { font-size: 14px; line-height: 1.5; margin: 6px 0 0; color: var(--meaning); }
 .kanji-dialog .kanji-dialog-source { margin: 18px 0 0; font-size: 12px; }
 .kanji-dialog-source a:hover { color: var(--accent); }
 /* Anchored to the top instead of centred: switching tabs or kanji changes the height without moving the tabs. */
@@ -964,7 +936,7 @@ button.kanji-square:hover { border-color: var(--accent); }
 .other-sentences-button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--surface-raised); color: var(--text); font: inherit; font-size: 14px; font-weight: 550; }
 .other-sentences-button:hover { background: var(--hover); }
 .other-sentences-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.other-sentences > .other-sentences-title { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--label); }
+.other-sentences > .other-sentences-title { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--text-soft); }
 /* The kanji of a note are buttons, and a line could break around them: each block between spaces stays whole. */
 .kanji-sentence-block { white-space: nowrap; }
 .kanji-dialog .kanji-sentence-status { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
@@ -985,7 +957,7 @@ button.kanji-square:hover { border-color: var(--accent); }
 .kanji-focus-step:not([aria-disabled='true']):hover { background: var(--action-hover-bg); border-color: var(--action-hover-border); color: var(--accent-strong); }
 .kanji-focus-step[aria-disabled='true'] { cursor: default; opacity: .4; }
 .kanji-focus-step-kanji { font-family: var(--japanese); font-size: 19px; font-weight: 500; line-height: 1; }
-.kanji-focus-position { min-width: 64px; font-size: 13px; line-height: 1.25; color: var(--count-text); text-align: center; white-space: nowrap; }
+.kanji-focus-position { min-width: 64px; font-size: 13px; line-height: 1.25; color: var(--text-soft); text-align: center; white-space: nowrap; }
 /* What the arrows go through, beside them (list-context.ts). */
 .list-context { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; margin: 0; margin-inline-start: auto; font-size: 13px; line-height: 1.4; color: var(--text-soft); white-space: nowrap; }
 .list-context-level { display: inline-flex; flex: none; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border-radius: 5px; background: var(--difficulty-all-tint); color: var(--text); font-weight: 550; }
@@ -1081,7 +1053,7 @@ button.kanji-square:hover { border-color: var(--accent); }
 .study-guide h3 { font-size: 15px; margin: 0 0 6px; font-weight: 600; }
 .study-guide p { margin: 4px 0; }
 .study-guide .sentence { margin-top: 14px; }
-.study-guide .sentence-body > .sentence-meaning { color: var(--guide-example); }
+.study-guide .sentence-body > .sentence-meaning { color: var(--meaning); }
 .study-sources ul { padding-left: 20px; }
 .study-sources a { text-underline-offset: 3px; }
 .study-results--lexicon { --lexicon-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(100px, .5fr); }
@@ -1093,12 +1065,12 @@ button.kanji-square:hover { border-color: var(--accent); }
 .lexicon-summary { cursor: pointer; list-style: none; }
 .lexicon-summary .lexicon-term > *, .lexicon-summary .lexicon-explanation > * { display: block; }
 .lexicon-body { padding: 0 20px 18px; }
-/* The record of a word, when its row opens: a header with the way to everything about it, and a cell for each example,
-   apart from the others by a line, as in the squared paper. */
-.lexicon-record { overflow: hidden; border: 1px solid var(--record-line); border-radius: 12px; background: var(--record); }
-.lexicon-record .paper--sentence { --surface: var(--record-paper); --mark-background: var(--record-mark); }
+/* The record that a word or a counter opens to. That of a word has a header with the way to everything about it, and a cell
+   for each example, apart from the others by a line, as in the squared paper. */
+.lexicon-record, .counter-record { overflow: hidden; border: 1px solid var(--record-line); border-radius: 12px; background: var(--record); }
+.lexicon-record .paper--sentence, .counter-record .paper { --surface: var(--record-paper); --mark-background: var(--record-mark); }
 .lexicon-record-header { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; min-height: 42px; padding: 0 8px 0 18px; border-bottom: 1px solid var(--record-line); background: var(--record-header); }
-.lexicon-examples-label { margin: 0; font-size: 13px; font-weight: 600; color: var(--title-soft); }
+.lexicon-examples-label { margin: 0; font-size: 13px; font-weight: 600; color: var(--meaning); }
 .lexicon-everything { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 10px; border-radius: 7px; color: var(--accent); font-size: 13px; font-weight: 550; text-decoration: none; white-space: nowrap; }
 .lexicon-everything svg { flex: none; width: 16px; height: 16px; }
 .lexicon-everything:hover { background: var(--action-hover-bg); color: var(--accent-strong); }
@@ -1109,16 +1081,16 @@ button.kanji-square:hover { border-color: var(--accent); }
 .lexicon-example { min-width: 0; padding: 13px 18px 16px; }
 .lexicon-example:nth-child(even) { border-inline-start: 1px solid var(--record-line); }
 .lexicon-example:nth-child(n + 3) { border-top: 1px solid var(--record-line); }
-.lexicon-example-form { margin: 0; padding-bottom: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--search-text); }
+.lexicon-example-form { margin: 0; padding-bottom: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--text-soft); }
 .lexicon-term { --square-max: 46px; --line: 100cqi; container-type: inline-size; }
 .lexicon-written { margin: 0; font-weight: 500; line-height: 1; color: var(--accent); }
 .lexicon-written > .paper { --square: min(var(--square-max), var(--line) / var(--width)); }
 /* A second reading, which does not go over the word: 力 is ちから and also りょく. */
 .other-readings { display: block; margin-top: 5px; font-size: 13px; line-height: 1.5; color: var(--text-soft); }
 .other-readings > .word-reading { font-size: 14px; line-height: 1.5; }
-.entry-romaji { font-size: 13px; color: var(--faint); line-height: 1.5; margin: 5px 0 0; }
-.lexicon-meaning { font-size: 16px; line-height: 1.65; color: var(--meaning-strong); margin: 0; }
-.entry-note { font-size: 13px; color: var(--body-soft); line-height: 1.6; margin: 6px 0 0; }
+.entry-romaji { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 5px 0 0; }
+.lexicon-meaning { font-size: 16px; line-height: 1.65; color: var(--meaning); margin: 0; }
+.entry-note { font-size: 13px; color: var(--text-soft); line-height: 1.6; margin: 6px 0 0; }
 /* The group is a tag, like the counter endings, but its text stays grey: it is a label, not study content. */
 .entry-group { justify-self: end; max-width: 100%; padding: 2px 8px; border: 1px solid var(--chip-border); border-radius: 5px; background: var(--chip-bg); color: var(--text-soft); font-size: 12px; line-height: 1.5; text-align: center; }
 /* Rows: the difficulty above the group tag, both right-aligned, like the dots of a counter above its number of forms. */
@@ -1150,8 +1122,7 @@ button.kanji-square:hover { border-color: var(--accent); }
 .lexicon-card .lexicon-explanation { margin-top: 10px; }
 /* keep-all stops narrow cards from splitting a Japanese word inside a meaning (わた|し). */
 .lexicon-card .lexicon-meaning { font-size: 18px; line-height: 1.4; color: var(--text); word-break: keep-all; overflow-wrap: break-word; }
-/* Usage, register or context: smaller and grey under the translation, like the romaji under the reading.
-   --text-soft (5.6:1 in the light theme) rather than the --body-soft of rows (4.5:1), since the text is small. */
+/* Usage, register or context: smaller and grey under the translation, like the romaji under the reading. */
 .lexicon-card .entry-note { margin-top: 3px; color: var(--text-soft); font-size: 14px; line-height: 1.45; word-break: keep-all; overflow-wrap: break-word; }
 /* Flashcards (the switch beside the filters): the word with its reading and romaji on the front, and the
    same writing with the meaning and its note on the back, in the yellow of the meanings to guess. The card itself is
@@ -1198,7 +1169,7 @@ button.kanji-square:hover { border-color: var(--accent); }
 .flashcard-face .lexicon-foot { gap: 8px; min-height: 30px; margin: 0; padding: 8px calc(var(--card-pad) - 3px) 5px var(--card-pad); border: 0; }
 .flashcard-face .entry-group { padding-block-end: 1px; line-height: 16px; }
 .flashcard-turn { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; }
-.flashcard-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px 6px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--text-soft); font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
+.flashcard-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px 6px 10px; border: 1px solid var(--control-border); border-radius: 5px; color: var(--text-soft); font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
 .flashcard-toggle:hover { background: var(--hover); }
 .flashcard-toggle:has(input:checked) { color: var(--text); }
 :where(:root:not([data-input='pointer'])) .flashcard-toggle:has(input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
@@ -1212,7 +1183,7 @@ button.kanji-square:hover { border-color: var(--accent); }
 .study-results--kana { --kana-column-width: 112px; background: transparent; }
 .kana-chart-group { width: max-content; margin-left: auto; }
 .kana-chart-group + .kana-chart-group { margin-top: 18px; }
-.kana-chart-title { direction: ltr; margin: 0 0 8px; text-align: right; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--body-soft); }
+.kana-chart-title { direction: ltr; margin: 0 0 8px; text-align: right; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--text-soft); }
 /* The scroller would clip the shadow of the charts: it gets room for it on the sides and below, taken back from its
    margins so the charts stay where they were. It spans the full width; each chart aligns itself to the right. */
 .kana-chart-scroll { direction: rtl; margin: 0 -8px -16px; padding: 0 8px 16px; overflow-x: auto; scrollbar-width: thin; }
@@ -1233,40 +1204,46 @@ button.kanji-square:hover { border-color: var(--accent); }
 .counter-summary { display: grid; grid-template-columns: minmax(0, 1fr) 260px auto 16px; align-items: center; gap: 18px; padding: 16px 20px; cursor: pointer; list-style: none; }
 .counter-summary::-webkit-details-marker, .lexicon-summary::-webkit-details-marker { display: none; }
 .counter-summary::after, .lexicon-summary::after { content: '+'; color: var(--accent); font-size: 22px; line-height: 1; text-align: center; }
+/* A row is as wide as its surface: the ring goes inside, apart from its edges and from the record under it. */
+.counter-summary:focus-visible, .lexicon-summary:focus-visible { outline-offset: -6px; border-radius: 12px; }
 .counter-entry[open] > .counter-summary::after, .lexicon-details[open] > .lexicon-summary::after { content: '−'; }
 .counter-name { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .counter-symbol { --square: 42px; min-width: 112px; font-weight: 500; line-height: 1; white-space: nowrap; color: var(--accent); }
-.counter-title { font-size: 16px; color: var(--title-soft); font-weight: 500; }
+.counter-title { font-size: 16px; color: var(--meaning); font-weight: 500; }
 .counter-heading { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 /* Right-aligned, next to the form count; extra chips wrap from the right too. */
 .counter-endings { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-right: 12px; }
-.counter-endings-label { font-size: 11px; color: var(--faint); }
+.counter-endings-label { font-size: 11px; color: var(--muted); }
 .counter-ending-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .counter-ending { padding: 2px 8px; border: 1px solid var(--chip-border); border-radius: 5px; background: var(--chip-bg); font-family: var(--japanese-reading); font-size: 14px; line-height: 1.5; letter-spacing: .04em; color: var(--reading); }
 /* 〜 marks an ending, like the counter symbol (〜本 → 〜ほん); the alt text keeps it out of screen readers. */
-.counter-ending::before { content: '〜'; content: '〜' / ''; color: var(--faint); }
-.counter-description { font-size: 14px; color: var(--body-soft); line-height: 1.6; }
+.counter-ending::before { content: '〜'; content: '〜' / ''; color: var(--muted); }
+.counter-description { font-size: 14px; color: var(--text-soft); line-height: 1.6; }
 .counter-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
-.counter-form-count { font-size: 12px; color: var(--faint); white-space: nowrap; }
+.counter-form-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .counter-difficulty { flex: none; width: auto; height: auto; padding: 0; }
 .counter-difficulty .difficulty-icon { width: 30px; height: 15px; }
-.counter-body { padding: 0 20px 20px; }
-.counter-note { margin: 0 0 10px; color: var(--text-soft); font-size: 14px; line-height: 1.7; }
+.counter-body { padding: 0 20px 18px; }
+.counter-notes { padding: 13px 18px 14px; border-bottom: 1px solid var(--record-line); }
+.counter-note { max-width: 88ch; margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.7; }
+.counter-note + .counter-note { margin-top: 6px; }
+/* Its header is a band and its cells have lines between them, as those of a verb. */
 .counter-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
-.counter-table th, .counter-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--table-line); overflow-wrap: anywhere; }
-.counter-table thead th { font-size: 11px; font-weight: 500; color: var(--faint); }
+.counter-table th, .counter-table td { padding: 14px 18px 16px; text-align: left; overflow-wrap: anywhere; }
+.counter-table thead th { padding-block: 10px; background: var(--record-header); font-size: 13px; font-weight: 600; color: var(--meaning); }
+.counter-table td { border-inline-start: 1px solid var(--record-line); }
+.counter-table tbody tr > * { border-top: 1px solid var(--record-line); }
 /* The writing column fits four kanji (三十一日), with their reading over them. */
-.counter-table thead th:first-child { width: 190px; }
+.counter-table thead th:first-child { width: 206px; }
 .counter-table thead th:nth-child(2) { width: 31%; }
 .counter-table td, .counter-table tbody th { vertical-align: top; }
-.counter-table tr > :first-child { padding-left: 0; }
 .counter-written { --square: 42px; font-weight: 400; line-height: 1; white-space: nowrap; }
 .counter-special .paper-reading { color: var(--accent); }
-.special-reading { display: block; width: fit-content; margin-top: 7px; padding: 2px 6px; border-radius: 3px; background: var(--action-bg); color: var(--accent); font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; line-height: 1.5; white-space: nowrap; }
+.special-reading { display: block; width: fit-content; margin-top: 7px; padding: 2px 6px; border-radius: 3px; background: var(--record-paper); color: var(--accent); font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; line-height: 1.5; white-space: nowrap; }
 /* The kanji of a note are blue or red buttons that open the dialog, at the size of the text so that no line changes. */
 .counter-note .kanji-link { font-size: inherit; }
-.counter-question { background: var(--row-highlight); }
-.counter-table tbody tr:last-child > * { border-bottom: 0; }
+/* How to ask for the number closes it, in the tone of the header. */
+.counter-question { background: var(--record-header); }
 /* White on the off-white page alone was too faint: every study surface carries --card-shadow. The card and kana
    lists are not surfaces themselves; their cards and charts are. */
 .study-row, .study-results, .lexicon-card, .flashcard-face, .kana-chart-surface { box-shadow: var(--card-shadow); }
@@ -1290,11 +1267,11 @@ button.kanji-square:hover { border-color: var(--accent); }
      cells keep their table roles, set in content-ui.ts. */
   .counter-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 24px; }
   .counter-table thead, .counter-table tbody { display: contents; }
-  .counter-table tr { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding-block: 14px 12px; border-bottom: 1px solid var(--table-line); }
-  .counter-table tbody tr:last-child { border-bottom: 0; }
+  .counter-table tr { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 14px 18px 16px; }
+  .counter-table tbody tr + tr { border-top: 1px solid var(--record-line); }
   .counter-table thead tr { padding: 0; }
   .counter-table thead th { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-  .counter-table tbody th, .counter-table td { padding: 0; border-bottom: 0; }
+  .counter-table tbody tr > * { padding: 0; border: 0; }
   .counter-written { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 14px; margin-bottom: 10px; }
   .counter-written > :is(.other-readings, .special-reading) { margin: 0; }
   /* Two columns would break most sentences in two lines. */
@@ -1408,7 +1385,9 @@ button.kanji-square:hover { border-color: var(--accent); }
   .counter-symbol { --square: 32px; min-width: 82px; }
   .counter-title { font-size: 14px; }
   .counter-ending { font-size: 13px; }
-  .counter-body { padding: 0 12px 14px; }
+  .counter-body { padding: 0 8px 10px; }
+  .counter-notes { padding: 11px 11px 12px; }
+  .counter-table tr { padding: 12px 11px 14px; }
   .counter-form-count { font-size: 11px; }
   .special-reading { font-size: 11px; }
   .shell { width: calc(100% - 36px); }

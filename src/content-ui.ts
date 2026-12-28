@@ -126,11 +126,17 @@ function renderCounter(entry: CounterEntry, tools: SentenceTools): HTMLElement {
   const meta = node('span', 'counter-meta');
   meta.append(difficultyBadge(entry.difficulty, 'counter-difficulty'), node('span', 'counter-form-count', `${entry.forms.length} formas`));
   summary.append(name, endings, meta);
+  // What opens is a record, like the one of a verb, so that it is told from the rows around it: its notes and its table.
   const body = node('div', 'counter-body');
-  for (const note of entry.notes) {
-    const paragraph = node('p', 'counter-note');
-    paragraph.append(write(note));
-    body.append(paragraph);
+  const record = node('div', 'counter-record');
+  if (entry.notes.length > 0) {
+    const notes = node('div', 'counter-notes');
+    for (const note of entry.notes) {
+      const paragraph = node('p', 'counter-note');
+      paragraph.append(write(note));
+      notes.append(paragraph);
+    }
+    record.append(notes);
   }
   // Phones lay the table out as a grid, which can drop its semantics in some screen readers; explicit roles keep them.
   const table = node('table', 'counter-table');
@@ -168,7 +174,8 @@ function renderCounter(entry: CounterEntry, tools: SentenceTools): HTMLElement {
   for (const form of entry.forms) rows.append(row(form.special ? 'counter-special' : '', form.value, form, form.special));
   rows.append(row('counter-question', 'question', entry.question));
   table.append(head, rows);
-  body.append(table);
+  record.append(table);
+  body.append(record);
   details.append(summary, body);
   return details;
 }
