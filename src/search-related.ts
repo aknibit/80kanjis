@@ -6,7 +6,7 @@
  * It comes in a file of its own, which main.ts asks for with its data when the box takes the focus.
  */
 import type { NavigationSection } from './content-types.ts';
-import { japanese, meaningLine, node, slashed } from './content-ui.ts';
+import { japanese, node, slashed } from './content-ui.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
 import { canWrite, writeWord } from './kanji-writing.ts';
@@ -18,6 +18,7 @@ import { contextText, paintContext } from './list-context.ts';
 import { setupMeaningFilter } from './meaning-ui.ts';
 import { layPaper, squaredWord } from './paper.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
+import { renderSentence } from './sentence-ui.ts';
 import type { Difficulty } from './types.ts';
 import type { OtherLevels } from './view.ts';
 
@@ -414,23 +415,9 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   function drawSentence(sentence: RelatedSentence, status: HTMLElement, marks = detailed!.marks): HTMLElement {
     const details = kanji();
     const item = node('li', 'related-sentence');
-    const written = japanese('p', 'lexicon-example-written', '');
-    sentence.written.split(' ').forEach((block, position) => {
-      if (position > 0) written.append(' ');
-      const piece = node('span', 'kanji-sentence-block');
-      const text = (part: string) => (details ? details.renderLinked(part) : part);
-      if (marks(block)) {
-        const word = block.replace(/\p{P}+$/u, '');
-        const mark = node('span', 'related-mark');
-        mark.append(text(word));
-        piece.append(mark, block.slice(word.length));
-      } else piece.append(text(block));
-      written.append(piece);
-    });
-    item.append(written);
-    if (sentence.reading !== sentence.written) item.append(japanese('p', 'lexicon-example-reading', sentence.reading));
-    item.append(meaningLine(node('p', 'lexicon-example-meaning', sentence.meaning),
-      pronunciation.createSentenceButton(`related:${sentence.directory}:${sentence.file}`, sentence.written, sentence.file, status, sentence.directory)));
+    const options = { marked: marks, audio: pronunciation.createSentenceButton(`related:${sentence.directory}:${sentence.file}`,
+      sentence.written, sentence.file, status, sentence.directory) };
+    item.append(details ? details.renderLinkedSentence(sentence, options) : renderSentence(sentence, options));
     return item;
   }
 

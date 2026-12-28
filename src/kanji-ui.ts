@@ -6,8 +6,9 @@ import { vocabularyItemId } from './lib/study-catalog.ts';
 import { sentenceAudioFile, type SentenceGroup } from './lib/audio.ts';
 import { contextText, isNarrowed, paintContext, type ListContext } from './list-context.ts';
 import { warmStrokes, writtenKanji } from './kanji-writing.ts';
-import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
+import { setupMeaningFilter } from './meaning-ui.ts';
 import { squaredWord } from './paper.ts';
+import { itemControls, renderSentence, type SentenceOptions } from './sentence-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { ContentExample, KanjiSentences, KanjiSentencesDocument } from './content-types.ts';
 import type { CollectionDocument, KanjiReadings } from './types.ts';
@@ -79,50 +80,23 @@ function audioStatus(): HTMLElement {
 }
 
 type SentenceAudio = (example: ContentExample, group: SentenceGroup, index: number) => HTMLElement | undefined;
-/** How a sentence is written out: with its kanji highlighted, or also with buttons for the other kanji. */
-type SentenceText = (written: string) => Node;
+/** The kanji of a sentence that stand out in their squares: one, or also the others, as buttons. */
+type SentenceKanji = (character: string) => HTMLElement | undefined;
 
-/** In the dialog only its kanji stands out: the sentence is plain text, so a screen reader reads it in one go. */
-function highlightKanji(character: string): SentenceText {
-  return (written) => {
-    const fragment = document.createDocumentFragment();
-    written.split(character).forEach((part, index) => {
-      if (index > 0) fragment.append(node('span', 'kanji-sentence-target', character));
-      fragment.append(part);
-    });
-    return fragment;
-  };
-}
+/** In the dialog only its kanji stands out. */
+const highlightKanji = (kanji: string): SentenceKanji => (character) => (character === kanji
+  ? node('span', 'kanji-link kanji-link--target kanji-link--current', character) : undefined);
 
-/**
- * What goes at the right of a word or a sentence, in the dialog and in the full-screen view: the button that shows its
- * meaning, in a column between the Japanese and Audio, and its Audio button.
- */
-function itemControls(meaning: HTMLElement, audio: HTMLElement | undefined): HTMLElement {
-  const controls = node('div', 'kanji-item-controls');
-  controls.append(meaningButton(meaning));
-  if (audio) controls.append(audio);
-  return controls;
-}
-
-function renderSentence(example: ContentExample, text: SentenceText, audio: HTMLElement | undefined): HTMLLIElement {
-  const item = node('li', 'kanji-sentence');
-  const written = node('p', 'kanji-sentence-written');
-  written.lang = 'ja';
-  written.append(text(example.written));
-  const reading = node('p', 'kanji-sentence-reading', example.reading);
-  reading.lang = 'ja';
-  const meaning = node('p', 'kanji-sentence-meaning', example.meaning);
-  item.append(written, reading, meaning, itemControls(meaning, audio));
-  return item;
-}
-
-function renderSentences(sentences: KanjiSentences, text: SentenceText, audio?: SentenceAudio): DocumentFragment {
+function renderSentences(sentences: KanjiSentences, kanji: SentenceKanji, audio?: SentenceAudio): DocumentFragment {
   const fragment = document.createDocumentFragment();
   for (const [group, label] of [['simple', 'Sencillas'], ['advanced', 'Con adjetivos, adverbios y contadores']] as const) {
     const items = node('ul', 'kanji-sentence-list');
     items.setAttribute('aria-label', `Frases ${label.toLowerCase()}`);
-    sentences[group].forEach((example, index) => items.append(renderSentence(example, text, audio?.(example, group, index))));
+    sentences[group].forEach((example, index) => {
+      const item = node('li', 'kanji-sentence');
+      item.append(renderSentence(example, { button: kanji, audio: audio?.(example, group, index) }));
+      items.append(item);
+    });
     fragment.append(node('p', 'kanji-sentence-group', label), items);
   }
   return fragment;
@@ -326,14 +300,14 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       const vocabulary = node('div', 'kanji-dialog-panel');
       vocabulary.append(wordStatus, examples);
       // In the full-screen view the other kanji of the sentences open the dialog, as in its vocabulary.
-      const text = view === 'focus' ? linkKanji(character) : highlightKanji(character);
-      study = renderTabs(prefix, { vocabulary, sentences: renderSentencePanel(character, text) });
+      const kanji = view === 'focus' ? linkedKanji(character) : highlightKanji(character);
+      study = renderTabs(prefix, { vocabulary, sentences: renderSentencePanel(character, kanji) });
     } else study = [examplesTitle, wordStatus, examples];
     return { summary: intro, study, source: attribution };
   }
 
   /** Filled once the sentences arrive, unless the panel has made way for another kanji by then. */
-  function renderSentencePanel(character: string, text: SentenceText): HTMLElement {
+  function renderSentencePanel(character: string, kanji: SentenceKanji): HTMLElement {
     const panel = node('div', 'kanji-dialog-panel');
     const status = node('p', 'kanji-sentence-status', 'Cargando frases…');
     status.setAttribute('role', 'status');
@@ -342,7 +316,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       if (!panel.isConnected) return;
       const entry = all.get(character);
       const status = audioStatus();
-      if (entry) panel.replaceChildren(status, renderSentences(entry, text, pronunciation &&((example, group, index) =>
+      if (entry) panel.replaceChildren(status, renderSentences(entry, kanji, pronunciation &&((example, group, index) =>
         pronunciation.createSentenceButton(`sentence:${character}:${group}:${index + 1}`, example.written,
           sentenceAudioFile(character, group, index), status))));
       else status.textContent = 'Este kanji todavía no tiene frases.';
@@ -649,38 +623,17 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     return createTrigger(text, className, kind === 'target' ? opening : 'dialog');
   }
 
-  /** The kanji of a sentence as buttons, in its text. */
-  function renderParts(written: string, target: string | undefined, opening: KanjiOpening): DocumentFragment {
-    const fragment = document.createDocumentFragment();
-    for (const part of wordKanjiParts(written, references, target)) {
-      fragment.append(part.kind === 'text' ? part.text : renderKanji(part, target, opening));
-    }
-    return fragment;
+  /** The square of each kanji with a window, which opens it. */
+  function linkedKanji(target?: string, opening: KanjiOpening = 'none'): SentenceKanji {
+    return (character) => {
+      const [part] = wordKanjiParts(character, references, target);
+      return part.kind === 'text' ? undefined : renderKanji(part, target, opening);
+    };
   }
 
   /** A word on squared paper, with its reading, whose kanji are buttons too. */
   function renderSquares({ written, reading }: WordReading, target: string | undefined, opening: KanjiOpening): DocumentFragment {
-    return squaredWord(written, { reading, split, button: (character) => {
-      const [part] = wordKanjiParts(character, references, target);
-      return part.kind === 'text' ? undefined : renderKanji(part, target, opening);
-    } });
-  }
-
-  /**
-   * A sentence of the full-screen view, whose other kanji are buttons. A button lets the line break around it, so each
-   * block between spaces stays on one line (`.kanji-sentence-block`): sentences only break at those spaces.
-   */
-  function linkKanji(character: string | undefined): SentenceText {
-    return (written) => {
-      const fragment = document.createDocumentFragment();
-      written.split(' ').forEach((part, index) => {
-        if (index > 0) fragment.append(' ');
-        const block = node('span', 'kanji-sentence-block');
-        block.append(renderParts(part, character, 'none'));
-        fragment.append(block);
-      });
-      return fragment;
-    };
+    return squaredWord(written, { reading, split, button: linkedKanji(target, opening) });
   }
 
   /**
@@ -689,11 +642,6 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
    */
   function renderWord(word: WordReading, target?: string): DocumentFragment {
     return renderSquares(word, target, 'focus');
-  }
-
-  /** Part of a sentence of the search bar: its kanji open their window, wherever the page is. */
-  function renderLinked(written: string): DocumentFragment {
-    return renderParts(written, undefined, 'dialog');
   }
 
   /**
@@ -710,13 +658,25 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     return button;
   }
 
+  /** A sentence of another section, with the 80 kanji in blue and the support kanji in red, as buttons. */
+  function renderLinkedSentence(sentence: ContentExample, options?: Omit<SentenceOptions, 'button'>): HTMLElement {
+    return renderSentence(sentence, { ...options, button: linkedKanji() });
+  }
+
   /**
-   * Japanese of another section (the counters), with the 80 kanji in blue and the support kanji in red as buttons that
-   * open their dialog. Like the sentences of the full-screen view, it only breaks at the spaces between blocks.
+   * A note of the counters, in running text, with its kanji as buttons too. A button lets the line break around it, so
+   * each block between spaces stays on one line (`.kanji-sentence-block`).
    */
   function renderText(written: string): Node {
-    const linked = wordKanjiParts(written, references).some((part) => part.kind !== 'text');
-    return linked ? linkKanji(undefined)(written) : document.createTextNode(written);
+    const fragment = document.createDocumentFragment();
+    written.split(' ').forEach((part, index) => {
+      if (index > 0) fragment.append(' ');
+      const kanji = wordKanjiParts(part, references);
+      const block = node('span', kanji.some(({ kind }) => kind !== 'text') ? 'kanji-sentence-block' : '');
+      block.append(...kanji.map((piece) => (piece.kind === 'text' ? piece.text : renderKanji(piece, undefined, 'none'))));
+      fragment.append(block);
+    });
+    return fragment;
   }
 
   return {
@@ -735,7 +695,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     open,
     split,
     renderWord,
-    renderLinked,
+    renderLinkedSentence,
     /** Whether it is one of the 80 or a support kanji, for its colour; nothing if it has no window. */
     kindOf: (character: string) => references.get(character)?.kind,
     renderText,

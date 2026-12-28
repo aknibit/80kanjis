@@ -84,8 +84,8 @@ npm run check:build
 - Colores de los kanji: verde, el propio; azul, otro de los 80; rojo, de apoyo. Los que no tienen ficha quedan en el color del texto y no se pulsan.
 - El tema se aplica en un script en línea de `index.html`, mínimo y síncrono, y se cambia en `src/theme.ts`: los dos comparten clave y valores. `index.html` repite los dos valores de `--page`.
 - La ficha de madera es la marca: solo el 八 (cabecera y ayuda) y el 見 (buscador), con el mismo peso y tamaño de trazo. El favicon, el `apple-touch-icon` y la portada del audio son planos.
-- **Cuadrícula:** toda palabra y todo kana se escribe en papel cuadriculado, un carácter por casilla, con `squaredWord()` o `layPaper()` (`src/paper.ts`). Van sin ella los 80 kanji de la portada, la lista de resultados del buscador, las frases y las lecturas. La guía discontinua es solo de las casillas grandes: en una pequeña, 二 parece 三.
-- **Lectura sobre las casillas:** la reparte `src/lib/furigana.ts` con las lecturas on y kun de `collection.json`; si no bastan, va sobre todo el grupo. No repartas ninguna a mano. Mide 11 px o más y nunca se pisa con la de al lado: si falta sitio, da a la palabra una línea propia antes que encoger la casilla.
+- **Cuadrícula:** toda palabra y todo kana se escribe en papel cuadriculado, un carácter por casilla, con `squaredWord()` o `layPaper()` (`src/paper.ts`). Una frase se dibuja siempre con `renderSentence()` (`src/sentence-ui.ts`): una hoja con todas las casillas del ancho, sin huecos entre palabras, como se escribe en Japón, y debajo su lectura, siempre con espacios, y su significado. Van sin ella los 80 kanji de la portada, la lista de resultados del buscador, las notas y las lecturas. La guía discontinua es solo de las casillas grandes: en una pequeña, 二 parece 三.
+- **Lectura sobre las casillas:** solo en las palabras; en las frases va debajo, seguida. La reparte `src/lib/furigana.ts` con las lecturas on y kun de `collection.json`; si no bastan, va sobre todo el grupo. No repartas ninguna a mano. Mide 11 px o más y nunca se pisa con la de al lado: si falta sitio, da a la palabra una línea propia antes que encoger la casilla.
 
 ## Interacción y accesibilidad
 
@@ -97,12 +97,13 @@ npm run check:build
 - Mientras se compone texto en japonés (`isComposing`), ningún atajo responde.
 - Las pestañas, el desplegable y la lista de resultados siguen los patrones de WAI-ARIA. Escape borra la búsqueda o cierra la ventana abierta.
 - **Trazo a trazo solo se escriben** la presentación, el kanji grande de su ventana y de su pantalla completa, y el resultado elegido del buscador y su vista: al aparecer, en 3 segundos como mucho; al pulsarlo, despacio y sin límite, para seguir el orden y la dirección (`strokeTimes(…, true)`). Con el teclado se repite la palabra entera. Usa `writtenKanji()` para un kanji y `writeWord()` para una palabra. Pulsar una de esas casillas nunca abre otra cosa. Las demás son fijas, y las de un kanji con ficha son el botón que la abre.
+- **Botones de icono:** el ojo del significado y el altavoz del audio van sin texto, con su nombre en `title` y para lectores de pantalla.
 - Solo el 見 del buscador se hunde como un botón; el 八 de la cabecera, no.
 
 ## Texto japonés
 
-- Las frases solo se parten en los espacios entre bloques: `word-break: keep-all`, y cada bloque con botones en un `.kanji-sentence-block`. No uses `overflow-wrap: anywhere` en las tablas de contadores.
-- Un bloque de una forma verbal o de adjetivo mide como máximo 228 px a 320 px de ancho. Los adjetivos な se escriben `では ありません`, con espacio.
+- Las frases solo se parten en los espacios entre bloques: en la hoja, cada bloque es un `.paper-piece`; en una nota con botones, un `.kanji-sentence-block`.
+- Un bloque de una frase tiene como máximo 12 caracteres, con el punto: con más, sus casillas miden menos de 20 px a 320 px de ancho. Los adjetivos な se escriben `では ありません`, con espacio.
 - Las cuatro formas van en el orden de clase: afirmativo arriba y negativo abajo, presente a la izquierda y pasado a la derecha.
 - Una palabra escrita solo en hiragana no repite su lectura (`squaredWord()`).
 - El japonés dentro de texto en DM Sans necesita `font-family: var(--japanese)` o `var(--japanese-reading)`; si no, sale con la fuente del sistema.

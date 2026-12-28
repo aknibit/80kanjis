@@ -39,7 +39,7 @@ const content = `
       <p>El nivel que eliges junto al buscador vale para todas las secciones, y este navegador lo recuerda.</p>
       <p>En Kanjis cuenta la entrada más difícil de la fila: para ser Fácil, las cuatro tienen que serlo. <b>Sin completar</b> son las filas a las que les falta alguna por marcar y no tienen ninguna media ni difícil.</p>`)}
     ${topic('Practicar', `
-      <p>Las traducciones de las frases están tapadas para que intentes adivinarlas: <b>Significado</b> las descubre y <b>Audio</b> las lee en japonés.</p>
+      <p>Las traducciones de las frases están tapadas para que intentes adivinarlas: <b>el ojo</b> las descubre y <b>el altavoz</b> las lee en japonés.</p>
       <p>En Vocabulario, <b>Flashcards</b> pasa el significado al reverso: pulsa una ficha para darle la vuelta. También se recuerda.</p>`)}
     ${topic('Teclado', `
       <dl class="about-keys">

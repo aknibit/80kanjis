@@ -100,13 +100,52 @@ export function squaredWord(written: string, { reading, split, button }: Squared
   let opens = false;
   const readings = own && split ? pairReadings(written, own).readings : [];
   lay(paper, piecesOf(written).map((text, index) => ({ text, parts: readings[index] ? split!(text.replace(/[／〜]/gu, ''), readings[index]) : undefined })), (character) => {
-    const pressed = button?.(character);
-    if (pressed) { opens = true; return pressed; }
-    const still = span('', character);
-    still.setAttribute('aria-hidden', 'true');
-    return still;
+    const own = stillOr(button, character);
+    opens ||= own instanceof HTMLButtonElement;
+    return own;
   });
   if (!opens) paper.setAttribute('aria-hidden', 'true');
+  fragment.append(whole, paper);
+  return fragment;
+}
+
+/** The square of a character: the one that opens something, within reach of a screen reader, or a still one, which is not. */
+function stillOr(button: SquaredWord['button'], character: string): HTMLElement {
+  const square = button?.(character) ?? span('', character);
+  if (!(square instanceof HTMLButtonElement)) square.setAttribute('aria-hidden', 'true');
+  return square;
+}
+
+export interface SquaredSentence {
+  /** The square of a kanji that opens something, or that stands out. */
+  readonly button?: SquaredWord['button'];
+  /** Whether a block has the word that the sentence is there for. */
+  readonly marked?: (block: string) => boolean;
+}
+
+/**
+ * A sentence on a sheet of squared paper as wide as its place. It is written as in Japan, without spaces, but the line only
+ * breaks between its blocks: one that does not fit goes whole to the next. The sheet draws all the squares, used or not, so
+ * those of every line match (style.css).
+ */
+export function squaredSentence(written: string, { button, marked }: SquaredSentence = {}): DocumentFragment {
+  const fragment = document.createDocumentFragment();
+  const whole = span('visually-hidden paper-text', written);
+  const paper = span('paper paper--sentence');
+  whole.lang = paper.lang = 'ja';
+  const squares = span('sentence-squares');
+  for (const block of written.split(' ')) {
+    const piece = span('paper-piece');
+    // The full stop is not part of the word.
+    const end = marked?.(block) ? [...block.replace(/\p{P}+$/u, '')].length : 0;
+    piece.append(...[...block].map((character, place) => {
+      const square = squareOf(character, (own) => stillOr(button, own));
+      if (place < end) square.classList.add('is-marked');
+      return square;
+    }));
+    squares.append(piece);
+  }
+  paper.append(squares);
   fragment.append(whole, paper);
   return fragment;
 }

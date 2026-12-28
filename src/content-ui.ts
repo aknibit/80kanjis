@@ -1,13 +1,14 @@
-import type { ContentEntry, ContentGroup, CounterEntry, CounterExample, ExampleForm, LexiconEntry, KanaEntry, NavigationSection, StudyDocument } from './content-types.ts';
+import type { ContentEntry, ContentExample, ContentGroup, CounterEntry, CounterExample, ExampleForm, LexiconEntry, KanaEntry, NavigationSection, StudyDocument } from './content-types.ts';
 import type { Difficulty } from './types.ts';
 import { difficulties, filterByGroupAndDifficulty, searchContent, shuffled, type DifficultyFilter } from './lib/content.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
 import { difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
 import { counterSentenceAudioFile, exampleAudioFile } from './lib/audio.ts';
 import { setupMasonry } from './masonry.ts';
-import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
+import { setupMeaningFilter } from './meaning-ui.ts';
 import { pairReadings, type SplitReading } from './lib/furigana.ts';
 import { layPaper, squaredWord } from './paper.ts';
+import { renderSentence } from './sentence-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
 import type { SearchBar } from './search-bar.ts';
@@ -88,47 +89,21 @@ const plainText: WriteJapanese = (written) => written;
 
 /** How a page shows the words and the sentences of its entries. */
 interface SentenceTools {
+  /** A note, in running text. */
   readonly write: WriteJapanese;
+  /** A sentence, with its kanji as buttons if the page has them, and its Audio, from its file in the section's folder. */
+  readonly sentence: (sentence: ContentExample, audioFile?: string) => HTMLElement;
   readonly split: SplitReading;
   /** A word on squared paper, with its reading, and its kanji as buttons if the page has them. */
   readonly word: (written: string, reading: string) => Node;
-  /** Whether their translations are sand, with a «Significado» button, as in the kanji dialog. */
-  readonly veiled: boolean;
-  /** The Audio button of a sentence, from its file in the section's folder. */
-  readonly audio?: (file: string, written: string) => HTMLElement;
 }
 
-/**
- * The translation of a sentence as sand, with its «Significado» button and, if it has one, its Audio: at its right, or
- * under it when there is no room.
- */
-export function meaningLine(meaning: HTMLElement, audio?: HTMLElement): HTMLElement {
-  const controls = node('span', 'example-controls');
-  controls.append(meaningButton(meaning));
-  if (audio) controls.append(audio);
-  const line = node(meaning.tagName === 'P' ? 'div' : 'span', 'example-meaning-line');
-  line.append(meaning, controls);
-  return line;
-}
-
-/** The translation of a sentence: in clear, or as sand with its buttons. */
-function renderMeaning(meaning: HTMLElement, tools: SentenceTools, audioFile?: string, written = ''): HTMLElement {
-  if (!tools.veiled) return meaning;
-  return meaningLine(meaning, audioFile === undefined ? undefined : tools.audio?.(audioFile, written));
-}
-
-/**
- * The example or sentence of a form: written, its reading in kana and the translation, one under the other. Only the
- * sentence has Audio.
- */
+/** The example or the sentence of a form. Only the sentence has Audio. */
 function renderCounterExample(example: CounterExample, kind: 'example' | 'sentence', tools: SentenceTools,
   audioFile?: string): HTMLElement {
   const cell = node('td', `counter-${kind}`);
   cell.setAttribute('role', 'cell');
-  const written = japanese('span', 'counter-example-written', '');
-  written.append(tools.write(example.written));
-  cell.append(written, japanese('span', 'counter-example-reading', example.reading),
-    renderMeaning(node('span', 'counter-example-meaning', example.meaning), tools, audioFile, example.written));
+  cell.append(tools.sentence(example, audioFile));
   return cell;
 }
 
@@ -342,13 +317,7 @@ function renderWord(entry: LexiconEntry, group: string | undefined, card: boolea
   entry.examples!.forEach((example, index) => {
     const item = node('li', 'lexicon-example');
     if (example.form) item.append(node('p', 'lexicon-example-form', formLabels[example.form]));
-    const written = japanese('p', 'lexicon-example-written', '');
-    written.append(tools.write(example.written));
-    item.append(written);
-    // A sentence without kanji (テニスが できます。) needs no reading line, as in the guides.
-    if (example.reading !== example.written) item.append(japanese('p', 'lexicon-example-reading', example.reading));
-    item.append(renderMeaning(node('p', 'lexicon-example-meaning', example.meaning), tools,
-      exampleAudioFile(entry.id, example, index), example.written));
+    item.append(tools.sentence(example, exampleAudioFile(entry.id, example, index)));
     list.append(item);
   });
   body.append(label, list);
@@ -409,11 +378,7 @@ function renderGuides(data: StudyDocument): HTMLElement {
     article.append(node('h3', '', guide.title));
     for (const paragraph of guide.paragraphs) article.append(node('p', '', paragraph));
     for (const example of guide.examples ?? []) {
-      const sample = node('div', 'guide-example');
-      sample.append(japanese('p', 'guide-written', example.written));
-      if (example.reading !== example.written) sample.append(japanese('p', 'word-reading', example.reading));
-      sample.append(node('p', '', example.meaning));
-      article.append(sample);
+      article.append(renderSentence(example, { clear: true }));
     }
     details.append(article);
   }
@@ -450,11 +415,14 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
   audioStatus.setAttribute('aria-live', 'polite');
   const sentenceTools: SentenceTools = {
     write: kanji ? (written) => kanji.renderText(written) : plainText,
+    // Where the sentences have audio, their translations are hidden too, as in the kanji dialog.
+    sentence: (sentence, file) => {
+      const options = { clear: !audio, audio: audio && file !== undefined ? audio.pronunciation.createSentenceButton(
+        `${audio.directory}:${file}`, sentence.written, file, audioStatus, audio.directory) : undefined };
+      return kanji ? kanji.renderLinkedSentence(sentence, options) : renderSentence(sentence, options);
+    },
     split,
     word: (written, reading) => (kanji ? kanji.renderWord({ written, reading }) : squaredWord(written, { reading, split })),
-    veiled: Boolean(audio),
-    audio: audio && ((file, written) => audio.pronunciation.createSentenceButton(`${audio.directory}:${file}`, written, file,
-      audioStatus, audio.directory)),
   };
   // The menu already says which section this is, so the search comes first: its title is only for screen readers, and
   // its description opens the study notes.
