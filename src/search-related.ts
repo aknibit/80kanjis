@@ -22,6 +22,7 @@ import { layPaper, squaredWord } from './paper.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import { otherSentences, renderSentence } from './sentence-ui.ts';
 import type { Difficulty } from './types.ts';
+import { createViewBar } from './view-bar.ts';
 
 /** What the sheet uses of the page around it. */
 export interface RelatedTools {
@@ -57,7 +58,6 @@ const listSize = 6;
 const stripSize = 12;
 /** More words than fit in a line, however short they are. */
 const lineSize = 12;
-const backIcon = chevron('M19 12H5m6-6-6 6 6 6');
 /** The search parameter of the view with everything: the id of its entry. */
 const wordParameter = 'word';
 const addressWord = () => new URL(window.location.href).searchParams.get(wordParameter);
@@ -452,16 +452,9 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   function setupEverything() {
     const view = node('dialog', 'related-view');
     view.setAttribute('aria-labelledby', 'related-view-title');
-    const bar = node('div', 'kanji-focus-bar');
-    const barContent = node('div', 'kanji-focus-bar-content shell');
-    const back = node('button', 'kanji-focus-back');
-    back.type = 'button';
-    back.setAttribute('aria-keyshortcuts', 'Escape');
-    back.innerHTML = backIcon;
     const backLabel = node('span', '', 'Volver');
     const backTo = node('span', 'kanji-focus-back-more');
     backLabel.append(backTo);
-    back.append(backLabel);
     const steps = node('nav', 'kanji-focus-nav');
     const arrow = (direction: 'previous' | 'next') => {
       const button = node('button', 'kanji-focus-step');
@@ -474,9 +467,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     const after = arrow('next');
     const position = node('span', 'kanji-focus-position');
     steps.append(before, position, after);
-    const context = node('p', 'list-context');
-    barContent.append(back, context, steps);
-    bar.append(barContent);
+    const { element: bar, back, context } = createViewBar(backLabel, steps);
     const title = node('h2', 'visually-hidden');
     title.id = 'related-view-title';
     // Stepping keeps the focus on the arrow, so the new word is announced here.

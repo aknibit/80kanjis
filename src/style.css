@@ -964,10 +964,14 @@ button.kanji-square:hover { border-color: var(--accent); }
 /* The bar spans the content below it: 640 px, or both columns on wide screens. */
 .kanji-focus-bar-content, .kanji-focus-body { max-width: 640px; }
 .kanji-focus-bar-content { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
-.kanji-focus-back { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 10px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--surface-raised); color: var(--text); font-size: 14px; font-weight: 550; white-space: nowrap; }
-.kanji-focus-back:hover { background: var(--hover); }
+/* The tile of the header and, beside it, where it goes: both are the button. */
+.kanji-focus-back { display: inline-flex; flex: none; align-items: center; gap: 10px; padding: 0; border: 0; border-radius: 6px; background: none; }
+.kanji-focus-back .brand-seal { --tile-width: 34px; --tile-height: 36px; --tile-rest: 2px; border-radius: 6px; font-size: 23px; line-height: 1; }
+.kanji-focus-back-label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 10px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--surface-raised); color: var(--text); font-size: 14px; font-weight: 550; white-space: nowrap; }
+.kanji-focus-back:hover .kanji-focus-back-label { background: var(--hover); }
 .kanji-focus-back svg, .kanji-focus-step svg { width: 18px; height: 18px; flex-shrink: 0; }
 .kanji-focus-nav { display: flex; align-items: center; gap: 6px; }
+.kanji-focus-bar .theme-button { flex: none; width: 40px; height: 40px; }
 .kanji-focus-step { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 40px; height: 40px; padding: 0 9px; border: 1px solid var(--action-border); border-radius: 6px; background: var(--action-bg); color: var(--accent); }
 .kanji-focus-step:not([aria-disabled='true']):hover { background: var(--action-hover-bg); border-color: var(--action-hover-border); color: var(--accent-strong); }
 .kanji-focus-step[aria-disabled='true'] { cursor: default; opacity: .4; }
@@ -1402,9 +1406,13 @@ button.kanji-square:hover { border-color: var(--accent); }
   .section-nav-main, .section-nav-support { display: contents; }
   .section-nav-support .section-link:first-child { margin-inline-start: auto; }
 }
+/* No room for them on phones. */
+@media (max-width: 720px) { .kanji-focus-bar :is(.brand-seal, .theme-button) { display: none; } }
 /* No room beside the arrows: a line of its own under them, unless it would only say again that they are all. */
-@media (max-width: 680px) {
+@media (max-width: 900px) {
   .kanji-focus-bar-content { flex-wrap: wrap; }
+  .kanji-focus-bar-content:has(> .list-context[data-narrowed]:not([hidden])) { padding-top: 8px; }
+  .kanji-focus-nav { margin-inline-start: auto; }
   .list-context { order: 1; flex: 0 0 100%; justify-content: flex-start; margin: -4px 0 10px; }
   .list-context:not([data-narrowed]) { display: none; }
   .list-context-query { max-width: none; }
@@ -1532,7 +1540,7 @@ button.kanji-square:hover { border-color: var(--accent); }
   /* Two lines down to 320 px, also with Adjetivos y adverbios in bold. */
   .section-link { padding-inline: 6px; }
   /* The full-screen bar fits «Todos los kanji» from 375 px; below, «Todos» alone, and the rest is still read out. */
-  .kanji-focus-back { padding-inline: 8px 12px; }
+  .kanji-focus-back-label { padding-inline: 8px 12px; }
   .kanji-focus-back-more { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1562,7 +1570,8 @@ button.kanji-square:hover { border-color: var(--accent); }
   .related-detail .related-star-actions { --action-height: 32px; }
   .related-correction-button { position: relative; }
   .related-correction-button::after { content: ''; position: absolute; inset: -11px -8px; }
-  .kanji-focus-back { min-height: 44px; }
+  .kanji-focus-back-label { min-height: 44px; }
+  .kanji-focus-bar .theme-button { width: 44px; height: 44px; }
   .kanji-focus-step { min-width: 44px; height: 44px; }
 }
 /* No focus ring after a click or a tap, also when a script moves the focus (src/input-modality.ts). The rings that are

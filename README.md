@@ -67,7 +67,7 @@ npm run dev
 
 ### Themes, keyboard and accessibility
 
-- The light and dark themes follow the system until the button in the header overrides it.
+- The light and dark themes follow the system until the button in the header overrides it. The full-screen views have it too, except on phones.
 - What is studied has a contrast of 7:1 (WCAG AAA) and the rest of the text, 4.5:1 (AA). A system that asks for more contrast gets it, and one that asks for less motion gets no animations.
 - `/` goes to the search, ↑ and ↓ go through its results, Enter opens the one picked, ← and → step between kanji in full screen, and Escape clears the search or closes what is open.
 - The «?» button opens a help window with all of this, the sources and the credits.

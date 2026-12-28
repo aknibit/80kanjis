@@ -6,6 +6,7 @@ import { vocabularyItemId } from './lib/study-catalog.ts';
 import { sentenceAudioFile, type SentenceGroup } from './lib/audio.ts';
 import { contextText, isNarrowed, paintContext, type ListContext } from './list-context.ts';
 import { warmStrokes, writtenKanji } from './kanji-writing.ts';
+import { createViewBar } from './view-bar.ts';
 import { setupMeaningFilter } from './meaning-ui.ts';
 import { squaredWord } from './paper.ts';
 import { itemControls, otherSentences, renderSentence, type SentenceOptions } from './sentence-ui.ts';
@@ -142,7 +143,6 @@ export interface KanjiDetailsPage {
 }
 
 const icon = (path: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
-const backIcon = icon('M19 12H5m6-6-6 6 6 6');
 const stepIcons = { previous: icon('m15 5-7 7 7 7'), next: icon('m9 5 7 7-7 7') } as const;
 const expandIcon = icon('M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5');
 
@@ -393,11 +393,6 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     view.id = 'kanji-focus';
     view.setAttribute('aria-labelledby', 'kanji-focus-title');
     view.setAttribute('aria-describedby', 'kanji-focus-description');
-    const bar = node('div', 'kanji-focus-bar');
-    const barContent = node('div', 'kanji-focus-bar-content shell');
-    const back = node('button', 'kanji-focus-back');
-    back.type = 'button';
-    back.setAttribute('aria-keyshortcuts', 'Escape');
     // On narrow phones only its first word shows; a screen reader still reads it all. Other pages name themselves. With a
     // level or a search, behind there is not «Todos los kanji» but a list of some.
     const backLabel = node('span', '');
@@ -408,16 +403,12 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       else if (isNarrowed(page.context())) backLabel.replaceChildren('Volver', node('span', 'kanji-focus-back-more', ' a la lista'));
       else backLabel.replaceChildren('Todos', node('span', 'kanji-focus-back-more', ' los kanji'));
     };
-    back.innerHTML = backIcon;
-    back.append(backLabel);
     const steps = node('nav', 'kanji-focus-nav');
     const previous = createStep('previous');
     const next = createStep('next');
     const position = node('span', 'kanji-focus-position');
     steps.append(previous, position, next);
-    const context = node('p', 'list-context');
-    barContent.append(back, context, steps);
-    bar.append(barContent);
+    const { element: bar, back, context } = createViewBar(backLabel, steps);
     // Stepping keeps the focus on the arrow, so the new kanji is announced here.
     const announcement = node('p', 'visually-hidden');
     announcement.setAttribute('role', 'status');

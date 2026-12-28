@@ -17,7 +17,7 @@ import { setupKanjiDetails, type KanjiDetails } from './kanji-ui.ts';
 import { setupPronunciation } from './pronunciation-ui.ts';
 import { createHomeIntro } from './home-intro.ts';
 import { createSearchBar, type SearchSetup } from './search-bar.ts';
-import { setupThemeToggle } from './theme.ts';
+import { createThemeButton, setupTheme } from './theme.ts';
 import { trackInputModality } from './input-modality.ts';
 import type { RelatedSheet } from './search-related.ts';
 import { queryInUrl, type View } from './view.ts';
@@ -25,9 +25,6 @@ import { version } from '../package.json';
 import './style.css';
 
 trackInputModality();
-
-const moonIcon = '<svg class="theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg>';
-const sunIcon = '<svg class="theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></svg>';
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
@@ -40,7 +37,6 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <div class="header-right">
       <span class="language-pair"><span lang="ja">日本語</span><span class="language-line"></span>ESPAÑOL</span>
       <div class="header-actions">
-        <button class="theme-button" id="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false">${moonIcon}${sunIcon}</button>
         <button class="about-button" id="open-about" type="button" aria-label="Ayuda" aria-haspopup="dialog">?</button>
       </div>
     </div>
@@ -53,7 +49,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <footer class="site-footer shell"><span><strong>80kanjis.</strong> Una pequeña colección, un gran comienzo. <span class="site-version">v${version}</span></span><a href="#top">Volver arriba <span aria-hidden="true">↑</span></a></footer>
 `;
 
-setupThemeToggle(document.querySelector<HTMLButtonElement>('#theme-toggle')!);
+setupTheme();
+document.querySelector('.header-actions')!.prepend(createThemeButton());
 document.querySelector('#app')!.append(createAboutDialog(document.querySelector('#open-about')!));
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {

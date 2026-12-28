@@ -60,6 +60,7 @@ npm run check:build
 | `src/lib/related.ts`, `src/search-related.ts` | La hoja de resultados del buscador: qué sale y cómo se dibuja |
 | `src/lib/sentence-words.ts` | Qué palabras usa una frase, leída con su lectura |
 | `src/paper.ts`, `src/sentence-ui.ts` | Cómo se dibujan una palabra y una frase en toda la web |
+| `src/view-bar.ts` | La barra de las dos vistas a pantalla completa: la del kanji y la de la palabra |
 | `src/lib/` | Lógica sin DOM, con sus tests al lado (añade los nuevos a `test` en `package.json`) |
 
 - Hay un solo buscador, un desplegable de dificultad, un reproductor y una ventana de kanji para toda la web. No crees otros en una sección.
