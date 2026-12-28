@@ -44,7 +44,7 @@ interface Piece {
 }
 const piecesOf = (written: string) => written.split(/(?<=[\s／])/u).map((piece) => piece.trim());
 
-function lay(paper: HTMLElement, pieces: readonly Piece[], make: Square) {
+function lay(paper: HTMLElement, pieces: readonly Piece[], make: Square, strip = false) {
   paper.classList.add('paper');
   const counts: number[] = [];
   const widths: number[] = [];
@@ -52,8 +52,8 @@ function lay(paper: HTMLElement, pieces: readonly Piece[], make: Square) {
     const piece = span('paper-piece');
     const [, before, word, after] = /^([／〜]*)(.*?)([／〜]*)$/u.exec(text)!;
     const marks = (characters: string) => [...characters].map((character) => span('paper-between', character));
-    // おてあらい, beside トイレ, needs no strip.
-    const units = parts?.some(({ reading }) => reading) ? parts : undefined;
+    // おてあらい, beside トイレ, needs no strip, unless all the words of a list have one.
+    const units = parts?.some(({ reading }) => reading) ? parts : strip ? [{ text: word }] : undefined;
     piece.classList.toggle('paper-piece--read', units !== undefined);
     piece.append(...marks(before),
       ...units ? units.map((part, index) => unitOf(part, units[index + 1], make)) : [...word].map((character) => squareOf(character, make)),
@@ -83,6 +83,8 @@ export interface SquaredWord {
   /** How it is read; a word in hiragana is its own reading, and shows none. */
   readonly reading?: string;
   readonly split?: SplitReading;
+  /** With the strip of the reading also when it is empty, for a list where the words with and without it go together. */
+  readonly strip?: boolean;
   /** The square of a kanji that opens something. */
   readonly button?: (character: string) => HTMLElement | undefined;
 }
@@ -91,7 +93,7 @@ export interface SquaredWord {
  * A word in still squares, with its reading over them. A screen reader reads both whole, not letter by letter, and the
  * kanji that open something stay within its reach.
  */
-export function squaredWord(written: string, { reading, split, button }: SquaredWord = {}): DocumentFragment {
+export function squaredWord(written: string, { reading, split, strip, button }: SquaredWord = {}): DocumentFragment {
   const fragment = document.createDocumentFragment();
   const own = reading !== undefined && reading.replace(/\s/gu, '') !== written.replace(/\s/gu, '') ? reading : undefined;
   const whole = span('visually-hidden paper-text', own ? `${written}, ${own}` : written);
@@ -103,7 +105,7 @@ export function squaredWord(written: string, { reading, split, button }: Squared
     const own = stillOr(button, character);
     opens ||= own instanceof HTMLButtonElement;
     return own;
-  });
+  }, strip);
   if (!opens) paper.setAttribute('aria-hidden', 'true');
   fragment.append(whole, paper);
   return fragment;

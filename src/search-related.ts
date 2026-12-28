@@ -52,8 +52,10 @@ const chevron = (path: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="
 const previousIcon = chevron('m15 5-7 7 7 7');
 const nextIcon = chevron('m9 5 7 7-7 7');
 /** The results of a page. On phones they are a strip to swipe, not a column, and so are the words. */
-const listSize = 8;
+const listSize = 6;
 const stripSize = 12;
+/** More words than fit in a line, however short they are. */
+const lineSize = 12;
 const backIcon = chevron('M19 12H5m6-6-6 6 6 6');
 const expandIcon = chevron('M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5');
 /** The search parameter of the view with everything: the id of its entry. */
@@ -280,11 +282,15 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
 
   /**
    * The arrows that go through a long list a page at a time, in the same place, with where they are: «1–9 de 32».
-   * `sizeOf` says how many fit now, and `show` draws them, from the place of the first.
+   * `sizeOf` says how many fit now, at most, and `show` draws them, from the place of the first; when it can only tell by
+   * drawing them, it leaves the ones that fit and returns how many.
    */
-  function pages<T>(name: string, sizeOf: () => number, show: (items: readonly T[], from: number) => void, onTurn?: (from: number) => void) {
+  function pages<T>(name: string, sizeOf: () => number, show: (items: readonly T[], from: number) => number | void, onTurn?: (from: number) => void) {
     let all: readonly T[] = [];
     let first = 0;
+    // The place after the last one drawn, and where the pages before this one start: they may not be of the same size.
+    let end = 0;
+    let before: number[] = [];
     const place = node('span', 'related-place');
     const step = (label: string, icon: string, by: 1 | -1) => {
       const button = node('button', 'related-step');
@@ -301,9 +307,11 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     };
     /** Whether there was another page that way. An arrow at the end stays focusable, so the focus is not lost there. */
     function turn(by: 1 | -1): boolean {
-      const next = first + by * sizeOf();
-      if (next < 0 || next >= all.length) return false;
-      first = next;
+      if (by === 1 ? end >= all.length : first === 0) return false;
+      if (by === 1) {
+        before.push(first);
+        first = end;
+      } else first = before.pop() ?? Math.max(0, first - sizeOf());
       draw();
       return true;
     }
@@ -312,30 +320,31 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     const pager = node('div', 'related-pager');
     pager.append(place, previous, next);
     function draw() {
-      const size = sizeOf();
-      first = Math.floor(first / size) * size;
-      const page = all.slice(first, first + size);
-      pager.hidden = all.length <= size;
-      place.textContent = `${page.length > 1 ? `${first + 1}–${first + page.length}` : first + 1} de ${all.length}`;
+      const page = all.slice(first, first + sizeOf());
+      end = first + (show(page, first) ?? page.length);
+      pager.hidden = first === 0 && end >= all.length;
+      place.textContent = `${end - first > 1 ? `${first + 1}–${end}` : end} de ${all.length}`;
       previous.setAttribute('aria-disabled', String(first === 0));
-      next.setAttribute('aria-disabled', String(first + size >= all.length));
-      show(page, first);
+      next.setAttribute('aria-disabled', String(end >= all.length));
+    }
+    /** The page that has this one, when all are of the same size. */
+    function open(index: number) {
+      const size = sizeOf();
+      before = [];
+      first = Math.floor(index / size) * size;
+      draw();
     }
     return {
       pager,
-      draw,
       turn,
       start(items: readonly T[]) {
         all = items;
-        first = 0;
-        draw();
+        open(0);
       },
-      /** The page that has this one. */
+      /** Another size: from about the same place. */
+      resize() { open(first); },
       reach(index: number) {
-        const size = sizeOf();
-        if (index >= first && index < first + size) return;
-        first = Math.floor(index / size) * size;
-        draw();
+        if (index < first || index >= end) open(index);
       },
     };
   }
@@ -375,46 +384,39 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   const wordList = node('ul', 'related-words');
   wordList.setAttribute('role', 'list');
   wordList.setAttribute('aria-labelledby', wordsTitle.id);
-  // How many columns there are depends on the width of the sheet: style.css decides, and says so in this property.
-  const columns = () => Number(getComputedStyle(wordList).getPropertyValue('--related-columns')) || 2;
-  let drawnColumns = 0;
-  function wordsPerPage(): number {
-    if (phone.matches) return stripSize;
-    drawnColumns = columns();
-    // Without sentences, their room is for more words.
-    return drawnColumns * (detailed?.sentences.length ? 1 : 2);
-  }
-  const wordPages = pages<RelatedEntry>('Palabras', wordsPerPage, (page) => {
-    wordList.replaceChildren(...page.map(drawWord));
-    shareRow(wordList);
+  // In a line, each as wide as it needs: only drawing them tells how many fit. On phones the line is a strip to swipe.
+  let drawnWidth = 0;
+  const wordPages = pages<RelatedEntry>('Palabras', () => (phone.matches ? stripSize : lineSize), (page) => {
+    const items = page.map(drawWord);
+    wordList.replaceChildren(...items);
     wordList.scrollLeft = 0;
-    // The whole meaning on hover, only where it is cut: over the others it would hide the word.
-    for (const meaning of wordList.querySelectorAll<HTMLElement>('.related-word-meaning')) {
-      if (meaning.scrollWidth > meaning.clientWidth) meaning.title = meaning.textContent ?? '';
+    drawnWidth = wordList.clientWidth;
+    if (!phone.matches) {
+      const end = wordList.getBoundingClientRect().right + 1;
+      const over = items.findIndex((item, index) => index > 0 && item.getBoundingClientRect().right > end);
+      if (over > 0) for (const item of items.splice(over)) item.remove();
     }
+    // Whole on hover, only what is cut: over the others it would hide the word.
+    for (const text of wordList.querySelectorAll<HTMLElement>('.related-word-meaning')) {
+      if (text.scrollWidth > text.clientWidth) text.title = text.textContent ?? '';
+    }
+    return items.length;
   });
   words.append(headed(wordsTitle, wordPages.pager), wordList);
 
-  /** The columns of some words, for each number of them that style.css can choose. All are the same, but one with a long
-      word is as wide as its squares need to measure 27 px, or as its share of the row if they do not all fit. */
-  function shareRow(list: HTMLElement) {
-    const needs = [...list.querySelectorAll<HTMLElement>('.paper')].map((paper) => Number(paper.style.getPropertyValue('--width')) * 27 + 26);
-    for (const count of [2, 3, 4]) {
-      const columns = Array.from({ length: count }, (_, column) => Math.max(0, ...needs.filter((_, place) => place % count === column)));
-      const all = columns.reduce((sum, need) => sum + need, 0) || 1;
-      list.style.setProperty(`--related-tracks-${count}`, columns
-        .map((need) => `minmax(min(${need}px, (100% - ${(count - 1) * 8}px) * ${Math.floor(need / all * 1e4) / 1e4}), 1fr)`).join(' '));
-    }
-  }
-
+  /** One of the words around: how it is written, on squared paper without a frame around it, and under it its level and what it means. */
   function drawWord(entry: RelatedEntry): HTMLElement {
     const item = node('li', 'related-word');
     const link = way(entry, 'related-word-link');
     const written = node('span', 'related-word-written');
-    written.append(squaredWord(entry.written, { reading: entry.reading, split: kanji()?.split ?? createReadingSplitter() }));
-    link.append(written, slashed('span', 'related-word-meaning', entry.meaning));
+    written.append(squaredWord(entry.written, { reading: entry.reading, split: kanji()?.split ?? createReadingSplitter(), strip: true }));
+    // For style.css: a long word also gives its width to its meaning.
+    item.style.setProperty('--word', String([...entry.written].length));
+    const sense = node('span', 'related-word-sense');
     const level = levelDots(entry.difficulty);
-    if (level) link.append(level);
+    if (level) sense.append(level);
+    sense.append(slashed('span', 'related-word-meaning', entry.meaning));
+    link.append(written, sense);
     item.append(link);
     return item;
   }
@@ -433,10 +435,8 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   const sentencesTitle = node('h2', 'related-title', 'Frases');
   sentencesTitle.id = 'related-sentences-title';
   sentenceList.setAttribute('aria-labelledby', sentencesTitle.id);
-  // As with the columns of the words, style.css says how many there is room for.
-  const lines = () => Number(getComputedStyle(sentenceList).getPropertyValue('--related-lines')) || 1;
-  let drawnLines = 0;
-  const sentencePages = pages<RelatedSentence>('Frases', () => { drawnLines = lines(); return drawnLines; }, (page) => {
+  // One at a time: «Ver todo» has them all.
+  const sentencePages = pages<RelatedSentence>('Frases', () => 1, (page) => {
     hush(sentences);
     audioStatus.textContent = '';
     sentenceList.replaceChildren(...page.map((sentence) => drawSentence(sentence, audioStatus)));
@@ -547,9 +547,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
         return item;
       })));
       allWords.hidden = related.length === 0;
-      const cards = listOf('related-words', related.map(drawWord));
-      shareRow(cards);
-      allWords.replaceChildren(heading(entry.kind === 'kana' ? 'Palabras que empiezan así' : 'Palabras relacionadas', related.length), cards);
+      allWords.replaceChildren(heading(entry.kind === 'kana' ? 'Palabras que empiezan así' : 'Palabras relacionadas', related.length), listOf('related-words', related.map(drawWord)));
       const allOf = (list: readonly RelatedSentence[]) => listOf('related-all-sentences', list.map((sentence) => drawSentence(sentence, status, marks)));
       said.replaceChildren(heading('Frases', used.length), status, used.length > 0 ? allOf(used)
         : node('p', 'related-view-empty', level === null || others.length === 0 ? 'Todavía no hay frases que la usen.' : `No hay frases de dificultad ${difficultyLabels[level]} que la usen.`));
@@ -815,14 +813,12 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     }
   });
 
-  // Another width: as many as fit now, from the same place.
-  wide.addEventListener('change', () => { if (shown) resultPages.draw(); });
-  phone.addEventListener('change', () => { if (shown) { resultPages.draw(); wordPages.draw(); } });
+  // Another width: as many as fit now.
+  wide.addEventListener('change', () => { if (shown) resultPages.resize(); });
+  phone.addEventListener('change', () => { if (shown) { resultPages.resize(); wordPages.resize(); } });
   new ResizeObserver(() => {
-    if (!shown) return;
-    if (!phone.matches && columns() !== drawnColumns) wordPages.draw();
-    if (lines() !== drawnLines) sentencePages.draw();
-  }).observe(around);
+    if (shown && !words.hidden && wordList.clientWidth !== drawnWidth) wordPages.resize();
+  }).observe(wordList);
   // Escape goes back to the box, where it clears the search.
   host.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || event.defaultPrevented) return;

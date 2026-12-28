@@ -119,10 +119,9 @@
   --search-text: #4b5545;
   --search-rule: #175c4526;
   --search-picked: #ffffff99;
-  /* The hollow of the result picked (.related-detail), and the cards in it. */
+  /* The hollow of the result picked (.related-detail). */
   --well: #ffffff99;
   --well-star: #d5e6de8c;
-  --well-card: #ffffffa6;
   --well-line: #175c4521;
   --well-shade: inset 0 0 0 1px #175c451f, inset 0 2px 5px #0d3d2d24, inset 0 8px 18px -10px #0d3d2d2e;
   --well-light: 0 1px 0 #ffffffcc;
@@ -251,7 +250,6 @@
   --search-picked: #74c4a024;
   --well: #0a0f0c73;
   --well-star: #74c4a01c;
-  --well-card: #ffffff08;
   --well-line: #74c4a024;
   --well-shade: inset 0 0 0 1px #00000047, inset 0 2px 5px #00000061, inset 0 10px 20px -12px #00000080;
   --well-light: 0 1px 0 #ffffff1a;
@@ -430,7 +428,7 @@ kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; disp
 /* Clipped, not hidden: a hidden box still scrolls when the focus enters it while it unfolds. */
 .related-fold { min-width: 0; min-height: 0; overflow: hidden; overflow: clip; margin: 0 -16px -20px; }
 /* Two rows: the list and the one picked, and under them the arrows of the list and the foot. */
-.related-sheet { --body-height: 416px; --row-height: 52px; display: grid; grid-template-columns: 316px minmax(0, 1fr); grid-template-rows: auto minmax(var(--body-height), auto) 48px; column-gap: 18px; margin: 26px 16px 20px; }
+.related-sheet { --body-height: 312px; --row-height: 52px; display: grid; grid-template-columns: 316px minmax(0, 1fr); grid-template-rows: auto minmax(var(--body-height), auto) 48px; column-gap: 18px; margin: 26px 16px 20px; }
 .search-bar:has(> .search-related.is-open) { padding-bottom: 20px; }
 /* Over the rest, only when the search was corrected. */
 .related-correction { grid-area: 1 / 1 / auto / -1; margin: 0 0 12px; padding: 0 10px; font-size: 14px; line-height: 1.5; color: var(--text); }
@@ -460,8 +458,6 @@ kbd { font-family: inherit; font-size: 14px; min-width: 28px; height: 30px; disp
 .related-detail::after { content: ''; position: absolute; z-index: 3; inset: 0; border-radius: inherit; box-shadow: var(--well-shade); pointer-events: none; }
 .related-detail .related-title { color: var(--search-text); }
 .related-detail .related-star { background: linear-gradient(var(--well-star), transparent); }
-.related-detail .related-word-link { background: var(--well-card); }
-.related-detail .related-word-link:hover { background: var(--surface); }
 .related-star { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 22px; padding: 14px 24px; border-radius: 18px 18px 0 0; background: linear-gradient(var(--accent-wash), color-mix(in srgb, var(--accent-wash) 25%, var(--surface))); }
 .related-star p { margin: 0; }
 .related-star .word-reading { font-size: 17px; line-height: 1.45; word-break: keep-all; }
@@ -519,27 +515,31 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .difficulty-badge.related-level { flex: none; width: auto; height: auto; padding: 0; }
 .related-around { container: related / inline-size; display: grid; align-content: start; min-width: 0; padding: 0 24px; }
 .related-group { min-width: 0; }
-.related-around > .related-group { padding-block: 15px; border-top: 1px solid var(--well-line); }
+/* A line under the star; between the words and the sentences, their titles are enough. */
+.related-around > .related-group { padding-block: 10px; border-top: 1px solid var(--well-line); }
+.related-group--words:not([hidden]) + .related-group--sentences { border-top: 0; }
 .related-title { margin: 0; font-size: 12px; font-weight: 600; line-height: 20px; letter-spacing: 0; color: var(--label); }
 .related-heading { display: flex; align-items: center; gap: 12px; min-height: 32px; }
 .related-heading > .related-title { margin-inline-end: auto; white-space: nowrap; }
 .related-around .related-heading { min-height: 28px; margin-bottom: 4px; }
 .related-around .related-step { width: 28px; height: 26px; }
-/* The words of a page, in as many columns as fit: --related-columns also tells search-related.ts. Phones swipe through
-   them in a strip instead. */
-/* The columns are the same, unless there is a long word: then its own is wider (search-related.ts). */
-.related-words { --related-columns: 2; display: grid; grid-template-columns: var(--related-tracks-2); gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
-.related-word { container: related-word / inline-size; position: relative; display: grid; min-width: 0; }
-@container related (min-width: 630px) { .related-words { --related-columns: 3; grid-template-columns: var(--related-tracks-3); } }
-@container related (min-width: 860px) { .related-words { --related-columns: 4; grid-template-columns: var(--related-tracks-4); } }
-.related-word-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 6px 8px; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; text-align: start; text-decoration: none; transition: border-color .15s, background-color .15s; }
-.related-word-link:hover { border-color: var(--action-hover-border); background: var(--action-bg); }
-.related-word-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.related-word-written { grid-column: 1 / -1; line-height: 1; color: var(--text); white-space: nowrap; }
-.related-word-written > .paper { --square: min(34px, calc((100cqi - 22px) / var(--width))); }
-.related-word .related-level { align-self: end; }
-.related-word .related-level .difficulty-icon { width: 24px; height: 12px; }
-.related-word-meaning { display: -webkit-box; overflow: hidden; margin-top: 1px; font-size: 13px; line-height: 1.4; color: var(--meaning-strong); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* The words around, on squared paper without a frame, each as wide as it needs: in the card, in a line, as many as fit
+   (search-related.ts); in the view of the word, all of them. The squares are smaller only if one word alone would not
+   fit. The first starts where the rest of the group does. Phones swipe through them in a strip. */
+.related-words { --square: 40px; display: flex; flex-wrap: wrap; gap: 12px 6px; margin: 0 -8px; padding: 0; list-style: none; }
+.related-word { flex: none; display: grid; min-width: 0; max-width: min(100%, max(204px, var(--square) * var(--word) + 24px)); }
+.related-word-link { display: grid; grid-template-rows: 60px auto; gap: 5px; min-width: 0; padding: 2px 8px 3px; border: 0; border-radius: 6px; background: transparent; text-align: start; text-decoration: none; }
+/* Pointed at, its squares light up, as the one of a kanji that opens does. */
+.related-word-link :is(.paper-square, .paper-reading) { transition: border-color .15s; }
+@media (hover: hover) { .related-word-link:hover { --square-line: color-mix(in srgb, var(--accent) 70%, transparent); } }
+.related-word-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.related-word-written { align-self: end; line-height: 1; color: var(--text); white-space: nowrap; }
+.related-word-written > .paper { --strip: 20px; --square: min(40px, (100cqi - 20px) / var(--width)); vertical-align: bottom; }
+/* Two ways to write it, one beside the other. */
+.related-word-written > .paper:has(> wbr) { --square: min(40px, (100cqi - 20px) / (var(--all) + 1)); flex-wrap: nowrap; }
+.related-word-sense { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.related-word-sense > .related-level .difficulty-icon { width: 24px; height: 12px; margin-inline-start: -2px; }
+.related-word-meaning { overflow: hidden; font-size: 14px; line-height: 19px; color: var(--meaning-strong); text-overflow: ellipsis; white-space: nowrap; }
 .related-pager { display: flex; align-items: center; gap: 4px; }
 .related-place { margin-inline-end: 6px; font-size: 12px; color: var(--count-text); }
 .related-step { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--action-border); border-radius: 6px; background: var(--action-bg); color: var(--accent); }
@@ -547,21 +547,16 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-step:hover { border-color: var(--action-hover-border); background: var(--action-hover-bg); }
 .related-step[aria-disabled='true'] { opacity: .4; cursor: default; }
 .related-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* In the card a word takes two lines, the same height for all: how it is written, and what it means, with its level. */
-.related-around .related-words { margin: 0; align-content: start; }
-.related-around .related-word-link { grid-template-rows: 49px auto; align-items: center; gap: 0 8px; padding: 6px 12px 8px; }
-.related-around .related-word-written { align-self: end; }
-.related-around .related-word-written > .paper { --strip: 17px; --square: min(33px, calc((100cqi - 26px) / var(--width))); }
-.related-around .related-word-meaning { display: block; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
+/* In the card, in one line: what does not fit in its line is cut, and shows whole on hover. */
+.related-around .related-words { flex-wrap: nowrap; }
 .related-around .related-word-meaning wbr { display: none; }
-.related-around .related-word .related-level { align-self: center; }
 /* In the star it is no taller than the reading beside it. */
 .related-detail .related-star .audio-button { height: 24px; }
-.related-sentences { --related-lines: 1; display: grid; margin: 0; padding: 0; list-style: none; }
-/* With room, the titles and their arrows go in a margin at the left, and each sentence in two lines: what it says, with
-   its reading and its buttons, and under it what it means. */
-@container related (min-width: 630px) {
-  .related-around .related-group { display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.related-sentences { display: grid; margin: 0; padding: 0; list-style: none; }
+/* With room, the titles and their arrows go in a margin at the left, and the sentence under
+   the words starts where they do. */
+@container related (min-width: 480px) {
+  .related-around .related-group { display: grid; grid-template-columns: 70px minmax(0, 1fr); column-gap: 20px; align-items: start; }
   .related-around .related-group > :not(.related-heading) { grid-column: 2; }
   .related-around .related-heading { grid-row: span 2; flex-direction: column; align-items: flex-start; gap: 0; min-height: 0; margin: 0; }
   .related-around .related-pager { flex-wrap: wrap; }
@@ -569,11 +564,9 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
   .related-around .related-title { line-height: 18px; }
   .related-around .related-title-more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   .related-around .related-step { height: 24px; }
-  .related-sentences { --related-lines: 2; min-height: 146px; align-content: start; }
-  /* In one line, however long, so that the panel does not move: 25 squares still measure 21 px. */
-  .related-around .sentence-body { --fit: var(--line); }
-  .related-around .related-sentence + .related-sentence { margin-top: 10px; padding-top: 11px; border-top: 1px solid var(--well-line); }
 }
+/* In one line, however long, so that the panel does not move: 25 squares still measure 20 px. */
+@container related (min-width: 600px) { .related-around .sentence-body { --fit: var(--line); } }
 .related-sentence { min-width: 0; }
 .related-around .sentence { --sentence-square: 29px; }
 .related-around .sentence-body > .sentence-written { margin-block-end: 7px; }
@@ -622,8 +615,10 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .related-parts .related-chip { min-height: 38px; }
 .related-part { --square: 28px; color: var(--kanji-collection); }
 .related-view-words { container: related / inline-size; }
-.related-view .related-words { margin: 0; }
-.related-view .related-word-link { background: var(--surface); }
+/* All of them, with their whole meaning. */
+.related-view .related-word-meaning { white-space: normal; }
+.related-view .related-word-sense { align-items: start; }
+.related-view .related-word-sense > .related-level { margin-top: 4px; }
 .related-all-sentences { margin: 0; padding: 4px 22px; border-radius: 14px; background: var(--surface); box-shadow: var(--card-shadow); list-style: none; }
 /* A common kanji has two hundred: the ones out of sight are not laid out. */
 .related-all-sentences > .related-sentence { padding: 15px 0; border-top: 1px solid var(--line); content-visibility: auto; contain-intrinsic-height: auto 122px; }
@@ -773,8 +768,8 @@ h2 { margin: 0; font-size: 21px; font-weight: 550; letter-spacing: -.4px; }
   .sentence-squares { width: calc(var(--square) * var(--in-line)); margin-inline-end: -1px; }
 }
 .sentence-squares > .paper-piece { padding: 0; white-space: nowrap; vertical-align: top; }
-/* With more air than in the other words, since here there are many characters together; in a small square they need the ink more. */
-.sentence-squares > .paper-piece, .related-word-written > .paper { font-size: max(var(--square) * .68, min(var(--square) * .76, 18px)); }
+/* With more air than in a word, since here there are many characters together; in a small square they need the ink more. */
+.sentence-squares > .paper-piece { font-size: max(var(--square) * .68, min(var(--square) * .76, 18px)); }
 /* The sheet draws the lines, at the right and under each square: its character goes on the centre of the rest. */
 .sentence-squares .paper-square { margin: 0; padding: 0 1px calc(.09em + 1px) 0; border: 0; border-radius: 0; background: none; vertical-align: top; }
 /* The frame of a kanji that opens goes over the four lines around it, or over the edge, with the curve of its corners. */
@@ -1218,8 +1213,9 @@ button.kanji-square:hover { border-color: var(--accent); }
   .intro > * { margin-block: 26px 0; }
   .intro > .intro-text { max-width: none; margin-top: 18px; margin-inline-start: 0; text-align: start; }
 }
+/* The words and the sentence have less room, and a long sentence takes two lines. */
+@media (max-width: 1150px) { .related-sheet { --body-height: 360px; } }
 @media (max-width: 1100px) {
-  .related-sheet { --body-height: 428px; }
   .shell { width: calc(100% - 64px); }
   .study-block { padding-inline: 10px; }
   .study-content { gap: 8px; }
@@ -1308,15 +1304,12 @@ button.kanji-square:hover { border-color: var(--accent); }
   .related-star .word-reading { font-size: 15px; }
   .related-star-meaning { font-size: 16px; }
   .related-around { padding: 0 14px; }
-  .related-around > .related-group { padding-block: 8px 12px; }
+  .related-around > .related-group { padding-block: 6px 9px; }
+  .related-around .related-heading { margin-bottom: 2px; }
   .related-correction { padding: 0; }
-  .related-around .related-words, .related-view .related-words { grid-template-columns: none; grid-template-rows: auto; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; gap: 6px; margin: 0 -14px; padding: 0 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: 14px; scrollbar-width: none; }
-  .related-around .related-word, .related-view .related-word { container-type: normal; min-width: 112px; max-width: 240px; }
-  .related-view .related-word-link { padding: 5px 10px 6px; }
-  .related-around .related-word .paper { --square: min(33px, calc(212px / var(--width))); }
-  .related-view .related-word .paper { --square: min(34px, calc(216px / var(--width))); }
+  .related-around .related-words, .related-view .related-words { flex-wrap: nowrap; margin: 0 -14px; padding: 0 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: 6px; scrollbar-width: none; }
   .related-title-more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-  .related-view .related-words { margin-inline: -18px; padding-inline: 18px; }
+  .related-view .related-words { margin-inline: -18px; padding: 0 10px; }
   .related-all-sentences { padding-inline: 14px; }
   .related-view .sentence { --sentence-square: 31px; }
   .related-foot { align-self: auto; margin: 6px -16px 0; padding-inline: 16px; }
