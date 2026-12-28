@@ -35,7 +35,7 @@ npm run dev
 - The kanji are the home page. Counters, verbs, and adjectives and adverbs follow in the menu, with vocabulary and kana apart at the end. Each section loads its own content file when it is needed.
 - Changing section does not reload the page: the search bar stays and what is under it fades into the next section. Each one is kept as it was left, and Back and Forward work.
 - **Kanji:** a row for each kanji, with its meanings and three words.
-- **Counters, verbs, adjectives and adverbs:** rows that open to a record. A counter shows its notes and a table with the writing, an example and a sentence for each number, and how to ask for the number. A verb or an adjective shows its four polite forms; an adverb, two examples.
+- **Counters, verbs, adjectives and adverbs:** rows that open. A counter goes on down with its notes and a table with the writing, an example and a sentence for each number, and how to ask for the number. A verb or an adjective shows its four polite forms; an adverb, two examples.
 - **Vocabulary:** cards by topic, in random order under «Todo». «Flashcards» turns them into cards to flip, with the meaning on the back.
 - **Kana:** hiragana and katakana side by side, in the order of a Japanese chart, from right to left.
 

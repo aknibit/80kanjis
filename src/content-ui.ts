@@ -117,18 +117,18 @@ function renderCounter(entry: CounterEntry, tools: SentenceTools): HTMLElement {
   const symbol = node('span', 'counter-symbol');
   symbol.append(squaredWord(entry.written));
   name.append(symbol, heading);
-  // The most common endings, as chips in their own column; CSS prefixes each with 〜, like the counter symbol.
+  // The most common endings, as chips in their own column; CSS prefixes each with 〜, like the counter symbol. Only a
+  // screen reader needs to be told what they are.
   const endings = node('span', 'counter-endings');
   const endingList = japanese('span', 'counter-ending-list', '');
   for (const ending of entry.endings) endingList.append(node('span', 'counter-ending', ending));
-  endings.append(node('span', 'counter-endings-label', 'Terminaciones'), endingList);
+  endings.append(node('span', 'visually-hidden', 'Terminaciones'), endingList);
   // Its difficulty, with the dots of the kanji cards, above the number of forms.
   const meta = node('span', 'counter-meta');
   meta.append(difficultyBadge(entry.difficulty, 'counter-difficulty'), node('span', 'counter-form-count', `${entry.forms.length} formas`));
   summary.append(name, endings, meta);
-  // What opens is a record, like the one of a verb, so that it is told from the rows around it: its notes and its table.
+  // What opens goes on with the row: its notes and, under the counter, its forms (style.css).
   const body = node('div', 'counter-body');
-  const record = node('div', 'counter-record');
   if (entry.notes.length > 0) {
     const notes = node('div', 'counter-notes');
     for (const note of entry.notes) {
@@ -136,7 +136,7 @@ function renderCounter(entry: CounterEntry, tools: SentenceTools): HTMLElement {
       paragraph.append(write(note));
       notes.append(paragraph);
     }
-    record.append(notes);
+    body.append(notes);
   }
   // Phones lay the table out as a grid, which can drop its semantics in some screen readers; explicit roles keep them.
   const table = node('table', 'counter-table');
@@ -155,27 +155,27 @@ function renderCounter(entry: CounterEntry, tools: SentenceTools): HTMLElement {
   const rows = node('tbody');
   rows.setAttribute('role', 'rowgroup');
   // Each row is headed by its writing, with its reading over it and, under it, the other one if it has two.
-  const row = (className: string, value: number | 'question',
+  const row = (value: number | 'question',
     item: { written: string; readings: readonly string[]; example: CounterExample; sentence: CounterExample }, special = false) => {
-    const line = node('tr', className);
+    const line = node('tr', special ? 'counter-special' : '');
     line.setAttribute('role', 'row');
     const written = node('th', 'counter-written');
     const [first, ...others] = item.readings;
     written.append(tools.word(item.written, first), ...otherReadings(others));
-    if (special) written.append(node('span', 'special-reading', 'Lectura especial'));
+    const label = special ? 'Lectura especial' : value === 'question' ? 'Pregunta' : '';
+    if (label) written.append(node('span', 'counter-label', label));
     written.scope = 'row';
     written.setAttribute('role', 'rowheader');
     // Each cell of the row is announced with its header: 一本, not the names of the buttons of its kanji.
-    if (write !== plainText) written.setAttribute('aria-label', `${item.written}, ${item.readings.join(' o ')}${special ? ', lectura especial' : ''}`);
+    if (write !== plainText) written.setAttribute('aria-label', `${item.written}, ${item.readings.join(' o ')}${label && `, ${label.toLowerCase()}`}`);
     line.append(written, renderCounterExample(item.example, 'example', tools),
       renderCounterExample(item.sentence, 'sentence', tools, counterSentenceAudioFile(entry.id, value)));
     return line;
   };
-  for (const form of entry.forms) rows.append(row(form.special ? 'counter-special' : '', form.value, form, form.special));
-  rows.append(row('counter-question', 'question', entry.question));
+  for (const form of entry.forms) rows.append(row(form.value, form, form.special));
+  rows.append(row('question', entry.question));
   table.append(head, rows);
-  record.append(table);
-  body.append(record);
+  body.append(table);
   details.append(summary, body);
   return details;
 }
@@ -257,7 +257,8 @@ function dealt(id: string): number {
  * A card as a flashcard: the front shows the word with its reading and romaji, and pressing the card turns it over
  * to the meaning and its note, under the same writing. Both faces share the card's place, so it is as tall as the
  * taller one and the masonry does not move when it turns. Only the face in view is exposed to screen readers; the
- * button that turns it covers the whole card and comes last, after the word it belongs to.
+ * button that turns it covers the whole card and comes last, after the word it belongs to. Only the back says its
+ * topic, which on the front would be a hint.
  */
 function renderFlashcard(entry: LexiconEntry, group: string | undefined, split: SplitReading): HTMLElement {
   const card = node('li', 'lexicon-card lexicon-card--flash');
@@ -270,7 +271,7 @@ function renderFlashcard(entry: LexiconEntry, group: string | undefined, split: 
     const result = node('div', `flashcard-face flashcard-${side}`);
     const body = node('div', 'flashcard-content');
     body.append(...content);
-    result.append(body, cardFoot(entry, group));
+    result.append(body, cardFoot(entry, side === 'back' ? group : undefined));
     return result;
   };
   const writing = node('div', 'lexicon-term');
@@ -323,18 +324,15 @@ function renderWord(entry: LexiconEntry, group: string | undefined, card: boolea
   const details = node('details', 'lexicon-details');
   const summary = node('summary', 'lexicon-summary');
   summary.append(term, explanation, extras);
+  // Its examples and, over them, the way to everything else about it.
   const body = node('div', 'lexicon-body');
-  // A record of the word: a cell for each example, and in the header the way to everything else about it.
-  const record = node('div', 'lexicon-record');
-  const header = node('div', 'lexicon-record-header');
   const everything = node('a', 'lexicon-everything');
   everything.href = tools.everything(entry.id);
   everything.dataset.word = entry.id;
   everything.setAttribute('aria-haspopup', 'dialog');
   everything.innerHTML = expandIcon;
   everything.append('Ver todo lo relacionado', japanese('span', 'visually-hidden', ` con ${entry.written}`));
-  // The four forms read as a table: affirmative above negative, present to the left of past.
-  const list = node('ul', entry.examples![0].form ? 'lexicon-examples lexicon-examples--forms' : 'lexicon-examples');
+  const list = node('ul', 'lexicon-examples');
   list.id = `examples-${entry.id}`;
   const label = node('p', 'lexicon-examples-label', 'Ejemplos');
   label.id = `${list.id}-label`;
@@ -346,9 +344,7 @@ function renderWord(entry: LexiconEntry, group: string | undefined, card: boolea
     item.append(tools.sentence(example, exampleAudioFile(entry.id, example, index), (block) => said.has(block)));
     list.append(item);
   });
-  header.append(label, everything);
-  record.append(header, list);
-  body.append(record);
+  body.append(label, everything, list);
   details.append(summary, body);
   row.append(details);
   return row;
@@ -373,7 +369,6 @@ function renderKanaChart(entries: readonly KanaEntry[], group: ContentGroup, fra
   const section = node('section', 'kana-chart-group');
   const title = node('h2', 'kana-chart-title', group.label);
   title.id = `kana-chart-${group.id}`;
-  const surface = node('div', 'kana-chart-surface');
   const table = node('table', 'kana-chart');
   table.dir = 'rtl';
   table.append(node('caption', 'visually-hidden', `${group.label}: columnas de derecha a izquierda, sonidos de arriba abajo.`));
@@ -394,7 +389,7 @@ function renderKanaChart(entries: readonly KanaEntry[], group: ContentGroup, fra
     }
     body.append(line);
   }
-  table.append(body); surface.append(table); section.append(title, surface);
+  table.append(body); section.append(title, table);
   return section;
 }
 

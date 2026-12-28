@@ -85,6 +85,7 @@ npm run check:build
 - **Contraste mínimo:** 7:1 en lo que se estudia, 4,5:1 en el resto y 3:1 en foco, puntos de dificultad, caja y desplegable. `contrast.test.ts` mide los pares que conoce: añade los nuevos, y mide a mano lo que va sobre `--well`.
 - **Acento:** `--accent` es para texto; `--accent-fill`, para fondos con `--on-accent` encima.
 - **Bordes:** `--control-border` en lo que se pulsa; `--line` en lo que solo separa. Un listado nuevo va sobre `--list`, sin caja en cada fila: las separa `--list-line`, y `--list-lead` marca la primera columna. Toda superficie de estudio lleva `--card-shadow`.
+- **Lo que se despliega en `--list`** no lleva caja, solo un fondo más claro, `--list-open`: la banda baja con las formas de un contador, y las frases de una palabra ocupan todo el ancho. Una línea entera separa las entradas; una más corta, sus partes.
 - **Colores de los kanji:** verde, el propio; azul, otro de los 80; rojo, de apoyo. Los que no tienen ficha llevan el color del texto y no se pulsan. El amarillo es de los significados que se adivinan.
 - **Marca:** solo el 八 y el 見 son fichas de madera, con el mismo peso y tamaño de trazo. El favicon, el `apple-touch-icon` y la portada del audio son planos. La flashcard es una sola cartulina, sin fondos verdes.
 

@@ -43,9 +43,14 @@
      that opens lights up whole under the pointer. */
   --list: linear-gradient(90deg, #e9f2ec, #eff4ed 55%, #f6f1e2);
   --list-lead: #dae9e0;
-  --list-edge: none;
+  --list-edge: transparent;
   --list-line: #175c452e;
   --list-hover: #fafcf8;
+  /* What a row opens to, lighter than the rows around it, with its own tone of the band. */
+  --list-open: linear-gradient(90deg, #f7faf7, #fafbf7 55%, #fcfaf2);
+  --list-open-lead: #e9f2ec;
+  /* The same without the band, for the sentences of a word: told from the rows, from the paper and from --list-mark. */
+  --list-open-wide: linear-gradient(90deg, #f7faf7, #fafbf7 55%, #fcfaf2);
   --kbd-bg: #f7f8f3;
   --kbd-border: #e6e8e0;
   --chip-bg: #fafaf8;
@@ -122,13 +127,10 @@
   --square-guide: #175c4533;
   /* The strip with the readings, over the squares. */
   --strip-background: #f0f5f1;
-  /* The record that a word opens to: a ground that the paper of its sentences stands out on, its header, its lines, the
-     paper and, on it, the word, which has to stand out from the ground too. */
-  --record: #e9f1ec;
-  --record-header: #dbe8e0;
-  --record-line: #c9d9cf;
-  --record-paper: #fff;
-  --record-mark: #cbe0d3;
+  /* The paper of the words of a list and, on it, the word that a sentence is there for. */
+  --list-paper: #fff;
+  --paper-open: #fff;
+  --list-mark: #cbe0d3;
   /* The sheet of a sentence, edge included, fainter than the squares of a word: its lines must not read as strokes. */
   --grid-line: #175c4526;
   --mark-background: #e3eee6;
@@ -152,7 +154,7 @@
   --hard-tint: #f6e0dc;
   /* Shadows */
   --dialog-shadow: #23281a30;
-  /* Study surfaces (kanji rows, lists, cards, kana charts): a hairline outlines them, about the tone of the filter
+  /* Study surfaces (kanji rows, lists, cards): a hairline outlines them, about the tone of the filter
      borders, and a two-layer shadow lifts them off the page, as in the dark theme. */
   --card-shadow: 0 0 0 1px #23281a1f, 0 2px 4px #23281a14, 0 6px 16px #23281a12;
 }
@@ -178,9 +180,12 @@
   --list: linear-gradient(90deg, #1a231d, #1b221d 55%, #22221a);
   --list-lead: #1f3128;
   /* The lit top edge of --card-shadow, which the band would cover. */
-  --list-edge: inset 0 1px 0 #ffffff0f;
+  --list-edge: #ffffff0f;
   --list-line: #74c4a02b;
   --list-hover: #26322b;
+  --list-open: linear-gradient(90deg, #242f29, #252d28 55%, #2b2b23);
+  --list-open-lead: #2a3c33;
+  --list-open-wide: #2e3531;
   --kbd-bg: #232924;
   --kbd-border: #363e37;
   --chip-bg: #222823;
@@ -242,11 +247,9 @@
   --square-line: #74c4a066;
   --square-guide: #74c4a040;
   --strip-background: #27302b;
-  --record: #101411;
-  --record-header: #1a241e;
-  --record-line: #2f3a33;
-  --record-paper: #222923;
-  --record-mark: #2b4337;
+  --list-paper: #222923;
+  --paper-open: #1c211d;
+  --list-mark: #1c4434;
   --grid-line: #74c4a02e;
   --mark-background: #283d32;
   --paper-shadow: 0 1px 2px #00000066, 0 10px 22px -12px #000000b3;
@@ -713,16 +716,16 @@ h2 { margin: 0; font-size: 21px; font-weight: 550; letter-spacing: -.4px; }
 /* The kanji leads, large, beside its words, with its meanings at the left, on a band that goes down the whole list. It is
    in the middle of what the dots leave free. */
 .study-block--kanji { background: var(--list-lead); transition: background-color .15s; }
-.study-row:first-child > .study-block--kanji { box-shadow: var(--list-edge); }
+.study-row:first-child > .study-block--kanji { box-shadow: inset 0 1px 0 var(--list-edge); }
 .kanji-character { grid-area: 2 / 2; place-self: start end; margin: 3px -2px 0 0; font-family: var(--japanese); font-size: 50px; font-weight: 500; line-height: 1; transition: color .15s; }
 .kanji-meanings { grid-area: 1 / 1 / -1 / 2; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; min-width: 0; margin: 0; padding: 0; list-style: none; }
 /* Of the same paper as the words, and as tall as the strip with their readings. */
-.meaning-chip { max-width: 100%; padding: 0 8px; border: 1px solid var(--square-line); border-radius: 5px; background: var(--record-paper); color: var(--meaning); font-size: 14px; line-height: calc(var(--row-strip) - 2px); overflow-wrap: anywhere; }
+.meaning-chip { max-width: 100%; padding: 0 8px; border: 1px solid var(--square-line); border-radius: 5px; background: var(--list-paper); color: var(--meaning); font-size: 14px; line-height: calc(var(--row-strip) - 2px); overflow-wrap: anywhere; }
 /* A word starts its column, with its difficulty and its audio at the right; its meaning has the whole width under them. */
-.study-block--vocabulary .paper { --surface: var(--record-paper); --strip: calc(var(--row-strip) + 1px); }
+.study-block--vocabulary .paper { --surface: var(--list-paper); --strip: calc(var(--row-strip) + 1px); }
 .study-side { display: contents; }
 /* Of the same paper as the word. */
-.study-side .audio-button { grid-area: 2 / 2; place-self: center end; background: var(--record-paper); }
+.study-side .audio-button { grid-area: 2 / 2; place-self: center end; background: var(--list-paper); }
 .study-meaning { grid-area: 3 / 1 / 4 / 3; margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--meaning); overflow-wrap: anywhere; }
 .word-written { container-type: inline-size; grid-area: 1 / 1 / 3 / 2; align-self: end; display: flex; margin: 0; font-weight: 400; line-height: 1; }
 /* Smaller when a long word has little room, and still on the centre of its line. */
@@ -1068,32 +1071,53 @@ button.kanji-square:hover { border-color: var(--accent); }
 .study-guide .sentence-body > .sentence-meaning { color: var(--meaning); }
 .study-sources ul { padding-left: 20px; }
 .study-sources a { text-underline-offset: 3px; }
-.study-results--lexicon { --lexicon-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(100px, .5fr); }
-/* When some entry opens, every row keeps a last column for + / −, so meanings and tags stay aligned. */
-.study-results--opens { --lexicon-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(100px, .5fr) 16px; }
-.lexicon-row, .lexicon-summary { display: grid; grid-template-columns: var(--lexicon-columns); align-items: center; gap: 20px; padding: 16px 20px; }
-.lexicon-row + .lexicon-row { border-top: 1px solid var(--line); }
-.lexicon-row.lexicon-row--opens { display: block; padding: 0; }
-.lexicon-summary { cursor: pointer; list-style: none; }
+/* The lists whose rows open, counters and words, on the ground of the kanji of the home page. The band of the first column has
+   the counter or the word. What a row opens to has no box of its own, only a lighter ground: the band goes on down with the
+   forms of a counter, and the sentences of a word take the whole width. A line from side to side parts two rows; a shorter
+   one, two parts of the same row. */
+.study-results--counters, .study-results--opens { --edge: 20px; --band: 0 0 / var(--lead) 100% no-repeat; overflow: clip; border-radius: 18px; background: var(--list); }
+.study-collection:has(> :is(.study-results--counters, .study-results--opens)) .study-result-count { padding: 0; background: none; font-weight: 600; }
+.counter-entry, .lexicon-row { background: linear-gradient(var(--list-lead) 0 0) var(--band); }
+:is(.counter-entry, .lexicon-row):first-child { background: linear-gradient(var(--list-edge) 0 0) 0 0 / var(--lead) 1px no-repeat, linear-gradient(var(--list-lead) 0 0) var(--band); }
+.counter-entry + .counter-entry, .lexicon-row + .lexicon-row { border-top: 1px solid var(--list-line); }
+.counter-summary, .lexicon-summary { display: grid; align-items: center; column-gap: 20px; padding: 18px var(--edge); cursor: pointer; list-style: none; transition: background-color .15s; -webkit-tap-highlight-color: transparent; }
+.counter-summary .paper, .lexicon-row .paper { --surface: var(--list-paper); }
+.counter-body { background: linear-gradient(var(--list-open-lead) 0 0) var(--band), var(--list-open); }
+:is(.counter-body, .lexicon-body) .paper { --surface: var(--paper-open); --mark-background: var(--list-mark); }
+:is(.counter-body, .lexicon-body) .audio-button:not(:hover, [aria-pressed='true']) { background: var(--paper-open); }
+/* Open, it does not light up: over what opens it would look like a box. */
+:is(.counter-entry, .lexicon-details):not([open]) > summary:active { background-color: var(--list-hover); }
+@media (hover: hover) { :is(.counter-entry, .lexicon-details):not([open]) > summary:hover { background: linear-gradient(color-mix(in srgb, var(--list-lead) 60%, var(--list-hover)) 0 0) var(--band) var(--list-hover); } }
+.counter-summary::-webkit-details-marker, .lexicon-summary::-webkit-details-marker { display: none; }
+.counter-summary::after, .lexicon-summary::after { content: '+'; color: var(--accent); font-size: 22px; line-height: 1; text-align: center; }
+/* A row is as wide as its surface: the ring goes inside, apart from its edges and from what opens under it. */
+.counter-summary:focus-visible, .lexicon-summary:focus-visible { outline-offset: -6px; border-radius: 12px; }
+:is(.counter-entry, .lexicon-details)[open] > summary::after { content: '−'; }
+
+/* Verbs, adjectives and adverbs. In the band, at its end, the word: the longest, of nine characters, fits in squares as
+   large as the others. */
+.study-results--opens { --lead: 408px; }
+.lexicon-summary { grid-template-columns: calc(var(--lead) - var(--edge)) minmax(0, 1fr) auto 16px; }
 .lexicon-summary .lexicon-term > *, .lexicon-summary .lexicon-explanation > * { display: block; }
-.lexicon-body { padding: 0 20px 18px; }
-/* The record that a word or a counter opens to. That of a word has a header with the way to everything about it, and a cell
-   for each example, apart from the others by a line, as in the squared paper. */
-.lexicon-record, .counter-record { overflow: hidden; border: 1px solid var(--record-line); border-radius: 12px; background: var(--record); }
-.lexicon-record .paper--sentence, .counter-record .paper { --surface: var(--record-paper); --mark-background: var(--record-mark); }
-.lexicon-record-header { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; min-height: 42px; padding: 0 8px 0 18px; border-bottom: 1px solid var(--record-line); background: var(--record-header); }
-.lexicon-examples-label { margin: 0; font-size: 13px; font-weight: 600; color: var(--meaning); }
-.lexicon-everything { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 10px; border-radius: 7px; color: var(--accent); font-size: 13px; font-weight: 550; text-decoration: none; white-space: nowrap; }
+.lexicon-row .lexicon-term { --square-max: 42px; margin-inline-start: -10px; padding-inline-end: var(--edge); text-align: end; }
+.lexicon-row .lexicon-written > .paper { justify-content: flex-end; }
+.lexicon-summary .lexicon-meaning { font-weight: 500; line-height: 1.5; }
+.lexicon-summary .entry-note { margin-top: 2px; font-size: 14px; }
+.lexicon-summary .entry-group { padding: 0; border: 0; background: none; color: var(--muted); }
+.lexicon-summary .difficulty-icon { margin-inline-end: -3px; }
+.lexicon-body { --room: 36px; display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 8px var(--room) 12px; background: var(--list-open-wide); }
+.lexicon-examples-label { margin: 0; padding: 14px 0 12px; font-size: 12px; font-weight: 500; line-height: 18px; color: var(--muted); }
+/* The four forms read as a table: affirmative above negative, present to the left of past. */
+.lexicon-examples { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.lexicon-example { min-width: 0; padding: 20px 28px 26px 0; border-top: 1px solid var(--list-line); }
+.lexicon-example:nth-child(even) { padding-inline: 28px 0; }
+.lexicon-example-form { margin: 0; padding-bottom: 10px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--text-soft); }
+.lexicon-everything { place-self: start end; margin: 8px -10px 0 0; position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 10px; border-radius: 7px; color: var(--accent); font-size: 13px; font-weight: 550; text-decoration: none; white-space: nowrap; }
 .lexicon-everything svg { flex: none; width: 16px; height: 16px; }
 .lexicon-everything:hover { background: var(--action-hover-bg); color: var(--accent-strong); }
 .lexicon-everything:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
 .lexicon-everything[aria-busy] { opacity: .6; }
 .lexicon-everything[data-failed]::after { content: '· No se pudo cargar'; color: var(--error); }
-.lexicon-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.lexicon-example { min-width: 0; padding: 13px 18px 16px; }
-.lexicon-example:nth-child(even) { border-inline-start: 1px solid var(--record-line); }
-.lexicon-example:nth-child(n + 3) { border-top: 1px solid var(--record-line); }
-.lexicon-example-form { margin: 0; padding-bottom: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--text-soft); }
 .lexicon-term { --square-max: 46px; --line: 100cqi; container-type: inline-size; }
 .lexicon-written { margin: 0; font-weight: 500; line-height: 1; color: var(--accent); }
 .lexicon-written > .paper { --square: min(var(--square-max), var(--line) / var(--width)); }
@@ -1103,8 +1127,8 @@ button.kanji-square:hover { border-color: var(--accent); }
 .entry-romaji { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 5px 0 0; }
 .lexicon-meaning { font-size: 16px; line-height: 1.65; color: var(--meaning); margin: 0; }
 .entry-note { font-size: 13px; color: var(--text-soft); line-height: 1.6; margin: 6px 0 0; }
-/* The group is a tag, like the counter endings, but its text stays grey: it is a label, not study content. */
-.entry-group { justify-self: end; max-width: 100%; padding: 2px 8px; border: 1px solid var(--chip-border); border-radius: 5px; background: var(--chip-bg); color: var(--text-soft); font-size: 12px; line-height: 1.5; text-align: center; }
+/* The group is a tag, but its text stays grey: it is a label, not study content. */
+.entry-group { max-width: 100%; padding: 2px 8px; border: 1px solid var(--chip-border); border-radius: 5px; background: var(--chip-bg); color: var(--text-soft); font-size: 12px; line-height: 1.5; text-align: center; }
 /* Rows: the difficulty above the group tag, both right-aligned, like the dots of a counter above its number of forms. */
 .lexicon-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; min-width: 0; }
 .lexicon-difficulty { flex: none; width: auto; height: auto; padding: 0; }
@@ -1145,8 +1169,8 @@ button.kanji-square:hover { border-color: var(--accent); }
 .flashcard { display: grid; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.4, .2, .2, 1); }
 .lexicon-card--flash.is-turned .flashcard { transform: rotateY(180deg); }
 /* One piece of card, the same on both sides, without blocks of colour. The word is on a pattern of Japanese paper and
-   cloth, which comes from the top, at --from, and stops at the foot, so that the line of the topic and the difficulty
-   shows. content-ui.ts deals them. They are plain backgrounds, not masks, which are slow with so many cards. */
+   cloth, which comes from the top, at --from, and stops at the foot, so that the line of the difficulty and, on
+   the back, the topic shows. content-ui.ts deals them. They are plain backgrounds, not masks, which are slow with so many cards. */
 .flashcard-face { --surface: var(--flashcard-square); --strip-background: var(--flashcard-strip); position: relative; grid-area: 1 / 1; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--flashcard-paper); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 [data-pattern='asanoha'] { --pattern: url('./icons/asanoha.svg'); }
 [data-pattern='hishi'] { --pattern: url('./icons/hishi.svg'); }
@@ -1176,8 +1200,8 @@ button.kanji-square:hover { border-color: var(--accent); }
 .flashcard-back .lexicon-term { --square-max: 46px; }
 .flashcard-back .lexicon-meaning { color: var(--translation-text); font-size: 21px; font-weight: 500; line-height: 27px; text-wrap: balance; }
 .flashcard-back .entry-note { margin-top: 5px; line-height: 20px; text-wrap: balance; }
-/* The topic and the difficulty, on the bare card. There is a pixel more over the capitals than under the baseline,
-   as the pattern ends more softly than the card, and the dots are level with the small letters. */
+/* The difficulty and, on the back, the topic, on the bare card. There is a pixel more over the capitals than under the
+   baseline, as the pattern ends more softly than the card, and the dots are level with the small letters. */
 .flashcard-face .lexicon-foot { gap: 8px; min-height: 30px; margin: 0; padding: 8px calc(var(--card-pad) - 3px) 5px var(--card-pad); border: 0; }
 .flashcard-face .entry-group { padding-block-end: 1px; line-height: 16px; }
 .flashcard-turn { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; }
@@ -1196,69 +1220,69 @@ button.kanji-square:hover { border-color: var(--accent); }
 .kana-chart-group { width: max-content; margin-left: auto; }
 .kana-chart-group + .kana-chart-group { margin-top: 18px; }
 .kana-chart-title { direction: ltr; margin: 0 0 8px; text-align: right; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--text-soft); }
-/* The scroller would clip the shadow of the charts: it gets room for it on the sides and below, taken back from its
-   margins so the charts stay where they were. It spans the full width; each chart aligns itself to the right. */
-.kana-chart-scroll { direction: rtl; margin: 0 -8px -16px; padding: 0 8px 16px; overflow-x: auto; scrollbar-width: thin; }
+/* It spans the full width; each chart, which is only lines on the page, aligns itself to the right. */
+.kana-chart-scroll { direction: rtl; overflow-x: auto; scrollbar-width: thin; }
 .kana-chart-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.kana-chart-surface { overflow: hidden; border-radius: 10px; background: var(--surface); }
 .kana-chart { width: calc(var(--kana-columns) * var(--kana-column-width)); min-width: calc(var(--kana-columns) * var(--kana-column-width)); border-collapse: collapse; table-layout: fixed; }
 .kana-chart--combined .kana-letters > .paper { --square: 25px; }
 .kana-chart td { padding: 0; height: 62px; vertical-align: middle; }
-.kana-chart td + td { border-inline-start: 1px solid var(--line); }
-.kana-chart tr + tr td { border-top: 1px solid var(--line); }
-.kana-entry { direction: ltr; min-width: 0; padding: 6px 2px; text-align: center; }
-.kana-entry .entry-romaji { display: block; margin-top: 2px; font-size: 11px; line-height: 1.3; }
+/* Faint lines, more so between the columns: the squares already line the kana up. */
+.kana-chart td + td { border-inline-start: 1px solid color-mix(in srgb, var(--field-border) 22%, transparent); }
+.kana-chart tr + tr td { border-top: 1px solid color-mix(in srgb, var(--field-border) 70%, transparent); }
+.kana-entry { direction: ltr; min-width: 0; padding: 5px 2px; text-align: center; }
+.kana-entry .entry-romaji { display: block; margin-top: 2px; font-size: 13px; line-height: 16px; color: var(--text-soft); }
 .kana-letters { display: flex; justify-content: center; align-items: center; gap: 6px; line-height: 1; white-space: nowrap; }
 .kana-letters > .paper { --square: 34px; flex: none; font-family: var(--japanese-reading); }
 .kana-hiragana { color: var(--accent); }
 .kana-katakana { color: var(--kanji-collection); }
-.counter-entry + .counter-entry { border-top: 1px solid var(--line); }
-.counter-summary { display: grid; grid-template-columns: minmax(0, 1fr) 260px auto 16px; align-items: center; gap: 18px; padding: 16px 20px; cursor: pointer; list-style: none; }
-.counter-summary::-webkit-details-marker, .lexicon-summary::-webkit-details-marker { display: none; }
-.counter-summary::after, .lexicon-summary::after { content: '+'; color: var(--accent); font-size: 22px; line-height: 1; text-align: center; }
-/* A row is as wide as its surface: the ring goes inside, apart from its edges and from the record under it. */
-.counter-summary:focus-visible, .lexicon-summary:focus-visible { outline-offset: -6px; border-radius: 12px; }
-.counter-entry[open] > .counter-summary::after, .lexicon-details[open] > .lexicon-summary::after { content: '−'; }
-.counter-name { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.counter-symbol { --square: 42px; min-width: 112px; font-weight: 500; line-height: 1; white-space: nowrap; color: var(--accent); }
+/* The counters. In the band, each with its forms under it. */
+.study-results--counters { --lead: 208px; }
+.counter-summary { grid-template-columns: calc(var(--lead) - var(--edge)) minmax(0, 1fr) auto auto 16px; }
+.counter-name { display: contents; }
+/* At the end of the band, as its forms, so the counter is over the one of each of them: 〜個, 一個, 十一個. 〜 takes a
+   square, that of the number. */
+.counter-symbol { --square: 42px; justify-self: end; padding-inline-end: var(--edge); line-height: 1; white-space: nowrap; font-weight: 500; color: var(--accent); }
+.counter-symbol .paper-between { display: inline-grid; place-items: center; width: calc(var(--square) - 1px); padding: 0; }
 .counter-title { font-size: 16px; color: var(--meaning); font-weight: 500; }
 .counter-heading { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-/* Right-aligned, next to the form count; extra chips wrap from the right too. */
-.counter-endings { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-right: 12px; }
-.counter-endings-label { font-size: 11px; color: var(--muted); }
+/* Right-aligned, next to the form count; extra chips wrap from the right too. Of the same paper as the words. */
 .counter-ending-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-.counter-ending { padding: 2px 8px; border: 1px solid var(--chip-border); border-radius: 5px; background: var(--chip-bg); font-family: var(--japanese-reading); font-size: 14px; line-height: 1.5; letter-spacing: .04em; color: var(--reading); }
+.counter-ending { padding: 0 8px; border: 1px solid var(--square-line); border-radius: 5px; background: var(--list-paper); font-family: var(--japanese-reading); font-size: 14px; line-height: 24px; letter-spacing: .04em; color: var(--reading); }
 /* 〜 marks an ending, like the counter symbol (〜本 → 〜ほん); the alt text keeps it out of screen readers. */
 .counter-ending::before { content: '〜'; content: '〜' / ''; color: var(--muted); }
 .counter-description { font-size: 14px; color: var(--text-soft); line-height: 1.6; }
-.counter-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.counter-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; min-width: 62px; }
 .counter-form-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .counter-difficulty { flex: none; width: auto; height: auto; padding: 0; }
-.counter-difficulty .difficulty-icon { width: 30px; height: 15px; }
-.counter-body { padding: 0 20px 18px; }
-.counter-notes { padding: 13px 18px 14px; border-bottom: 1px solid var(--record-line); }
+.counter-difficulty .difficulty-icon { width: 30px; height: 15px; margin-inline-end: -3px; }
+.counter-notes { padding: 16px var(--edge) 0 calc(var(--lead) + var(--edge)); }
 .counter-note { max-width: 88ch; margin: 0; color: var(--text-soft); font-size: 14px; line-height: 1.7; }
 .counter-note + .counter-note { margin-top: 6px; }
-/* Its header is a band and its cells have lines between them, as those of a verb. */
 .counter-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
-.counter-table th, .counter-table td { padding: 14px 18px 16px; text-align: left; overflow-wrap: anywhere; }
-.counter-table thead th { padding-block: 10px; background: var(--record-header); font-size: 13px; font-weight: 600; color: var(--meaning); }
-.counter-table td { border-inline-start: 1px solid var(--record-line); }
-.counter-table tbody tr > * { border-top: 1px solid var(--record-line); }
+.counter-table th, .counter-table td { padding: 16px var(--edge) 18px; text-align: left; overflow-wrap: anywhere; }
+.counter-table thead th { padding-block: 14px 8px; font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--muted); }
+.counter-table td { border-top: 1px solid var(--list-line); }
 /* The writing column fits four kanji (三十一日), with their reading over them. */
-.counter-table thead th:first-child { width: 206px; }
+.counter-table thead th:first-child { width: var(--lead); }
+.counter-table th:first-child { text-align: end; }
 .counter-table thead th:nth-child(2) { width: 31%; }
 .counter-table td, .counter-table tbody th { vertical-align: top; }
+/* The squares of the example and of the sentence measure the same, so that what is under them is on the same line: they
+   share, whole, the squares of about 31 px that fit in what the band and the margins leave. */
+@supports (width: round(1px, 1px)) and (width: calc(1px * tan(atan2(1px, 1px)))) {
+  .counter-table { --room: calc(min(1232px, 100vw - var(--margins, 96px)) - var(--lead) - 4 * var(--edge) - 2px); --count: round(nearest, tan(atan2(var(--room), 31px)), 1); }
+  .counter-table .sentence { --sentence-square: calc(var(--room) / var(--count)); }
+  .counter-table thead th:nth-child(2) { width: calc(round(nearest, var(--count) * .36, 1) * var(--room) / var(--count) + 1px + 2 * var(--edge)); }
+}
 .counter-written { --square: 42px; font-weight: 400; line-height: 1; white-space: nowrap; }
-.counter-special .paper-reading { color: var(--accent); }
-.special-reading { display: block; width: fit-content; margin-top: 7px; padding: 2px 6px; border-radius: 3px; background: var(--record-paper); color: var(--accent); font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; line-height: 1.5; white-space: nowrap; }
+.counter-special :is(.paper-reading, .counter-label) { color: var(--accent); }
+/* What sets a form apart: its reading, or that it is the question. */
+.counter-label { display: block; margin-top: 8px; color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
 /* The kanji of a note are blue or red buttons that open the dialog, at the size of the text so that no line changes. */
 .counter-note .kanji-link { font-size: inherit; }
-/* How to ask for the number closes it, in the tone of the header. */
-.counter-question { background: var(--record-header); }
-/* White on the off-white page alone was too faint: every study surface carries --card-shadow. The card and kana
-   lists are not surfaces themselves; their cards and charts are. */
-.kanji-grid, .study-results, .lexicon-card, .flashcard-face, .kana-chart-surface { box-shadow: var(--card-shadow); }
+/* White on the off-white page alone was too faint: every study surface carries --card-shadow. The list of cards
+   is not one itself, its cards are; and the kana have none. */
+.kanji-grid, .study-results, .lexicon-card, .flashcard-face { box-shadow: var(--card-shadow); }
 .study-results--cards, .study-results--kana { box-shadow: none; }
 
 /* The introduction: its text goes under the numbers. */
@@ -1272,23 +1296,26 @@ button.kanji-square:hover { border-color: var(--accent); }
 @media (max-width: 1100px) {
   .shell { width: calc(100% - 64px); }
   .study-block { padding-inline: 14px; column-gap: 8px; }
+  .counter-table { --margins: 64px; }
 }
 @media (max-width: 1000px) {
-  /* Three columns do not fit: the writing gets a line of its own, over the example and the sentence, side by side. The
-     cells keep their table roles, set in content-ui.ts. */
-  .counter-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 24px; }
-  .counter-table thead, .counter-table tbody { display: contents; }
-  .counter-table tr { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 14px 18px 16px; }
-  .counter-table tbody tr + tr { border-top: 1px solid var(--record-line); }
-  .counter-table thead tr { padding: 0; }
+  /* Three columns do not fit: beside the band, the sentence goes under the example. The cells keep their table roles, set in
+     content-ui.ts. */
+  .counter-table, .counter-table tbody { display: block; }
+  .counter-table thead tr { display: block; }
   .counter-table thead th { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-  .counter-table tbody tr > * { padding: 0; border: 0; }
-  .counter-written { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 14px; margin-bottom: 10px; }
-  .counter-written > :is(.other-readings, .special-reading) { margin: 0; }
+  .counter-table tbody tr { display: grid; grid-template-columns: var(--lead) minmax(0, 1fr); }
+  .counter-written { grid-row: 1 / span 2; }
+  .counter-table .counter-example { padding-bottom: 4px; }
+  .counter-table .counter-sentence { grid-column: 2; border: 0; }
+  .counter-table .sentence { --sentence-square: 31px; }
+  /* Without the names of the columns, the forms start right under the note, or under the row. */
+  .counter-notes { padding-bottom: 16px; }
+  .counter-table:first-child tbody tr:first-child > td { border-top: 0; }
   /* Two columns would break most sentences in two lines. */
+  .lexicon-body { --room: 28px; }
   .lexicon-examples { grid-template-columns: minmax(0, 1fr); }
-  .lexicon-example:nth-child(even) { border-inline-start: 0; }
-  .lexicon-example + .lexicon-example { border-top: 1px solid var(--record-line); }
+  .lexicon-example, .lexicon-example:nth-child(even) { padding-inline: 0; }
 }
 @media (max-width: 900px) {
   .search-bar { gap: 0 12px; padding: 24px 24px 36px; }
@@ -1303,40 +1330,43 @@ button.kanji-square:hover { border-color: var(--accent); }
   .related-around { padding-inline: 16px; }
   .search-box input { font-size: 18px; }
   /* Description and endings get their own rows, aligned under the title. */
-  .counter-summary { grid-template-columns: auto minmax(0, 1fr) auto 16px; column-gap: 12px; row-gap: 8px; }
-  .counter-name, .counter-heading { display: contents; }
-  .counter-symbol { grid-column: 1; grid-row: 1; }
-  .counter-title { grid-column: 2; grid-row: 1; }
-  .counter-meta { grid-column: 3; grid-row: 1; }
-  .counter-summary::after { grid-column: 4; grid-row: 1; }
-  .counter-description { grid-column: 2 / -1; grid-row: 2; }
-  /* Right-aligned, so they can also use the symbol column and wrap less. */
-  .counter-endings { grid-column: 1 / -1; grid-row: 3; }
+  .study-results--counters { --lead: 176px; --edge: 16px; }
+  .study-results--opens { --lead: 350px; --edge: 16px; }
+  .lexicon-summary { column-gap: 16px; }
+  .lexicon-row .lexicon-term { --square-max: 36px; margin-inline-start: -6px; }
+  .counter-summary { grid-template-columns: calc(var(--lead) - var(--edge)) minmax(0, 1fr) auto 16px; align-items: start; column-gap: 16px; row-gap: 6px; }
+  .counter-heading { display: contents; }
+  .counter-symbol, .counter-written { --square: 36px; }
+  .counter-symbol { grid-area: 1 / 1 / span 3; }
+  .counter-title { grid-area: 1 / 2; }
+  .counter-meta { grid-area: 1 / 3; }
+  .counter-summary::after { grid-area: 1 / 4; }
+  .counter-description { grid-area: 2 / 2 / auto / -1; }
+  .counter-endings { grid-area: 3 / 2 / auto / -1; }
+  .counter-ending-list { justify-content: flex-start; }
   .study-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 860px) {
-  /* The word has a line of its own, so that nine characters still have large squares; under it, its meaning, with the
-     difficulty at the right, and the group. + / − stays at the top right. */
-  .study-results--lexicon { --lexicon-columns: minmax(0, 1fr) auto; }
-  .study-results--opens { --lexicon-columns: minmax(0, 1fr) auto 16px; }
-  .lexicon-row, .lexicon-summary { gap: 8px 12px; padding: 16px; }
-  .lexicon-body { padding: 0 16px 18px; }
-  .lexicon-row > .lexicon-term, .lexicon-summary > .lexicon-term { grid-column: 1 / 3; }
-  .lexicon-explanation { grid-column: 1; }
-  .lexicon-meta { display: contents; }
-  .lexicon-meta > .lexicon-difficulty { grid-column: 2; grid-row: 2; align-self: start; margin-top: 6px; }
-  .lexicon-meta > .entry-group { grid-column: 1; justify-self: start; }
-  .lexicon-summary::after { grid-column: 3; grid-row: 1; }
 }
 @media (max-width: 820px) {
   .eyebrow { font-size: 11px; letter-spacing: 1.4px; }
 }
+@media (max-width: 760px) {
+  /* As the kanji of the home page: the band is the head of each word, which has the whole line, with its dots and its + at
+     the right. The head is as tall as the word needs, so it is a layer of its first line. */
+  .lexicon-row, .lexicon-row:first-child { background: none; }
+  .lexicon-details > .lexicon-summary { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding-block: 0 14px; }
+  @media (hover: hover) { .lexicon-details:not([open]) > .lexicon-summary:hover { background: var(--list-hover); } }
+  .lexicon-summary::before { content: ''; grid-area: 1 / 1 / auto / -1; align-self: stretch; margin-inline: calc(-1 * var(--edge)); background: var(--list-lead); }
+  .lexicon-summary > .lexicon-term { --square-max: 42px; grid-area: 1 / 1 / auto / -1; margin: 0; padding: 12px 42px 10px 0; text-align: start; }
+  .lexicon-row .lexicon-written > .paper { justify-content: flex-start; }
+  .lexicon-meta { display: contents; }
+  .lexicon-meta > .lexicon-difficulty { grid-area: 1 / 2; place-self: start end; margin-top: 16px; }
+  .lexicon-summary::after { grid-area: 1 / 2; place-self: center end; width: 16px; margin-top: 22px; }
+  .lexicon-summary > .lexicon-explanation { grid-area: 2 / 1; padding-top: 12px; }
+  .lexicon-meta > .entry-group { grid-area: 2 / 2; align-self: start; padding-top: 15px; }
+}
 /* The list and the detail of the sheet do not fit side by side: the list becomes a strip over it. search-related.ts has the
    same width. */
 @media (max-width: 720px) {
-  /* The example and the sentence, one under the other. */
-  .counter-table { grid-template-columns: minmax(0, 1fr); }
-  .counter-example { margin-bottom: 16px; }
   /* The introduction would push the kanji down: only its text stays, for screen readers. */
   .search-intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   /* The list is a strip of chips over the card, with its arrows under it when there are more. It scrolls sideways to the
@@ -1383,21 +1413,30 @@ button.kanji-square:hover { border-color: var(--accent); }
   .section-nav { padding-block: 8px; }
   /* 7 px a side: from 390 px (iPhone 12 to 17) the first four sections share the first line, whichever is bold. */
   .section-link { font-size: 13px; padding-inline: 7px; }
-  /* Nearer the edges, so that a block of twelve squares still has 20 px for each at 320 px. */
-  .lexicon-body { padding: 0 8px 10px; }
-  .lexicon-record-header { padding: 0 3px 0 11px; }
-  .lexicon-everything { padding-inline: 7px; }
-  .lexicon-example { padding: 12px 11px 14px; }
-  .counter-summary { padding: 14px 12px; }
-  .counter-name { gap: 10px; }
-  .counter-symbol { --square: 32px; min-width: 82px; }
-  .counter-title { font-size: 14px; }
-  .counter-ending { font-size: 13px; }
-  .counter-body { padding: 0 8px 10px; }
-  .counter-notes { padding: 11px 11px 12px; }
-  .counter-table tr { padding: 12px 11px 14px; }
-  .counter-form-count { font-size: 11px; }
-  .special-reading { font-size: 11px; }
+  .study-results--opens { --edge: 14px; }
+  /* No wider: at 320 px, a block of twelve squares needs the rest to have 20 px for each. */
+  .lexicon-body { --room: 14px; padding-block: 4px 6px; }
+  .lexicon-example { padding-block: 18px 22px; }
+  /* As the kanji of the home page: the band is the head of each counter, with its symbol, its title and its dots, and its
+     forms follow as a list. */
+  .study-results--counters { --edge: 14px; --head: 64px; --lead: 100%; --band: 0 0 / 100% var(--head) no-repeat; }
+  .counter-summary { grid-template: var(--head) auto auto / auto minmax(0, 1fr) auto 16px; align-items: center; column-gap: 12px; row-gap: 0; padding-block: 0 14px; }
+  .counter-symbol { grid-area: 1 / 1; padding: 0; }
+  .counter-symbol .paper-between { width: auto; padding-inline-end: 5px; }
+  .counter-title { font-size: 15px; line-height: 1.3; }
+  .counter-meta { display: contents; }
+  .counter-difficulty { grid-area: 1 / 3; }
+  .counter-description { grid-area: 2 / 1 / auto / -1; padding-top: 12px; }
+  .counter-endings { grid-area: 3 / 1 / auto / 3; padding-top: 10px; }
+  .counter-form-count { grid-area: 3 / 3 / auto / -1; justify-self: end; padding-top: 10px; }
+  .counter-notes { padding-inline: var(--edge); }
+  .counter-table tbody tr { display: block; padding: 16px var(--edge) 18px; border-top: 1px solid var(--list-line); }
+  .counter-table :is(tbody th, .counter-example, .counter-sentence) { display: block; padding: 0; border: 0; }
+  .counter-table .counter-written { --square: 40px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 14px; }
+  .counter-written > :is(.other-readings, .counter-label) { margin: 0; }
+  .counter-table .counter-example { padding-block: 12px 16px; }
+  .counter-body { background: var(--list-open); }
+  .counter-table:first-child tbody tr:first-child { border-top: 0; }
   .shell { width: calc(100% - 36px); }
   .site-header { height: 68px; }
   .brand { font-size: 25px; gap: 10px; }
