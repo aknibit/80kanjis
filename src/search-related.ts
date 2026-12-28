@@ -6,7 +6,7 @@
  * It comes in a file of its own, which main.ts asks for with its data when the box takes the focus.
  */
 import type { NavigationSection } from './content-types.ts';
-import { japanese, node, slashed } from './content-ui.ts';
+import { expandIcon, japanese, node, slashed } from './content-ui.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
 import { canWrite, writeWord } from './kanji-writing.ts';
@@ -41,9 +41,9 @@ export interface RelatedSheet {
   update(query: string, section: NavigationSection | undefined): void;
   /**
    * Open, change or close the view with everything as the address says (`?word=`). `pushed` unless the site opens on it:
-   * then closing it goes back in the history.
+   * then closing it goes back in the history, and the focus to the link that opened it, if there was one.
    */
-  follow(pushed: boolean): void;
+  follow(pushed: boolean, from?: HTMLElement): void;
   /** Close it without touching the address, because its section leaves the page. */
   dismiss(): void;
 }
@@ -57,7 +57,6 @@ const stripSize = 12;
 /** More words than fit in a line, however short they are. */
 const lineSize = 12;
 const backIcon = chevron('M19 12H5m6-6-6 6 6 6');
-const expandIcon = chevron('M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5');
 /** The search parameter of the view with everything: the id of its entry. */
 const wordParameter = 'word';
 const addressWord = () => new URL(window.location.href).searchParams.get(wordParameter);
@@ -459,7 +458,8 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     back.setAttribute('aria-keyshortcuts', 'Escape');
     back.innerHTML = backIcon;
     const backLabel = node('span', '', 'Volver');
-    backLabel.append(node('span', 'kanji-focus-back-more', ' a la búsqueda'));
+    const backTo = node('span', 'kanji-focus-back-more');
+    backLabel.append(backTo);
     back.append(backLabel);
     const steps = node('nav', 'kanji-focus-nav');
     const arrow = (direction: 'previous' | 'next') => {
@@ -555,6 +555,8 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       // The arrows go through the results of the search, if it is one of them.
       const place = shown?.results.findIndex((result) => result.entry.id === entry.id) ?? -1;
       steps.hidden = place < 0 || shown!.results.length < 2;
+      const section = last?.[1];
+      backTo.textContent = place >= 0 || !section ? ' a la búsqueda' : ` a ${section.label}`;
       // The search it comes from, also when it is its only result.
       context.hidden = place < 0;
       if (place >= 0) {
@@ -583,7 +585,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       const was = document.title;
       if (!view.open) {
         pageTitle = was;
-        hush(sheet);
+        pronunciation.stop();
         view.showModal();
       }
       show(entry, detail);
@@ -636,7 +638,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
         history.pushState(history.state, '', wordAddress(entry.id));
         added = true;
       },
-      follow(pushed: boolean) {
+      follow(pushed: boolean, from?: HTMLElement) {
         const id = addressWord();
         if (id === null) {
           if (view.open) view.close();
@@ -651,6 +653,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
           if (view.open) view.close();
           return;
         }
+        if (from) opener = from;
         present(found.entry, found.detail);
         added = pushed;
       },
@@ -828,7 +831,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
 
   return {
     update,
-    follow: (pushed) => everything.follow(pushed),
+    follow: (pushed, from) => everything.follow(pushed, from),
     dismiss: () => everything.dismiss(),
     use(next) {
       index = next;

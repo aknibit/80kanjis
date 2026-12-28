@@ -26,7 +26,7 @@ const content = `
       <p>80 kanji, cada uno con sus lecturas, tres palabras y seis frases con audio. Y del primer curso: contadores, verbos, adjetivos, adverbios, vocabulario y kana. La lectura va siempre junto a cada palabra.</p>`)}
     ${topic('Buscar', `
       <p>En español, en japonés o en letras latinas (<i>mizu</i>), sin tildes si quieres. Perdona erratas, y con «comer» encuentra también «comí».</p>
-      <p>La página muestra solo lo que coincide. Bajo la caja sale lo de toda la web, del nivel que elijas: <b>Ver en…</b> te lleva al resultado elegido y <b>Ver todo</b> reúne sus palabras y sus frases. La búsqueda se mantiene al cambiar de sección.</p>`)}
+      <p>La página muestra solo lo que coincide. Bajo la caja sale lo de toda la web, del nivel que elijas: <b>Ver en…</b> te lleva al resultado elegido y <b>Ver todo</b> reúne sus palabras y sus frases. También está en la ficha que abre cada verbo, adjetivo y adverbio. La búsqueda se mantiene al cambiar de sección.</p>`)}
     ${topic('Kanji', `
       <ul class="about-legend" role="list">
         ${kanji('水', 'own', '<b>Verde:</b> el de la fila. Púlsalo, o pulsa su columna sombreada, para verlo a pantalla completa y pasar al anterior o al siguiente.')}

@@ -129,6 +129,13 @@
   --square-guide: #175c4533;
   /* The strip with the readings, over the squares. */
   --strip-background: #f0f5f1;
+  /* The record that a word opens to: a ground that the paper of its sentences stands out on, its header, its lines, the
+     paper and, on it, the word, which has to stand out from the ground too. */
+  --record: #e9f1ec;
+  --record-header: #dbe8e0;
+  --record-line: #c9d9cf;
+  --record-paper: #fff;
+  --record-mark: #cbe0d3;
   /* The sheet of a sentence, edge included, fainter than the squares of a word: its lines must not read as strokes. */
   --grid-line: #175c4526;
   --mark-background: #e3eee6;
@@ -256,6 +263,11 @@
   --square-line: #74c4a066;
   --square-guide: #74c4a040;
   --strip-background: #27302b;
+  --record: #101411;
+  --record-header: #1a241e;
+  --record-line: #2f3a33;
+  --record-paper: #222923;
+  --record-mark: #2b4337;
   --grid-line: #74c4a02e;
   --mark-background: #283d32;
   --paper-shadow: 0 1px 2px #00000066, 0 10px 22px -12px #000000b3;
@@ -1070,9 +1082,23 @@ button.kanji-square:hover { border-color: var(--accent); }
 .lexicon-summary { cursor: pointer; list-style: none; }
 .lexicon-summary .lexicon-term > *, .lexicon-summary .lexicon-explanation > * { display: block; }
 .lexicon-body { padding: 0 20px 18px; }
-.lexicon-examples-label { margin: 0 0 8px; font-size: 11px; color: var(--faint); }
-.lexicon-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; margin: 0; padding: 0; list-style: none; }
-.lexicon-example-form { margin: 0; padding-bottom: 6px; font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--faint); }
+/* The record of a word, when its row opens: a header with the way to everything about it, and a cell for each example,
+   apart from the others by a line, as in the squared paper. */
+.lexicon-record { overflow: hidden; border: 1px solid var(--record-line); border-radius: 12px; background: var(--record); }
+.lexicon-record .paper--sentence { --surface: var(--record-paper); --mark-background: var(--record-mark); }
+.lexicon-record-header { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; min-height: 42px; padding: 0 8px 0 18px; border-bottom: 1px solid var(--record-line); background: var(--record-header); }
+.lexicon-examples-label { margin: 0; font-size: 13px; font-weight: 600; color: var(--title-soft); }
+.lexicon-everything { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 10px; border-radius: 7px; color: var(--accent); font-size: 13px; font-weight: 550; text-decoration: none; white-space: nowrap; }
+.lexicon-everything svg { flex: none; width: 16px; height: 16px; }
+.lexicon-everything:hover { background: var(--action-hover-bg); color: var(--accent-strong); }
+.lexicon-everything:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.lexicon-everything[aria-busy] { opacity: .6; }
+.lexicon-everything[data-failed]::after { content: '· No se pudo cargar'; color: var(--error); }
+.lexicon-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.lexicon-example { min-width: 0; padding: 13px 18px 16px; }
+.lexicon-example:nth-child(even) { border-inline-start: 1px solid var(--record-line); }
+.lexicon-example:nth-child(n + 3) { border-top: 1px solid var(--record-line); }
+.lexicon-example-form { margin: 0; padding-bottom: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--search-text); }
 .lexicon-term { --square-max: 46px; --line: 100cqi; container-type: inline-size; }
 .lexicon-written { margin: 0; font-weight: 500; line-height: 1; color: var(--accent); }
 .lexicon-written > .paper { --square: min(var(--square-max), var(--line) / var(--width)); }
@@ -1234,6 +1260,8 @@ button.kanji-square:hover { border-color: var(--accent); }
   .counter-written > :is(.other-readings, .special-reading) { margin: 0; }
   /* Two columns would break most sentences in two lines. */
   .lexicon-examples { grid-template-columns: minmax(0, 1fr); }
+  .lexicon-example:nth-child(even) { border-inline-start: 0; }
+  .lexicon-example + .lexicon-example { border-top: 1px solid var(--record-line); }
 }
 @media (max-width: 900px) {
   .search-bar { gap: 0 12px; padding: 24px 24px 36px; }
@@ -1331,7 +1359,11 @@ button.kanji-square:hover { border-color: var(--accent); }
   .section-nav { padding-block: 8px; }
   /* 7 px a side: from 390 px (iPhone 12 to 17) the first four sections share the first line, whichever is bold. */
   .section-link { font-size: 13px; padding-inline: 7px; }
-  .lexicon-body { padding: 0 16px 16px; }
+  /* Nearer the edges, so that a block of twelve squares still has 20 px for each at 320 px. */
+  .lexicon-body { padding: 0 8px 10px; }
+  .lexicon-record-header { padding: 0 3px 0 11px; }
+  .lexicon-everything { padding-inline: 7px; }
+  .lexicon-example { padding: 12px 11px 14px; }
   .counter-summary { padding: 14px 12px; }
   .counter-name { gap: 10px; }
   .counter-symbol { --square: 32px; min-width: 82px; }
@@ -1470,6 +1502,7 @@ button.kanji-square:hover { border-color: var(--accent); }
   .related-step { position: relative; }
   .related-step::after { content: ''; position: absolute; inset: -6px -2px; }
   .related-chip { min-height: 36px; }
+  .lexicon-everything::before { content: ''; position: absolute; inset: -7px 0; }
   .other-sentences-button { min-height: 44px; }
   .related-detail .related-star-actions { --action-height: 32px; }
   .related-correction-button { position: relative; }

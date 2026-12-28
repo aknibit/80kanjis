@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { exampleForms, filterByGroupAndDifficulty, parseNavigation, parseStudyDocument, politeForm, resolveSection, sectionHref, searchContent, shuffled, loadNavigation, loadStudyDocument } from './content.ts';
-import type { StudyDocument, CounterDocument, KanaDocument, LexiconDocument } from '../content-types.ts';
+import { entryBlocks, exampleForms, filterByGroupAndDifficulty, parseNavigation, parseStudyDocument, politeForm, resolveSection, sectionHref, searchContent, shuffled, loadNavigation, loadStudyDocument } from './content.ts';
+import type { StudyDocument, CounterDocument, ExampleForm, Inflection, KanaDocument, LexiconDocument } from '../content-types.ts';
 
 const root = new URL('../../public/', import.meta.url);
 const navigation = parseNavigation(await readFile(new URL('content/navigation.json', root), 'utf8'));
@@ -342,6 +342,23 @@ test('verbs open with the 20 essential verbs, in study order', () => {
   const wrongForm = structuredClone(verbs) as any;
   wrongForm.entries[0].examples[3] = { ...wrongForm.entries[0].examples[2], form: 'past-negative' };
   assert.throws(() => parseStudyDocument(JSON.stringify(wrongForm)), /no termina con su forma/);
+});
+
+test('the blocks of an example that say its entry are the form that closes it, or the word itself', () => {
+  const said = (written: string, sentence: string, ...rest: [ExampleForm, Inflection] | []) => [...entryBlocks(written, { written: sentence, form: rest[0] }, rest[1])].reverse();
+  assert.deepEqual(said('起きます', '日よう日は ひるに 起きました。', 'past-affirmative', 'verb'), ['起きました。']);
+  assert.deepEqual(said('写真を撮ります', '教室で 写真を 撮りません。', 'present-negative', 'verb'), ['写真を', '撮りません。']);
+  assert.deepEqual(said('静か', 'あの レストランは 静かでは ありません。', 'present-negative', 'na-adjective'), ['静かでは', 'ありません。']);
+  assert.deepEqual(said('いい／よい', '天気は よくなかったです。', 'past-negative', 'i-adjective'), ['よくなかったです。']);
+  assert.deepEqual(said('とても', 'きのうの パイは とても おいしかったです。'), ['とても']);
+  // Every example of the site shows its entry.
+  for (const id of ['verbs', 'modifiers']) {
+    const data = documents.get(id) as LexiconDocument;
+    const inflections = new Map(data.groups.map((group) => [group.id, group.inflection]));
+    for (const entry of data.entries) {
+      for (const example of entry.examples!) assert.ok(entryBlocks(entry.written, example, inflections.get(entry.group)).size > 0, example.written);
+    }
+  }
 });
 
 test('polite forms follow the course: く/かった for い adjectives, ではありません/でした for な, and いい from よい', () => {

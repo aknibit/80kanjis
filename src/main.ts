@@ -176,10 +176,27 @@ searchBar.input.addEventListener('focus', wantRelated);
 let askedForQuery = false;
 const asksForWord = () => new URL(window.location.href).searchParams.has('word');
 /** The view with everything about a word, which goes with the address in any section, as the one of a kanji. */
-function followWord(pushed = true) {
+function followWord(pushed = true, from?: HTMLElement) {
   // Its arrows go through the results of the search, which may have changed with the address.
   if (relatedSheet && asksForWord()) updateRelated();
-  relatedSheet?.follow(pushed);
+  relatedSheet?.follow(pushed, from);
+}
+/** From the link of an entry of the page, which stays under it as it is. */
+async function openWord(id: string, link: HTMLElement) {
+  const view = showing;
+  link.setAttribute('aria-busy', 'true');
+  wantRelated();
+  await relatedRequest;
+  link.removeAttribute('aria-busy');
+  if (showing !== view) return;
+  // The first time it needs the network: without it, the link says so and can be pressed again.
+  link.toggleAttribute('data-failed', !relatedSheet);
+  announcement.textContent = relatedSheet ? '' : 'No se pudo cargar. Vuelve a intentarlo.';
+  if (!relatedSheet || asksForWord()) return;
+  const address = new URL(window.location.href);
+  address.searchParams.set('word', id);
+  window.history.pushState(null, '', address);
+  followWord(true, link);
 }
 
 let relatedTimer: ReturnType<typeof setTimeout> | undefined;
@@ -386,8 +403,12 @@ document.addEventListener('click', (event) => {
   const address = link && viewAddress(link);
   const section = address ? sectionAt(address.href) : undefined;
   if (!link || !address || !section) return;
-  const { reveal } = link.dataset;
+  const { reveal, word } = link.dataset;
   event.preventDefault();
+  if (word) {
+    void openWord(word, link);
+    return;
+  }
   if (section.id !== current?.section?.id || current.failed) {
     void go(section, { address, reveal, carry: menu.contains(link) });
     return;
@@ -413,7 +434,11 @@ const warm = (event: Event) => {
   const section = link ? sectionAt(link.href) : undefined;
   if (section) void dataOf(section).catch(() => {});
 };
-for (const type of ['pointerover', 'pointerdown', 'focusin']) menu.addEventListener(type, warm, { passive: true });
+for (const type of ['pointerover', 'pointerdown', 'focusin']) {
+  menu.addEventListener(type, warm, { passive: true });
+  // The same with everything about an entry.
+  host.addEventListener(type, (event) => { if (event.target instanceof Element && event.target.closest('a[data-word]')) wantRelated(); }, { passive: true });
+}
 
 window.addEventListener('popstate', () => {
   if (!navigation) return;

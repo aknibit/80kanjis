@@ -37,6 +37,25 @@ export function politeForm(word: string, inflection: Inflection, form: ExampleFo
   return stem + { 'present-negative': 'くないです', 'past-affirmative': 'かったです', 'past-negative': 'くなかったです' }[form];
 }
 
+/**
+ * The blocks of an example that say its entry, to make them stand out: the form that closes it (静かでは ありません,
+ * 写真を 撮りました) or, for an entry that does not conjugate, the word itself (とても).
+ */
+export function entryBlocks(written: string, { written: sentence, form }: Pick<ContentExample, 'written' | 'form'>, inflection?: Inflection): ReadonlySet<string> {
+  const words = written.replace(/\s/gu, '').split('／');
+  const blocks = sentence.split(/\s+/u);
+  if (!inflection || !form) return new Set(blocks.filter((block) => words.some((word) => block.startsWith(word))));
+  const solid = blocks.join('').replace(/\p{P}+$/u, '');
+  let left = Math.max(0, ...words.map((word) => politeForm(word, inflection, form)).filter((ending) => solid.endsWith(ending)).map((ending) => ending.length));
+  const found = new Set<string>();
+  for (const block of blocks.reverse()) {
+    if (left <= 0) break;
+    found.add(block);
+    left -= block.replace(/\p{P}+$/u, '').length;
+  }
+  return found;
+}
+
 /** The form closes one of the sentences, so べんりではありません does not match べんりではありませんでした. */
 function endsWithForm(sentence: string, words: string, inflection: Inflection, form: ExampleForm): boolean {
   // Katakana may stay in a reading (テニスを しました), so both sides compare in hiragana.

@@ -1,5 +1,5 @@
-import type { ContentEntry, ContentExample, ContentGroup, CounterEntry, CounterExample, ExampleForm, LexiconEntry, KanaEntry, NavigationSection, StudyDocument } from './content-types.ts';
-import { difficulties, filterByGroupAndDifficulty, searchContent, shuffled, type DifficultyFilter } from './lib/content.ts';
+import type { ContentEntry, ContentExample, ContentGroup, CounterEntry, CounterExample, ExampleForm, Inflection, LexiconEntry, KanaEntry, NavigationSection, StudyDocument } from './content-types.ts';
+import { difficulties, entryBlocks, filterByGroupAndDifficulty, searchContent, sectionHref, shuffled, type DifficultyFilter } from './lib/content.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
 import { difficultyBadge } from './difficulty-badge.ts';
 import { counterSentenceAudioFile, exampleAudioFile } from './lib/audio.ts';
@@ -26,6 +26,9 @@ export function japanese<K extends keyof HTMLElementTagNameMap>(tag: K, classNam
   result.lang = 'ja';
   return result;
 }
+
+/** Opens over the whole window. */
+export const expandIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg>';
 
 /** Text that may wrap after each slash, so that 高校／高等学校 or contemplación/festival never splits inside a word. */
 export function slashed<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string) {
@@ -78,8 +81,13 @@ const plainText: WriteJapanese = (written) => written;
 interface SentenceTools {
   /** A note, in running text. */
   readonly write: WriteJapanese;
-  /** A sentence, with its kanji as buttons if the page has them, and its Audio, from its file in the section's folder. */
-  readonly sentence: (sentence: ContentExample, audioFile?: string) => HTMLElement;
+  /**
+   * A sentence, with its kanji as buttons if the page has them, and its Audio, from its file in the section's folder.
+   * The blocks that `marked` says are shaded.
+   */
+  readonly sentence: (sentence: ContentExample, audioFile?: string, marked?: (block: string) => boolean) => HTMLElement;
+  /** The address of the view with everything about an entry (search-related.ts), over this section. */
+  readonly everything: (id: string) => string;
   readonly split: SplitReading;
   /** A word on squared paper, with its reading, and its kanji as buttons if the page has them. */
   readonly word: (written: string, reading: string) => Node;
@@ -269,7 +277,7 @@ function renderFlashcard(entry: LexiconEntry, group: string | undefined, split: 
  * A lexicon entry as a row, or as a card for sections with "layout": "cards". Its group shows as a tag, unless `group`
  * is undefined: cards leave it out while a group is selected, since the filter already names it.
  */
-function renderWord(entry: LexiconEntry, group: string | undefined, card: boolean, tools: SentenceTools): HTMLElement {
+function renderWord(entry: LexiconEntry, group: string | undefined, card: boolean, tools: SentenceTools, inflection?: Inflection): HTMLElement {
   const row = node('li', card ? 'lexicon-card' : 'lexicon-row');
   row.dataset.entryId = entry.id;
   // An entry with examples opens like a counter. A summary only admits phrasing content, so it uses spans
@@ -295,7 +303,16 @@ function renderWord(entry: LexiconEntry, group: string | undefined, card: boolea
   const summary = node('summary', 'lexicon-summary');
   summary.append(term, explanation, extras);
   const body = node('div', 'lexicon-body');
-  // The four forms of an adjective read as a table: present above past, affirmative to the left of negative.
+  // A record of the word: a cell for each example, and in the header the way to everything else about it.
+  const record = node('div', 'lexicon-record');
+  const header = node('div', 'lexicon-record-header');
+  const everything = node('a', 'lexicon-everything');
+  everything.href = tools.everything(entry.id);
+  everything.dataset.word = entry.id;
+  everything.setAttribute('aria-haspopup', 'dialog');
+  everything.innerHTML = expandIcon;
+  everything.append('Ver todo lo relacionado', japanese('span', 'visually-hidden', ` con ${entry.written}`));
+  // The four forms read as a table: affirmative above negative, present to the left of past.
   const list = node('ul', entry.examples![0].form ? 'lexicon-examples lexicon-examples--forms' : 'lexicon-examples');
   list.id = `examples-${entry.id}`;
   const label = node('p', 'lexicon-examples-label', 'Ejemplos');
@@ -304,10 +321,13 @@ function renderWord(entry: LexiconEntry, group: string | undefined, card: boolea
   entry.examples!.forEach((example, index) => {
     const item = node('li', 'lexicon-example');
     if (example.form) item.append(node('p', 'lexicon-example-form', formLabels[example.form]));
-    item.append(tools.sentence(example, exampleAudioFile(entry.id, example, index)));
+    const said = entryBlocks(entry.written, example, inflection);
+    item.append(tools.sentence(example, exampleAudioFile(entry.id, example, index), (block) => said.has(block)));
     list.append(item);
   });
-  body.append(label, list);
+  header.append(label, everything);
+  record.append(header, list);
+  body.append(record);
   details.append(summary, body);
   row.append(details);
   return row;
@@ -403,10 +423,15 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
   const sentenceTools: SentenceTools = {
     write: kanji ? (written) => kanji.renderText(written) : plainText,
     // Where the sentences have audio, their translations are hidden too, as in the kanji dialog.
-    sentence: (sentence, file) => {
-      const options = { clear: !audio, audio: audio && file !== undefined ? audio.pronunciation.createSentenceButton(
+    sentence: (sentence, file, marked) => {
+      const options = { marked, clear: !audio, audio: audio && file !== undefined ? audio.pronunciation.createSentenceButton(
         `${audio.directory}:${file}`, sentence.written, file, audioStatus, audio.directory) : undefined };
       return kanji ? kanji.renderLinkedSentence(sentence, options) : renderSentence(sentence, options);
+    },
+    everything: (id) => {
+      const url = new URL(sectionHref(section, document.baseURI));
+      url.searchParams.set('word', id);
+      return url.href;
     },
     split,
     word: (written, reading) => (kanji ? kanji.renderWord({ written, reading }) : squaredWord(written, { reading, split })),
@@ -489,6 +514,7 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
   page.append(title, collection);
 
   const groups = new Map(data.groups.map((group) => [group.id, group.label]));
+  const inflections = new Map(data.groups.map((group) => [group.id, group.inflection]));
   // Cards under «Todo» come in a random order, shuffled once per visit so that searching, or leaving and coming back,
   // keeps it.
   // A selected group shows its entries in their thematic order.
@@ -553,7 +579,7 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
         const group = tagged ? groups.get(entry.group)! : undefined;
         fragment.append('forms' in entry ? renderCounter(entry, sentenceTools)
           : flashcards ? renderFlashcard(entry as LexiconEntry, group, split)
-            : renderWord(entry as LexiconEntry, group, cards, sentenceTools));
+            : renderWord(entry as LexiconEntry, group, cards, sentenceTools, inflections.get(entry.group)));
       }
     }
     flashHint.hidden = !flashcards;
