@@ -9,7 +9,7 @@ import type { NavigationSection } from './content-types.ts';
 import { expandIcon, japanese, node, slashed } from './content-ui.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
-import { canWrite, writeWord } from './kanji-writing.ts';
+import { writtenWord } from './kanji-writing.ts';
 import { wordAudioDirectory } from './lib/audio.ts';
 import { sectionHref } from './lib/content.ts';
 import { difficultyBadge } from './difficulty-badge.ts';
@@ -164,23 +164,8 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
    * their colour; «Ver todo» has the way to it.
    */
   function squares(entry: RelatedEntry): HTMLElement {
-    const details = kanji();
-    const written = canWrite() ? node('button', 'related-star-written') : japanese('p', 'related-star-written', '');
-    if (written instanceof HTMLButtonElement) {
-      written.type = 'button';
-      written.title = 'Volver a escribirlo';
-      written.setAttribute('aria-label', `Volver a escribir ${entry.written}`);
-    }
-    const filled: { element: HTMLElement; character: string }[] = [];
-    layPaper(written, entry.kind === 'kana' ? `${entry.written} ${entry.reading}` : entry.written, (character) => {
-      const square = node('span');
-      const kind = entry.kind === 'kanji' ? undefined : details?.kindOf(character);
-      if (kind) square.dataset.kind = kind;
-      filled.push({ element: square, character });
-      return square;
-    });
-    writeWord(written, filled);
-    return written;
+    const details = entry.kind === 'kanji' ? undefined : kanji();
+    return writtenWord(entry.kind === 'kana' ? `${entry.written} ${entry.reading}` : entry.written, (character) => details?.kindOf(character));
   }
 
   /** The entry in large: its writing, how it reads, what it means, its level and the way to it. */
@@ -548,7 +533,8 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       const place = shown?.results.findIndex((result) => result.entry.id === entry.id) ?? -1;
       steps.hidden = place < 0 || shown!.results.length < 2;
       const section = last?.[1];
-      backTo.textContent = place >= 0 || !section ? ' a la búsqueda' : ` a ${section.label}`;
+      // From the card of a word (word-card.ts) it can open over the window of a kanji, which is what it goes back to.
+      backTo.textContent = document.querySelector('.kanji-dialog[open]:not(.word-dialog)') ? '' : place >= 0 || !section ? ' a la búsqueda' : ` a ${section.label}`;
       // The search it comes from, also when it is its only result.
       context.hidden = place < 0;
       if (place >= 0) {
@@ -645,9 +631,11 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
           if (view.open) view.close();
           return;
         }
-        if (from) opener = from;
+        // From one word to another without closing it, it still goes back to where it was opened from.
+        const inside = view.open;
+        if (from && !inside) opener = from;
         present(found.entry, found.detail);
-        added = pushed;
+        if (!inside) added = pushed;
       },
       dismiss() {
         if (!view.open) return;

@@ -59,16 +59,18 @@ npm run check:build
 | `src/view.ts` | El contrato que cumple cada sección: `src/kanji-page.ts` es la portada y `src/content-ui.ts`, las demás |
 | `src/lib/related.ts`, `src/search-related.ts` | La hoja de resultados del buscador: qué sale y cómo se dibuja |
 | `src/lib/sentence-words.ts` | Qué palabras usa una frase, leída con su lectura |
+| `src/lib/word-guide.ts`, `src/word-card.ts` | La tarjeta de una palabra, al señalar sus casillas, y su ventana táctil: qué dice y cómo se dibuja |
 | `src/paper.ts`, `src/sentence-ui.ts` | Cómo se dibujan una palabra y una frase en toda la web |
+| `src/drop-down.ts` | El desplegable: el de dificultad y el de categoría de cada sección |
 | `src/view-bar.ts` | La barra de las dos vistas a pantalla completa: la del kanji y la de la palabra |
 | `src/lib/` | Lógica sin DOM, con sus tests al lado (añade los nuevos a `test` en `package.json`) |
 
 - Hay un solo buscador, un desplegable de dificultad, un reproductor y una ventana de kanji para toda la web. No crees otros en una sección.
-- `check:content` y el buscador leen las frases con la misma lógica, `readSentence()`. No busques una palabra en una frase por sus caracteres: 今 no está en 今日.
+- `check:content`, el buscador y la tarjeta de una palabra leen las frases con la misma lógica, `readSentence()`. No busques una palabra en una frase por sus caracteres: 今 no está en 今日.
 - Lo que distingue a una sección (su audio, su presentación) se declara en `navigation.json`, no con su `id` en el código.
 - Una sección no escucha eventos de `window` ni de `document`, y en `hide()` cancela sus temporizadores.
 - Todo lo que cambia lo que se ve va en la dirección: `section`, `q`, `difficulty`, `group`, `mode`, `kanji`, `word`. Abrir una vista añade una entrada al historial; moverse dentro de ella la sustituye.
-- El navegador solo guarda `80kanjis-theme`, `80kanjis-difficulty` y `80kanjis-flashcards`. Guardar algo más es una decisión de producto: pregunta.
+- El navegador solo guarda `80kanjis-theme`, `80kanjis-difficulty`, `80kanjis-flashcards` y `80kanjis-help`. El tema y las ayudas no van en la dirección. Guardar algo más es una decisión de producto: pregunta.
 - Los tests de `related.ts` usan el contenido real: si cambias el orden de los resultados, revisa qué búsquedas cambian antes de tocar un test.
 
 ## Rendimiento
@@ -76,8 +78,8 @@ npm run check:build
 - Sin dependencias en el navegador (`package.json` solo tiene `devDependencies`) y sin nada de terceros.
 - Las fuentes van en `src/fonts/` y los iconos en `src/icons/`, nunca en `public/`, para que lleven hash.
 - `index.html` precarga solo `content/navigation.json`, `collection.json` y DM Sans. El `fetch` de cada uno usa una URL relativa a `document.baseURI`, sin parámetros ni opciones `cache`, `mode` o `credentials`: si no coincide con su preload, se descarga dos veces.
-- Lo que hace falta al cargar se pide a la vez en `boot()`. Lo demás, al usarlo: una sección al señalarla, las frases y los trazos al abrir un kanji, la hoja del buscador al enfocar la caja y el audio al pulsarlo.
-- Tamaños de referencia, con gzip: JS inicial, 36 KB; CSS, 20; hoja del buscador, 17. Fuentes: 21, 84 y 196 KB. Si un cambio los aumenta de forma apreciable, dilo y justifícalo.
+- Lo que hace falta al cargar se pide a la vez en `boot()`. Lo demás, al usarlo: una sección al señalarla, las frases y los trazos al abrir un kanji, la hoja del buscador al enfocar la caja, la tarjeta de una palabra al pararse en sus casillas y el audio al pulsarlo.
+- Tamaños de referencia, con gzip: JS inicial, 36 KB; CSS, 20; hoja del buscador, 17; tarjeta de una palabra, 9. Fuentes: 21, 84 y 196 KB. Si un cambio los aumenta de forma apreciable, dilo y justifícalo.
 
 ## Colores y temas
 
@@ -92,17 +94,18 @@ npm run check:build
 
 ## Papel y texto japonés
 
-- Toda palabra y todo kana va en papel cuadriculado, con `squaredWord()` o `layPaper()`; toda frase, con `renderSentence()`. Solo van sin él los 80 kanji de la portada, la lista de resultados del buscador, las notas y las lecturas.
+- Toda palabra y todo kana va en papel cuadriculado, con `squaredWord()` o `layPaper()`; toda frase, con `renderSentence()`. Solo van sin él los 80 kanji de la portada, la lista de resultados del buscador, las líneas de la tarjeta de una palabra, las notas y las lecturas.
 - La lectura de una palabra va sobre sus casillas y la reparte `src/lib/furigana.ts`: no repartas ninguna a mano. Mide 11 px o más; si falta sitio, da a la palabra una línea propia antes que encoger la casilla.
 - Una frase solo se parte entre bloques. Su lectura va debajo, con espacios.
 - La guía discontinua es solo de las casillas grandes: en una pequeña, 二 parece 三.
-- **Trazo a trazo** solo se escriben la presentación, el kanji grande de su ventana y la palabra elegida en el buscador, con `writtenKanji()` o `writeWord()`. Al aparecer, en 3 segundos como mucho (la presentación, en uno); al pulsarlos, despacio. Pulsar una de esas casillas nunca abre otra cosa.
+- **Trazo a trazo** solo se escriben la presentación, el kanji grande de su ventana, la palabra elegida en el buscador y la de la ventana táctil de una palabra, con `writtenKanji()`, `writeWord()` o `writtenWord()`. Al aparecer, en 3 segundos como mucho (la presentación, en uno); al pulsarlos, despacio. Pulsar una de esas casillas nunca abre otra cosa.
 - El japonés dentro de texto en DM Sans necesita `font-family: var(--japanese)` o `var(--japanese-reading)`; si no, sale con la fuente del sistema.
 
 ## Interacción y accesibilidad
 
 - **Foco:** los anillos son solo para el teclado. Un indicador que no sea un `outline` lleva `:where(:root:not([data-input='pointer']))` en su regla. Si redibujas algo que tenía el foco, dáselo a un elemento cercano.
 - **Táctil:** toda zona pulsable mide al menos 44 px; si el botón es más pequeño a la vista, amplíala con `::after`. Los campos de texto usan 16 px o más, o iOS amplía la página.
+- **Tarjeta de una palabra:** solo con «Mostrar ayudas», que empieza desactivado; sin él no se descarga nada y las casillas funcionan igual que si no existiera. Sale al parar el puntero o llegar con el teclado, y se va en cuanto se deja la palabra o la tarjeta. Con el dedo es una ventana. Un kanji con ventana propia abre siempre la suya. La palabra que encabeza un verbo, un adjetivo o un adverbio no la tiene.
 - **Movimiento:** toda animación tiene su versión quieta con `prefers-reduced-motion`.
 - **Lectores de pantalla:** el japonés lleva `lang="ja"`; lo decorativo y lo tapado, `aria-hidden`; un botón de icono, su nombre también en `title`; lo que solo cambia a la vista se anuncia en un `role="status"`. Una tabla convertida en rejilla conserva sus roles ARIA explícitos.
 - **Teclado:** pestañas, desplegable y lista de resultados siguen los patrones de WAI-ARIA. Escape borra la búsqueda o cierra la ventana abierta. En el buscador el foco se queda en la caja, e Intro no hace nada hasta que se elige un resultado. Ningún atajo responde mientras se compone texto en japonés (`isComposing`).

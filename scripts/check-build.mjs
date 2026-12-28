@@ -35,12 +35,12 @@ for (const file of await readdir('public/content')) {
     `Missing or changed canonical section content: ${file}`);
 }
 const html = await readFile('dist/index.html', 'utf8');
-// The theme, the shared difficulty and the flashcard mode are the only browser storage allowed (AGENTS.md).
+// The theme, the shared difficulty, the flashcard mode and the help with the words are the only browser storage allowed (AGENTS.md).
 for (const [name, code] of [['Bundle', script], ['index.html', html]]) {
   assert.doesNotMatch(code, /sessionStorage|indexedDB|document\.cookie/, `${name} must not use browser storage.`);
   const uses = code.match(/localStorage/g)?.length ?? 0;
-  const allowedUses = code.match(/localStorage\.(?:getItem|setItem|removeItem)\(["']80kanjis-(?:theme|difficulty|flashcards)["']/g)?.length ?? 0;
-  assert.equal(uses, allowedUses, `${name} may only use localStorage for the 80kanjis-theme, 80kanjis-difficulty and 80kanjis-flashcards preferences.`);
+  const allowedUses = code.match(/localStorage\.(?:getItem|setItem|removeItem)\(["']80kanjis-(?:theme|difficulty|flashcards|help)["']/g)?.length ?? 0;
+  assert.equal(uses, allowedUses, `${name} may only use localStorage for the 80kanjis-theme, 80kanjis-difficulty, 80kanjis-flashcards and 80kanjis-help preferences.`);
 }
 assert.match(html, /<script>[\s\S]*localStorage\.getItem\('80kanjis-theme'\)[\s\S]*<\/script>[\s\S]*<script type="module"/,
   'index.html must apply the theme in an inline script before the app bundle.');
@@ -49,6 +49,9 @@ assert.match(html, /<script\b[^>]*\bsrc="\.\/assets\/index-[^"]+\.js"/);
 const entryScript = html.match(/<script\b[^>]*\bsrc="\.\/assets\/(index-[^"]+\.js)"/)[1];
 assert.ok(script.includes('related-sheet') && !(await readFile(`dist/assets/${entryScript}`, 'utf8')).includes('related-sheet'),
   'The sheet of the search must stay in a file of its own.');
+// So does the card of a word, for whoever ticks «Mostrar ayudas».
+assert.ok(script.includes('word-card-senses') && !(await readFile(`dist/assets/${entryScript}`, 'utf8')).includes('word-card-senses'),
+  'The card of a word must stay in a file of its own.');
 assert.doesNotMatch(html, /(?:src|href)="\/(?:src|assets)\//,
   'Production HTML must use compiled, relative assets for GitHub project Pages.');
 for (const file of ['content/navigation.json', 'collection.json']) {
@@ -68,4 +71,4 @@ assert.equal(fonts.length, 3, 'Expected DM Sans, Noto Sans JP and Noto Serif JP.
 for (const font of fonts) assert.ok(assets.includes(font), `Missing font: ${font}`);
 const preloadedFont = html.match(/<link rel="preload" href="\.\/assets\/([^"]+\.woff2)" as="font" type="font\/woff2" crossorigin/)?.[1];
 assert.ok(preloadedFont && fonts.includes(preloadedFont), 'The preloaded font must be the file the stylesheet uses.');
-console.log('Static build verified: canonical collection and sections, audio, visible readings, read-only difficulties, theme, difficulty and flashcard storage only, preloads, and self-hosted fonts.');
+console.log('Static build verified: canonical collection and sections, audio, visible readings, read-only difficulties, theme, difficulty, flashcard and help storage only, preloads, and self-hosted fonts.');

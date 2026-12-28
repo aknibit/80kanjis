@@ -459,6 +459,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       if (!reference) return false;
       pronunciation?.stop();
       shown = character;
+      view.dataset.kanji = character;
       // Support kanji are red here too, as in their dialog.
       view.dataset.kind = reference.kind;
       const details = renderDetails(character, reference, 'focus');
@@ -628,7 +629,8 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
   function linkedKanji(target?: string, opening: KanjiOpening = 'none'): SentenceKanji {
     return (character) => {
       const [part] = wordKanjiParts(character, references, target);
-      return part.kind === 'text' ? undefined : renderKanji(part, target, opening);
+      if (part.kind === 'text') return undefined;
+      return renderKanji(part, target, opening);
     };
   }
 

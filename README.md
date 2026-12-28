@@ -51,11 +51,13 @@ npm run dev
 - In a word, green is the kanji of the row, blue is another of the 80 and red is a support kanji, outside the 80.
 - A row of the home page opens its kanji full screen, wherever it is pressed, with steps to the previous and the next of the list on screen. Any other kanji opens a window, which can also go full screen.
 - Both show its meanings, its on and kun readings, the words of the collection that use it and, for the 80, six sentences.
-- The large kanji, the introduction and the word picked in the search are written stroke by stroke. Pressing them writes them again, slowly.
+- The large kanji, the introduction, the word picked in the search and the one of a touch window are written stroke by stroke. Pressing them writes them again, slowly.
 
 ### Words, sentences and audio
 
 - Every word is written on squared practice paper, with the reading of each kanji over its squares. A sentence goes on a sheet of the same paper, with its reading and its meaning under it.
+- «Mostrar ayudas», in the difficulty drop-down, is off until someone ticks it. With it, resting the pointer on a word, in a list or in a sentence, opens a small card beside it, which leaves with the pointer: everything that the word can mean, the form it has in that sentence, how else it is written or read, its kanji, each with a way to its window, and a link to everything about it. Its reading lights up under the sentence. It also shows when the keyboard reaches one of its kanji. The words that head the verbs, the adjectives and the adverbs have none.
+- On a touch screen, with the same box ticked, pressing a word opens the same in a window, where it is written stroke by stroke. A kanji with a window of its own opens that one. The card and its data are only downloaded when the box is ticked or, on later visits, the first time they are needed.
 - The translations of the sentences are hidden as sand, to guess them first. The eye shows them, and they hide again with the next kanji.
 - The speaker plays the audio, one recording at a time. The words of the 80 kanji have it, and so do all the sentences except those of the notes. It is all generated speech, **not yet reviewed by a native speaker**; nothing downloads until it is played.
 
@@ -81,12 +83,12 @@ Everything that changes the view is in the address, so any view can be shared or
 | `section` | `?section=verbs` | `counters`, `verbs`, `modifiers`, `vocabulary` or `kana`; without it, the kanji |
 | `q` | `?q=agua` | The search |
 | `difficulty` | `?difficulty=easy` | The level, which is also remembered |
-| `group` | `?section=counters&group=objects` | The filter of a section |
+| `group` | `?section=counters&group=objects` | The category of a section, from its drop-down |
 | `mode` | `?section=vocabulary&mode=flashcards` | Flashcards, also remembered |
 | `kanji` | `?kanji=水` | The kanji open in full screen |
 | `word` | `?word=verb-tabemasu` | The view with everything about an entry |
 
-The browser stores only the theme, the difficulty and the flashcard mode.
+The browser stores only the theme, the difficulty, the flashcard mode and whether the help with the words is on.
 
 ## How it is built
 

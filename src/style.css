@@ -644,46 +644,66 @@ button.related-star-written .paper-square:hover { border-color: var(--accent); z
 .is-found::after { content: ''; position: absolute; z-index: 3; inset: 0; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 2px var(--accent); pointer-events: none; animation: found 2.2s ease-in forwards; }
 @keyframes found { 55% { opacity: 1; } to { opacity: 0; } }
 .collection-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 24px 0 8px; gap: 12px; }
-.row-filters { display: flex; gap: 6px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
-.row-filter { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--control-border); border-radius: 5px; background: transparent; color: var(--text-soft); font-size: 14px; white-space: nowrap; }
-.row-filter:hover { background: var(--hover); }
-.row-filter[aria-pressed='true'] { color: var(--on-accent); background: var(--accent-fill); border-color: var(--accent-fill); }
+/* The drop-downs (drop-down.ts): the difficulty, below, and the category of each section. A button and, under it, a panel
+   with the options. */
+.drop-down { position: relative; }
+.drop-down-trigger { display: grid; align-items: center; column-gap: 8px; color: var(--text); text-align: start; white-space: nowrap; }
+.drop-down-chevron { width: 18px; height: 18px; color: var(--muted); transition: transform .15s; }
+.drop-down-trigger[aria-expanded='true'] .drop-down-chevron { transform: rotate(180deg); }
+.drop-down-panel { position: absolute; z-index: 1; top: calc(100% + 6px); min-width: 100%; width: max-content; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-raised); box-shadow: 0 12px 32px var(--dialog-shadow); }
+.drop-down-options { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.drop-down-option { display: grid; align-items: center; gap: 10px; min-height: 40px; border: 1px solid transparent; border-radius: 5px; color: var(--text); font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
+.drop-down-option .filter-count { justify-self: end; }
+/* The option the arrow keys reach, only while the keyboard drives the list. */
+:where(:root:not([data-input='pointer'])) .drop-down-trigger:focus-visible + .drop-down-panel .is-active { outline: 2px solid currentColor; outline-offset: -4px; }
+/* The category, in one line with the count of what it shows. い and な are in the font of the readings. */
+.category-selector { z-index: 4; display: flex; align-items: center; gap: 10px; min-width: 0; justify-self: start; }
+.category-selector-label { font-size: 13px; color: var(--text-soft); }
+.category-selector .drop-down-text { overflow: hidden; font-family: 'DM Sans', var(--japanese-reading); text-overflow: ellipsis; }
+.category-trigger { grid-template-columns: minmax(0, 1fr) auto; min-width: 0; min-height: 40px; padding: 6px 10px 6px 13px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--surface); font-size: 14px; font-weight: 550; }
+.category-trigger:hover, .category-trigger[aria-expanded='true'] { border-color: var(--accent); }
+.category-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.category-panel { left: 0; max-height: min(520px, 62dvh); overflow-y: auto; overscroll-behavior: contain; }
+.category-option { grid-template-columns: minmax(0, 1fr) auto; padding: 0 12px; }
+.category-option:hover { background: var(--hover); }
+.category-option .filter-count { color: var(--text-soft); }
+.category-option[aria-selected='true'] { background: var(--accent-fill); color: var(--on-accent); }
+.category-option[aria-selected='true'] .filter-count { color: inherit; }
 /* The difficulty drop-down every section shares (difficulty-selector.ts), at the right of the search box and as tall as
    it. Its width is fixed, so the box does not move when the choice changes. The button is white like the box, with a
    hint of the tint of the chosen level and its line: the choice lasts between visits, so an active filter has to show.
    Each option keeps its own tint and fills with it when selected. Todas and Sin completar stay neutral. */
-.difficulty-selector { position: relative; z-index: 5; flex: 0 0 196px; height: var(--search-height); }
+.difficulty-selector { z-index: 5; flex: 0 0 196px; height: var(--search-height); }
 /* Over the button, not in it: a screen reader would read it as part of the value. */
 .difficulty-selector-label { position: absolute; z-index: 1; top: 14px; left: 17px; font-size: 11px; font-weight: 650; line-height: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: color-mix(in srgb, var(--text) 75%, var(--difficulty-all-tint)); pointer-events: none; }
 .difficulty-trigger, .difficulty-option { --choice-tint: var(--difficulty-all-tint); --choice-fill: var(--accent-fill); --choice-dots: var(--no-difficulty); --choice-line: var(--search-line); }
-:is(.difficulty-trigger, .difficulty-option)[data-difficulty-filter='easy'] { --choice-tint: var(--easy-tint); --choice-dots: var(--easy); --choice-line: var(--easy-line); }
-:is(.difficulty-trigger, .difficulty-option)[data-difficulty-filter='medium'] { --choice-tint: var(--medium-tint); --choice-fill: var(--medium-fill); --choice-dots: var(--medium); --choice-line: var(--medium-line); }
-:is(.difficulty-trigger, .difficulty-option)[data-difficulty-filter='hard'] { --choice-tint: var(--hard-tint); --choice-fill: var(--hard-fill); --choice-dots: var(--hard); --choice-line: var(--hard-line); }
-.difficulty-trigger:is([data-difficulty-filter='easy'], [data-difficulty-filter='medium'], [data-difficulty-filter='hard']) { background: color-mix(in srgb, var(--choice-tint) 50%, var(--surface)); }
-.difficulty-trigger { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 8px; width: 100%; height: 100%; padding: 22px 14px 0 16px; border: 1px solid var(--choice-line); border-radius: var(--search-radius); background: var(--surface); box-shadow: var(--search-shadow); color: var(--text); font-size: 16px; text-align: start; white-space: nowrap; transition: border-color .15s; }
+:is(.difficulty-trigger, .difficulty-option)[data-choice='easy'] { --choice-tint: var(--easy-tint); --choice-dots: var(--easy); --choice-line: var(--easy-line); }
+:is(.difficulty-trigger, .difficulty-option)[data-choice='medium'] { --choice-tint: var(--medium-tint); --choice-fill: var(--medium-fill); --choice-dots: var(--medium); --choice-line: var(--medium-line); }
+:is(.difficulty-trigger, .difficulty-option)[data-choice='hard'] { --choice-tint: var(--hard-tint); --choice-fill: var(--hard-fill); --choice-dots: var(--hard); --choice-line: var(--hard-line); }
+.difficulty-trigger:is([data-choice='easy'], [data-choice='medium'], [data-choice='hard']) { background: color-mix(in srgb, var(--choice-tint) 50%, var(--surface)); }
+.difficulty-trigger { grid-template-columns: auto minmax(0, 1fr) auto; width: 100%; height: 100%; padding: 22px 14px 0 16px; border: 1px solid var(--choice-line); border-radius: var(--search-radius); background: var(--surface); box-shadow: var(--search-shadow); font-size: 16px; transition: border-color .15s; }
 .difficulty-trigger:hover, .difficulty-trigger[aria-expanded='true'] { border-color: var(--accent); }
 .difficulty-trigger:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-.difficulty-chevron { width: 18px; height: 18px; margin-top: -22px; color: var(--muted); transition: transform .15s; }
-.difficulty-trigger[aria-expanded='true'] .difficulty-chevron { transform: rotate(180deg); }
+.difficulty-trigger > .drop-down-chevron { margin-top: -22px; }
 .difficulty-choice-icon { display: inline-flex; flex-shrink: 0; justify-content: center; color: var(--choice-dots); }
 .difficulty-choice-icon .difficulty-icon { width: 24px; height: 12px; }
 /* Todas: a dot of each level. */
-:is(.difficulty-trigger, .difficulty-option:not([aria-selected='true']))[data-difficulty-filter='all'] circle:nth-child(1) { color: var(--easy); }
-:is(.difficulty-trigger, .difficulty-option:not([aria-selected='true']))[data-difficulty-filter='all'] circle:nth-child(2) { color: var(--medium); }
-:is(.difficulty-trigger, .difficulty-option:not([aria-selected='true']))[data-difficulty-filter='all'] circle:nth-child(3) { color: var(--hard); }
-.difficulty-options { position: absolute; top: calc(100% + 6px); right: 0; display: grid; gap: 4px; min-width: 100%; width: max-content; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-raised); box-shadow: 0 12px 32px var(--dialog-shadow); }
-.difficulty-option { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px 0 10px; border: 1px solid var(--choice-tint); border-radius: 5px; background: var(--choice-tint); color: var(--text); font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
+:is(.difficulty-trigger, .difficulty-option:not([aria-selected='true']))[data-choice='all'] circle:nth-child(1) { color: var(--easy); }
+:is(.difficulty-trigger, .difficulty-option:not([aria-selected='true']))[data-choice='all'] circle:nth-child(2) { color: var(--medium); }
+:is(.difficulty-trigger, .difficulty-option:not([aria-selected='true']))[data-choice='all'] circle:nth-child(3) { color: var(--hard); }
+.difficulty-panel { right: 0; }
+.difficulty-option { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 0 12px 0 10px; border-color: var(--choice-tint); background: var(--choice-tint); }
 .difficulty-option:hover { border-color: var(--line-strong); }
 .difficulty-option[aria-selected='true'] { border-color: var(--choice-fill); background: var(--choice-fill); color: var(--on-accent); }
 .difficulty-option[aria-selected='true'] .difficulty-choice-icon { color: currentColor; }
-.difficulty-option .filter-count { justify-self: end; }
-/* The option the arrow keys reach, only while the keyboard drives the list. */
-:where(:root:not([data-input='pointer'])) .difficulty-trigger:focus-visible + .difficulty-options .is-active { outline: 2px solid currentColor; outline-offset: -4px; }
+/* «Mostrar ayudas», under a line: it is not one more level. */
+.help-toggle { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 42px; margin-top: 6px; padding: 4px 12px 0 11px; border-top: 1px solid var(--line); color: var(--text); font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
+.help-toggle > input { justify-self: center; width: 18px; height: 18px; margin: 0; accent-color: var(--accent-fill); cursor: inherit; }
+.help-toggle > input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* The kanji page: its count, and how a row gets its difficulty. */
 .collection-toolbar--count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .collection-toolbar--count .filter-hint { margin: 0; }
 .collection-toolbar--count #result-count { padding: 0; background: none; font-weight: 600; }
-.row-filter:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .filter-count { font-size: 12px; font-variant-numeric: tabular-nums; }
 .filter-hint { margin: 0 0 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .collection-status { margin: 0 0 14px; min-height: 18px; font-size: 12px; line-height: 1.5; color: var(--muted); }
@@ -797,6 +817,9 @@ h2 { margin: 0; font-size: 21px; font-weight: 550; letter-spacing: -.4px; }
 @media (hover: hover) { .sentence-squares button.paper-square:hover::before { border-width: 1px; } }
 /* The word that the sentence is there for: the kanji keep their own colours. */
 .sentence-squares .paper-square.is-marked { background: linear-gradient(var(--mark-background) 0 0) 0 0 / calc(100% - 1px) calc(100% - 1px) no-repeat; }
+/* The word that the pointer is on, and how it reads under the sheet (word-card.ts): one line under both. */
+.sentence-squares .paper-square.is-told { background: linear-gradient(var(--accent) 0 0) 0 100% / 100% 2px no-repeat, linear-gradient(var(--list-mark) 0 0) 0 0 / calc(100% - 1px) calc(100% - 1px) no-repeat; }
+.sentence-reading > .is-told { background: linear-gradient(var(--accent) 0 0) 0 100% / 100% 2px no-repeat; }
 /* A kanji that opens is its whole square. */
 .paper-square.kanji-link, .paper-square.kanji-link:focus-visible { text-shadow: none; }
 /* A button centres what it has on its own; as a grid, a copied sentence would break its line at each of them. */
@@ -946,6 +969,49 @@ button.kanji-square:hover { border-color: var(--accent); }
 .sentence-body > .sentence-reading { grid-column: 1; margin: 0; font-family: var(--japanese-reading); font-size: 15px; line-height: 1.5; letter-spacing: .04em; color: var(--reading); word-break: keep-all; }
 .sentence-body > .sentence-meaning { grid-column: 1; margin: 1px 0 0; font-size: 14px; line-height: 1.5; color: var(--meaning); }
 .sentence-body > .item-controls { grid-area: 2 / 2 / span 2; align-self: center; }
+/* With «Mostrar ayudas», the card of a word (word-card.ts), beside its squares, and its window, for a finger: the word, everything that it can
+   mean, its kanji, each a button to its window, and the way to everything about it. Not paragraphs, which a window sizes. */
+.word-card { position: fixed; inset: auto; width: min(336px, calc(100vw - 20px)); margin: 0; padding: 14px 16px 10px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface-raised); box-shadow: 0 2px 6px var(--dialog-shadow), 0 14px 40px var(--dialog-shadow); color: var(--text); font-size: 15px; line-height: 1.45; text-align: start; cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .word-card { transition: opacity .12s; }
+  @starting-style { .word-card:popover-open { opacity: 0; } }
+}
+.word-card-head { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 10px; }
+.word-card-written { container-type: inline-size; flex: 1; min-width: 0; line-height: 1; }
+.word-card-written > .paper { --square: min(38px, calc((100cqi - 2px) / var(--width))); font-weight: 500; }
+.word-card-japanese { font-family: var(--japanese-reading); }
+.word-card-facts { margin-bottom: 4px; font-size: 13px; color: var(--text-soft); }
+.word-card-senses, .word-card-parts { margin: 0; padding: 0; list-style: none; }
+.word-card-sense + .word-card-sense { margin-top: 5px; }
+.word-card-meaning { font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--text); }
+.word-card-from { margin-inline-end: 3px; font-family: var(--japanese); color: var(--reading); }
+.word-card-level { display: inline-flex; width: auto; height: auto; padding: 0; vertical-align: -1px; }
+.word-card-level .difficulty-icon { width: 24px; height: 12px; }
+.word-card-note { margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--text-soft); }
+.word-card-parts { margin-top: 12px; border-top: 1px solid var(--line); }
+.word-card-parts > li + li { border-top: 1px solid var(--line); }
+.word-card-kanji { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; width: 100%; min-height: 50px; padding: 7px 4px; border: 0; background: none; text-align: start; }
+.word-card-kanji > svg { width: 16px; height: 16px; color: var(--muted); }
+button.word-card-kanji:hover { background: var(--hover); }
+.word-card-kanji:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.word-card-glyph { --square: 34px; color: var(--kanji-collection); font-weight: 500; }
+.word-card-kanji[data-kind='advanced'] .word-card-glyph { color: var(--kanji-advanced); }
+.word-card-kanji-meanings { display: block; font-size: 14px; line-height: 1.35; color: var(--meaning); }
+.word-card-readings { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 12px; line-height: 1.5; color: var(--text-soft); }
+.word-card-reading > .word-card-japanese { font-size: 13px; color: var(--reading); }
+.word-card-ending { color: var(--muted); }
+/* In sight also when the window is too low for the whole card. */
+.word-card-foot { position: sticky; bottom: -10px; background: var(--surface-raised); display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--line); }
+.word-card-parts + .word-card-foot { margin-top: 0; }
+.word-card-foot > .lexicon-everything { margin: 0 0 0 -10px; }
+.word-dialog { width: 440px; }
+.word-dialog .related-star-written { --square: min(84px, calc((min(440px, 100vw - 32px) - 58px) / var(--letters) - 6px)); }
+.word-dialog .word-card-foot { position: static; }
+.word-dialog-reading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 8px; }
+.word-dialog-reading:empty { margin: 14px 0 0; }
+.word-dialog-reading > .word-reading { font-size: 18px; }
+.word-dialog .word-card-meaning { font-size: 18px; }
+.word-dialog .word-card-facts, .word-dialog .word-card-note { font-size: 14px; }
 /* The sentences that the chosen level leaves out, behind a button. */
 .other-sentences { margin-top: 18px; }
 .other-sentences-button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--surface-raised); color: var(--text); font: inherit; font-size: 14px; font-weight: 550; }
@@ -1139,12 +1205,9 @@ button.kanji-square:hover { border-color: var(--accent); }
 .lexicon-difficulty .difficulty-icon { width: 30px; height: 15px; }
 /* Cards ("layout": "cards" in navigation.json): a masonry of as many columns as fit, where each card keeps its own
    height. src/masonry.ts reads --card-min and --card-gap, sizes the cards and places them in the shortest column.
-   Each card is its own white surface, like the kanji rows; the filters wrap instead of scrolling. */
-.study-collection--cards .collection-toolbar { align-items: start; }
-.study-collection--cards .row-filters { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; }
-.study-collection--cards .row-filter { flex-shrink: 1; max-width: 100%; white-space: normal; text-align: start; }
-/* The flashcard switch, level with the first line of filters, and the count under it. */
-.collection-toolbar-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+   Each card is its own white surface, like the kanji rows. */
+/* The count and, at the right, the flashcard switch. */
+.collection-toolbar-side { display: flex; flex-direction: row-reverse; align-items: center; gap: 12px; }
 .study-results--cards { --card-min: 240px; --card-gap: 10px; position: relative; background: transparent; border-radius: 0; }
 .lexicon-card { --card-pad: 18px; container-type: inline-size; position: absolute; top: 0; left: 0; overflow: hidden; padding: var(--card-pad); border-radius: 10px; background: var(--surface); }
 /* The foot closes the card across its full width, under a lighter rule: information, not study content. At the left the
@@ -1465,26 +1528,28 @@ button.kanji-square:hover { border-color: var(--accent); }
   .search-box kbd { display: none; }
   /* The × has room to spare around it: more of what is typed stays in view. */
   .search-box .clear-button { margin-inline-start: -10px; }
-  /* Filters get the full width and scroll to the screen edge; the count moves below them. */
-  .collection-toolbar { grid-template-columns: minmax(0, 1fr); padding-block: 20px 10px; gap: 8px; }
-  .row-filters { margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
-  #result-count, .study-result-count { justify-self: start; }
-  /* Wrapped filters stay compact so that every group fits in a few lines. */
-  .study-collection--cards .row-filters { gap: 6px; }
-  .study-collection--cards .row-filter { gap: 6px; min-height: 36px; padding: 5px 10px; font-size: 13px; }
-  /* One line: the count and, at the right, the flashcard switch. */
-  .collection-toolbar-side { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 8px; }
+  /* The category and the count share the line; what it is, only for screen readers. */
+  .collection-toolbar { padding-block: 20px 10px; gap: 8px 10px; }
+  .category-selector { justify-self: stretch; }
+  .category-selector-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .category-trigger { width: 100%; }
+  .category-panel { max-width: calc(100vw - 36px); }
+  .category-option { min-height: 44px; }
+  .category-option > .drop-down-text { white-space: normal; }
+  /* With the flashcard switch there are two: the category and, under it, the count and the switch. */
+  .study-collection--cards .collection-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .collection-toolbar-side { justify-content: space-between; gap: 8px; }
   .flashcard-toggle { gap: 8px; padding-inline: 8px 10px; }
   /* The drop-down gives its room to the search: the dots over the choice, with the title only for screen readers. Its
      list grows wide enough for a thumb. */
   .difficulty-selector { flex-basis: 84px; }
   .difficulty-selector-label { width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   .difficulty-trigger { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; gap: 3px 0; padding: 0 6px 0 9px; font-size: 14px; line-height: 1.25; }
-  .difficulty-trigger[data-difficulty-filter='unrated'] { font-size: 11px; line-height: 1.1; letter-spacing: -.2px; white-space: normal; }
+  .difficulty-trigger[data-choice='unrated'] { font-size: 11px; line-height: 1.1; letter-spacing: -.2px; white-space: normal; }
   .difficulty-trigger .difficulty-choice-icon { justify-self: start; margin-inline-start: -2px; }
   .difficulty-trigger-text { grid-row: 2; }
-  .difficulty-trigger .difficulty-chevron { grid-column: 2; grid-row: 1 / span 2; width: 16px; height: 16px; margin: 0; }
-  .difficulty-options { min-width: 200px; }
+  .difficulty-trigger > .drop-down-chevron { grid-column: 2; grid-row: 1 / span 2; width: 16px; height: 16px; margin: 0; }
+  .difficulty-panel { min-width: 200px; }
   /* A column on phones, where two would leave squares of 24 px: the meaning goes beside the word if it has room. */
   .lexicon-card { --card-pad: 16px; }
   .lexicon-card:not(.lexicon-card--flash) { display: flex; flex-wrap: wrap; column-gap: 18px; }
@@ -1561,10 +1626,14 @@ button.kanji-square:hover { border-color: var(--accent); }
   .paper:not(.paper--sentence) button.paper-square::after { content: ''; position: absolute; inset: min(-1px, calc((var(--square) - 46px) / 2)) -1px; }
   .study-guides > summary, .study-sources > summary { padding-block: 12px; }
   /* The difficulty options and the flashcard switch are full 44 px targets, as the drop-down already is. */
-  .difficulty-option, .flashcard-toggle { min-height: 44px; }
+  .difficulty-option, .flashcard-toggle, .category-trigger { min-height: 44px; }
+  .help-toggle { min-height: 50px; }
   .related-step { position: relative; }
   .related-step::after { content: ''; position: absolute; inset: -6px -2px; }
   .related-chip { min-height: 36px; }
+  /* iOS only tells a press on what looks like it can be pressed. */
+  :root[data-help] .paper[data-reading] { cursor: pointer; }
+  .word-dialog .lexicon-everything { min-height: 44px; }
   .lexicon-everything::before { content: ''; position: absolute; inset: -7px 0; }
   .other-sentences-button { min-height: 44px; }
   .related-detail .related-star-actions { --action-height: 32px; }

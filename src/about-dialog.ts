@@ -34,6 +34,8 @@ const content = `
         ${kanji('個', 'advanced', '<b>Rojo:</b> avanzado, fuera de los 80. También abre su ventana.')}
       </ul>
       <p>Cada ventana se amplía a pantalla completa. Su kanji grande y la palabra elegida en el buscador se escriben trazo a trazo, en su orden: púlsalos para repetirlo. En las frases de las demás secciones, azul y rojo significan lo mismo.</p>`)}
+    ${topic('Palabras', `
+      <p>Marca <b>Mostrar ayudas</b> en el desplegable de dificultad y deja el puntero sobre una palabra, también dentro de una frase: verás todos sus significados, la forma en que está y sus kanji, con un enlace a todo lo demás. En una pantalla táctil, púlsala. Este navegador lo recuerda.</p>`)}
     ${topic('Dificultad', `
       <ul class="about-levels" role="list">${dots('easy')}${dots('medium')}${dots('hard')}${dots(null)}</ul>
       <p>El nivel que eliges junto al buscador vale para todas las secciones, y este navegador lo recuerda. También filtra las frases del buscador y las de cada kanji. Los cuatro ejemplos de un verbo o un adjetivo salen siempre.</p>

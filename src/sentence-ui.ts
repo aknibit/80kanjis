@@ -62,7 +62,7 @@ export function renderSentence({ written, reading, meaning, difficulty }: Conten
   sentence.style.setProperty('--letters', String(Math.max(...blocks)));
   sentence.style.setProperty('--line', String(blocks.reduce((sum, count) => sum + count)));
   const sheet = line('sentence-written');
-  sheet.append(squaredSentence(written, squares));
+  sheet.append(squaredSentence(written, reading, squares));
   sentence.append(sheet);
   // Its spaces tell the blocks apart, which the squares do not, so it is there even when there is no kanji to read
   // (テニスが できます。). A screen reader has already said that one.

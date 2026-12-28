@@ -2,6 +2,7 @@ import type { ContentEntry, ContentExample, ContentGroup, CounterEntry, CounterE
 import { difficulties, entryBlocks, filterByGroupAndDifficulty, searchContent, sectionHref, shuffled, type DifficultyFilter } from './lib/content.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
 import { difficultyBadge } from './difficulty-badge.ts';
+import { createDropDown } from './drop-down.ts';
 import { counterSentenceAudioFile, exampleAudioFile } from './lib/audio.ts';
 import { setupMasonry } from './masonry.ts';
 import { setupMeaningFilter } from './meaning-ui.ts';
@@ -40,7 +41,7 @@ export function slashed<K extends keyof HTMLElementTagNameMap>(tag: K, className
   return result;
 }
 
-const formLabels: Record<ExampleForm, string> = {
+export const formLabels: Record<ExampleForm, string> = {
   'present-affirmative': 'Presente afirmativo',
   'past-affirmative': 'Pasado afirmativo',
   'present-negative': 'Presente negativo',
@@ -465,12 +466,15 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
   const leveled = data.kind === 'counters' || data.kind === 'lexicon';
   const { input } = searchBar;
   const toolbar = node('div', 'collection-toolbar');
-  const filters = node('div', 'row-filters');
-  filters.setAttribute('role', 'group'); filters.setAttribute('aria-label', 'Filtrar por grupo');
+  // The category, in a drop-down like the one of the difficulty. Without a choice, everything.
+  let selectedGroup = 'all';
+  const category = createDropDown({ name: 'category', label: 'Categoría', value: selectedGroup,
+    choices: Object.fromEntries([['all', 'Todo'], ...data.groups.map(({ id, label }) => [id, label])]) as Record<string, string>,
+    onPick(id) { selectedGroup = id; render(); updateUrl(); } });
   const count = node('span', 'study-result-count');
   count.setAttribute('role', 'status'); count.setAttribute('aria-live', 'polite'); count.setAttribute('aria-atomic', 'true');
-  toolbar.append(filters, count);
-  // Cards can also be flashcards, with the meaning on the back: a switch beside the filters, with the count. Like the
+  toolbar.append(category.element, count);
+  // Cards can also be flashcards, with the meaning on the back: a switch beside the category, with the count. Like the
   // difficulty, the browser keeps the choice and the address shows it (?mode=flashcards): an address that asks for
   // flashcards wins and is kept; without it, the kept choice applies.
   let flashcards = false;
@@ -512,7 +516,7 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
     results.setAttribute('aria-labelledby', title.id);
   }
   const empty = node('div', 'empty-state');
-  empty.append(node('h3', '', 'No encontramos resultados.'), node('p', '', `Prueba otra búsqueda o cambia ${leveled ? 'los filtros' : 'el grupo'}.`),
+  empty.append(node('h3', '', 'No encontramos resultados.'), node('p', '', `Prueba otra búsqueda o cambia ${leveled ? 'los filtros' : 'la categoría'}.`),
     node('p', 'empty-related', 'Arriba tienes lo que hay en el resto de la web.'));
   const reset = node('button', 'reset-button', 'Ver todo'); reset.type = 'button'; empty.append(reset);
   collection.append(toolbar);
@@ -536,22 +540,7 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
   // A selected group shows its entries in their thematic order.
   const randomOrder = cards ? shuffled<ContentEntry>(data.entries) : data.entries;
   const placeCards = cards ? setupMasonry(results) : undefined;
-  const filterButtons = new Map<string, HTMLButtonElement>();
-  let selectedGroup = 'all';
   let urlTimer: ReturnType<typeof setTimeout> | undefined;
-  const filterButton = (label: string, onClick: () => void) => {
-    const button = node('button', 'row-filter');
-    button.type = 'button';
-    button.setAttribute('aria-controls', results.id);
-    button.append(node('span', '', label), node('span', 'filter-count'));
-    button.addEventListener('click', () => { onClick(); render(); updateUrl(); });
-    return button;
-  };
-  for (const group of [{ id: 'all', label: 'Todo' }, ...data.groups]) {
-    const button = filterButton(group.label, () => { selectedGroup = group.id; });
-    button.dataset.contentGroup = group.id;
-    filters.append(button); filterButtons.set(group.id, button);
-  }
 
   function updateUrl() {
     clearTimeout(urlTimer);
@@ -572,14 +561,12 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
     pronunciation?.stop();
     audioStatus.textContent = '';
     const matching = searchContent<ContentEntry>(selectedGroup === 'all' ? randomOrder : data.entries, input.value);
-    // Each button counts what it would show with the other filter: Objetos counts easy objects while Fácil is on.
+    // Each category counts what it would show with the other filter: Objetos counts easy objects while Fácil is on.
     // Sin completar only exists on the kanji page: here it shows everything, and the shared drop-down falls back to Todas.
     const level: DifficultyFilter = leveled && difficulty.value !== 'unrated' ? difficulty.value : 'all';
     const { entries, groupCounts, difficultyCounts } = filterByGroupAndDifficulty(matching, selectedGroup, level);
-    for (const [id, button] of filterButtons) {
-      button.setAttribute('aria-pressed', String(id === selectedGroup));
-      button.querySelector('.filter-count')!.textContent = String(groupCounts(id));
-    }
+    category.show(selectedGroup);
+    category.showCounts(Object.fromEntries(['all', ...groups.keys()].map((id) => [id, groupCounts(id)])));
     counts = Object.fromEntries((['all', ...difficulties] as const).map((id) => [id, difficultyCounts(id)]));
     if (leveled) difficulty.showCounts(counts);
     const fragment = document.createDocumentFragment();
@@ -648,6 +635,7 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
       pronunciation?.stop();
       searchBar.disconnect();
       difficulty.disconnect();
+      category.close();
     },
     reveal(id) {
       const entry = results.querySelector<HTMLElement>(`[data-entry-id="${CSS.escape(id)}"]`);

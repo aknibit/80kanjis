@@ -16,10 +16,12 @@ import { setupDifficultySelector } from './difficulty-selector.ts';
 import { setupKanjiDetails, type KanjiDetails } from './kanji-ui.ts';
 import { setupPronunciation } from './pronunciation-ui.ts';
 import { createHomeIntro } from './home-intro.ts';
+import { pressable } from './paper.ts';
 import { createSearchBar, type SearchSetup } from './search-bar.ts';
 import { createThemeButton, setupTheme } from './theme.ts';
-import { trackInputModality } from './input-modality.ts';
+import { lastPointer, trackInputModality } from './input-modality.ts';
 import type { RelatedSheet } from './search-related.ts';
+import type { WordCard } from './word-card.ts';
 import { queryInUrl, type View } from './view.ts';
 import { version } from '../package.json';
 import './style.css';
@@ -69,7 +71,10 @@ const announcement = document.querySelector<HTMLElement>('#view-announcement')!;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const kanjiPage = kanjiPageShell();
-const difficulty = setupDifficultySelector();
+const difficulty = setupDifficultySelector((on) => {
+  if (on) wantWordCard();
+  void wordCard?.then((card) => card.use(on), () => {});
+});
 const intro = createHomeIntro(difficulty.value !== 'all');
 const searchBar = createSearchBar(difficulty.element, intro.element);
 // The sentences, the rows and the kanji dialog share one player, so only one audio plays at a time. Each Audio button
@@ -184,12 +189,56 @@ async function openWord(id: string, link: HTMLElement) {
   // The first time it needs the network: without it, the link says so and can be pressed again.
   link.toggleAttribute('data-failed', !relatedSheet);
   announcement.textContent = relatedSheet ? '' : 'No se pudo cargar. Vuelve a intentarlo.';
-  if (!relatedSheet || asksForWord()) return;
+  if (!relatedSheet) return;
   const address = new URL(window.location.href);
+  const inside = asksForWord();
   address.searchParams.set('word', id);
-  window.history.pushState(null, '', address);
+  if (inside) {
+    // From the card of a word, in the view of another: it changes, and whatever was open over it closes.
+    address.searchParams.delete('kanji');
+    void wordCard?.then((card) => card.dismiss());
+    kanjiDetails?.dismiss();
+    window.history.replaceState(window.history.state, '', address);
+  } else window.history.pushState(null, '', address);
   followWord(true, link);
 }
+
+/**
+ * The card of a word (word-card.ts), beside its squares, for whoever ticks «Mostrar ayudas». Its code and its data, every
+ * section with words, are asked for then or, if the browser kept it, the first time that the pointer stops on a square,
+ * the keyboard reaches one or a finger presses it; from then on it does the watching.
+ */
+let wordCard: Promise<WordCard> | undefined;
+async function loadWordCard({ sections }: NavigationDocument): Promise<WordCard> {
+  const [{ setupWordCard }, { createWordGuide }, source, ...contents] = await Promise.all([
+    import('./word-card.ts'), import('./lib/word-guide.ts'), collection(),
+    ...sections.filter(({ kind }) => kind !== 'kanji' && kind !== 'kana').map(studyDocument),
+  ]);
+  const card = setupWordCard({ guide: createWordGuide(source, contents), kanji: detailsOf(source), pronunciation });
+  untilCard.abort();
+  // It may have been cleared meanwhile.
+  card.use(difficulty.help);
+  return card;
+}
+function wantWordCard(): Promise<WordCard> | undefined {
+  if (navigation && !wordCard) {
+    wordCard = loadWordCard(navigation);
+    // Asked for again the next time.
+    wordCard.catch(() => { wordCard = undefined; });
+  }
+  return wordCard;
+}
+const untilCard = new AbortController();
+let resting: ReturnType<typeof setTimeout> | undefined;
+function watchSquares(event: Event) {
+  clearTimeout(resting);
+  const place = event.target;
+  const touch = (event.type === 'pointerover' ? (event as PointerEvent).pointerType : lastPointer()) === 'touch';
+  if (!difficulty.help || !(place instanceof Element) || !place.closest('.paper[data-reading]') || (event.type === 'click') !== touch
+    || (touch && place.closest(pressable))) return;
+  resting = setTimeout(() => { wantWordCard()?.then((card) => card.start(place, event.type), () => {}); }, touch ? 0 : 120);
+}
+for (const type of ['pointerover', 'focusin', 'click']) document.addEventListener(type, watchSquares, { passive: true, signal: untilCard.signal });
 
 let relatedTimer: ReturnType<typeof setTimeout> | undefined;
 function updateRelated() {
@@ -433,8 +482,8 @@ const warm = (event: Event) => {
 };
 for (const type of ['pointerover', 'pointerdown', 'focusin']) {
   menu.addEventListener(type, warm, { passive: true });
-  // The same with everything about an entry.
-  host.addEventListener(type, (event) => { if (event.target instanceof Element && event.target.closest('a[data-word]')) wantRelated(); }, { passive: true });
+  // The same with everything about an entry, also from a window.
+  document.addEventListener(type, (event) => { if (event.target instanceof Element && event.target.closest('a[data-word]')) wantRelated(); }, { passive: true });
 }
 
 window.addEventListener('popstate', () => {

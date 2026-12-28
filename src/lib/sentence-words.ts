@@ -33,8 +33,10 @@ interface SiteSpelling {
   readonly sound: string;
   readonly use?: WordUse;
   readonly owners: readonly Owner[];
-  /** The whole word, for messages: 会います rather than its stem 会. */
+  /** The whole word: 会います rather than its stem 会. */
   readonly name: string;
+  readonly reading: string;
+  readonly inflection?: SiteWord['inflection'];
   /** The ids of the entries inside it: 写真 in 写真を撮ります, 白い and 犬 in 白い犬. */
   readonly parts: readonly string[];
 }
@@ -46,6 +48,7 @@ interface KanaWord {
   readonly use?: WordUse;
   readonly owners: readonly Owner[];
   readonly name: string;
+  readonly reading: string;
 }
 
 export interface SiteVocabulary {
@@ -57,7 +60,10 @@ export interface SiteVocabulary {
 
 /** A word that a sentence uses. */
 export interface UsedWord {
+  /** As the site teaches it, 会います for 会いました, and how that reads. */
   readonly written: string;
+  readonly reading: string;
+  readonly inflection?: 'verb' | 'i' | 'na';
   /** The easiest level among the entries written this way: 早い is easy in the collection, 早い／速い medium. */
   readonly difficulty?: Difficulty;
   /** The ids of those entries. None if it is the verb of an expression without its object. */
@@ -66,6 +72,9 @@ export interface UsedWord {
   readonly parts: readonly string[];
   /** The blocks that say it, between spaces, by their place in the sentence. */
   readonly blocks: readonly number[];
+  /** Its characters in the sentence without spaces, from `start` to before `end`: those of its stem, if it conjugates. */
+  readonly start: number;
+  readonly end: number;
 }
 
 const rank: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
@@ -77,7 +86,8 @@ function easiest(owners: readonly Owner[]): Difficulty | undefined {
 const han = /\p{Script=Han}/u;
 const numeral = /^[一二三四五六七八九十]/u;
 
-function pairs(written: string, reading: string): [string, string][] {
+/** Each way to write an entry with how it reads: 早い／速い is 早い and 速い, both はやい. */
+export function pairs(written: string, reading: string): [string, string][] {
   const spellings = written.replace(/\s/gu, '').split('／');
   const readings = reading.replace(/\s/gu, '').split('／');
   if (spellings.length === readings.length) return spellings.map((spelling, index) => [spelling, readings[index]]);
@@ -85,7 +95,7 @@ function pairs(written: string, reading: string): [string, string][] {
 }
 
 /** Katakana read as hiragana, so a loanword may keep its katakana in the reading. */
-function hiragana(text: string): string {
+export function hiragana(text: string): string {
   return text.replace(/[ァ-ヶ]/gu, (character) => String.fromCharCode(character.charCodeAt(0) - 0x60));
 }
 
@@ -188,7 +198,7 @@ export function createSiteVocabulary(collection: CollectionDocument | undefined,
       const form = kind === 'verb' ? word.written.replace(/ます$/u, '') : word.written;
       const key = `${kind}:${form}`;
       const known = kanaWords.get(key);
-      kanaWords.set(key, { form, kind, use: known?.use ?? word.use, owners: [...known?.owners ?? [], word.owner], name: known?.name ?? word.written });
+      kanaWords.set(key, { form, kind, use: known?.use ?? word.use, owners: [...known?.owners ?? [], word.owner], name: known?.name ?? word.written, reading: known?.reading ?? word.reading });
       continue;
     }
     const parts = partsOf(word);
@@ -196,7 +206,7 @@ export function createSiteVocabulary(collection: CollectionDocument | undefined,
       const key = `${written}:${reading}`;
       const known = spellings.get(key);
       spellings.set(key, { written, sound: hiragana(reading), use: known?.use ?? word.use, owners: [...known?.owners ?? [], word.owner], name: known?.name ?? word.written,
-        parts: [...known?.parts ?? [], ...parts] });
+        reading: known?.reading ?? word.reading, inflection: known ? known.inflection : word.inflection, parts: [...known?.parts ?? [], ...parts] });
     }
   }
   // 勉強 on its own is 勉強します, unless the noun is another entry, as 準備 is.
@@ -204,7 +214,7 @@ export function createSiteVocabulary(collection: CollectionDocument | undefined,
     const noun = inflection === 'verb' && !owner.object ? /^(\p{Script=Han}{2,})します$/u.exec(written)?.[1] : undefined;
     if (!noun || whole.has(noun)) continue;
     const sound = reading.slice(0, -3);
-    spellings.set(`${noun}:${sound}`, { written: noun, sound: hiragana(sound), owners: [owner], name: written, parts: [] });
+    spellings.set(`${noun}:${sound}`, { written: noun, sound: hiragana(sound), owners: [owner], name: written, reading, parts: [] });
   }
   return {
     byFirst: groupByFirst(spellings.values(), ({ written }) => [written[0]], (a, b) => b.written.length - a.written.length),
@@ -281,7 +291,7 @@ export function readSentence(sentence: Pick<ContentExample, 'written' | 'reading
     const owners = word.owners.filter(({ object }) => object === undefined || before.includes(object));
     const objects = owners.flatMap(({ object }) => (object === undefined ? [] : blocksIn(before.lastIndexOf(object), start).slice(0, 1)));
     if (word.use) uses.add(word.use);
-    used.push({ written: word.name, difficulty: easiest(owners.length > 0 ? owners : word.owners), owners: [...new Set(owners.map(({ id }) => id))],
+    used.push({ written: word.name, reading: word.reading, inflection: 'kind' in word ? word.kind === 'word' ? undefined : word.kind : word.inflection, start, end, difficulty: easiest(owners.length > 0 ? owners : word.owners), owners: [...new Set(owners.map(({ id }) => id))],
       parts: 'parts' in word ? word.parts : [], blocks: [...new Set([...objects, ...blocksIn(start, end)])] });
   };
   for (const { word, start, end } of path) use(word, start, end);
@@ -293,7 +303,7 @@ export function readSentence(sentence: Pick<ContentExample, 'written' | 'reading
     const previous = blocks[index - 1] ?? '';
     if ((previous.endsWith('では') && block.startsWith('ありません')) || (previous.endsWith('て') && /^いま[すしせ]/u.test(block))) return;
     const word = kanaWordAt(block, vocabulary);
-    if (word) use(word, starts[index], starts[index] + 1);
+    if (word) use(word, starts[index], starts[index] + (block.startsWith(word.form) ? word.form.length : 1));
   });
   return { problems, uses: uses as ReadonlySet<WordUse>, words: used as readonly UsedWord[] };
 }

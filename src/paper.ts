@@ -99,6 +99,7 @@ export function squaredWord(written: string, { reading, split, strip, button }: 
   const whole = span('visually-hidden paper-text', own ? `${written}, ${own}` : written);
   const paper = document.createElement('span');
   whole.lang = paper.lang = 'ja';
+  if (reading !== undefined) tell(paper, written, reading);
   let opens = false;
   const readings = own && split ? pairReadings(written, own).readings : [];
   lay(paper, piecesOf(written).map((text, index) => ({ text, parts: readings[index] ? split!(text.replace(/[／〜]/gu, ''), readings[index]) : undefined })), (character) => {
@@ -109,6 +110,15 @@ export function squaredWord(written: string, { reading, split, strip, button }: 
   if (!opens) paper.setAttribute('aria-hidden', 'true');
   fragment.append(whole, paper);
   return fragment;
+}
+
+/** What a finger does on paper when there is something under it: this, and not the window of the word (word-card.ts). */
+export const pressable = 'a, button, summary, .study-row';
+
+/** What a sheet says, for the card of its words (word-card.ts). */
+function tell(paper: HTMLElement, written: string, reading: string) {
+  paper.dataset.written = written;
+  paper.dataset.reading = reading;
 }
 
 /** The square of a character: the one that opens something, within reach of a screen reader, or a still one, which is not. */
@@ -130,11 +140,12 @@ export interface SquaredSentence {
  * breaks between its blocks: one that does not fit goes whole to the next. The sheet draws all the squares, used or not, so
  * those of every line match (style.css).
  */
-export function squaredSentence(written: string, { button, marked }: SquaredSentence = {}): DocumentFragment {
+export function squaredSentence(written: string, reading: string, { button, marked }: SquaredSentence = {}): DocumentFragment {
   const fragment = document.createDocumentFragment();
   const whole = span('visually-hidden paper-text', written);
   const paper = span('paper paper--sentence');
   whole.lang = paper.lang = 'ja';
+  tell(paper, written, reading);
   const squares = span('sentence-squares');
   for (const block of written.split(' ')) {
     const piece = span('paper-piece');
