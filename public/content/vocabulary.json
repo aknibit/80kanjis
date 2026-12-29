@@ -725,7 +725,7 @@
       "romaji": "bukkyouto",
       "meaning": "budista",
       "group": "topic-1",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -735,7 +735,7 @@
       "romaji": "dannasan",
       "meaning": "marido (de otra persona)",
       "group": "topic-1",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet",
       "note": "Se usa para el marido de otra persona, no para el propio."
     },
@@ -746,7 +746,7 @@
       "romaji": "shinyuu",
       "meaning": "mejor amigo",
       "group": "topic-1",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -807,7 +807,8 @@
       "meaning": "otra persona (distinta)",
       "group": "topic-1",
       "difficulty": "medium",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "ちがう es la forma simple de ちがいます; delante de un nombre significa «otro, distinto»."
     },
     {
       "id": "vocab-shukudai",
@@ -1316,7 +1317,7 @@
       "romaji": "hoikuen",
       "meaning": "guardería",
       "group": "topic-2",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -1326,7 +1327,7 @@
       "romaji": "youchien",
       "meaning": "parvulario, escuela infantil",
       "group": "topic-2",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -1406,7 +1407,7 @@
       "romaji": "doushi",
       "meaning": "verbo (gramática)",
       "group": "topic-2",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -2069,7 +2070,7 @@
       "romaji": "manshon",
       "meaning": "piso moderno, bloque de apartamentos",
       "group": "topic-3",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet",
       "note": "Falso amigo: no significa «mansión», sino un edificio o piso moderno."
     },
@@ -2784,7 +2785,7 @@
       "romaji": "keitai",
       "meaning": "móvil, teléfono móvil",
       "group": "topic-4",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -2794,7 +2795,7 @@
       "romaji": "kubikazari",
       "meaning": "collar",
       "group": "topic-4",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -3310,7 +3311,7 @@
       "romaji": "mochi",
       "meaning": "mochi (pastel de arroz glutinoso)",
       "group": "topic-5",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet",
       "note": "Palabra japonesa nativa; la forma amable es おもち."
     },
@@ -3344,7 +3345,7 @@
       "group": "topic-5",
       "difficulty": "easy",
       "sourceId": "course-spreadsheet",
-      "note": "No confundir con あめ, lluvia."
+      "note": "No confundir con 雨 (lluvia), que se lee igual."
     },
     {
       "id": "vocab-unagi",
@@ -3364,7 +3365,8 @@
       "meaning": "otra comida (distinta)",
       "group": "topic-5",
       "difficulty": "medium",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "ちがう es la forma simple de ちがいます; delante de un nombre significa «otro, distinto»."
     },
     {
       "id": "vocab-shiru",
@@ -3373,7 +3375,7 @@
       "romaji": "shiru",
       "meaning": "sopa",
       "group": "topic-5",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -3820,7 +3822,7 @@
       "romaji": "saru",
       "meaning": "mono",
       "group": "topic-6",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -3994,7 +3996,7 @@
       "romaji": "netsu",
       "meaning": "fiebre",
       "group": "topic-7",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4022,9 +4024,9 @@
       "written": "おしり",
       "reading": "おしり",
       "romaji": "oshiri",
-      "meaning": "culo",
+      "meaning": "trasero",
       "group": "topic-7",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4044,7 +4046,7 @@
       "romaji": "kubi",
       "meaning": "cuello",
       "group": "topic-7",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4229,23 +4231,13 @@
       "sourceId": "course-spreadsheet"
     },
     {
-      "id": "vocab-kokokara",
-      "written": "ここから",
-      "reading": "ここから",
-      "romaji": "kokokara",
-      "meaning": "desde aquí",
-      "group": "topic-8",
-      "difficulty": "easy",
-      "sourceId": "course-spreadsheet"
-    },
-    {
       "id": "vocab-mannaka",
       "written": "まん中",
       "reading": "まんなか",
       "romaji": "mannaka",
       "meaning": "en medio, el centro",
       "group": "topic-8",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4794,7 +4786,7 @@
       "romaji": "teian",
       "meaning": "sugerencia, propuesta",
       "group": "topic-9",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4818,33 +4810,13 @@
       "sourceId": "course-spreadsheet"
     },
     {
-      "id": "vocab-hajimeni",
-      "written": "はじめに",
-      "reading": "はじめに",
-      "romaji": "hajimeni",
-      "meaning": "en primer lugar, primero",
-      "group": "topic-9",
-      "difficulty": "medium",
-      "sourceId": "course-spreadsheet"
-    },
-    {
-      "id": "vocab-mazu",
-      "written": "まず",
-      "reading": "まず",
-      "romaji": "mazu",
-      "meaning": "primero, para empezar",
-      "group": "topic-9",
-      "difficulty": "medium",
-      "sourceId": "course-spreadsheet"
-    },
-    {
       "id": "vocab-waribiki",
       "written": "わりびき",
       "reading": "わりびき",
       "romaji": "waribiki",
       "meaning": "descuento",
       "group": "topic-9",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4866,7 +4838,8 @@
       "meaning": "otra cosa, cosa diferente",
       "group": "topic-9",
       "difficulty": "medium",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "ちがう es la forma simple de ちがいます; delante de un nombre significa «otro, distinto»."
     },
     {
       "id": "vocab-bi",
@@ -4876,7 +4849,8 @@
       "meaning": "belleza",
       "group": "topic-9",
       "difficulty": "hard",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "Se usa sobre todo dentro de otras palabras, como びじゅつ (arte)."
     },
     {
       "id": "vocab-jutsu",
@@ -4886,7 +4860,8 @@
       "meaning": "técnica, arte",
       "group": "topic-9",
       "difficulty": "hard",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "Se usa sobre todo dentro de otras palabras, como びじゅつ (arte)."
     },
     {
       "id": "vocab-kimari",
@@ -4945,7 +4920,7 @@
       "romaji": "fuan",
       "meaning": "ansiedad, inquietud",
       "group": "topic-9",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4963,20 +4938,22 @@
       "written": "ユダヤ",
       "reading": "ゆだや",
       "romaji": "yudaya",
-      "meaning": "judío (raíz); judaísmo",
+      "meaning": "Judea; lo judío",
       "group": "topic-9",
       "difficulty": "hard",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "ユダヤじん: persona judía; ユダヤきょう: judaísmo."
     },
     {
       "id": "vocab-kirisuto",
       "written": "キリスト",
       "reading": "きりすと",
       "romaji": "kirisuto",
-      "meaning": "Cristo (raíz); cristianismo",
+      "meaning": "Cristo",
       "group": "topic-9",
       "difficulty": "hard",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "キリストきょう: cristianismo."
     },
     {
       "id": "vocab-ima",
@@ -5701,8 +5678,9 @@
       "romaji": "saisho",
       "meaning": "al principio, primero de todo",
       "group": "topic-10",
-      "difficulty": "easy",
-      "sourceId": "course-spreadsheet"
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Es un nombre: lo primero, el principio."
     },
     {
       "id": "vocab-mouichido",
@@ -5712,7 +5690,8 @@
       "meaning": "otra vez, una vez más",
       "group": "topic-10",
       "difficulty": "easy",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "Más formal que もう一かい."
     },
     {
       "id": "vocab-mouikkai",
@@ -5722,7 +5701,8 @@
       "meaning": "otra vez, una vez más",
       "group": "topic-10",
       "difficulty": "easy",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "Más coloquial que もう一ど."
     },
     {
       "id": "vocab-mata",
@@ -5732,7 +5712,8 @@
       "meaning": "otra vez, de nuevo",
       "group": "topic-10",
       "difficulty": "easy",
-      "sourceId": "course-spreadsheet"
+      "sourceId": "course-spreadsheet",
+      "note": "Algo se repite o volverá a pasar."
     },
     {
       "id": "vocab-sakki",
@@ -5741,17 +5722,7 @@
       "romaji": "sakki",
       "meaning": "hace un momento, hace un rato",
       "group": "topic-10",
-      "difficulty": "easy",
-      "sourceId": "course-spreadsheet"
-    },
-    {
-      "id": "vocab-imakara",
-      "written": "今から",
-      "reading": "いまから",
-      "romaji": "imakara",
-      "meaning": "a partir de ahora, de ahora en adelante",
-      "group": "topic-10",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -5763,6 +5734,28 @@
       "group": "topic-10",
       "difficulty": "easy",
       "sourceId": "course-spreadsheet"
+    },
+    {
+      "id": "vocab-hajimeni",
+      "written": "はじめに",
+      "reading": "はじめに",
+      "romaji": "hajimeni",
+      "meaning": "en primer lugar, primero",
+      "group": "topic-10",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "note": "Al empezar algo, como una presentación o una carta."
+    },
+    {
+      "id": "vocab-mazu",
+      "written": "まず",
+      "reading": "まず",
+      "romaji": "mazu",
+      "meaning": "primero, para empezar",
+      "group": "topic-10",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Para ordenar pasos o ideas: primero, luego…"
     }
   ]
 }

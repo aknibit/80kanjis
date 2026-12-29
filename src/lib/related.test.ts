@@ -42,7 +42,7 @@ test('the first result is the closest of the whole site', () => {
 test('«fu» is fuego, fuerza and flauta, all in the first page, after its kana', () => {
   const top = written('fu').slice(0, page);
   assert.equal(top[0], 'ふ');
-  for (const expected of ['火', '力', '笛', 'サッカー', 'ふね', 'ふゆ']) assert.ok(top.includes(expected), `${expected} in ${top.join(' ')}`);
+  for (const expected of ['火', '力', '笛', 'ふあん', 'ふね', 'ふゆ']) assert.ok(top.includes(expected), `${expected} in ${top.join(' ')}`);
   // Skipping letters: fruta. Last, but there.
   assert.ok(written('fu').includes('くだもの') && written('fu').indexOf('くだもの') > page);
   assert.equal(new Set(written('fu').slice(0, page)).size, page);
@@ -157,7 +157,7 @@ test('each result has its own sentences, which use it, and the blocks that do ar
 test('all there is about a word: its kanji, its words and every sentence that uses it', () => {
   const hard = detail('muzukashi');
   assert.equal(index.find('muzukashi')!.results[0].entry.written, '難しい');
-  assert.equal(hard.sentences.length, 17);
+  assert.equal(hard.sentences.length, 16);
   assert.ok(hard.sentences.every((sentence) => sentence.written.includes('難し')));
   assert.deepEqual(detail('escuela').kanji.map((entry) => entry.written), ['学', '校']);
   assert.deepEqual(detail('agua').kanji, [], 'it is the kanji');
