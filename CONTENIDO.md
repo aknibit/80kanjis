@@ -164,7 +164,6 @@ El 25 de diciembre de 2026 se reescribieron esas 100 frases, porque muchas repet
 A finales de diciembre de 2026 se incorporó la versión ampliada de esa hoja de cálculo, con una pestaña nueva de katakana (misma fuente `course-spreadsheet`):
 - 131 entradas nuevas: 113 en Vocabulario (79 de la pestaña de hiragana y 34 de la de katakana), 13 en Verbos y 3 en Adjetivos y adverbios (1 い y 2 な);
 - como en la primera importación, no se añadieron los usos de palabras que ya estaban, las interrogativas, las frases hechas ni las palabras con erratas, vulgares o en desuso;
-- se corrigieron significados de la hoja: ちがいます («ser diferente; estar equivocado», no «negación»), さっき («hace un momento») y けっせき, que va debajo de «riñón» y es el cálculo renal (けっ石), no la falta a clase;
 - las dificultades siguen el criterio de esta fuente, con el JLPT para subirlas: しんゆう y さっき suben a medio, y ようちえん, もち y マンション, a difícil; ていあん y ふあん, sin trampa, quedan en medio;
 - los ejemplos de れんしゅうします separan れんしゅう y します: el pasado negativo junto pasaría de 228 px.
 
