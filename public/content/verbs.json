@@ -2041,9 +2041,9 @@
           "form": "present-negative"
         },
         {
-          "written": "ともだちは あの レストランを すすめませんでした。",
-          "reading": "ともだちは あの れすとらんを すすめませんでした。",
-          "meaning": "Mi amigo no recomendó aquel restaurante.",
+          "written": "ともだちは わたしに インドの レストランを すすめませんでした。",
+          "reading": "ともだちは わたしに いんどの れすとらんを すすめませんでした。",
+          "meaning": "Mi amigo no me recomendó el restaurante indio.",
           "form": "past-negative"
         }
       ]
