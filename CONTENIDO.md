@@ -10,9 +10,9 @@ Los archivos de `public/` son la fuente de la verdad publicada. El navegador los
 | Menú | `public/content/navigation.json` | Orden, etiquetas, tipos y archivos de las secciones |
 | Contadores | `public/content/counters.json` | 19 contadores y 3 grupos de números; lecturas, variantes, preguntas, un ejemplo en japonés y una frase de uso diario por forma, y la dificultad de cada contador |
 | Kana | `public/content/kana.json` | 46 sonidos básicos, 25 con marcas y 33 combinaciones; hiragana y katakana |
-| Verbos | `public/content/verbs.json` | 62 entradas en forma ます, cada una con cuatro ejemplos (presente y pasado, afirmativo y negativo): primero los 20 verbos esenciales, luego los del curso y las expresiones; la dificultad de cada verbo |
-| Vocabulario | `public/content/vocabulary.json` | 446 entradas agrupadas en diez temas, cada una con su dificultad |
-| Adjetivos y adverbios | `public/content/modifiers.json` | 93 entradas: 52 adjetivos い y 24 な, cada uno con cuatro ejemplos (presente y pasado, afirmativo y negativo), y 17 adverbios con dos ejemplos; la dificultad de cada entrada |
+| Verbos | `public/content/verbs.json` | 75 entradas en forma ます, cada una con cuatro ejemplos (presente y pasado, afirmativo y negativo): primero los 20 verbos esenciales, luego los del curso y las expresiones; la dificultad de cada verbo |
+| Vocabulario | `public/content/vocabulary.json` | 561 entradas agrupadas en diez temas, cada una con su dificultad |
+| Adjetivos y adverbios | `public/content/modifiers.json` | 96 entradas: 53 adjetivos い y 26 な, cada uno con cuatro ejemplos (presente y pasado, afirmativo y negativo), y 17 adverbios con dos ejemplos; la dificultad de cada entrada |
 | Frases de los kanji | `public/content/kanji-sentences.json` | 480 frases para la ventana de cada uno de los 80 kanji: dos sencillas y cuatro con adjetivos, adverbios y contadores |
 | Esquema de edición | `public/content/study.schema.json` | Formato de los archivos nuevos para editores compatibles con JSON Schema |
 
@@ -87,9 +87,9 @@ También el 19 de noviembre de 2026 se clasificaron por dificultad las 437 entra
 
 | Sección | Fácil | Medio | Difícil |
 | --- | --- | --- | --- |
-| Vocabulario | 214 | 157 | 75 |
-| Verbos | 25 | 22 | 15 |
-| Adjetivos y adverbios | 37 | 46 | 10 |
+| Vocabulario | 254 | 207 | 100 |
+| Verbos | 28 | 31 | 16 |
+| Adjetivos y adverbios | 38 | 46 | 12 |
 
 El nivel del JLPT sale de las listas de Jonathan Waller ([tanos.co.uk](https://www.tanos.co.uk/jlpt/)), las de referencia desde que el examen dejó de publicar listas oficiales en 2010. Se consultaron en la versión de [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks). Esas listas tienen huecos y algunos niveles dudosos. Faltan いい, 高校, りんご y スーパー, y ponen エンジニア en N1, まあまあ y しんかんせん en N2 y ビール en N3. Por eso las palabras de las hojas de clase de noviembre (`class-handouts`) cuentan como N5 y los préstamos que se reconocen al oírlos no suben. 50 entradas no están en las listas, y su nivel se estimó: por sus partes si son compuestos (準備運動 = 準備 + 運動) y por su frecuencia si no (鯛, 鸚鵡, ひよこ). En esa primera clasificación, el JLPT subió 87 entradas.
 

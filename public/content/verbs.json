@@ -1940,6 +1940,371 @@
       ]
     },
     {
+      "id": "verb-demasu",
+      "written": "出ます",
+      "reading": "でます",
+      "romaji": "demasu",
+      "meaning": "salir (de)",
+      "group": "main",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "note": "Con に también significa asistir a un lugar.",
+      "examples": [
+        {
+          "written": "わたしは まいあさ いえを 出ます。",
+          "reading": "わたしは まいあさ いえを でます。",
+          "meaning": "Todas las mañanas salgo de casa.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう ともだちは 学校を 出ました。",
+          "reading": "きのう ともだちは がっこうを でました。",
+          "meaning": "Ayer mi amigo salió de la escuela.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "この バスは えきを 出ません。",
+          "reading": "この ばすは えきを でません。",
+          "meaning": "Este autobús no sale de la estación.",
+          "form": "present-negative"
+        },
+        {
+          "written": "日よう日は へやを 出ませんでした。",
+          "reading": "にちようびは へやを でませんでした。",
+          "meaning": "El domingo no salí de la habitación.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-manabimasu",
+      "written": "学びます",
+      "reading": "まなびます",
+      "romaji": "manabimasu",
+      "meaning": "aprender, asimilar",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "わたしは 大学で 日本ごを 学びます。",
+          "reading": "わたしは だいがくで にほんごを まなびます。",
+          "meaning": "Aprendo japonés en la universidad.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう ともだちは 図書館で えいごを 学びました。",
+          "reading": "きのう ともだちは としょかんで えいごを まなびました。",
+          "meaning": "Ayer mi amigo estudió inglés en la biblioteca.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "おとうとは まだ かん字を 学びません。",
+          "reading": "おとうとは まだ かんじを まなびません。",
+          "meaning": "Mi hermano menor todavía no aprende kanji.",
+          "form": "present-negative"
+        },
+        {
+          "written": "けさは 文ぽうを 学びませんでした。",
+          "reading": "けさは ぶんぽうを まなびませんでした。",
+          "meaning": "Esta mañana no estudiamos gramática.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-susumemasu",
+      "written": "すすめます",
+      "reading": "すすめます",
+      "romaji": "susumemasu",
+      "meaning": "recomendar",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "この レストランの りょうりを すすめます。",
+          "reading": "この れすとらんの りょうりを すすめます。",
+          "meaning": "Recomiendo la comida de este restaurante.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう ともだちに おいしい ケーキを すすめました。",
+          "reading": "きのう ともだちに おいしい けーきを すすめました。",
+          "meaning": "Ayer recomendé un pastel delicioso a mi amigo.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "いしゃは おさけを すすめません。",
+          "reading": "いしゃは おさけを すすめません。",
+          "meaning": "El médico no recomienda alcohol.",
+          "form": "present-negative"
+        },
+        {
+          "written": "先生は その 本を すすめませんでした。",
+          "reading": "せんせいは その ほんを すすめませんでした。",
+          "meaning": "El profesor no recomendó ese libro.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-chigaimasu",
+      "written": "ちがいます",
+      "reading": "ちがいます",
+      "romaji": "chigaimasu",
+      "meaning": "ser diferente; estar equivocado",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "この こたえは ちがいます。",
+          "reading": "この こたえは ちがいます。",
+          "meaning": "Esta respuesta está equivocada.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのうの おはなしは ちがいました。",
+          "reading": "きのうの おはなしは ちがいました。",
+          "meaning": "La historia de ayer era diferente.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "その かんがえは ちがいません。",
+          "reading": "その かんがえは ちがいません。",
+          "meaning": "Esa idea no está equivocada.",
+          "form": "present-negative"
+        },
+        {
+          "written": "あの もんだいは ちがいませんでした。",
+          "reading": "あの もんだいは ちがいませんでした。",
+          "meaning": "Aquel problema no era incorrecto.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-miemasu",
+      "written": "見えます",
+      "reading": "みえます",
+      "romaji": "miemasu",
+      "meaning": "verse, poder verse",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Cosa que se ve; distinto de 見ます (mirar).",
+      "examples": [
+        {
+          "written": "わたしの へやから 山が 見えます。",
+          "reading": "わたしの へやから やまが みえます。",
+          "meaning": "Desde mi habitación se ve la montaña.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう 学校から ふじ山が 見えました。",
+          "reading": "きのう がっこうから ふじさんが みえました。",
+          "meaning": "Ayer se veía el monte Fuji desde la escuela.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "よるは ここから 町が 見えません。",
+          "reading": "よるは ここから まちが みえません。",
+          "meaning": "Por la noche no se ve la ciudad desde aquí.",
+          "form": "present-negative"
+        },
+        {
+          "written": "けさは まどから 空が 見えませんでした。",
+          "reading": "けさは まどから そらが みえませんでした。",
+          "meaning": "Esta mañana no se veía el cielo desde la ventana.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-ochimasu",
+      "written": "おちます",
+      "reading": "おちます",
+      "romaji": "ochimasu",
+      "meaning": "suspender (un examen); caer",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "あの 人は いつも 試験に おちます。",
+          "reading": "あの ひとは いつも しけんに おちます。",
+          "meaning": "Esa persona siempre suspende los exámenes.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう ともだちは 日本ごの 試験に おちました。",
+          "reading": "きのう ともだちは にほんごの しけんに おちました。",
+          "meaning": "Ayer mi amigo suspendió el examen de japonés.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "その 学生は 試験に おちません。",
+          "reading": "その がくせいは しけんに おちません。",
+          "meaning": "Ese estudiante no suspende el examen.",
+          "form": "present-negative"
+        },
+        {
+          "written": "先しゅうの 試験に おちませんでした。",
+          "reading": "せんしゅうの しけんに おちませんでした。",
+          "meaning": "La semana pasada no suspendí el examen.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-tsuzukimasu",
+      "written": "つづきます",
+      "reading": "つづきます",
+      "romaji": "tsuzukimasu",
+      "meaning": "continuar (algo sigue)",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Intransitivo; para continuar algo se usa つづけます.",
+      "examples": [
+        {
+          "written": "この 授業は まだ つづきます。",
+          "reading": "この じゅぎょうは まだ つづきます。",
+          "meaning": "Esta clase todavía continúa.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "先しゅうの しごとは 日よう日まで つづきました。",
+          "reading": "せんしゅうの しごとは にちようびまで つづきました。",
+          "meaning": "El trabajo de la semana pasada continuó hasta el domingo.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "あしたは 授業が つづきません。",
+          "reading": "あしたは じゅぎょうが つづきません。",
+          "meaning": "Mañana la clase no continúa.",
+          "form": "present-negative"
+        },
+        {
+          "written": "その えいがは さいごまで つづきませんでした。",
+          "reading": "その えいがは さいごまで つづきませんでした。",
+          "meaning": "Esa película no continuó hasta el final.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-tsuzukemasu",
+      "written": "つづけます",
+      "reading": "つづけます",
+      "romaji": "tsuzukemasu",
+      "meaning": "continuar (con algo)",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Transitivo; para que algo siga se usa つづきます.",
+      "examples": [
+        {
+          "written": "わたしは 日本ごの べんきょうを つづけます。",
+          "reading": "わたしは にほんごの べんきょうを つづけます。",
+          "meaning": "Continúo estudiando japonés.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう ともだちは しごとを つづけました。",
+          "reading": "きのう ともだちは しごとを つづけました。",
+          "meaning": "Ayer mi amigo continuó el trabajo.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "その 人は もう 運動を つづけません。",
+          "reading": "その ひとは もう うんどうを つづけません。",
+          "meaning": "Esa persona ya no sigue haciendo ejercicio.",
+          "form": "present-negative"
+        },
+        {
+          "written": "金よう日は テニスを つづけませんでした。",
+          "reading": "きんようびは てにすを つづけませんでした。",
+          "meaning": "El viernes no continué con el tenis.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-modorimasu",
+      "written": "もどります",
+      "reading": "もどります",
+      "romaji": "modorimasu",
+      "meaning": "volver (a donde estaba)",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Para volver a casa se usa かえります.",
+      "examples": [
+        {
+          "written": "わたしは まいばん へやに もどります。",
+          "reading": "わたしは まいばん へやに もどります。",
+          "meaning": "Todas las noches vuelvo a mi habitación.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう ともだちは 教室に もどりました。",
+          "reading": "きのう ともだちは きょうしつに もどりました。",
+          "meaning": "Ayer mi amigo volvió al aula.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "この バスは えきに もどりません。",
+          "reading": "この ばすは えきに もどりません。",
+          "meaning": "Este autobús no vuelve a la estación.",
+          "form": "present-negative"
+        },
+        {
+          "written": "先しゅうは 学校に もどりませんでした。",
+          "reading": "せんしゅうは がっこうに もどりませんでした。",
+          "meaning": "La semana pasada no volví a la escuela.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-keshimasu",
+      "written": "けします",
+      "reading": "けします",
+      "romaji": "keshimasu",
+      "meaning": "borrar",
+      "group": "main",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "わたしは 白板の 字を けします。",
+          "reading": "わたしは はくばんの じを けします。",
+          "meaning": "Borro la escritura de la pizarra blanca.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう ともだちは ノートの 字を けしました。",
+          "reading": "きのう ともだちは のーとの じを けしました。",
+          "meaning": "Ayer mi amigo borró la escritura del cuaderno.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "あには 今日 学校で 字を けしません。",
+          "reading": "あには きょう がっこうで じを けしません。",
+          "meaning": "Hoy mi hermano mayor no borra la escritura en la escuela.",
+          "form": "present-negative"
+        },
+        {
+          "written": "先しゅうは へやで 鉛筆の 字を けしませんでした。",
+          "reading": "せんしゅうは へやで えんぴつの じを けしませんでした。",
+          "meaning": "La semana pasada no borré lo escrito a lápiz en la habitación.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
       "id": "verb-wakarimasu",
       "written": "分かります",
       "reading": "わかります",
@@ -2332,6 +2697,115 @@
           "written": "きょ年は 日本ごの 試験に ごうかくしませんでした。",
           "reading": "きょねんは にほんごの しけんに ごうかくしませんでした。",
           "meaning": "El año pasado no aprobé el examen de japonés.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-bikkuri-shimasu",
+      "written": "びっくりします",
+      "reading": "びっくりします",
+      "romaji": "bikkuri shimasu",
+      "meaning": "asustarse, sorprenderse",
+      "group": "expressions",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "わたしの 犬は 音に びっくりします。",
+          "reading": "わたしの いぬは おとに びっくりします。",
+          "meaning": "Mi perro se asusta con el ruido.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう じしんに びっくりしました。",
+          "reading": "きのう じしんに びっくりしました。",
+          "meaning": "Ayer me asusté con el terremoto.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "わたしは あまり びっくりしません。",
+          "reading": "わたしは あまり びっくりしません。",
+          "meaning": "No me asusto demasiado.",
+          "form": "present-negative"
+        },
+        {
+          "written": "きのうの おはなしに びっくりしませんでした。",
+          "reading": "きのうの おはなしに びっくりしませんでした。",
+          "meaning": "No me asusté con la historia de ayer.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-renshuu-shimasu",
+      "written": "れんしゅうします",
+      "reading": "れんしゅうします",
+      "romaji": "renshuu shimasu",
+      "meaning": "practicar",
+      "group": "expressions",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "わたしは まいあさ うたを れんしゅうします。",
+          "reading": "わたしは まいあさ うたを れんしゅうします。",
+          "meaning": "Todas las mañanas practico canciones.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう ともだちと こうえんで テニスを れんしゅうしました。",
+          "reading": "きのう ともだちと こうえんで てにすを れんしゅうしました。",
+          "meaning": "Ayer practiqué tenis con mi amigo en el parque.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "わたしは 今日 ダンスを れんしゅうしません。",
+          "reading": "わたしは きょう だんすを れんしゅうしません。",
+          "meaning": "Hoy no practico baile.",
+          "form": "present-negative"
+        },
+        {
+          "written": "日よう日は 学校で えいごを れんしゅうしませんでした。",
+          "reading": "にちようびは がっこうで えいごを れんしゅうしませんでした。",
+          "meaning": "El domingo no practiqué inglés en la escuela.",
+          "form": "past-negative"
+        }
+      ]
+    },
+    {
+      "id": "verb-saji-wo-nagemasu",
+      "written": "さじをなげます",
+      "reading": "さじを なげます",
+      "romaji": "saji o nagemasu",
+      "meaning": "rendirse",
+      "group": "expressions",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "note": "Literalmente, «lanzar la cuchara».",
+      "examples": [
+        {
+          "written": "あには いつも さじを なげます。",
+          "reading": "あには いつも さじを なげます。",
+          "meaning": "Mi hermano mayor siempre se rinde.",
+          "form": "present-affirmative"
+        },
+        {
+          "written": "きのう わたしは 難しい しごとで さじを なげました。",
+          "reading": "きのう わたしは むずかしい しごとで さじを なげました。",
+          "meaning": "Ayer me rendí con un trabajo difícil.",
+          "form": "past-affirmative"
+        },
+        {
+          "written": "いもうとは まだ さじを なげません。",
+          "reading": "いもうとは まだ さじを なげません。",
+          "meaning": "Mi hermana menor todavía no se rinde.",
+          "form": "present-negative"
+        },
+        {
+          "written": "ちちは さいごまで さじを なげませんでした。",
+          "reading": "ちちは さいごまで さじを なげませんでした。",
+          "meaning": "Mi padre no se rindió hasta el final.",
           "form": "past-negative"
         }
       ]

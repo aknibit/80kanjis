@@ -110,7 +110,7 @@ test('a slip is corrected, and says so; what the site does not have is not', () 
     assert.deepEqual([related.query, related.corrected, related.results[0].entry.written], [meant, true, expected]);
   }
   for (const query of ['agua', 'agu', 'sh', 'fu', 'cmr', '水曜日', 'beber agua', 'hoja', 'gakko']) assert.deepEqual([index.find(query)!.query, index.find(query)!.corrected], [query, false]);
-  for (const query of ['xyzxyz', 'bcd', 'qqq']) assert.equal(index.find(query), null, query);
+  for (const query of ['xyzxyz', 'bcdf', 'qqq']) assert.equal(index.find(query), null, query);
   assert.deepEqual(slips('agau', 'agua'), { whole: 1, start: 1 });
   assert.deepEqual(slips('escul', 'escuela'), { whole: 2, start: 1 });
   assert.equal(slips('sol', 'sol').whole, 0);
@@ -157,7 +157,7 @@ test('each result has its own sentences, which use it, and the blocks that do ar
 test('all there is about a word: its kanji, its words and every sentence that uses it', () => {
   const hard = detail('muzukashi');
   assert.equal(index.find('muzukashi')!.results[0].entry.written, '難しい');
-  assert.equal(hard.sentences.length, 16);
+  assert.equal(hard.sentences.length, 17);
   assert.ok(hard.sentences.every((sentence) => sentence.written.includes('難し')));
   assert.deepEqual(detail('escuela').kanji.map((entry) => entry.written), ['学', '校']);
   assert.deepEqual(detail('agua').kanji, [], 'it is the kanji');
