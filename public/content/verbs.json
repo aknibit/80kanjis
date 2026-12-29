@@ -1944,22 +1944,22 @@
       "written": "出ます",
       "reading": "でます",
       "romaji": "demasu",
-      "meaning": "salir (de)",
+      "meaning": "salir (de un sitio); salir (en la tele)",
       "group": "main",
       "difficulty": "easy",
       "sourceId": "course-spreadsheet",
-      "note": "Con に también significa asistir a un lugar.",
+      "note": "Con を o から: salir de un sitio. Con に: salir en la televisión.",
       "examples": [
         {
-          "written": "ちちは まいあさ いえを 出ます。",
-          "reading": "ちちは まいあさ いえを でます。",
-          "meaning": "Mi padre sale de casa todas las mañanas.",
+          "written": "あには らい年 大学を 出ます。",
+          "reading": "あには らいねん だいがくを でます。",
+          "meaning": "Mi hermano mayor termina la universidad el año que viene.",
           "form": "present-affirmative"
         },
         {
-          "written": "あには きょ年 大学を 出ました。",
-          "reading": "あには きょねん だいがくを でました。",
-          "meaning": "Mi hermano mayor terminó la universidad el año pasado.",
+          "written": "ともだちは きのう テレビに 出ました。",
+          "reading": "ともだちは きのう てれびに でました。",
+          "meaning": "Mi amigo salió ayer en la tele.",
           "form": "past-affirmative"
         },
         {
