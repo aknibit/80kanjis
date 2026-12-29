@@ -1987,9 +1987,9 @@
       "sourceId": "course-spreadsheet",
       "examples": [
         {
-          "written": "この 学校で 日本ごの 文ぽうを 学びます。",
-          "reading": "この がっこうで にほんごの ぶんぽうを まなびます。",
-          "meaning": "En esta escuela aprendo gramática japonesa.",
+          "written": "わたしは 日本の ぶんかを 学びます。",
+          "reading": "わたしは にほんの ぶんかを まなびます。",
+          "meaning": "Aprendo la cultura japonesa.",
           "form": "present-affirmative"
         },
         {
@@ -1999,15 +1999,15 @@
           "form": "past-affirmative"
         },
         {
-          "written": "おとうとは まだ かん字を 学びません。",
-          "reading": "おとうとは まだ かんじを まなびません。",
-          "meaning": "Mi hermano menor todavía no estudia kanji.",
+          "written": "あには 学校で えいごを 学びません。",
+          "reading": "あには がっこうで えいごを まなびません。",
+          "meaning": "Mi hermano mayor no estudia inglés en la escuela.",
           "form": "present-negative"
         },
         {
-          "written": "先月は あまり 学びませんでした。",
-          "reading": "せんげつは あまり まなびませんでした。",
-          "meaning": "El mes pasado no aprendí mucho.",
+          "written": "おとうとは 先しゅうの かん字を 学びませんでした。",
+          "reading": "おとうとは せんしゅうの かんじを まなびませんでした。",
+          "meaning": "Mi hermano menor no aprendió los kanji de la semana pasada.",
           "form": "past-negative"
         }
       ]
