@@ -102,6 +102,8 @@ test('a sentence uses the word it says, and not another one with the same kanji 
   assert.deepEqual(owners('天気は よくないです。', 'てんきは よくないです。'), ['modifier-ii-yoi', 'word:天気']);
   // 円けい ends in い and is a noun: 円 is not one of its forms.
   assert.deepEqual(owners('二百円です。', 'にひゃくえんです。'), ['hundreds', 'vocab-en']);
+  // A long verb with します is written in two blocks, and it is still one word.
+  assert.deepEqual(owners('うたを れんしゅう しませんでした。'), ['verb-renshuu-shimasu', 'vocab-uta']);
   // In 覚えて います, います is part of the form.
   assert.deepEqual(owners('覚えて います。', 'おぼえて います。'), ['verb-oboete-imasu']);
 });

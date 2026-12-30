@@ -275,6 +275,27 @@
       "accentType": 1,
       "wordType": "COMMON_NOUN",
       "reason": "El motor dice まあ / まあ, en dos grupos; así es una palabra, con acento [1] (マ'アマア)."
+    },
+    {
+      "surface": "ちょう子",
+      "pronunciation": "チョーシ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento de 調子, sin caída; el motor dice ちょうこ."
+    },
+    {
+      "surface": "ふじ山",
+      "pronunciation": "フジサン",
+      "accentType": 1,
+      "wordType": "PROPER_NOUN",
+      "reason": "Acento [1] de 富士山; el motor dice フジ'サン."
+    },
+    {
+      "surface": "でん気",
+      "pronunciation": "デンキ",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 電気; el motor lo parte en でん / き."
     }
   ],
   "wordSpellings": {
@@ -370,9 +391,9 @@
       "reason": "En hiragana, el motor une は y え en はえ (蝿). 絵を suena igual."
     },
     {
-      "from": "は えいご",
-      "to": "は 英語",
-      "reason": "Tras は, el motor une は y え (はえ, mosca): わたしはえ / いごの. 英語 suena igual."
+      "from": "えいご",
+      "to": "英語",
+      "reason": "El motor dice エ'イゴ y, tras は, lo une en はえ (蝿): わたしはえ / いごの. 英語 suena igual, sin caída."
     },
     {
       "from": "かしま",
@@ -383,11 +404,6 @@
       "from": "先しゅう",
       "to": "先週",
       "reason": "El motor lee 先 como さき (さきしゅう). 先週 suena igual: せんしゅう."
-    },
-    {
-      "from": " いしゃ",
-      "to": " 医者",
-      "reason": "Tras は, el motor oye はいしゃ (歯医者). 医者 suena igual; una palabra いしゃ en el diccionario partiría かいしゃ."
     },
     {
       "from": "下で",
@@ -410,14 +426,19 @@
       "reason": "Contando con つ, diez es とお; el motor dice じゅうまで."
     },
     {
-      "from": "かいしゃいんが",
-      "to": "会社員が",
-      "reason": "El motor parte かいしゃいん en かい y しゃいん. 会社員 suena igual; en かいしゃいんです ya acierta."
+      "from": "かいしゃいん",
+      "to": "会社員",
+      "reason": "El motor lo parte en かい / しゃいん. 会社員 suena igual, con su acento [3]. Va antes que かいしゃ."
     },
     {
-      "from": "かいしゃいんは",
-      "to": "会社員は",
-      "reason": "Como en かいしゃいんが: el motor agrupa その かい / しゃいんは."
+      "from": "かいしゃ",
+      "to": "会社",
+      "reason": "El motor dice カ'イシャ. 会社 suena igual, sin caída. Va antes que いしゃ."
+    },
+    {
+      "from": "いしゃ",
+      "to": "医者",
+      "reason": "El motor dice イ'シャ y, tras は, oye はいしゃ (歯医者). 医者 suena igual, sin caída."
     },
     {
       "from": "きのう まんがを",
@@ -440,9 +461,34 @@
       "reason": "El motor agrupa あ / さごじに. 朝 suena igual."
     },
     {
-      "from": "あさの ぎゅうにゅう",
-      "to": "朝の ぎゅうにゅう",
+      "from": "あさの",
+      "to": "朝の",
       "reason": "El motor agrupa あ / さの. 朝 suena igual."
+    },
+    {
+      "from": "左がわに",
+      "to": "左側に",
+      "reason": "El motor agrupa ひだりが / わにつくえが, y se oye わに (cocodrilo). 左側 suena igual."
+    },
+    {
+      "from": "右がわに 雑誌",
+      "to": "右側に 雑誌",
+      "reason": "Como en 左がわに. Solo aquí: en 右がわに あります ya acierta."
+    },
+    {
+      "from": "こく王",
+      "to": "国王",
+      "reason": "El motor agrupa こく / おうは. 国王 suena igual."
+    },
+    {
+      "from": "火のこ",
+      "to": "火の粉",
+      "reason": "El motor agrupa ひの / こは. 火の粉 suena igual, como la palabra suelta."
+    },
+    {
+      "from": "ひるごはん",
+      "to": "昼ごはん",
+      "reason": "El motor lo parte en ひる / ごはん. 昼ごはん suena igual, con su acento [3]."
     },
     {
       "from": "えきの 人",
@@ -460,14 +506,14 @@
       "reason": "El motor lee el は de りょうは como «ha», no como partícula. 寮は suena igual."
     },
     {
-      "from": "あさの 六時",
-      "to": "朝の 六時",
-      "reason": "Como en あさの ぎゅうにゅう: el motor agrupa あ / さの."
-    },
-    {
       "from": "えきの じどうはんばいき",
       "to": "駅の 自動販売機",
       "reason": "El motor agrupa じどうはんば / いきは. 自動販売機 suena igual, en un grupo."
+    },
+    {
+      "from": "あには うたを",
+      "to": "あには 歌を",
+      "reason": "El motor une は y うた: あに / はうたを. 歌 suena igual."
     },
     {
       "from": "おとうと",
@@ -475,14 +521,9 @@
       "reason": "En hiragana, el motor lo dice sin caída. 弟 suena igual, con su acento [4]."
     },
     {
-      "from": "いもうとは いつも",
-      "to": "妹は いつも",
+      "from": "いもうと",
+      "to": "妹",
       "reason": "El motor dice イモ'オト. 妹 suena igual, con su acento [4]."
-    },
-    {
-      "from": "わたしの いもうと",
-      "to": "わたしの 妹",
-      "reason": "Como en いもうとは いつも."
     },
     {
       "from": "そふは",
@@ -520,14 +561,54 @@
       "reason": "El motor dice ナ'ツ. 夏 suena igual, con su acento [2]."
     },
     {
-      "from": "けさの でんわは",
-      "to": "今朝の でんわは",
-      "reason": "El motor une けさの y でんわ y dice デ'ンワ. 今朝 suena igual."
-    },
-    {
       "from": " へんで",
       "to": " 変で",
       "reason": "En hiragana, el motor lo dice sin caída. 変 suena igual, con su acento [1]. Con el espacio, no toca 大へん."
+    },
+    {
+      "from": "けさの",
+      "to": "今朝の",
+      "reason": "El motor lo une a la palabra siguiente y lo dice sin caída. 今朝 suena igual, con su acento [1]."
+    },
+    {
+      "from": "らい年",
+      "to": "来年",
+      "reason": "El motor dice ライ'ネン y, tras は, une はらい (払い). 来年 suena igual, sin caída; en el diccionario se uniría a 大学."
+    },
+    {
+      "from": "きょ年",
+      "to": "去年",
+      "reason": "El motor lo dice sin caída. 去年 suena igual, con su acento [1]; en el diccionario se uniría a しょうせつ."
+    },
+    {
+      "from": "おさけ",
+      "to": "お酒",
+      "reason": "El motor dice オサ'ケ. お酒 suena igual, sin caída."
+    },
+    {
+      "from": "ひこうき",
+      "to": "飛行機",
+      "reason": "En hiragana, el motor lo dice sin caída. 飛行機 suena igual, con su acento [2]."
+    },
+    {
+      "from": "ふゆは",
+      "to": "冬は",
+      "reason": "El motor dice フ'ユ. 冬 suena igual, con su acento [2]."
+    },
+    {
+      "from": "から ほしが",
+      "to": "から 星が",
+      "reason": "El motor lo une a ここから y dice ホ'シ. 星 suena igual, sin caída."
+    },
+    {
+      "from": "その みちは",
+      "to": "その 道は",
+      "reason": "El motor dice ミ'チ. 道 suena igual, sin caída."
+    },
+    {
+      "from": "さいごまで さじを",
+      "to": "最後まで さじを",
+      "reason": "El motor dice さいごまでさじを en un grupo, con un solo acento. 最後 suena igual, con su acento [1]."
     },
     {
       "from": "一時 九分",
@@ -659,17 +740,17 @@
       "file": "verb-hatarakimasu-present-affirmative.mp3",
       "written": "ちちは かいしゃで 働きます。",
       "reading": "ちちは かいしゃで はたらきます。",
-      "sourceText": "ちちは かいしゃで 働きます。",
-      "kana": "チ'チワ/カ'イシャデ/ハタラキマ'ス",
-      "sha256": "f10e06df3b5020a0a71eee710b97aec30306ce9854f6626efbdebe7bceeeecfc"
+      "sourceText": "ちちは 会社で 働きます。",
+      "kana": "チ'チワ/カイシャデ'/ハタラキマ'ス",
+      "sha256": "19ce6391b65307122dd0d97896c6ee26a02a54302a8db3089dbcf5602d73b0fd"
     },
     {
       "file": "verb-hatarakimasu-past-affirmative.mp3",
       "written": "きょ年は 銀行で 働きました。",
       "reading": "きょねんは ぎんこうで はたらきました。",
-      "sourceText": "きょ年は 銀行で 働きました。",
-      "kana": "キョネンワ'/ギンコオデ'/ハタラキマ'シタ",
-      "sha256": "30bdec3f9984bc80e64877046d2a8b27a866b89dbfb9c1931e530939ad22aa48"
+      "sourceText": "去年は 銀行で 働きました。",
+      "kana": "キョ'ネンワ/ギンコオデ'/ハタラキマ'シタ",
+      "sha256": "a1e0ca83374537c3939fc44c0bac254b83914dc2aba285a41b945b279cd5bed0"
     },
     {
       "file": "verb-hatarakimasu-present-negative.mp3",
@@ -699,9 +780,9 @@
       "file": "verb-benkyou-shimasu-past-affirmative.mp3",
       "written": "大学で えいごを 勉強しました。",
       "reading": "だいがくで えいごを べんきょうしました。",
-      "sourceText": "大学で えいごを 勉強しました。",
-      "kana": "ダイガクデエ'イゴオ/ベンキョオシマ'シタ",
-      "sha256": "2c38f9f6493c914d2515e7fa88db077067857a646947240408ef20182cb88473"
+      "sourceText": "大学で 英語を 勉強しました。",
+      "kana": "ダイガクデ'/エエゴオ'/ベンキョオシマ'シタ",
+      "sha256": "bd5b7df93299bcfd4833e411c54ca62f41c00022a8fa67a2f508ee3092d6d6a8"
     },
     {
       "file": "verb-benkyou-shimasu-present-negative.mp3",
@@ -835,9 +916,9 @@
       "file": "verb-ikimasu-present-negative.mp3",
       "written": "あしたは かいしゃへ 行きません。",
       "reading": "あしたは かいしゃへ いきません。",
-      "sourceText": "あしたは かいしゃへ 行きません。",
-      "kana": "アシタ'ワ/カ'イシャエ/イキマセ'ン",
-      "sha256": "c67725a8770a849a069a311de41df9a2e53ee757b962e15400a6b6f356f56a3d"
+      "sourceText": "あしたは 会社へ 行きません。",
+      "kana": "アシタ'ワ/カイシャエ'/イキマセ'ン",
+      "sha256": "629cddf1dfe368a3300fe73308e43320f1fe70600d27fc7ccee78b882ac514dd"
     },
     {
       "file": "verb-ikimasu-past-negative.mp3",
@@ -1387,9 +1468,9 @@
       "file": "verb-iimasu-past-negative.mp3",
       "written": "かいしゃの 人には 言いませんでした。",
       "reading": "かいしゃの ひとには いいませんでした。",
-      "sourceText": "かいしゃの 人には 言いませんでした。",
-      "kana": "カ'イシャノ/ヒトニ'ワ/イイマセ'ンデシタ",
-      "sha256": "700d162843a2c755245fa1d6be7566c2a1e8bf315f9b7b6c03bda0fed3d87154"
+      "sourceText": "会社の 人には 言いませんでした。",
+      "kana": "カイシャノ'/ヒトニ'ワ/イイマセ'ンデシタ",
+      "sha256": "d1578e48dbfe87e00d4bcf88e8df371cf57bdbff2e349d5d4c1dc9491376d058"
     },
     {
       "file": "verb-imasu-present-affirmative.mp3",
@@ -1443,9 +1524,9 @@
       "file": "verb-ukemasu-present-negative.mp3",
       "written": "らい年は 試験を 受けません。",
       "reading": "らいねんは しけんを うけません。",
-      "sourceText": "らい年は 試験を 受けません。",
-      "kana": "ライ'ネンワ/シケ'ンオ/ウケマセ'ン",
-      "sha256": "a821ef1a895187f866b0d332beffdc403095a51b81cdcc206b28d8cfa8105f72"
+      "sourceText": "来年は 試験を 受けません。",
+      "kana": "ライネンワ'/シケ'ンオ/ウケマセ'ン",
+      "sha256": "eea270f4558a1ab2b5aa0ba6a9274dc5b13494c40a676ad28139ff64d6e08ffc"
     },
     {
       "file": "verb-ukemasu-past-negative.mp3",
@@ -1755,9 +1836,9 @@
       "file": "verb-kurushimimasu-past-affirmative.mp3",
       "written": "きょ年は 試験に 苦しみました。",
       "reading": "きょねんは しけんに くるしみました。",
-      "sourceText": "きょ年は 試験に 苦しみました。",
-      "kana": "キョネンワ'/シケ'ンニ/クルシミマ'シタ",
-      "sha256": "1e59a0271ae6a92be5ef7bfe848297eba31f9d3471651acd495bb384cec9f415"
+      "sourceText": "去年は 試験に 苦しみました。",
+      "kana": "キョ'ネンワ/シケ'ンニ/クルシミマ'シタ",
+      "sha256": "c9a5aca8ede7328951302b6539bfe237926b1b8aa8e87824cf985e15028c278a"
     },
     {
       "file": "verb-kurushimimasu-present-negative.mp3",
@@ -1899,9 +1980,9 @@
       "file": "verb-tsukurimasu-past-negative.mp3",
       "written": "きのうは ひるごはんを 作りませんでした。",
       "reading": "きのうは ひるごはんを つくりませんでした。",
-      "sourceText": "きのうは ひるごはんを 作りませんでした。",
-      "kana": "キノオワヒ'ル/ゴ'ハンオ/ツクリマセ'ンデシタ",
-      "sha256": "2f42f1f910850cfb3289319aff7beeac693f2c817856079166858bf5ac8bf23b"
+      "sourceText": "きのうは 昼ごはんを 作りませんでした。",
+      "kana": "キノオワ'/ヒルゴ'ハンオ/ツクリマセ'ンデシタ",
+      "sha256": "29f8651d5b6862ffd092999f19af07c40eea1eb6d3a642ebd9ae2b68fa801b3e"
     },
     {
       "file": "verb-nakimasu-present-affirmative.mp3",
@@ -1963,9 +2044,9 @@
       "file": "verb-naraimasu-past-negative.mp3",
       "written": "きょ年は テニスを 習いませんでした。",
       "reading": "きょねんは テニスを ならいませんでした。",
-      "sourceText": "きょ年は テニスを 習いませんでした。",
-      "kana": "キョネンワテ'ニスオ/ナライマセ'ンデシタ",
-      "sha256": "f897d037367ff990c80540c694eb10bec7f19961a185bf163039a6f9919e6297"
+      "sourceText": "去年は テニスを 習いませんでした。",
+      "kana": "キョ'ネンワ/テ'ニスオ/ナライマセ'ンデシタ",
+      "sha256": "a159136231756b92dd9623dd58d84818387fd0f178f666bc6300fb97ad57efec"
     },
     {
       "file": "verb-nemurimasu-present-affirmative.mp3",
@@ -2083,9 +2164,9 @@
       "file": "verb-hanashimasu-present-negative.mp3",
       "written": "家族と えいごで 話しません。",
       "reading": "かぞくと えいごで はなしません。",
-      "sourceText": "家族と えいごで 話しません。",
-      "kana": "カ'ゾクト/エ'イゴデ/ハナシマセ'ン",
-      "sha256": "352238bdabef89ae1041f751166b803dc4fd85875de8b8d3943a56a3aca2a511"
+      "sourceText": "家族と 英語で 話しません。",
+      "kana": "カ'ゾクト/エエゴデ'/ハナシマセ'ン",
+      "sha256": "e9cb94e0e7d912b60ac8085f65fa87a1efd2543c85223a13392503941250fefb"
     },
     {
       "file": "verb-hanashimasu-past-negative.mp3",
@@ -2131,9 +2212,9 @@
       "file": "verb-yaku-shimasu-present-affirmative.mp3",
       "written": "えいごの てがみを 訳します。",
       "reading": "えいごの てがみを やくします。",
-      "sourceText": "えいごの てがみを 訳します。",
-      "kana": "エ'イゴノ/テガミオ'/ヤクシマ'ス",
-      "sha256": "96be42629500e152c4f834cad99285fbfa5342c5a203752d8b99ac49c310284e"
+      "sourceText": "英語の てがみを 訳します。",
+      "kana": "エエゴノ'/テガミオ'/ヤクシマ'ス",
+      "sha256": "d93b4dac692663547c6fccac367385f44a9d3246ade25b497014c377c8d9272c"
     },
     {
       "file": "verb-yaku-shimasu-past-affirmative.mp3",
@@ -2222,6 +2303,326 @@
       "sourceText": "試験の さいごの もんだいに こたえませんでした。",
       "kana": "シケ'ンノ/サ'イゴノ/モンダイニ'/コタエマセ'ンデシタ",
       "sha256": "a21b6a8723f2839e9398f0fbb570610bae62d52f92d3cb8d99a177263be44ba7"
+    },
+    {
+      "file": "verb-demasu-present-affirmative.mp3",
+      "written": "あには らい年 大学を 出ます。",
+      "reading": "あには らいねん だいがくを でます。",
+      "sourceText": "あには 来年 大学を 出ます。",
+      "kana": "ア'ニワ/ライネン'/ダイガクオ'/デマ'ス",
+      "sha256": "881275a9b2c38421b6f9d092ebc9e159c044a803a3ac9976ff39cc39d9e4c35d"
+    },
+    {
+      "file": "verb-demasu-past-affirmative.mp3",
+      "written": "ともだちは きのう テレビに 出ました。",
+      "reading": "ともだちは きのう てれびに でました。",
+      "sourceText": "ともだちは きのう テレビに 出ました。",
+      "kana": "トモダチワ'/キノオテ'レビニ/デマ'シタ",
+      "sha256": "d23e5d78f8bb68de5c3bc2930677cff3b1600674491e90e97eac86513b790e67"
+    },
+    {
+      "file": "verb-demasu-present-negative.mp3",
+      "written": "バスは この えきから 出ません。",
+      "reading": "ばすは この えきから でません。",
+      "sourceText": "バスは この えきから 出ません。",
+      "kana": "バ'スワ/コノエ'キカラ/デマセ'ン",
+      "sha256": "6a758e2438376a8d8f88137bb8b5884018782fbeb21ea47808cbec27e744611d"
+    },
+    {
+      "file": "verb-demasu-past-negative.mp3",
+      "written": "いもうとは へやを 出ませんでした。",
+      "reading": "いもうとは へやを でませんでした。",
+      "sourceText": "妹は へやを 出ませんでした。",
+      "kana": "イモオト'ワ/ヘヤ'オ/デマセ'ンデシタ",
+      "sha256": "4d652b1a777542d778d83d493f9d2df53ee138f427079217f04a45d464e25459"
+    },
+    {
+      "file": "verb-manabimasu-present-affirmative.mp3",
+      "written": "わたしは 日本の ぶんかを 学びます。",
+      "reading": "わたしは にほんの ぶんかを まなびます。",
+      "sourceText": "わたしは 日本の ぶんかを 学びます。",
+      "kana": "ワタシワ'/ニホ'ンノ/ブ'ンカオ/マナビマ'ス",
+      "sha256": "13dd8404661df27eb13950fac24820fb21592d73d0f95608c3bd121bed3dbde0"
+    },
+    {
+      "file": "verb-manabimasu-past-affirmative.mp3",
+      "written": "ちちは 大学で 文学を 学びました。",
+      "reading": "ちちは だいがくで ぶんがくを まなびました。",
+      "sourceText": "ちちは 大学で 文学を 学びました。",
+      "kana": "チ'チワ/ダイガクデブ'ンガクオ/マナビマ'シタ",
+      "sha256": "11836839947361bab0ee1547636ee9d5d1ac79e2ae707d0ac89a662326701ef9"
+    },
+    {
+      "file": "verb-manabimasu-present-negative.mp3",
+      "written": "あには 学校で えいごを 学びません。",
+      "reading": "あには がっこうで えいごを まなびません。",
+      "sourceText": "あには 学校で 英語を 学びません。",
+      "kana": "ア'ニワ/ガッコオデ'/エエゴオ'/マナビマセ'ン",
+      "sha256": "ecf56ce7e4b49401ae76df1d82c4d0a2f1cdea3240df1c23f401e1ed888e2b4f"
+    },
+    {
+      "file": "verb-manabimasu-past-negative.mp3",
+      "written": "おとうとは 先しゅうの かん字を 学びませんでした。",
+      "reading": "おとうとは せんしゅうの かんじを まなびませんでした。",
+      "sourceText": "弟は 先週の かん字を 学びませんでした。",
+      "kana": "オトオト'ワ/センシュウノ'/カンジオ'/マナビマセ'ンデシタ",
+      "sha256": "bd80cf0c196bd84319b28c1031edea18feef8a79c0e397c531c0ae8f501ce545"
+    },
+    {
+      "file": "verb-susumemasu-present-affirmative.mp3",
+      "written": "店員は この ワインを すすめます。",
+      "reading": "てんいんは この わいんを すすめます。",
+      "sourceText": "店員は この ワインを すすめます。",
+      "kana": "テンインワ'/コノワ'インオ/ススメマ'ス",
+      "sha256": "d08a4d9c28f1aaeed6380547d0177d72ab79ba49550399d01a40ef80ece6397d"
+    },
+    {
+      "file": "verb-susumemasu-past-affirmative.mp3",
+      "written": "先生は この 本を すすめました。",
+      "reading": "せんせいは この ほんを すすめました。",
+      "sourceText": "先生は この 本を すすめました。",
+      "kana": "センセ'エワ/コノホ'ンオ/ススメマ'シタ",
+      "sha256": "ef000d6357364780fbf3611cb846b15babaf5d9e62619117c3b167719276fdb4"
+    },
+    {
+      "file": "verb-susumemasu-present-negative.mp3",
+      "written": "いしゃは おさけを すすめません。",
+      "reading": "いしゃは おさけを すすめません。",
+      "sourceText": "医者は お酒を すすめません。",
+      "kana": "イシャワ'/オサケオ'/ススメマセ'ン",
+      "sha256": "d4702248f0ccda4091894e85a231ad78d51564a17a6b96f8e14965cf9a3b03ec"
+    },
+    {
+      "file": "verb-susumemasu-past-negative.mp3",
+      "written": "ともだちは わたしに インドの レストランを すすめませんでした。",
+      "reading": "ともだちは わたしに いんどの れすとらんを すすめませんでした。",
+      "sourceText": "ともだちは わたしに インドの レストランを すすめませんでした。",
+      "kana": "トモダチワ'/ワタシニイ'ンドノ/レ'ストランオ/ススメマセ'ンデシタ",
+      "sha256": "8a6ab538b9ca14e826f1c357c4260d81c282549abef3a963404e1b3cd77f9e30"
+    },
+    {
+      "file": "verb-chigaimasu-present-affirmative.mp3",
+      "written": "その 名前は ちがいます。",
+      "reading": "その なまえは ちがいます。",
+      "sourceText": "その 名前は ちがいます。",
+      "kana": "ソノ'/ナマエワ'/チガイマ'ス",
+      "sha256": "928319e1a3791b7679688512a0dd8ae1746c97698c577d78eceaae0feb9667f4"
+    },
+    {
+      "file": "verb-chigaimasu-past-affirmative.mp3",
+      "written": "きのうの 試験の こたえは ちがいました。",
+      "reading": "きのうの しけんの こたえは ちがいました。",
+      "sourceText": "きのうの 試験の こたえは ちがいました。",
+      "kana": "キノオノ'/シケ'ンノ/コタ'エワ/チガイマ'シタ",
+      "sha256": "dc4d89a09984a2632de48d2ed074cda48ef3a4a40be9cce78a4397f3f1de7a4b"
+    },
+    {
+      "file": "verb-chigaimasu-present-negative.mp3",
+      "written": "日本の パンと スペインの パンは あまり ちがいません。",
+      "reading": "にほんの ぱんと すぺいんの ぱんは あまり ちがいません。",
+      "sourceText": "日本の パンと スペインの パンは あまり ちがいません。",
+      "kana": "ニホ'ンノ/パ'ント/スペ'インノ/パ'ンワ/アマリ'/チガイマセ'ン",
+      "sha256": "462411c9bd5ec704dbc38becebf205e5c4614439defc00bdb88b5cb3e40d4ccc"
+    },
+    {
+      "file": "verb-chigaimasu-past-negative.mp3",
+      "written": "先生の かんがえと わたしの かんがえは ちがいませんでした。",
+      "reading": "せんせいの かんがえと わたしの かんがえは ちがいませんでした。",
+      "sourceText": "先生の かんがえと わたしの かんがえは ちがいませんでした。",
+      "kana": "センセ'エノ/カンガ'エト/ワタシノ'/カンガ'エワ/チガイマセ'ンデシタ",
+      "sha256": "94bca3270bed3018025c321b0594ae599d09d12d5547af110fba8a9ff512ae1d"
+    },
+    {
+      "file": "verb-miemasu-present-affirmative.mp3",
+      "written": "わたしの へやから こうえんが 見えます。",
+      "reading": "わたしの へやから こうえんが みえます。",
+      "sourceText": "わたしの へやから こうえんが 見えます。",
+      "kana": "ワタシノ'/ヘヤ'カラ/コオエンガ'/ミエマ'ス",
+      "sha256": "b172b5c91b7b0876d456a92379dd585c371bd49bb176499d7fd7a9559c8a7ecc"
+    },
+    {
+      "file": "verb-miemasu-past-affirmative.mp3",
+      "written": "ひこうきから ふじ山が 見えました。",
+      "reading": "ひこうきから ふじさんが みえました。",
+      "sourceText": "飛行機から ふじ山が 見えました。",
+      "kana": "ヒコ'オキカラ/フ'ジサンガ/ミエマ'シタ",
+      "sha256": "7c80e9bf3cbbd8e2b51728d551f1d3f6f788ecc6d575375ae8e287a6514eb051"
+    },
+    {
+      "file": "verb-miemasu-present-negative.mp3",
+      "written": "ここから ほしが 見えません。",
+      "reading": "ここから ほしが みえません。",
+      "sourceText": "ここから 星が 見えません。",
+      "kana": "ココカラ'/ホシガ'/ミエマセ'ン",
+      "sha256": "ff99d6e99ded5035cbb8fc6198838c9a0e2b1dccd451b5f4754d62979451a0b6"
+    },
+    {
+      "file": "verb-miemasu-past-negative.mp3",
+      "written": "前の いえから 山が 見えませんでした。",
+      "reading": "まえの いえから やまが みえませんでした。",
+      "sourceText": "前の いえから 山が 見えませんでした。",
+      "kana": "マ'エノ/イエ'カラ/ヤマ'ガ/ミエマセ'ンデシタ",
+      "sha256": "9fe819c52bab652215176ef174fce8b47a9dc2421082a7a5da325849d3dd262e"
+    },
+    {
+      "file": "verb-ochimasu-present-affirmative.mp3",
+      "written": "あには よく 試験に おちます。",
+      "reading": "あには よく しけんに おちます。",
+      "sourceText": "あには よく 試験に おちます。",
+      "kana": "ア'ニワ/ヨ'ク/シケ'ンニ/オチマ'ス",
+      "sha256": "367b5f858bee86e5afb7b60077d33f722b18b9739300f58be3c9e48c6773a492"
+    },
+    {
+      "file": "verb-ochimasu-past-affirmative.mp3",
+      "written": "わたしの ボールペンは 机から おちました。",
+      "reading": "わたしの ぼーるぺんは つくえから おちました。",
+      "sourceText": "わたしの ボールペンは 机から おちました。",
+      "kana": "ワタシノ'/ボオルペンワ'/ツクエカラ'/オチマ'シタ",
+      "sha256": "220a6759cee1c7e254ed58f89c4d0852ab7cd203abef8230cdc5e4838ce55956"
+    },
+    {
+      "file": "verb-ochimasu-present-negative.mp3",
+      "written": "この 大学の 学生は あまり 試験に おちません。",
+      "reading": "この だいがくの がくせいは あまり しけんに おちません。",
+      "sourceText": "この 大学の 学生は あまり 試験に おちません。",
+      "kana": "コノ'/ダイガクノ'/ガクセエワ'/アマリ'/シケ'ンニ/オチマセ'ン",
+      "sha256": "dd3559b6fd0d023d73b4bdcd806d4136981965ab5960bcb65c987a4518884990"
+    },
+    {
+      "file": "verb-ochimasu-past-negative.mp3",
+      "written": "おとうとは 日本ごの 試験に おちませんでした。",
+      "reading": "おとうとは にほんごの しけんに おちませんでした。",
+      "sourceText": "弟は 日本ごの 試験に おちませんでした。",
+      "kana": "オトオト'ワ/ニホンゴノ'/シケ'ンニ/オチマセ'ンデシタ",
+      "sha256": "57f4ac39f9d45f2b69ec98064b3b9413a2dc8fadb7a92b9a3febb1b8f18a65df"
+    },
+    {
+      "file": "verb-tsuzukimasu-present-affirmative.mp3",
+      "written": "授業は 三時まで つづきます。",
+      "reading": "じゅぎょうは さんじまで つづきます。",
+      "sourceText": "授業は 三時まで つづきます。",
+      "kana": "ジュ'ギョオワ/サ'ンジマデ/ツズキマ'ス",
+      "sha256": "833008b3da6971a013d0b35984ce558b52d9b7cb955fe84aeb18ecf5b42b66d1"
+    },
+    {
+      "file": "verb-tsuzukimasu-past-affirmative.mp3",
+      "written": "先月の 雨ふりは 一週間 つづきました。",
+      "reading": "せんげつの あめふりは いっしゅうかん つづきました。",
+      "sourceText": "先月の 雨ふりは 一週間 つづきました。",
+      "kana": "セ'ンゲツノ/アメ'フリワ/イッシュ'ウカン/ツズキマ'シタ",
+      "sha256": "e60bf343ea0e57c9f45a2bd54972da7b86b8b08fd1cfcc15d3e216d56708d640"
+    },
+    {
+      "file": "verb-tsuzukimasu-present-negative.mp3",
+      "written": "日本の 学校の 休みは 二か月 つづきません。",
+      "reading": "にほんの がっこうの やすみは にかげつ つづきません。",
+      "sourceText": "日本の 学校の 休みは 二か月 つづきません。",
+      "kana": "ニホ'ンノ/ガッコオノ'/ヤスミワ'/ニカ'ゲツ/ツズキマセ'ン",
+      "sha256": "b5930b761354a88e2216ddf7b4e8b260a5af7e800194051aa66e212c036b3e0c"
+    },
+    {
+      "file": "verb-tsuzukimasu-past-negative.mp3",
+      "written": "その みちは 町まで つづきませんでした。",
+      "reading": "その みちは まちまで つづきませんでした。",
+      "sourceText": "その 道は 町まで つづきませんでした。",
+      "kana": "ソノミチワ'/マチ'マデ/ツズキマセ'ンデシタ",
+      "sha256": "a350050fe59663014780ff68070f9a3c9a2fbeb8827f007fceaee0af9f3355c0"
+    },
+    {
+      "file": "verb-tsuzukemasu-present-affirmative.mp3",
+      "written": "わたしは らい年も 日本ごの べんきょうを つづけます。",
+      "reading": "わたしは らいねんも にほんごの べんきょうを つづけます。",
+      "sourceText": "わたしは 来年も 日本ごの べんきょうを つづけます。",
+      "kana": "ワタシワ'/ライネンモ'/ニホンゴノ'/ベンキョオオ'/ツズケマ'ス",
+      "sha256": "7ac6bc7bf27f375a16aa3a747894fec0f039bd56da32ccf3af23ca604182aa80"
+    },
+    {
+      "file": "verb-tsuzukemasu-past-affirmative.mp3",
+      "written": "あねは 大学で テニスを つづけました。",
+      "reading": "あねは だいがくで てにすを つづけました。",
+      "sourceText": "あねは 大学で テニスを つづけました。",
+      "kana": "アネワ'/ダイガクデテ'ニスオ/ツズケマ'シタ",
+      "sha256": "4b85a168c444b2e3380b077007443fb382ed0ce1cfdff97a7dc27f5adfc26576"
+    },
+    {
+      "file": "verb-tsuzukemasu-present-negative.mp3",
+      "written": "わたしは この しごとを つづけません。",
+      "reading": "わたしは この しごとを つづけません。",
+      "sourceText": "わたしは この しごとを つづけません。",
+      "kana": "ワタシワ'/コノ'/シゴトオ'/ツズケマセ'ン",
+      "sha256": "495266b9a1a568ac946c4e0a89ea4dfb0dcf18f05c89ac63322a33784bbd3793"
+    },
+    {
+      "file": "verb-tsuzukemasu-past-negative.mp3",
+      "written": "いもうとは ダンスを つづけませんでした。",
+      "reading": "いもうとは だんすを つづけませんでした。",
+      "sourceText": "妹は ダンスを つづけませんでした。",
+      "kana": "イモオト'ワ/ダ'ンスオ/ツズケマセ'ンデシタ",
+      "sha256": "8a6d441899614b3b40e0ab96c662f9acd5b534f8068174feff21d89318d2c488"
+    },
+    {
+      "file": "verb-modorimasu-present-affirmative.mp3",
+      "written": "ちちは 十二時に かいしゃに もどります。",
+      "reading": "ちちは じゅうにじに かいしゃに もどります。",
+      "sourceText": "ちちは 十二時に 会社に もどります。",
+      "kana": "チ'チワ/ジュウニ'ジニ/カイシャニ'/モドリマ'ス",
+      "sha256": "14faa50cb6270d2f9b2cf6cbd7e9960841d0514c5697c03d3f18dbcd5dcb959e"
+    },
+    {
+      "file": "verb-modorimasu-past-affirmative.mp3",
+      "written": "学生は 教室に もどりました。",
+      "reading": "がくせいは きょうしつに もどりました。",
+      "sourceText": "学生は 教室に もどりました。",
+      "kana": "ガクセエワ'/キョオシツニ'/モドリマ'シタ",
+      "sha256": "855736ef11f467ebf45f03086e9f2c8151769b7a06d6939b091fdd4db57db314"
+    },
+    {
+      "file": "verb-modorimasu-present-negative.mp3",
+      "written": "この バスは えきに もどりません。",
+      "reading": "この ばすは えきに もどりません。",
+      "sourceText": "この バスは えきに もどりません。",
+      "kana": "コノバ'スワ/エ'キニ/モドリマセ'ン",
+      "sha256": "199c789836db5348db94d8201f3823543d63375e08a952efe37483cab9560ec1"
+    },
+    {
+      "file": "verb-modorimasu-past-negative.mp3",
+      "written": "犬は こうえんから もどりませんでした。",
+      "reading": "いぬは こうえんから もどりませんでした。",
+      "sourceText": "犬は こうえんから もどりませんでした。",
+      "kana": "イヌ'ワ/コオエンカラ'/モドリマセ'ンデシタ",
+      "sha256": "2894d6d62a14ec1c837c992964a672daeb4f7c9123fedfb13e00b42009c53998"
+    },
+    {
+      "file": "verb-keshimasu-present-affirmative.mp3",
+      "written": "ははは いつも でん気を けします。",
+      "reading": "ははは いつも でんきを けします。",
+      "sourceText": "ははは いつも でん気を けします。",
+      "kana": "ハ'ハワ/イ'ツモ/デ'ンキオ/ケシマ'ス",
+      "sha256": "36b6fc6a93c53f130cd9e3c84b09b625012a62578f6b445321b9d31b865927b6"
+    },
+    {
+      "file": "verb-keshimasu-past-affirmative.mp3",
+      "written": "学生は 白板を けしました。",
+      "reading": "がくせいは はくばんを けしました。",
+      "sourceText": "学生は 白板を けしました。",
+      "kana": "ガクセエワ'/ハクバンオ'/ケシマ'シタ",
+      "sha256": "28ca4a71fbb8753eb4822d559642cb638a2dcdac3d41139334175ab55f8583d4"
+    },
+    {
+      "file": "verb-keshimasu-present-negative.mp3",
+      "written": "おとうとは テレビを けしません。",
+      "reading": "おとうとは てれびを けしません。",
+      "sourceText": "弟は テレビを けしません。",
+      "kana": "オトオト'ワ/テ'レビオ/ケシマセ'ン",
+      "sha256": "665540113e77079d90c900a139b346d7e1712454872ba99b6fb3453250731ec2"
+    },
+    {
+      "file": "verb-keshimasu-past-negative.mp3",
+      "written": "ノートの 字を けしませんでした。",
+      "reading": "のーとの じを けしませんでした。",
+      "sourceText": "ノートの 字を けしませんでした。",
+      "kana": "ノ'オトノ/ジ'オ/ケシマセ'ンデシタ",
+      "sha256": "4eb20b02208d1a78e9680ae9b829cebc7c3c58ffdfb45723e05c4facf61b5dcb"
     },
     {
       "file": "verb-wakarimasu-present-affirmative.mp3",
@@ -2371,9 +2772,9 @@
       "file": "verb-meshiagarimasu-present-negative.mp3",
       "written": "先生は おさけを 召し上がりません。",
       "reading": "せんせいは おさけを めしあがりません。",
-      "sourceText": "先生は おさけを 召し上がりません。",
-      "kana": "センセ'エワ/オサ'ケオ/メシアガリマセ'ン",
-      "sha256": "5efe6aa7e6d4ceb57f723f8046afe9cbcdf151cfb31df16ff97ed5ae55fb9713"
+      "sourceText": "先生は お酒を 召し上がりません。",
+      "kana": "センセ'エワ/オサケオ'/メシアガリマセ'ン",
+      "sha256": "e0b64e9b4b1d0341c617caed55ba2c250910954afcfd4ab4042f047511314954"
     },
     {
       "file": "verb-meshiagarimasu-past-negative.mp3",
@@ -2547,9 +2948,9 @@
       "file": "verb-goukaku-shimasu-present-affirmative.mp3",
       "written": "らい年 大学の 試験に ごうかくします。",
       "reading": "らいねん だいがくの しけんに ごうかくします。",
-      "sourceText": "らい年 大学の 試験に ごうかくします。",
-      "kana": "ライ'ネン/ダイガクノ'/シケ'ンニ/ゴオカクシマ'ス",
-      "sha256": "e5ce714f38cda1ff137edcf5bd1e5c4e7d3c4c561f39774b2d9d16d8ff26b0c5"
+      "sourceText": "来年 大学の 試験に ごうかくします。",
+      "kana": "ライネン'/ダイガクノ'/シケ'ンニ/ゴオカクシマ'ス",
+      "sha256": "1d672e91d9fe71d450ac36229da8c81ebfddef2988928d5a5e7e8d9daf80a7b9"
     },
     {
       "file": "verb-goukaku-shimasu-past-affirmative.mp3",
@@ -2571,9 +2972,105 @@
       "file": "verb-goukaku-shimasu-past-negative.mp3",
       "written": "きょ年は 日本ごの 試験に ごうかくしませんでした。",
       "reading": "きょねんは にほんごの しけんに ごうかくしませんでした。",
-      "sourceText": "きょ年は 日本ごの 試験に ごうかくしませんでした。",
-      "kana": "キョネンワ'/ニホンゴノ'/シケ'ンニ/ゴオカクシマセ'ンデシタ",
-      "sha256": "3974aaa9ea858f8a4e882ec0f60bb6ba35ee0f002d97326e17b05be98bbe1dc2"
+      "sourceText": "去年は 日本ごの 試験に ごうかくしませんでした。",
+      "kana": "キョ'ネンワ/ニホンゴノ'/シケ'ンニ/ゴオカクシマセ'ンデシタ",
+      "sha256": "c56822085c63ff76d9416f2439839860f2f9f88ec6ee98e6ba28d425b9b169d5"
+    },
+    {
+      "file": "verb-bikkuri-shimasu-present-affirmative.mp3",
+      "written": "わたしの 犬は 大きい 音に びっくりします。",
+      "reading": "わたしの いぬは おおきい おとに びっくりします。",
+      "sourceText": "わたしの 犬は 大きい 音に びっくりします。",
+      "kana": "ワタシノ'/イヌ'ワ/オオキ'イ/オト'ニ/ビック'リシマス",
+      "sha256": "4886474d423e9e51d9b0c12fcaaef5bb38bf754d875b11ef2cbe8a10cf333cdb"
+    },
+    {
+      "file": "verb-bikkuri-shimasu-past-affirmative.mp3",
+      "written": "きのう じしんに びっくりしました。",
+      "reading": "きのう じしんに びっくりしました。",
+      "sourceText": "きのう じしんに びっくりしました。",
+      "kana": "キノオ'/ジシンニ'/ビック'リシマシタ",
+      "sha256": "56ee7a0c8c1a08c815605931a3f1ddea7ef96ec0dcec7a8a714e52cf9f84280d"
+    },
+    {
+      "file": "verb-bikkuri-shimasu-present-negative.mp3",
+      "written": "あには こわい えいがに びっくりしません。",
+      "reading": "あには こわい えいがに びっくりしません。",
+      "sourceText": "あには こわい えいがに びっくりしません。",
+      "kana": "ア'ニワ/コワ'イ/エ'イガニ/ビック'リシマセン",
+      "sha256": "5add99d24456c050d32b2c7bab21873ea2655f887d59dfe219cfbbb032e2fb45"
+    },
+    {
+      "file": "verb-bikkuri-shimasu-past-negative.mp3",
+      "written": "赤ちゃんは その 音に びっくりしませんでした。",
+      "reading": "あかちゃんは その おとに びっくりしませんでした。",
+      "sourceText": "赤ちゃんは その 音に びっくりしませんでした。",
+      "kana": "ア'カチャンワ/ソノ'/オト'ニ/ビック'リシマセンデシタ",
+      "sha256": "302674464a70050d33c60b69de3225e0dba91aff2f216c2fe1f11d7f400aa96f"
+    },
+    {
+      "file": "verb-renshuu-shimasu-present-affirmative.mp3",
+      "written": "わたしは まい日 日本ごを れんしゅう します。",
+      "reading": "わたしは まいにち にほんごを れんしゅう します。",
+      "sourceText": "わたしは まい日 日本ごを れんしゅう します。",
+      "kana": "ワタシワマ'イニチ/ニホンゴオ'/レンシュウシマ'ス",
+      "sha256": "aa24ad36052cd3f8371bf325ceaf24cc08bcc3f765731fb85f0194a0aa0936a5"
+    },
+    {
+      "file": "verb-renshuu-shimasu-past-affirmative.mp3",
+      "written": "ともだちと こうえんで テニスを れんしゅう しました。",
+      "reading": "ともだちと こうえんで てにすを れんしゅう しました。",
+      "sourceText": "ともだちと こうえんで テニスを れんしゅう しました。",
+      "kana": "トモダチト'/コオエンデテ'ニスオ/レンシュウシマ'シタ",
+      "sha256": "6434eecf10bfbca44295b996373b0755df9de97164ea6dff1ca487a814063b80"
+    },
+    {
+      "file": "verb-renshuu-shimasu-present-negative.mp3",
+      "written": "あには うたを れんしゅう しません。",
+      "reading": "あには うたを れんしゅう しません。",
+      "sourceText": "あには 歌を れんしゅう しません。",
+      "kana": "ア'ニワ/ウタ'オ/レンシュウシマセ'ン",
+      "sha256": "7fcc170828ef2fcc07cb6cb0810aee6c6343336d0c11f764c8a9de64b6636de3"
+    },
+    {
+      "file": "verb-renshuu-shimasu-past-negative.mp3",
+      "written": "先しゅうは ダンスを れんしゅう しませんでした。",
+      "reading": "せんしゅうは だんすを れんしゅう しませんでした。",
+      "sourceText": "先週は ダンスを れんしゅう しませんでした。",
+      "kana": "センシュウワダ'ンスオ/レンシュウシマセ'ンデシタ",
+      "sha256": "1be6b7943a671684a036337bd620db16a0f17500c8ebbd6449415f6c51733ad8"
+    },
+    {
+      "file": "verb-saji-wo-nagemasu-present-affirmative.mp3",
+      "written": "あには いつも さじを なげます。",
+      "reading": "あには いつも さじを なげます。",
+      "sourceText": "あには いつも さじを なげます。",
+      "kana": "ア'ニワ/イ'ツモ/サ'ジオ/ナゲマ'ス",
+      "sha256": "88978742d5a4b257d3d939e2e440c6ed0bcce17be82fa5c4f4e6b954fa6d573c"
+    },
+    {
+      "file": "verb-saji-wo-nagemasu-past-affirmative.mp3",
+      "written": "いしゃは さじを なげました。",
+      "reading": "いしゃは さじを なげました。",
+      "sourceText": "医者は さじを なげました。",
+      "kana": "イシャワサ'ジオ/ナゲマ'シタ",
+      "sha256": "3784b3dffd731f44828dcf79327a2f4ecd7469fc1765e6c5004c24088d98c366"
+    },
+    {
+      "file": "verb-saji-wo-nagemasu-present-negative.mp3",
+      "written": "いもうとは まだ さじを なげません。",
+      "reading": "いもうとは まだ さじを なげません。",
+      "sourceText": "妹は まだ さじを なげません。",
+      "kana": "イモオト'ワ/マ'ダ/サ'ジオ/ナゲマセ'ン",
+      "sha256": "423fc0d45eadd1cbea8a1c80caa317fc1db19123ed66806655909d413c799471"
+    },
+    {
+      "file": "verb-saji-wo-nagemasu-past-negative.mp3",
+      "written": "ちちは さいごまで さじを なげませんでした。",
+      "reading": "ちちは さいごまで さじを なげませんでした。",
+      "sourceText": "ちちは 最後まで さじを なげませんでした。",
+      "kana": "チ'チワ/サ'イゴマデ/サ'ジオ/ナゲマセ'ンデシタ",
+      "sha256": "8c268ea339ea0ff1be8c3582fa830167f2f6b527740b9122378c7cdd5d76a48e"
     }
   ]
 }

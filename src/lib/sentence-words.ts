@@ -297,13 +297,19 @@ export function readSentence(sentence: Pick<ContentExample, 'written' | 'reading
   for (const { word, start, end } of path) use(word, start, end);
   // The words in kana that start a block: えきで, とても, ありませんでした. A block that starts with neither is grammar or a
   // word outside the site (この, ねこ).
+  let apart = -1;
   blocks.forEach((block, index) => {
-    if (!kana.test(block[0]) || path.some((step) => step.start === starts[index])) return;
+    if (index === apart || !kana.test(block[0]) || path.some((step) => step.start === starts[index])) return;
     // In 静かでは ありません, ありません is the negative of です, and in 覚えて います, います is part of the form.
     const previous = blocks[index - 1] ?? '';
     if ((previous.endsWith('では') && block.startsWith('ありません')) || (previous.endsWith('て') && /^いま[すしせ]/u.test(block))) return;
-    const word = kanaWordAt(block, vocabulary);
-    if (word) use(word, starts[index], starts[index] + (block.startsWith(word.form) ? word.form.length : 1));
+    // A verb with します in two blocks, so that it fits: れんしゅう しませんでした.
+    const next = blocks[index + 1] ?? '';
+    const whole = next.startsWith('し') && !block.endsWith('を') ? kanaWordAt(block + next, vocabulary) : undefined;
+    const split = whole?.kind === 'verb' && whole.form === `${block}し`;
+    if (split) apart = index + 1;
+    const word = split ? whole : kanaWordAt(block, vocabulary);
+    if (word) use(word, starts[index], starts[index] + (split || block.startsWith(word.form) ? word.form.length : 1));
   });
   return { problems, uses: uses as ReadonlySet<WordUse>, words: used as readonly UsedWord[] };
 }

@@ -129,12 +129,12 @@ No se importaron, como en las hojas de clase, las frases hechas, los demostrativ
 
 Las frases de las entradas nuevas se escribieron para esta web: solo palabras de la web. En la revisión del PR del 22 de diciembre de 2026 se pidieron expresamente las lecciones 1–9, con las excepciones documentadas de la profesora, y usar también el JLPT para subir la dificultad de `course-spreadsheet`. La excepción histórica que trata `class-handouts` como N5 no se aplica a esta importación. Se contrastaron las 165 dificultades con las listas de [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks), distinguiendo los homófonos y estimando los compuestos que faltan por sus partes; estas listas son orientativas, no niveles oficiales.
 
-La revisión cambió 21 dificultades respecto al PR original; las demás se conservaron. Las revisiones anteriores de las entradas ya publicadas siguen mandando.
+La revisión cambió 18 dificultades respecto al PR original; las demás se conservaron, también las de ろくおん, ひろば y ゆうえんち, que siguen en medio aunque son N2. Las revisiones anteriores de las entradas ya publicadas siguen mandando.
 
 | Cambio | Entradas nuevas | Motivo |
 | --- | --- | --- |
 | Fácil → Medio | こわい, そふ, そぼ, むすこ, むすめ, ゆび, うで, もうすぐ | N4 en la lista de referencia |
-| Medio → Difícil | おじ, おば, ろくおん, ひろば, 時こくひょう, ゆうえんち, たいこ, ほうき, ひるね, さきおととい | N2; 時こくひょう, N1 |
+| Medio → Difícil | おじ, おば, 時こくひょう, たいこ, ほうき, ひるね, さきおととい | N2; 時こくひょう, N1 |
 | Medio → Fácil | うるさい, 大せつ | N5 sin una trampa adicional en el sentido que enseña la ficha |
 | Difícil → Medio | けんきゅうしゃ | Compuesto frecuente: 研究 es N4; no hay una trampa adicional que justifique difícil |
 
@@ -151,3 +151,15 @@ El 28 de diciembre de 2026 se marcó la dificultad de las 1332 frases con el cri
 Ese mismo día, `check:content` y el buscador pasaron a leer las frases con la misma lógica (`src/lib/sentence-words.ts`). La anterior confundía algunas palabras (準備しました con 準備, 生みます con 生まれます), y por eso diez frases medias eran en realidad difíciles, como su verbo o su adjetivo: tres de 準備します, tres de 答え合わせをします, tres de 気もちわるい y さかなは 卵を たくさん 生みます。 Se subieron a difícil: 479 fáciles, 599 medias y 254 difíciles.
 
 También se enlazaron con `sameAs` las 19 entradas que son una palabra de los 80 kanji. Seis tenían un nivel distinto en cada sitio, y los dos pasaron al más fácil: げん気, 本とう, 休む, 大変 y 火事, a fácil, y 満月, a medio. Con 大変 fácil, tres de sus ejemplos usaban palabras más difíciles (先生, 試験, 運動) y se reescribieron, con audio nuevo: ははの しごとは 大変です。, 先しゅうの 授業は 大変でした。 y 日本の 旅行は 大変では ありません。 En total, siete frases pasaron de medias a fáciles (las cuatro de 大変, dos de 気 y una de 本): 486 fáciles, 592 medias y 254 difíciles.
+
+A finales de diciembre de 2026 se incorporó la versión ampliada de esa hoja de cálculo, con una pestaña nueva de katakana (misma fuente `course-spreadsheet`):
+- 129 entradas nuevas: 113 en Vocabulario (79 de la pestaña de hiragana y 34 de la de katakana), 13 en Verbos y 3 en Adjetivos y adverbios (1 い y 2 な);
+- como en la primera importación, no se añadieron los usos de palabras que ya estaban, las interrogativas, las frases hechas ni las palabras con erratas, vulgares o en desuso;
+- las 129 dificultades se contrastaron con las mismas listas del JLPT y siguen el criterio de esta fuente: しんゆう y さっき suben a medio, y おぼうさん, ようちえん, もち, はじめに y マンション, a difícil; れんしゅうします, N5 y sin trampa, es fácil;
+- los préstamos que se reconocen al oírlos son fáciles aunque no estén en las listas (クロワッサン, スムージー, ティールーム, チェックアウト, キリスト, ティオ); los acortados (アパート, エアコン, フォンダン), medios;
+- か学しゃ queda en medio, como けんきゅうしゃ; もう一ど y もう一かい, que solo se distinguen por el registro, y けします, con dos sentidos, también;
+- 出ます, 学びます y 見えます se enlazan con 出る, 学ぶ y 見える, y 出ます queda en fácil, como 出る;
+- los ejemplos de れんしゅうします separan れんしゅう y します: el pasado negativo junto pasaría de 12 caracteres;
+- los de よろしい hablan de personas ajenas a la familia, porque es una forma de respeto;
+- la dificultad de sus 64 frases se calculó con el criterio del punto 12, como el resto;
+- el audio son 64 grabaciones nuevas, 52 de verbos y 12 de adjetivos. Se regrabaron además la palabra ふじ山 y 52 frases ya publicadas, sin cambiar su texto, para corregir el acento de ふじ山, らい年, きょ年, けさ, ひこうき, かいしゃ, えいご, いしゃ, おさけ e いもうと, y la división de かいしゃいん, ひるごはん, 左がわに, 右がわに, あさの, こく王 y 火のこ.

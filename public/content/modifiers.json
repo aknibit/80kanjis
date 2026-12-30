@@ -2188,6 +2188,47 @@
       ]
     },
     {
+      "id": "modifier-yoroshii",
+      "written": "よろしい",
+      "reading": "よろしい",
+      "romaji": "yoroshii",
+      "meaning": "bueno (formal)",
+      "group": "i",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "note": "Forma cortés de いい; se usa al hablar con respeto, sobre todo del tiempo o de la salud.",
+      "examples": [
+        {
+          "written": "今日の お天気は よろしいです。",
+          "reading": "きょうの おてんきは よろしいです。",
+          "meaning": "Hoy hace buen tiempo.",
+          "form": "present-affirmative",
+          "difficulty": "hard"
+        },
+        {
+          "written": "おばあさんの ちょう子は 先しゅうまで よろしかったです。",
+          "reading": "おばあさんの ちょうしは せんしゅうまで よろしかったです。",
+          "meaning": "Su abuela estuvo bien de salud hasta la semana pasada.",
+          "form": "past-affirmative",
+          "difficulty": "hard"
+        },
+        {
+          "written": "先生の ちょう子は あまり よろしくないです。",
+          "reading": "せんせいの ちょうしは あまり よろしくないです。",
+          "meaning": "El profesor no está muy bien de salud.",
+          "form": "present-negative",
+          "difficulty": "hard"
+        },
+        {
+          "written": "きのうの お天気は よろしくなかったです。",
+          "reading": "きのうの おてんきは よろしくなかったです。",
+          "meaning": "Ayer no hizo buen tiempo.",
+          "form": "past-negative",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
       "id": "modifier-benri",
       "written": "便利",
       "reading": "べんり",
@@ -3001,6 +3042,7 @@
       "group": "na",
       "difficulty": "easy",
       "sourceId": "course-spreadsheet",
+      "note": "con に: importante para",
       "examples": [
         {
           "written": "家族の 写真は とても 大せつです。",
@@ -3030,8 +3072,7 @@
           "form": "past-negative",
           "difficulty": "easy"
         }
-      ],
-      "note": "con に: importante para"
+      ]
     },
     {
       "id": "modifier-hen",
@@ -3123,6 +3164,7 @@
       "difficulty": "easy",
       "sourceId": "course-spreadsheet",
       "sameAs": "word:本とう",
+      "note": "Delante de un nombre se usa ほんとうの: ほんとうの はなし.",
       "examples": [
         {
           "written": "それは ぜんぶ ほんとうです。",
@@ -3152,8 +3194,88 @@
           "form": "past-negative",
           "difficulty": "easy"
         }
-      ],
-      "note": "Delante de un nombre se usa ほんとうの: ほんとうの はなし."
+      ]
+    },
+    {
+      "id": "modifier-muri",
+      "written": "むり",
+      "reading": "むり",
+      "romaji": "muri",
+      "meaning": "imposible",
+      "group": "na",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "この もんだいは むりです。",
+          "reading": "この もんだいは むりです。",
+          "meaning": "Este problema es imposible.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "きのうの 宿題は むりでした。",
+          "reading": "きのうの しゅくだいは むりでした。",
+          "meaning": "Los deberes de ayer eran imposibles.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "日本ごの 試験は むりでは ありません。",
+          "reading": "にほんごの しけんは むりでは ありません。",
+          "meaning": "El examen de japonés no es imposible.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "その しごとは むりでは ありませんでした。",
+          "reading": "その しごとは むりでは ありませんでした。",
+          "meaning": "Ese trabajo no era imposible.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "modifier-odayaka",
+      "written": "おだやか",
+      "reading": "おだやか",
+      "romaji": "odayaka",
+      "meaning": "tranquilo, apacible",
+      "group": "na",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Se usa para personas, el mar o el tiempo.",
+      "examples": [
+        {
+          "written": "わたしの ちちは いつも おだやかです。",
+          "reading": "わたしの ちちは いつも おだやかです。",
+          "meaning": "Mi padre siempre es tranquilo.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "けさの 天気は おだやかでした。",
+          "reading": "けさの てんきは おだやかでした。",
+          "meaning": "El tiempo de esta mañana era apacible.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "その 先生は おだやかでは ありません。",
+          "reading": "その せんせいは おだやかでは ありません。",
+          "meaning": "Ese profesor no es tranquilo.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "きょ年の ふゆは おだやかでは ありませんでした。",
+          "reading": "きょねんの ふゆは おだやかでは ありませんでした。",
+          "meaning": "El invierno del año pasado no fue apacible.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
     },
     {
       "id": "adverb-totemo",

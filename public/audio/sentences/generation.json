@@ -275,6 +275,27 @@
       "accentType": 1,
       "wordType": "COMMON_NOUN",
       "reason": "El motor dice まあ / まあ, en dos grupos; así es una palabra, con acento [1] (マ'アマア)."
+    },
+    {
+      "surface": "ちょう子",
+      "pronunciation": "チョーシ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento de 調子, sin caída; el motor dice ちょうこ."
+    },
+    {
+      "surface": "ふじ山",
+      "pronunciation": "フジサン",
+      "accentType": 1,
+      "wordType": "PROPER_NOUN",
+      "reason": "Acento [1] de 富士山; el motor dice フジ'サン."
+    },
+    {
+      "surface": "でん気",
+      "pronunciation": "デンキ",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 電気; el motor lo parte en でん / き."
     }
   ],
   "wordSpellings": {
@@ -370,9 +391,9 @@
       "reason": "En hiragana, el motor une は y え en はえ (蝿). 絵を suena igual."
     },
     {
-      "from": "は えいご",
-      "to": "は 英語",
-      "reason": "Tras は, el motor une は y え (はえ, mosca): わたしはえ / いごの. 英語 suena igual."
+      "from": "えいご",
+      "to": "英語",
+      "reason": "El motor dice エ'イゴ y, tras は, lo une en はえ (蝿): わたしはえ / いごの. 英語 suena igual, sin caída."
     },
     {
       "from": "かしま",
@@ -383,11 +404,6 @@
       "from": "先しゅう",
       "to": "先週",
       "reason": "El motor lee 先 como さき (さきしゅう). 先週 suena igual: せんしゅう."
-    },
-    {
-      "from": " いしゃ",
-      "to": " 医者",
-      "reason": "Tras は, el motor oye はいしゃ (歯医者). 医者 suena igual; una palabra いしゃ en el diccionario partiría かいしゃ."
     },
     {
       "from": "下で",
@@ -410,14 +426,19 @@
       "reason": "Contando con つ, diez es とお; el motor dice じゅうまで."
     },
     {
-      "from": "かいしゃいんが",
-      "to": "会社員が",
-      "reason": "El motor parte かいしゃいん en かい y しゃいん. 会社員 suena igual; en かいしゃいんです ya acierta."
+      "from": "かいしゃいん",
+      "to": "会社員",
+      "reason": "El motor lo parte en かい / しゃいん. 会社員 suena igual, con su acento [3]. Va antes que かいしゃ."
     },
     {
-      "from": "かいしゃいんは",
-      "to": "会社員は",
-      "reason": "Como en かいしゃいんが: el motor agrupa その かい / しゃいんは."
+      "from": "かいしゃ",
+      "to": "会社",
+      "reason": "El motor dice カ'イシャ. 会社 suena igual, sin caída. Va antes que いしゃ."
+    },
+    {
+      "from": "いしゃ",
+      "to": "医者",
+      "reason": "El motor dice イ'シャ y, tras は, oye はいしゃ (歯医者). 医者 suena igual, sin caída."
     },
     {
       "from": "きのう まんがを",
@@ -440,9 +461,34 @@
       "reason": "El motor agrupa あ / さごじに. 朝 suena igual."
     },
     {
-      "from": "あさの ぎゅうにゅう",
-      "to": "朝の ぎゅうにゅう",
+      "from": "あさの",
+      "to": "朝の",
       "reason": "El motor agrupa あ / さの. 朝 suena igual."
+    },
+    {
+      "from": "左がわに",
+      "to": "左側に",
+      "reason": "El motor agrupa ひだりが / わにつくえが, y se oye わに (cocodrilo). 左側 suena igual."
+    },
+    {
+      "from": "右がわに 雑誌",
+      "to": "右側に 雑誌",
+      "reason": "Como en 左がわに. Solo aquí: en 右がわに あります ya acierta."
+    },
+    {
+      "from": "こく王",
+      "to": "国王",
+      "reason": "El motor agrupa こく / おうは. 国王 suena igual."
+    },
+    {
+      "from": "火のこ",
+      "to": "火の粉",
+      "reason": "El motor agrupa ひの / こは. 火の粉 suena igual, como la palabra suelta."
+    },
+    {
+      "from": "ひるごはん",
+      "to": "昼ごはん",
+      "reason": "El motor lo parte en ひる / ごはん. 昼ごはん suena igual, con su acento [3]."
     },
     {
       "from": "えきの 人",
@@ -460,14 +506,14 @@
       "reason": "El motor lee el は de りょうは como «ha», no como partícula. 寮は suena igual."
     },
     {
-      "from": "あさの 六時",
-      "to": "朝の 六時",
-      "reason": "Como en あさの ぎゅうにゅう: el motor agrupa あ / さの."
-    },
-    {
       "from": "えきの じどうはんばいき",
       "to": "駅の 自動販売機",
       "reason": "El motor agrupa じどうはんば / いきは. 自動販売機 suena igual, en un grupo."
+    },
+    {
+      "from": "あには うたを",
+      "to": "あには 歌を",
+      "reason": "El motor une は y うた: あに / はうたを. 歌 suena igual."
     },
     {
       "from": "おとうと",
@@ -475,14 +521,9 @@
       "reason": "En hiragana, el motor lo dice sin caída. 弟 suena igual, con su acento [4]."
     },
     {
-      "from": "いもうとは いつも",
-      "to": "妹は いつも",
+      "from": "いもうと",
+      "to": "妹",
       "reason": "El motor dice イモ'オト. 妹 suena igual, con su acento [4]."
-    },
-    {
-      "from": "わたしの いもうと",
-      "to": "わたしの 妹",
-      "reason": "Como en いもうとは いつも."
     },
     {
       "from": "そふは",
@@ -520,14 +561,54 @@
       "reason": "El motor dice ナ'ツ. 夏 suena igual, con su acento [2]."
     },
     {
-      "from": "けさの でんわは",
-      "to": "今朝の でんわは",
-      "reason": "El motor une けさの y でんわ y dice デ'ンワ. 今朝 suena igual."
-    },
-    {
       "from": " へんで",
       "to": " 変で",
       "reason": "En hiragana, el motor lo dice sin caída. 変 suena igual, con su acento [1]. Con el espacio, no toca 大へん."
+    },
+    {
+      "from": "けさの",
+      "to": "今朝の",
+      "reason": "El motor lo une a la palabra siguiente y lo dice sin caída. 今朝 suena igual, con su acento [1]."
+    },
+    {
+      "from": "らい年",
+      "to": "来年",
+      "reason": "El motor dice ライ'ネン y, tras は, une はらい (払い). 来年 suena igual, sin caída; en el diccionario se uniría a 大学."
+    },
+    {
+      "from": "きょ年",
+      "to": "去年",
+      "reason": "El motor lo dice sin caída. 去年 suena igual, con su acento [1]; en el diccionario se uniría a しょうせつ."
+    },
+    {
+      "from": "おさけ",
+      "to": "お酒",
+      "reason": "El motor dice オサ'ケ. お酒 suena igual, sin caída."
+    },
+    {
+      "from": "ひこうき",
+      "to": "飛行機",
+      "reason": "En hiragana, el motor lo dice sin caída. 飛行機 suena igual, con su acento [2]."
+    },
+    {
+      "from": "ふゆは",
+      "to": "冬は",
+      "reason": "El motor dice フ'ユ. 冬 suena igual, con su acento [2]."
+    },
+    {
+      "from": "から ほしが",
+      "to": "から 星が",
+      "reason": "El motor lo une a ここから y dice ホ'シ. 星 suena igual, sin caída."
+    },
+    {
+      "from": "その みちは",
+      "to": "その 道は",
+      "reason": "El motor dice ミ'チ. 道 suena igual, sin caída."
+    },
+    {
+      "from": "さいごまで さじを",
+      "to": "最後まで さじを",
+      "reason": "El motor dice さいごまでさじを en un grupo, con un solo acento. 最後 suena igual, con su acento [1]."
     },
     {
       "from": "一時 九分",
@@ -739,9 +820,9 @@
       "file": "56db-s1.mp3",
       "written": "きょ年の 四月に 日本へ 行きました。",
       "reading": "きょねんの しがつに にほんへ いきました。",
-      "sourceText": "きょ年の 四月に 日本へ 行きました。",
-      "kana": "キョネンノ'/シガツ'ニ/ニホ'ンエ/イキマ'シタ",
-      "sha256": "3be03530da22ce05bd09050949264b4a0b35309e70da8f7f08797f5bf38e5114"
+      "sourceText": "去年の 四月に 日本へ 行きました。",
+      "kana": "キョ'ネンノ/シガツ'ニ/ニホ'ンエ/イキマ'シタ",
+      "sha256": "63d4c8b281c25ad2337d856dc7aee97a8118b1c1e2bf0541078f29d45d8e8b99"
     },
     {
       "file": "56db-s2.mp3",
@@ -787,9 +868,9 @@
       "file": "4e94-s1.mp3",
       "written": "五時に かいしゃから 帰ります。",
       "reading": "ごじに かいしゃから かえります。",
-      "sourceText": "五時に かいしゃから 帰ります。",
-      "kana": "ゴ'ジニ/カ'イシャカラ/カエリマ'ス",
-      "sha256": "41e6d118a415572333abbe4af1dd80f9e9d4fa7fe19cb1c226fde1626e3a3925"
+      "sourceText": "五時に 会社から 帰ります。",
+      "kana": "ゴ'ジニ/カイシャカラ'/カエリマ'ス",
+      "sha256": "acd17073cace1ad59e17e4de65ad567e36c908ef5700070ee9272639ab9eebeb"
     },
     {
       "file": "4e94-s2.mp3",
@@ -948,8 +1029,8 @@
       "written": "八月の ふじ山は とても にぎやかです。",
       "reading": "はちがつの ふじさんは とても にぎやかです。",
       "sourceText": "八月の ふじ山は とても にぎやかです。",
-      "kana": "ハチガツ'ノ/フジ'サンワ/トテモ'/ニギ'ヤカデス",
-      "sha256": "9f1cdd8ac747657fcfe7b753b9da2daf7e682da6408689a135273d47e23a7368"
+      "kana": "ハチガツ'ノ/フ'ジサンワ/トテモ'/ニギ'ヤカデス",
+      "sha256": "3e4a3c4863851e7ba25b34583ec8f5f179d5ceca1d25f71ed8d66c15aecb4805"
     },
     {
       "file": "516b-a2.mp3",
@@ -1283,17 +1364,17 @@
       "file": "706b-a1.mp3",
       "written": "火のこは とても 赤いです。",
       "reading": "ひのこは とても あかいです。",
-      "sourceText": "火のこは とても 赤いです。",
-      "kana": "ヒ'ノ/コ'ワ/トテモ'/アカイ'デス",
-      "sha256": "7b7ca1b360ce0b3942786beceb26b7f98fcf63c597202aa4675a2eecee13501d"
+      "sourceText": "火の粉は とても 赤いです。",
+      "kana": "ヒ'ノコワ/トテモ'/アカイ'デス",
+      "sha256": "2ac1be3a7cdc8ff81be27a0d823969350b5adeee1ef211ed4e1f23d18e2d033d"
     },
     {
       "file": "706b-a2.mp3",
       "written": "ふじ山は とても 大きい 火山です。",
       "reading": "ふじさんは とても おおきい かざんです。",
       "sourceText": "ふじ山は とても 大きい 火山です。",
-      "kana": "フジ'サンワ/トテモ'/オオキ'イ/カ'ザンデス",
-      "sha256": "53b6e0b557dcb87414e8a20ac47acbbc57b95a7e71482ebd4b26e81a9ade107c"
+      "kana": "フ'ジサンワ/トテモ'/オオキ'イ/カ'ザンデス",
+      "sha256": "4457e59bdf1de16f302dc337e6e66040e04202b77bba8d7ce2c028fc21ce0907"
     },
     {
       "file": "706b-a3.mp3",
@@ -1508,8 +1589,8 @@
       "written": "ふじ山を 見ました。",
       "reading": "ふじさんを みました。",
       "sourceText": "ふじ山を 見ました。",
-      "kana": "フジ'サンオ/ミマ'シタ",
-      "sha256": "c17d25e76c30b47c8e45b7c315958b32e24517c159450e4ddae2ad97a9196532"
+      "kana": "フ'ジサンオ/ミマ'シタ",
+      "sha256": "974f574132ac30d8d225dd0be6113e980cfacd5bf778a229b7dd7d92c5a1f817"
     },
     {
       "file": "5c71-s2.mp3",
@@ -1548,8 +1629,8 @@
       "written": "ふじ山の 写真を たくさん 撮りました。",
       "reading": "ふじさんの しゃしんを たくさん とりました。",
       "sourceText": "ふじ山の 写真を たくさん 撮りました。",
-      "kana": "フジ'サンノ/シャシンオ'/タクサン'/トリマ'シタ",
-      "sha256": "e67eb2c4f9a39cc40e478d5702b4030892fb152c3b23a60b4b1f9b006234d074"
+      "kana": "フ'ジサンノ/シャシンオ'/タクサン'/トリマ'シタ",
+      "sha256": "a60f24460901976db8fbf587fa31a528e29f33712bef0abf9ade0da00feb92bb"
     },
     {
       "file": "5ddd-s1.mp3",
@@ -2083,9 +2164,9 @@
       "file": "5e74-s1.mp3",
       "written": "らい年 日本へ 行きます。",
       "reading": "らいねん にほんへ いきます。",
-      "sourceText": "らい年 日本へ 行きます。",
-      "kana": "ライ'ネン/ニホ'ンエ/イキマ'ス",
-      "sha256": "104bc0a8be82acd8fa8723cac9a9be54ff42a1929a1fd826831368cb956d062b"
+      "sourceText": "来年 日本へ 行きます。",
+      "kana": "ライネン'/ニホ'ンエ/イキマ'ス",
+      "sha256": "0dc920560d961a33ca4bf34bb7d63a47fe7bb311d6d0887524d4b453b54258c4"
     },
     {
       "file": "5e74-s2.mp3",
@@ -2115,9 +2196,9 @@
       "file": "5e74-a3.mp3",
       "written": "きょ年の たん生日は とても 楽しかったです。",
       "reading": "きょねんの たんじょうびは とても たのしかったです。",
-      "sourceText": "きょ年の たん生日は とても 楽しかったです。",
-      "kana": "キョネンノ'/タンジョ'オビワ/トテモ'/タノシ'カッタデス",
-      "sha256": "4dd2038eb9a6a0bdf593f7d51bccecdad9da17e7fce5893e95a59655397e0045"
+      "sourceText": "去年の たん生日は とても 楽しかったです。",
+      "kana": "キョ'ネンノ/タンジョ'オビワ/トテモ'/タノシ'カッタデス",
+      "sha256": "61fea3d2a0e708c0a07c13b39fceed3b278db390817c0447ee5c688489ff7b89"
     },
     {
       "file": "5e74-a4.mp3",
@@ -2171,9 +2252,9 @@
       "file": "7a7a-a4.mp3",
       "written": "青空の 下で いっしょに ひるごはんを 食べました。",
       "reading": "あおぞらの したで いっしょに ひるごはんを たべました。",
-      "sourceText": "青空の したで いっしょに ひるごはんを 食べました。",
-      "kana": "アオゾ'ラノ/シタデ'/イッショニヒ'ル/ゴ'ハンオ/タベマ'シタ",
-      "sha256": "5404a79b4ca135843ff4c46fe0e94e79def073d4b2e182d3f6a0bab7c523b734"
+      "sourceText": "青空の したで いっしょに 昼ごはんを 食べました。",
+      "kana": "アオゾ'ラノ/シタデ'/イッショニ'/ヒルゴ'ハンオ/タベマ'シタ",
+      "sha256": "0f610468bf9e85e0e20c88afb07a7bd0e5e5071dac5a1cd104ebc9c5b20fe888"
     },
     {
       "file": "5929-s1.mp3",
@@ -2779,9 +2860,9 @@
       "file": "5de6-a2.mp3",
       "written": "左がわに 机が 三つ あります。",
       "reading": "ひだりがわに つくえが みっつ あります。",
-      "sourceText": "左がわに 机が 三つ あります。",
-      "kana": "ヒダリガ'/ワニツ'クエガ/ミッツ'/アリマ'ス",
-      "sha256": "dfc4ea711c518f09b0e781ec4a0d7df00cce0b6de2eca00c7ec4bac709f9d819"
+      "sourceText": "左側に 机が 三つ あります。",
+      "kana": "ヒダリガワニ'/ツクエガ'/ミッツ'/アリマ'ス",
+      "sha256": "b432c3120c7c2d421474653d02eb275cec42b085759cda185b92a121d8ca0a95"
     },
     {
       "file": "5de6-a3.mp3",
@@ -2827,9 +2908,9 @@
       "file": "53f3-a2.mp3",
       "written": "右がわに 雑誌が 二冊 あります。",
       "reading": "みぎがわに ざっしが にさつ あります。",
-      "sourceText": "右がわに 雑誌が 二冊 あります。",
-      "kana": "ミギガ'/ワニザ'ッシガ/ニ'サツ/アリマ'ス",
-      "sha256": "dada7cf49d2c83ade699b0d17232db6c3c6f8049389c5e3c8d7ec08b4c83d35e"
+      "sourceText": "右側に 雑誌が 二冊 あります。",
+      "kana": "ミギガワニ'/ザッシガニ'サツ/アリマ'ス",
+      "sha256": "741eaed10b8067bb2d1c0be2da3e0cc6cbb72bfcdaceaf039733fb0c9336c118"
     },
     {
       "file": "53f3-a3.mp3",
@@ -3523,9 +3604,9 @@
       "file": "7537-s1.mp3",
       "written": "その 男の人は かいしゃいんです。",
       "reading": "その おとこのひとは かいしゃいんです。",
-      "sourceText": "その 男の人は かいしゃいんです。",
-      "kana": "ソノ'/オトコ'ノ/ヒトワカ'イ/シャ'インデス",
-      "sha256": "dc29dcf56de6a28c495214d255ad0dc1fb856baea7df0388d3541d5dc2efc6ab"
+      "sourceText": "その 男の人は 会社員です。",
+      "kana": "ソノ'/オトコ'ノ/ヒトワ'/カイシャ'インデス",
+      "sha256": "190a9a5153d64ccf87a247569211e3f431f2cb40d8c9a0aba21938f92d6d3593"
     },
     {
       "file": "7537-s2.mp3",
@@ -4059,9 +4140,9 @@
       "file": "65e9-s2.mp3",
       "written": "あさの バスは 早いです。",
       "reading": "あさの バスは はやいです。",
-      "sourceText": "あさの バスは 早いです。",
-      "kana": "ア'/サノバ'スワ/ハヤ'イデス",
-      "sha256": "bb18b24eaa57ea4968aafb4951fec337964871b075781903c9215f8412b14339"
+      "sourceText": "朝の バスは 早いです。",
+      "kana": "ア'サノ/バ'スワ/ハヤ'イデス",
+      "sha256": "5ae15a372960cecbe547a52e9c10c7dcbfe5ccd60905f0f41bb3ac170e5267d3"
     },
     {
       "file": "65e9-a1.mp3",
@@ -4171,9 +4252,9 @@
       "file": "738b-a2.mp3",
       "written": "こく王は かなり 若いです。",
       "reading": "こくおうは かなり わかいです。",
-      "sourceText": "こく王は かなり 若いです。",
-      "kana": "コ'ク/オ'オワ/カ'ナリ/ワカ'イデス",
-      "sha256": "8087b6d884a1ba18b26660b04f28b50401649075cfb2b32e57400cd7600b6b12"
+      "sourceText": "国王は かなり 若いです。",
+      "kana": "コクオ'オワ/カ'ナリ/ワカ'イデス",
+      "sha256": "68b19639013aea66164b1e7a3b2e47c82ece84ba92b90e5c40f3d9a96dad47c5"
     },
     {
       "file": "738b-a3.mp3",
