@@ -10,9 +10,9 @@ Los archivos de `public/` son la fuente de la verdad publicada. El navegador los
 | Menú | `public/content/navigation.json` | Orden, etiquetas, tipos y archivos de las secciones |
 | Contadores | `public/content/counters.json` | 19 contadores y 3 grupos de números; lecturas, variantes, preguntas, un ejemplo en japonés y una frase de uso diario por forma, y la dificultad de cada contador |
 | Kana | `public/content/kana.json` | 46 sonidos básicos, 25 con marcas y 33 combinaciones; hiragana y katakana |
-| Verbos | `public/content/verbs.json` | 62 entradas en forma ます, cada una con cuatro ejemplos (presente y pasado, afirmativo y negativo): primero los 20 verbos esenciales, luego los del curso y las expresiones; la dificultad de cada verbo |
-| Vocabulario | `public/content/vocabulary.json` | 446 entradas agrupadas en diez temas, cada una con su dificultad |
-| Adjetivos y adverbios | `public/content/modifiers.json` | 93 entradas: 52 adjetivos い y 24 な, cada uno con cuatro ejemplos (presente y pasado, afirmativo y negativo), y 17 adverbios con dos ejemplos; la dificultad de cada entrada |
+| Verbos | `public/content/verbs.json` | 75 entradas en forma ます, cada una con cuatro ejemplos (presente y pasado, afirmativo y negativo): primero los 20 verbos esenciales, luego los del curso y las expresiones; la dificultad de cada verbo |
+| Vocabulario | `public/content/vocabulary.json` | 559 entradas agrupadas en diez temas, cada una con su dificultad |
+| Adjetivos y adverbios | `public/content/modifiers.json` | 96 entradas: 53 adjetivos い y 26 な, cada uno con cuatro ejemplos (presente y pasado, afirmativo y negativo), y 17 adverbios con dos ejemplos; la dificultad de cada entrada |
 | Frases de los kanji | `public/content/kanji-sentences.json` | 480 frases para la ventana de cada uno de los 80 kanji: dos sencillas y cuatro con adjetivos, adverbios y contadores |
 | Esquema de edición | `public/content/study.schema.json` | Formato de los archivos nuevos para editores compatibles con JSON Schema |
 
@@ -87,9 +87,9 @@ También el 19 de noviembre de 2026 se clasificaron por dificultad las 437 entra
 
 | Sección | Fácil | Medio | Difícil |
 | --- | --- | --- | --- |
-| Vocabulario | 214 | 157 | 75 |
-| Verbos | 25 | 22 | 15 |
-| Adjetivos y adverbios | 37 | 46 | 10 |
+| Vocabulario | 241 | 215 | 103 |
+| Verbos | 26 | 33 | 16 |
+| Adjetivos y adverbios | 37 | 48 | 11 |
 
 El nivel del JLPT sale de las listas de Jonathan Waller ([tanos.co.uk](https://www.tanos.co.uk/jlpt/)), las de referencia desde que el examen dejó de publicar listas oficiales en 2010. Se consultaron en la versión de [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks). Esas listas tienen huecos y algunos niveles dudosos. Faltan いい, 高校, りんご y スーパー, y ponen エンジニア en N1, まあまあ y しんかんせん en N2 y ビール en N3. Por eso las palabras de las hojas de clase de noviembre (`class-handouts`) cuentan como N5 y los préstamos que se reconocen al oírlos no suben. 50 entradas no están en las listas, y su nivel se estimó: por sus partes si son compuestos (準備運動 = 準備 + 運動) y por su frecuencia si no (鯛, 鸚鵡, ひよこ). En esa primera clasificación, el JLPT subió 87 entradas.
 
@@ -146,12 +146,12 @@ No se importaron, como en las hojas de clase, las frases hechas, los demostrativ
 
 Las frases de las entradas nuevas se escribieron para esta web: solo palabras de la web. En la revisión del PR del 22 de diciembre de 2026 se pidieron expresamente las lecciones 1–9, con las excepciones documentadas de la profesora, y usar también el JLPT para subir la dificultad de `course-spreadsheet`. La excepción histórica que trata `class-handouts` como N5 no se aplica a esta importación. Se contrastaron las 165 dificultades con las listas de [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks), distinguiendo los homófonos y estimando los compuestos que faltan por sus partes; estas listas son orientativas, no niveles oficiales.
 
-La revisión cambió 21 dificultades respecto al PR original; las demás se conservaron. Las revisiones anteriores de las entradas ya publicadas siguen mandando.
+La revisión cambió 18 dificultades respecto al PR original; las demás se conservaron, también las de ろくおん, ひろば y ゆうえんち, que siguen en medio aunque son N2. Las revisiones anteriores de las entradas ya publicadas siguen mandando.
 
 | Cambio | Entradas nuevas | Motivo |
 | --- | --- | --- |
 | Fácil → Medio | こわい, そふ, そぼ, むすこ, むすめ, ゆび, うで, もうすぐ | N4 en la lista de referencia |
-| Medio → Difícil | おじ, おば, ろくおん, ひろば, 時こくひょう, ゆうえんち, たいこ, ほうき, ひるね, さきおととい | N2; 時こくひょう, N1 |
+| Medio → Difícil | おじ, おば, 時こくひょう, たいこ, ほうき, ひるね, さきおととい | N2; 時こくひょう, N1 |
 | Medio → Fácil | うるさい, 大せつ | N5 sin una trampa adicional en el sentido que enseña la ficha |
 | Difícil → Medio | けんきゅうしゃ | Compuesto frecuente: 研究 es N4; no hay una trampa adicional que justifique difícil |
 
@@ -160,6 +160,16 @@ Se revisaron a mano las 108 frases añadidas por el PR contra el [programa de la
 Al subir むすこ y むすめ a medio, los dos ejemplos y las dos frases del contador fácil 〜歳 se adaptaron a おとうと e いもうと. Los ejemplos de 音をたてます ya no necesitan たいこ, que pasó a difícil, y el de pasado de 大せつ usa 学校 en lugar de 時間. El audio se genera con `npm run audio`: 100 grabaciones nuevas y las dos frases cambiadas de 〜歳; las otras grabaciones se conservan. Se corrigió además la segmentación de las negativas de きたない en AivisSpeech mediante su grafía estándar 汚く, sin cambiar el texto visible. Esta comprobación de lecturas no sustituye una revisión de oído por un nativo.
 
 El 25 de diciembre de 2026 se reescribieron esas 100 frases, porque muchas repetían el mismo molde y el mismo sujeto en afirmativo y en negativo (先生は きびしいです。 / 先生は きびしくないです。). Ahora las cuatro frases de cada entrada hablan de cosas distintas y sitúan la palabra con un lugar, un momento, una persona o un adverbio (文ぽうの 先生は とても きびしいです。, この かいしゃの 規則は きびしくないです。). Siguen usando solo palabras de la web, del nivel de la entrada o más fáciles, y las estructuras del punto 11. Los ejemplos de ほんとう ya no usan はなし, que no es una entrada, y los de いたい llevan が (右手が いたいです。), la construcción propia de esa palabra importada: con は sonaba a contraste. Con きびしい y ちかい, en cambio, se evitó el に de «con alguien» y «cerca de», que no se trabaja en clase: そふは いつも きびしかったです。, りょうしんの みせは こうえんから ちかかったです。 Después se revisó que cada frase dijera algo que se diría de verdad (日本の タクシーは きたなくなかったです。), y se cambiaron las que solo servían para mostrar la forma. Se regeneró el audio de las 100 y el de las dos frases de 〜歳, con correcciones nuevas en el script para palabras en hiragana que el motor cortaba mal o decía con otro acento (じどうはんばいき, おとうと, そふ, いえ, へん).
+
+A finales de diciembre de 2026 se incorporó la versión ampliada de esa hoja de cálculo, con una pestaña nueva de katakana (misma fuente `course-spreadsheet`):
+- 129 entradas nuevas: 113 en Vocabulario (79 de la pestaña de hiragana y 34 de la de katakana), 13 en Verbos y 3 en Adjetivos y adverbios (1 い y 2 な);
+- como en la primera importación, no se añadieron los usos de palabras que ya estaban, las interrogativas, las frases hechas ni las palabras con erratas, vulgares o en desuso;
+- las 129 dificultades se contrastaron con las mismas listas del JLPT y siguen el criterio de esta fuente: しんゆう y さっき suben a medio, y おぼうさん, ようちえん, もち, はじめに y マンション, a difícil; れんしゅうします, N5 y sin trampa, es fácil;
+- los préstamos que se reconocen al oírlos son fáciles aunque no estén en las listas (クロワッサン, スムージー, ティールーム, チェックアウト, キリスト, ティオ); los acortados (アパート, エアコン, フォンダン), medios;
+- か学しゃ queda en medio, como けんきゅうしゃ; もう一ど y もう一かい, que solo se distinguen por el registro, y 出ます y けします, con dos sentidos, también;
+- los ejemplos de れんしゅうします separan れんしゅう y します: el pasado negativo junto pasaría de 228 px;
+- los de よろしい hablan de personas ajenas a la familia, porque es una forma de respeto;
+- el audio son 64 grabaciones nuevas, 52 de verbos y 12 de adjetivos. Se regrabaron además la palabra ふじ山 y 43 frases ya publicadas, sin cambiar su texto, para corregir el acento de ふじ山, らい年, きょ年, けさ, ひこうき, かいしゃ, えいご, いしゃ, おさけ e いもうと, y la división de かいしゃいん.
 
 El vault no contiene una tabla completa de kana: esa sección se completa con la referencia de la Embajada de Japón indicada en su archivo. Los kana no usan la fuente de kanji decorativa: se presentan en Noto Sans JP para facilitar su reconocimiento.
 

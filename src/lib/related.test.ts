@@ -42,7 +42,7 @@ test('the first result is the closest of the whole site', () => {
 test('«fu» is fuego, fuerza and flauta, all in the first page, after its kana', () => {
   const top = written('fu').slice(0, page);
   assert.equal(top[0], 'ふ');
-  for (const expected of ['火', '力', '笛', 'サッカー', 'ふね', 'ふゆ']) assert.ok(top.includes(expected), `${expected} in ${top.join(' ')}`);
+  for (const expected of ['火', '力', '笛', 'ふあん', 'ふね', 'ふゆ']) assert.ok(top.includes(expected), `${expected} in ${top.join(' ')}`);
   // Skipping letters: fruta. Last, but there.
   assert.ok(written('fu').includes('くだもの') && written('fu').indexOf('くだもの') > page);
   assert.equal(new Set(written('fu').slice(0, page)).size, page);
@@ -110,7 +110,7 @@ test('a slip is corrected, and says so; what the site does not have is not', () 
     assert.deepEqual([related.query, related.corrected, related.results[0].entry.written], [meant, true, expected]);
   }
   for (const query of ['agua', 'agu', 'sh', 'fu', 'cmr', '水曜日', 'beber agua', 'hoja', 'gakko']) assert.deepEqual([index.find(query)!.query, index.find(query)!.corrected], [query, false]);
-  for (const query of ['xyzxyz', 'bcd', 'qqq']) assert.equal(index.find(query), null, query);
+  for (const query of ['xyzxyz', 'bcdf', 'qqq']) assert.equal(index.find(query), null, query);
   assert.deepEqual(slips('agau', 'agua'), { whole: 1, start: 1 });
   assert.deepEqual(slips('escul', 'escuela'), { whole: 2, start: 1 });
   assert.equal(slips('sol', 'sol').whole, 0);
