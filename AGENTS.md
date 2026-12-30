@@ -61,6 +61,7 @@ npm run check:build
 | `src/lib/sentence-words.ts` | Qué palabras usa una frase, leída con su lectura |
 | `src/lib/word-guide.ts`, `src/word-card.ts` | La tarjeta de una palabra, al señalar sus casillas, y su ventana táctil: qué dice y cómo se dibuja |
 | `src/paper.ts`, `src/sentence-ui.ts` | Cómo se dibujan una palabra y una frase en toda la web |
+| `src/lib/validate.ts` | Las reglas del formato del contenido, solo para `check:content` y los tests |
 | `src/drop-down.ts` | El desplegable: el de dificultad y el de categoría de cada sección |
 | `src/view-bar.ts`, `src/view-stack.ts` | Las dos vistas a pantalla completa, la del kanji y la de la palabra: su barra, y cuál va sobre cuál |
 | `src/lib/` | Lógica sin DOM, con sus tests al lado (añade los nuevos a `test` en `package.json`) |
@@ -78,8 +79,9 @@ npm run check:build
 - Sin dependencias en el navegador (`package.json` solo tiene `devDependencies`) y sin nada de terceros.
 - Las fuentes van en `src/fonts/` y los iconos en `src/icons/`, nunca en `public/`, para que lleven hash.
 - `index.html` precarga solo `content/navigation.json`, `collection.json` y DM Sans. El `fetch` de cada uno usa una URL relativa a `document.baseURI`, sin parámetros ni opciones `cache`, `mode` o `credentials`: si no coincide con su preload, se descarga dos veces.
-- Lo que hace falta al cargar se pide a la vez en `boot()`. Lo demás, al usarlo: una sección al señalarla, las frases y los trazos al abrir un kanji, la hoja del buscador al enfocar la caja, la tarjeta de una palabra al pararse en sus casillas y el audio al pulsarlo.
-- Tamaños de referencia, con gzip: JS inicial, 36 KB; CSS, 20; hoja del buscador, 17; tarjeta de una palabra, 9. Fuentes: 21, 84 y 196 KB. Si un cambio los aumenta de forma apreciable, dilo y justifícalo.
+- Lo que hace falta al cargar se pide a la vez en `boot()`. Lo demás, al usarlo: una sección y su código al señalarla, las frases y los trazos al abrir un kanji, la hoja del buscador al enfocar la caja, la tarjeta de una palabra al pararse en sus casillas y el audio al pulsarlo.
+- Una fila se llena al abrirse (`fillOnOpen()`): cada letra del buscador las dibuja todas otra vez.
+- Tamaños de referencia, con gzip: JS inicial, 33 KB; CSS, 24; secciones, 6; hoja del buscador, 17; tarjeta de una palabra, 9. Fuentes: 21, 87 y 202 KB. Si un cambio los aumenta de forma apreciable, dilo y justifícalo.
 
 ## Colores y temas
 

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { collectionRows, parseCollection } from './collection.ts';
+import { parseCollection } from './validate.ts';
+import { collectionRows } from './collection.ts';
 import { collectionDifficulties } from './difficulty.ts';
 import { numeral } from './numerals.ts';
 import { getRowDifficulty, matchesRowDifficulty } from './row-difficulty.ts';

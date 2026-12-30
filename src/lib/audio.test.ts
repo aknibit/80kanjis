@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
+import { kanjiSentencesFile } from './load.ts';
+import { parseKanjiSentences, parseNavigation, parseStudyDocument } from './validate.ts';
 import { collectionDocument, studyCatalog } from '../../tests/collection-fixture.ts';
-import { kanjiSentencesFile, parseKanjiSentences, parseNavigation, parseStudyDocument } from './content.ts';
 import {
   audioProblems, audioSource, counterSentenceAudio, counterSentenceAudioFile, exampleAudio, exampleAudioFile, sectionAudio,
   sentenceAudio, sentenceAudioDirectory, sentenceAudioFile, wordAudio, wordAudioDirectory, wordAudioFile, type AudioEntry,

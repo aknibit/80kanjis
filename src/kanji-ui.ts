@@ -1,3 +1,4 @@
+import { node } from './dom.ts';
 import { difficultyLabels } from './lib/difficulty.ts';
 import { createReadingSplitter } from './lib/furigana.ts';
 import { createKanjiReferences, wordKanjiParts, type KanjiReference, type WordPart } from './lib/kanji-reference.ts';
@@ -14,13 +15,6 @@ import { itemControls, otherSentences, renderSentence, type SentenceOptions } fr
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { ContentExample, KanjiSentences, KanjiSentencesDocument, StudySentence } from './content-types.ts';
 import type { CollectionDocument, Difficulty, KanjiReadings } from './types.ts';
-
-function node<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
-  const result = document.createElement(tag);
-  result.className = className;
-  if (text !== undefined) result.textContent = text;
-  return result;
-}
 
 function japanese(text: string, className = ''): HTMLElement {
   const result = node('span', className, text);

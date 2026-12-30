@@ -52,6 +52,11 @@ assert.ok(script.includes('related-sheet') && !(await readFile(`dist/assets/${en
 // So does the card of a word, for whoever ticks «Mostrar ayudas».
 assert.ok(script.includes('word-card-senses') && !(await readFile(`dist/assets/${entryScript}`, 'utf8')).includes('word-card-senses'),
   'The card of a word must stay in a file of its own.');
+// Nor does what the home page has no use for: the other sections and the rules of the content, which npm run check:content
+// already applied to the same files.
+assert.ok(script.includes('counter-table') && !(await readFile(`dist/assets/${entryScript}`, 'utf8')).includes('counter-table'),
+  'The sections must stay in a file of their own.');
+assert.ok(!script.includes('Hay campos de contenido desconocidos'), 'The validation of the content must stay out of the bundle.');
 assert.doesNotMatch(html, /(?:src|href)="\/(?:src|assets)\//,
   'Production HTML must use compiled, relative assets for GitHub project Pages.');
 for (const file of ['content/navigation.json', 'collection.json']) {

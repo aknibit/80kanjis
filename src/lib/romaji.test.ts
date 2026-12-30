@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { parseStudyDocument } from './content.ts';
+import { parseStudyDocument } from './validate.ts';
 import { loosely, romajiOf, spelledHere } from './romaji.ts';
 import { normalizeSearch } from './search.ts';
 

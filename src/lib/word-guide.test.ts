@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { parseCollection } from './collection.ts';
-import { kanjiSentencesFile, parseKanjiSentences, parseNavigation, parseStudyDocument } from './content.ts';
+import { kanjiSentencesFile } from './load.ts';
+import { parseCollection, parseKanjiSentences, parseNavigation, parseStudyDocument } from './validate.ts';
 import { createWordGuide, type GuidedUse } from './word-guide.ts';
 import type { ContentExample, CounterDocument, LexiconDocument } from '../content-types.ts';
 

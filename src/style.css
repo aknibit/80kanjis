@@ -1206,12 +1206,13 @@ button.word-card-kanji:hover { background: var(--hover); }
 .lexicon-difficulty { flex: none; width: auto; height: auto; padding: 0; }
 .lexicon-difficulty .difficulty-icon { width: 30px; height: 15px; }
 /* Cards ("layout": "cards" in navigation.json): a masonry of as many columns as fit, where each card keeps its own
-   height. src/masonry.ts reads --card-min and --card-gap, sizes the cards and places them in the shortest column.
+   height. src/masonry.ts reads --card-min and --card-gap, says how wide they are (--card-width) and places each in the
+   shortest column. A container query on each card would do it too, but there are hundreds, and it is slow.
    Each card is its own white surface, like the kanji rows. */
 /* The count and, at the right, the flashcard switch. */
 .collection-toolbar-side { display: flex; flex-direction: row-reverse; align-items: center; gap: 12px; }
 .study-results--cards { --card-min: 240px; --card-gap: 10px; position: relative; background: transparent; border-radius: 0; }
-.lexicon-card { --card-pad: 18px; container-type: inline-size; position: absolute; top: 0; left: 0; overflow: hidden; padding: var(--card-pad); border-radius: 10px; background: var(--surface); }
+.lexicon-card { --card-pad: 18px; position: absolute; top: 0; left: 0; width: var(--card-width); overflow: hidden; padding: var(--card-pad); border-radius: 10px; background: var(--surface); }
 /* The foot closes the card across its full width, under a lighter rule: information, not study content. At the left the
    group, which is left out when it is selected, and then the rule goes too; at the right the difficulty, so that the word
    has the top of the card for itself. */
@@ -1220,7 +1221,7 @@ button.word-card-kanji:hover { background: var(--hover); }
 .lexicon-foot .entry-group { padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 12.5px; line-height: 1.4; text-align: start; }
 .lexicon-foot .lexicon-difficulty { margin-inline-start: auto; }
 /* The writing is what the card is about: large squares, in one line up to eight characters. */
-.lexicon-card .lexicon-term { --square-max: 54px; container-type: normal; }
+.lexicon-card .lexicon-term { --square-max: 54px; --line: calc(var(--card-width) - 2 * var(--card-pad)); container-type: normal; }
 .lexicon-card .entry-romaji { margin-top: 8px; color: var(--text-soft); font-size: 15px; line-height: 1.4; }
 /* Only space separates the Japanese from its meaning; the change of typeface does the rest. A full-width rule and a
    tinted frame were both tried and felt heavy with so many cards on screen. */
@@ -1264,7 +1265,7 @@ button.word-card-kanji:hover { background: var(--hover); }
 @supports (width: round(down, 1px, 1px)) {
   .flashcard-content .paper { --square: round(down, min(var(--square-max), var(--line) / var(--width)), 1px); }
 }
-.flashcard-content .lexicon-term { --square-max: 60px; --line: calc(100cqi - 2 * var(--card-pad)); }
+.flashcard-content .lexicon-term { --square-max: 60px; }
 /* On the back the meaning comes first, and the word is there to go with it. No smaller, or the readings go under 11 px. */
 .flashcard-back .lexicon-term { --square-max: 46px; }
 .flashcard-back .lexicon-meaning { color: var(--translation-text); font-size: 21px; font-weight: 500; line-height: 27px; text-wrap: balance; }

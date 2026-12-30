@@ -6,7 +6,7 @@
  * It comes in a file of its own, which main.ts asks for with its data when the box takes the focus.
  */
 import type { NavigationSection } from './content-types.ts';
-import { expandIcon, japanese, node, slashed } from './content-ui.ts';
+import { expandIcon, japanese, node, slashed } from './dom.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
 import type { KanjiDetails } from './kanji-ui.ts';
 import { writtenWord } from './kanji-writing.ts';

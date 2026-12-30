@@ -2,6 +2,7 @@
  * The kanji page, where the site opens: the 80 kanji with their words. Its introduction is in the search panel
  * (home-intro.ts).
  */
+import { node } from './dom.ts';
 import { collectionRows } from './lib/collection.ts';
 import { collectionDifficulties, difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
 import { createKanjiSearch } from './lib/search.ts';
@@ -22,16 +23,9 @@ export const kanjiSearchLabel = 'Buscar en japonés o español por kanji, lectur
 export const kanjiSearchHints: SearchHints = ['Busca en japonés o español: kanji, lectura o significado…',
   'Busca kanji, lectura o significado…', 'Busca kanji o significado…', 'Busca kanji o palabra…', 'Busca un kanji…'];
 
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
-  const node = document.createElement(tag);
-  node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
 /** The page before its collection arrives: an empty list. */
 export function kanjiPageShell(): HTMLElement {
-  const page = element('div', 'kanji-page');
+  const page = node('div', 'kanji-page');
   page.innerHTML = `
     <section class="collection" id="collection" aria-label="Colección de kanji" tabindex="-1">
       <div class="collection-toolbar collection-toolbar--count">
@@ -95,7 +89,7 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
   };
 
   function createStudyBlock(item: StudyItem, entry: Kanji, blockIndex: number): HTMLElement {
-    const block = element('article', `study-block study-block--${item.type}`);
+    const block = node('article', `study-block study-block--${item.type}`);
     block.dataset.studyItemId = item.id;
     block.dataset.studyItemType = item.type;
     // A repeated vocabulary item shares its data ID but needs a unique DOM heading ID.
@@ -104,7 +98,7 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
 
     const value = getDifficulty(item.id);
     const label = value === null ? 'Sin marcar' : difficultyLabels[value];
-    const badge = element('span', 'difficulty-badge');
+    const badge = node('span', 'difficulty-badge');
     badge.innerHTML = difficultyIcon(value);
     badge.dataset.difficulty = value ?? '';
     badge.title = label;
@@ -113,28 +107,28 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
 
     if (item.type === 'vocabulary') {
       // The word leads its column; at its right, its difficulty and, under it, its audio, which is only an icon.
-      const written = element('h3', 'word-written');
+      const written = node('h3', 'word-written');
       written.id = headingId;
       written.append(kanjiDetails.renderWord(item, entry.character));
-      const side = element('div', 'study-side');
+      const side = node('div', 'study-side');
       side.append(badge, pronunciation.createButton(item, audioStatus));
-      block.append(written, element('p', 'study-meaning', item.meanings.join(' · ')), side);
+      block.append(written, node('p', 'study-meaning', item.meanings.join(' · ')), side);
       return block;
     }
 
     // The button of the whole row: a press anywhere else on it is passed on to this one (below).
-    const character = element('h3', 'kanji-character');
+    const character = node('h3', 'kanji-character');
     character.id = headingId;
     character.append(kanjiDetails.createRowButton(item.character));
-    const meanings = element('ul', 'kanji-meanings');
+    const meanings = node('ul', 'kanji-meanings');
     meanings.setAttribute('aria-label', `Significados de ${item.character}`);
-    meanings.append(...item.meanings.map((meaning) => element('li', 'meaning-chip', meaning)));
+    meanings.append(...item.meanings.map((meaning) => node('li', 'meaning-chip', meaning)));
     block.append(character, meanings, badge);
     return block;
   }
 
   function createRow(entry: Kanji): HTMLElement {
-    const row = element('section', 'study-row');
+    const row = node('section', 'study-row');
     row.dataset.studyRowId = entry.id;
     row.setAttribute('aria-label', `Kanji ${entry.character} y tres ejemplos de vocabulario`);
     const source = studyRows.get(entry.id)!;

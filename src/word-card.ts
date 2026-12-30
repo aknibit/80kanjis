@@ -6,7 +6,8 @@
  * still opens it (kanji-ui.ts). All of it is for whoever ticks «Mostrar ayudas» (difficulty-selector.ts): this file and
  * its data come then, or when a square first needs them, which main.ts watches.
  */
-import { expandIcon, formLabels, japanese, node, slashed } from './content-ui.ts';
+import { expandIcon, japanese, node, slashed } from './dom.ts';
+import { formLabels } from './lib/content.ts';
 import { difficultyBadge } from './difficulty-badge.ts';
 import { lastPointer } from './input-modality.ts';
 import type { KanjiDetails } from './kanji-ui.ts';

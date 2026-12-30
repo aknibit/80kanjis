@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { entryBlocks, exampleForms, filterByGroupAndDifficulty, parseNavigation, parseStudyDocument, politeForm, resolveSection, sectionHref, searchContent, shuffled, loadNavigation, loadStudyDocument } from './content.ts';
+import { loadNavigation, loadStudyDocument } from './load.ts';
+import { parseNavigation, parseStudyDocument } from './validate.ts';
+import { entryBlocks, exampleForms, filterByGroupAndDifficulty, politeForm, resolveSection, sectionHref, searchContent, shuffled } from './content.ts';
 import type { StudyDocument, CounterDocument, ExampleForm, Inflection, KanaDocument, LexiconDocument } from '../content-types.ts';
 
 const root = new URL('../../public/', import.meta.url);
@@ -486,5 +488,5 @@ test('loaders request only relative canonical files and reject missing or wrong 
   fetch.mock.mockImplementation(async () => new Response('', { status: 404 }));
   await assert.rejects(() => loadNavigation(), /cargar el contenido/);
   fetch.mock.mockImplementation(async () => new Response(JSON.stringify(kana)));
-  await assert.rejects(() => loadStudyDocument(verbsSection), /tipo de sección/);
+  await assert.rejects(() => loadStudyDocument(verbsSection), /esta versión/);
 });

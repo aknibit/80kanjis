@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { kanjiSentencesFile, loadKanjiSentences } from './load.ts';
+import { parseKanjiSentences, parseNavigation, parseStudyDocument } from './validate.ts';
 import { collectionDocument } from '../../tests/collection-fixture.ts';
-import { kanjiSentencesFile, loadKanjiSentences, parseKanjiSentences, parseNavigation, parseStudyDocument } from './content.ts';
 import { createSiteVocabulary, readSentence } from './sentence-words.ts';
 import { exampleProblems, harderWords, kanjiSentenceProblems, levelProblems, sentenceDifficulty, sentenceLevels, wordLinks } from './site-vocabulary.ts';
 import type { CounterDocument, KanjiSentencesDocument, LexiconDocument } from '../content-types.ts';
@@ -237,8 +238,8 @@ test('the sentences load from one relative file with default caching, and fail c
     assert.equal(options.cache, undefined, 'Default HTTP caching revalidates with ETag instead of downloading again.');
     return new Response(input);
   });
-  assert.deepEqual(await loadKanjiSentences(characters), sentences);
+  assert.deepEqual(await loadKanjiSentences(), sentences);
   assert.deepEqual(urls, ['https://example.github.io/80kanjis/content/kanji-sentences.json']);
   fetch.mock.mockImplementation(async () => new Response('', { status: 404 }));
-  await assert.rejects(() => loadKanjiSentences(characters), /cargar el contenido/);
+  await assert.rejects(() => loadKanjiSentences(), /cargar el contenido/);
 });

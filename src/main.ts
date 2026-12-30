@@ -3,20 +3,21 @@
  * for the whole visit. Going to another section only changes the view under the search bar (view.ts), without loading
  * the page again, so nothing goes blank in between.
  */
-import { loadCollection } from './lib/collection.ts';
-import { loadKanjiSentences, loadNavigation, loadStudyDocument, resolveSection, sectionHref } from './lib/content.ts';
+import { resolveSection, sectionHref } from './lib/content.ts';
+import { loadCollection, loadKanjiSentences, loadNavigation, loadStudyDocument } from './lib/load.ts';
 import { createReadingSplitter } from './lib/furigana.ts';
 import type { NavigationDocument, NavigationSection, StudyDocument } from './content-types.ts';
 import type { CollectionDocument } from './types.ts';
 import { createAboutDialog } from './about-dialog.ts';
 import { createKanjiPage, kanjiPageShell, kanjiSearchHints, kanjiSearchLabel, showKanjiPageError } from './kanji-page.ts';
-import { createStudyPage, studySearchHints } from './content-ui.ts';
+import { node } from './dom.ts';
 import { setupDifficultySelector } from './difficulty-selector.ts';
 import { setupKanjiDetails, type KanjiDetails } from './kanji-ui.ts';
 import { setupPronunciation } from './pronunciation-ui.ts';
 import { createHomeIntro } from './home-intro.ts';
 import { pressable } from './paper.ts';
 import { createSearchBar, type SearchSetup } from './search-bar.ts';
+import { studySearchHints } from './search-placeholder.ts';
 import { createThemeButton, setupTheme } from './theme.ts';
 import { lastPointer, trackInputModality } from './input-modality.ts';
 import type { RelatedSheet } from './search-related.ts';
@@ -55,13 +56,6 @@ setupTheme();
 document.querySelector('.header-actions')!.prepend(createThemeButton());
 document.querySelector('#app')!.append(createAboutDialog(document.querySelector('#open-about')!));
 
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
-  const node = document.createElement(tag);
-  node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
 const home: NavigationSection = { id: 'kanji', label: 'Kanjis', kind: 'kanji', file: 'collection.json' };
 const requestedSection = new URL(window.location.href).searchParams.get('section') || 'kanji';
 const homeTitle = document.title;
@@ -87,7 +81,7 @@ const anySection: SearchSetup = { label: 'Buscar', hints: ['Busca…'], leveled:
 searchBar.use(requestedSection === 'kanji' ? searchSetup(home) : anySection);
 searchBar.input.value = queryInUrl();
 host.before(searchBar.element);
-host.append(requestedSection === 'kanji' ? kanjiPage : element('p', 'collection-status', 'Cargando la sección…'));
+host.append(requestedSection === 'kanji' ? kanjiPage : node('p', 'collection-status', 'Cargando la sección…'));
 
 function searchSetup({ kind, label }: NavigationSection): SearchSetup {
   return kind === 'kanji' ? { label: kanjiSearchLabel, hints: kanjiSearchHints, leveled: true, intro: true }
@@ -101,7 +95,7 @@ function once<T>(load: () => Promise<T>): () => Promise<T> {
 }
 
 const collection = once(loadCollection);
-const kanjiSentences = once(async () => loadKanjiSentences((await collection()).kanji.map((entry) => entry.character)));
+const kanjiSentences = once(loadKanjiSentences);
 const documents = new Map<string, () => Promise<StudyDocument>>();
 function studyDocument(section: NavigationSection): Promise<StudyDocument> {
   if (!documents.has(section.id)) documents.set(section.id, once(() => loadStudyDocument(section)));
@@ -109,14 +103,16 @@ function studyDocument(section: NavigationSection): Promise<StudyDocument> {
 }
 
 /**
- * What a section needs from the network. Without the collection, which says how each kanji is read, the words still show,
- * with their reading over all their kanji, and the sentences without links to them.
+ * What a section needs from the network, with the code that draws all but the home page. Without the collection, which says
+ * how each kanji is read, the words still show, with their reading over all their kanji, and the sentences without links
+ * to them.
  */
-async function dataOf(section: NavigationSection): Promise<{ content?: StudyDocument; source: CollectionDocument | null }> {
+async function dataOf(section: NavigationSection): Promise<{ source: CollectionDocument | null;
+  study?: { readonly content: StudyDocument; readonly createStudyPage: typeof import('./content-ui.ts').createStudyPage } }> {
   if (section.kind === 'kanji') return { source: await collection() };
-  const [content, source] = await Promise.all([studyDocument(section),
-    section.kind === 'kana' ? null : collection().catch(() => null)]);
-  return { content, source };
+  const [content, source, { createStudyPage }] = await Promise.all([studyDocument(section),
+    section.kind === 'kana' ? null : collection().catch(() => null), import('./content-ui.ts')]);
+  return { source, study: { content, createStudyPage } };
 }
 
 let kanjiDetails: KanjiDetails | undefined;
@@ -260,15 +256,15 @@ function drawn() {
 const views = new Map<string, View>();
 
 async function viewOf(section: NavigationSection): Promise<View> {
-  const { content, source } = await dataOf(section);
+  const { source, study } = await dataOf(section);
   const known = views.get(section.id);
   if (known) return known;
   const details = source ? detailsOf(source) : undefined;
   // In a section whose sentences have audio, the translations are sand, as in the kanji dialog, and the kanji open that
   // dialog, so it also needs the collection, which index.html preloads.
   const directory = section.audio;
-  const view = content
-    ? createStudyPage(content, section, searchBar, difficulty,
+  const view = study
+    ? study.createStudyPage(study.content, section, searchBar, difficulty,
       { kanji: directory ? details : undefined, split: details?.split ?? createReadingSplitter(), audio: directory ? { pronunciation, directory } : undefined, onDrawn: drawn })
     : createKanjiPage(kanjiPage, source!, searchBar, intro, difficulty, pronunciation, details!, homeTitle, drawn);
   // Without the collection, a section is built again next time, in case it arrives.
@@ -279,15 +275,15 @@ async function viewOf(section: NavigationSection): Promise<View> {
 /** A section that did not load. It is not kept: going to it again asks for its data again. */
 function errorView(section: NavigationSection | undefined, error: unknown): View {
   const nothing = () => {};
-  const page = section?.kind === 'kanji' ? kanjiPage : element('div', 'study-page');
+  const page = section?.kind === 'kanji' ? kanjiPage : node('div', 'study-page');
   if (section?.kind === 'kanji') {
     showKanjiPageError(kanjiPage);
     intro.show();
   }
   else {
-    const back = element('a', 'section-link', 'Volver a Kanjis');
+    const back = node('a', 'section-link', 'Volver a Kanjis');
     back.href = sectionHref(home, document.baseURI);
-    page.append(element('p', 'collection-status load-error', error instanceof Error ? error.message : 'No se pudo cargar esta sección.'), back);
+    page.append(node('p', 'collection-status load-error', error instanceof Error ? error.message : 'No se pudo cargar esta sección.'), back);
   }
   return { element: page, title: section?.kind === 'kanji' || !section ? homeTitle : `${section.label} · 80kanjis`,
     show: () => searchBar.disable(), sync: nothing, hide: nothing, reveal: nothing };
@@ -304,10 +300,10 @@ let visit = 0;
 const scrolls = new Map<string, number>();
 
 function buildMenu({ sections }: NavigationDocument) {
-  const primary = element('div', 'section-nav-main');
-  const support = element('div', 'section-nav-support');
+  const primary = node('div', 'section-nav-main');
+  const support = node('div', 'section-nav-support');
   for (const section of sections) {
-    const link = element('a', 'section-link', section.label);
+    const link = node('a', 'section-link', section.label);
     link.href = sectionHref(section, document.baseURI);
     link.dataset.section = section.id;
     (section.placement === 'support' ? support : primary).append(link);

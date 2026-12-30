@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
-import { kanjiSentencesFile, parseKanjiSentences, parseNavigation, parseStudyDocument } from '../src/lib/content.ts';
-import { parseCollection } from '../src/lib/collection.ts';
+import { kanjiSentencesFile } from '../src/lib/load.ts';
+import { parseCollection, parseKanjiSentences, parseNavigation, parseStudyDocument } from '../src/lib/validate.ts';
 import { audioProblems, sectionAudio, sentenceAudio, sentenceAudioDirectory, wordAudio, wordAudioDirectory, type AudioEntry, type SpokenText } from '../src/lib/audio.ts';
 import { parseStrokes, strokesDirectory, strokesFile } from '../src/lib/strokes.ts';
 import { createSiteVocabulary } from '../src/lib/sentence-words.ts';

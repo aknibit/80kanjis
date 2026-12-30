@@ -174,7 +174,7 @@ export function followViews(): void {
     layer.closed();
   }
   // A view that took long to load does not cover the window opened meanwhile.
-  if (covering && kanjiWindow!.dialog.open) toFront(kanjiWindow!.dialog);
+  if (covering && kanjiWindow?.dialog.open) toFront(kanjiWindow.dialog);
 }
 /** After going back or forward: the window of a kanji that this entry was left with, or none. */
 export function followWindow(): void { kanjiWindow?.follow(entry().window); }

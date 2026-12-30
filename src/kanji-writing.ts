@@ -3,7 +3,7 @@
  * (search-related.ts): in squares of the paper to practise writing (genkou youshi), where they are written stroke by stroke, in its order, each time that it opens or is pressed. Each stroke is a mask over
  * its shapes of the glyph, uncovered along its line (lib/strokes.ts), so at the end it is the same kanji as in the text.
  */
-import { fetchFile } from './lib/content.ts';
+import { fetchFile } from './lib/load.ts';
 import { layPaper } from './paper.ts';
 import { parseStrokes, strokesDirectory, strokesFile, strokeTimes, type KanjiStrokes } from './lib/strokes.ts';
 

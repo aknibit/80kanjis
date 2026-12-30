@@ -4,6 +4,8 @@
  * options, each with its count, opens under it. A native <select> could not keep the tints of the levels nor the counts at
  * the right, since browsers draw its list themselves. style.css has what the two share in `.drop-down-*`.
  */
+import { node } from './dom.ts';
+
 const chevron = '<svg class="drop-down-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg>';
 // Type-ahead matches the first letter without its accent.
 const initial = (text: string) => text.normalize('NFD').charAt(0).toLowerCase();
@@ -32,20 +34,13 @@ export interface DropDown<T extends string> {
   close(): void;
 }
 
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
-  const node = document.createElement(tag);
-  node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
 export function createDropDown<T extends string>({ name, label: title, choices, value: first, icon, onPick, foot }: DropDownSetup<T>): DropDown<T> {
   let value = first;
   let active = first;
-  const host = element('div', `drop-down ${name}-selector`);
-  const label = element('span', `${name}-selector-label`, title);
+  const host = node('div', `drop-down ${name}-selector`);
+  const label = node('span', `${name}-selector-label`, title);
   label.id = `${name}-selector-label`;
-  const trigger = element('button', `drop-down-trigger ${name}-trigger`);
+  const trigger = node('button', `drop-down-trigger ${name}-trigger`);
   trigger.type = 'button';
   trigger.id = `${name}-trigger`;
   trigger.setAttribute('role', 'combobox');
@@ -53,29 +48,29 @@ export function createDropDown<T extends string>({ name, label: title, choices, 
   trigger.setAttribute('aria-expanded', 'false');
   trigger.setAttribute('aria-controls', `${name}-options`);
   trigger.setAttribute('aria-labelledby', label.id);
-  const triggerIcon = element('span', `${name}-choice-icon`);
-  const triggerText = element('span', `drop-down-text ${name}-trigger-text`);
+  const triggerIcon = node('span', `${name}-choice-icon`);
+  const triggerText = node('span', `drop-down-text ${name}-trigger-text`);
   if (icon) trigger.append(triggerIcon);
   trigger.append(triggerText);
   trigger.insertAdjacentHTML('beforeend', chevron);
-  const panel = element('div', `drop-down-panel ${name}-panel`);
+  const panel = node('div', `drop-down-panel ${name}-panel`);
   panel.hidden = true;
-  const list = element('ul', 'drop-down-options');
+  const list = node('ul', 'drop-down-options');
   list.id = `${name}-options`;
   list.setAttribute('role', 'listbox');
   list.setAttribute('aria-labelledby', label.id);
   const options = new Map<T, HTMLLIElement>();
   for (const [choice, text] of Object.entries(choices) as [T, string][]) {
-    const option = element('li', `drop-down-option ${name}-option`);
+    const option = node('li', `drop-down-option ${name}-option`);
     option.id = `${name}-option-${choice}`;
     option.setAttribute('role', 'option');
     option.dataset.choice = choice;
     if (icon) {
-      const optionIcon = element('span', `${name}-choice-icon`);
+      const optionIcon = node('span', `${name}-choice-icon`);
       optionIcon.innerHTML = icon(choice);
       option.append(optionIcon);
     }
-    option.append(element('span', 'drop-down-text', text), element('span', 'filter-count'));
+    option.append(node('span', 'drop-down-text', text), node('span', 'filter-count'));
     option.addEventListener('click', () => { pick(choice); close(); trigger.focus(); });
     list.append(option);
     options.set(choice, option);

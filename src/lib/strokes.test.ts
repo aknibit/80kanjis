@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
+import { parseCollection, parseNavigation, parseStudyDocument } from './validate.ts';
 import type { StudyDocument } from '../content-types.ts';
-import { parseCollection } from './collection.ts';
-import { parseNavigation, parseStudyDocument } from './content.ts';
 import { squareCharacters } from './site-vocabulary.ts';
 import { parseStrokes, strokesDirectory, strokesFile, strokeTimes } from './strokes.ts';
 

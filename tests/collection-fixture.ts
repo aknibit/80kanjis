@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { collectionRows, parseCollection } from '../src/lib/collection.ts';
+import { collectionRows } from '../src/lib/collection.ts';
+import { parseCollection } from '../src/lib/validate.ts';
 import { createStudyCatalog } from '../src/lib/study-catalog.ts';
 
 // Tests and runtime derive their content from the same tracked JSON; no data copy.
