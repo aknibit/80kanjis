@@ -1,4 +1,4 @@
-import type { KanjiDetailsPage } from './kanji-ui.ts';
+import type { KanjiPage } from './kanji-ui.ts';
 
 /**
  * A section as main.ts shows it. The header, the menu, the search bar, the audio player and the kanji dialog are there
@@ -10,8 +10,8 @@ export interface View {
   readonly element: HTMLElement;
   /** The title of the document while it shows. */
   readonly title: string;
-  /** What the kanji dialogs, which main.ts opens and closes, need from it. */
-  readonly kanji: KanjiDetailsPage;
+  /** Its rows of kanji, if it has them, for the full-screen view of a kanji. */
+  readonly kanji?: KanjiPage;
   /**
    * It is on the page: take over the search bar and the difficulty, and draw what the address and the box say. When the
    * site opens on it, the box may already have something typed.

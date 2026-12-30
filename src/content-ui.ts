@@ -615,7 +615,6 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
   return {
     element: page,
     title: `${section.label} · 80kanjis`,
-    kanji: { backLabel: section.label },
     show() {
       searchBar.connect(results.id, onSearch);
       if (leveled) difficulty.connect(render);

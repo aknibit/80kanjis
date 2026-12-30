@@ -50,6 +50,7 @@ npm run dev
 
 - In a word, green is the kanji of the row, blue is another of the 80 and red is a support kanji, outside the 80.
 - A row of the home page opens its kanji full screen, wherever it is pressed, with steps to the previous and the next of the list on screen. Any other kanji opens a window, which can also go full screen.
+- A full-screen view can open another: a kanji or a word, from a kanji or a word. «Volver a…» always names where it was opened from, a kanji, a word, the search or the section, and goes there, as Escape and Back do. Its arrows do not change that. The 八 of its bar goes straight to the page, however many views there are; phones have no room for it.
 - Both show its meanings, its on and kun readings, the words of the collection that use it and, for the 80, six sentences.
 - The large kanji, the introduction, the word picked in the search and the one of a touch window are written stroke by stroke. Pressing them writes them again, slowly.
 
@@ -86,7 +87,7 @@ Everything that changes the view is in the address, so any view can be shared or
 | `group` | `?section=counters&group=objects` | The category of a section, from its drop-down |
 | `mode` | `?section=vocabulary&mode=flashcards` | Flashcards, also remembered |
 | `kanji` | `?kanji=水` | The kanji open in full screen |
-| `word` | `?word=verb-tabemasu` | The view with everything about an entry |
+| `word` | `?word=verb-tabemasu` | The view with everything about an entry. With `kanji` too, the last one is on top |
 
 The browser stores only the theme, the difficulty, the flashcard mode and whether the help with the words is on.
 

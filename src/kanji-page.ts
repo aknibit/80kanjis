@@ -207,7 +207,7 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
   return {
     element: page,
     title,
-    kanji: { page: rows },
+    kanji: rows,
     show() {
       searchBar.connect(grid.id, updateSearch);
       difficulty.connect(render, 'row-filter-hint');

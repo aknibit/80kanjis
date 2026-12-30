@@ -6,7 +6,6 @@
 import { loadCollection } from './lib/collection.ts';
 import { loadKanjiSentences, loadNavigation, loadStudyDocument, resolveSection, sectionHref } from './lib/content.ts';
 import { createReadingSplitter } from './lib/furigana.ts';
-import { kanjiParameter } from './lib/kanji-sequence.ts';
 import type { NavigationDocument, NavigationSection, StudyDocument } from './content-types.ts';
 import type { CollectionDocument } from './types.ts';
 import { createAboutDialog } from './about-dialog.ts';
@@ -23,6 +22,7 @@ import { lastPointer, trackInputModality } from './input-modality.ts';
 import type { RelatedSheet } from './search-related.ts';
 import type { WordCard } from './word-card.ts';
 import { queryInUrl, type View } from './view.ts';
+import { dismissViews, followViews, followWindow, stackOver } from './view-stack.ts';
 import { version } from '../package.json';
 import './style.css';
 
@@ -129,13 +129,23 @@ function detailsOf(source: CollectionDocument): KanjiDetails {
   return kanjiDetails;
 }
 
-/** The full-screen kanji of the address, which can be in any section; `first` when the site opens on it. */
-function followKanji(first = false) {
+const addressHas = (name: string) => new URL(window.location.href).searchParams.has(name);
+// After a search, the page and the sheet show what it found.
+stackOver({ title: () => showing?.title ?? document.title,
+  place: () => (searchBar.input.value.trim() ? 'la búsqueda' : current?.section?.label ?? '') });
+/** The full-screen views of the address (view-stack.ts), which can be in any section, or as many as have what they need. */
+function follow() {
   const view = showing;
-  const follow = (details: KanjiDetails) => (first ? details.openFromUrl() : details.followUrl());
-  if (kanjiDetails) follow(kanjiDetails);
-  else if (new URL(window.location.href).searchParams.has(kanjiParameter)) {
-    collection().then((source) => { if (showing === view) follow(detailsOf(source)); }, () => {});
+  if (!view) return;
+  // The arrows of the one of a word go through the results of the search, which may have changed with the address.
+  if (relatedSheet && addressHas('word')) updateRelated();
+  followViews();
+  if (!kanjiDetails && addressHas('kanji')) {
+    collection().then((source) => {
+      if (showing !== view) return;
+      detailsOf(source);
+      followViews();
+    }, () => {});
   }
 }
 
@@ -162,7 +172,7 @@ async function loadRelated({ sections }: NavigationDocument) {
   relatedSheet.use(createRelatedIndex({ collection: source, sentences, sections: contents.filter((content) => content !== undefined) }));
   updateRelated();
   // The address can ask for everything about a word (?word=), which had to wait for all of this.
-  relatedSheet.follow(false);
+  follow();
   if (missing) relatedRequest = undefined;
 }
 function wantRelated() {
@@ -171,14 +181,7 @@ function wantRelated() {
 // What failed is asked for again on the next focus, not on every key.
 searchBar.input.addEventListener('focus', wantRelated);
 let askedForQuery = false;
-const asksForWord = () => new URL(window.location.href).searchParams.has('word');
-/** The view with everything about a word, which goes with the address in any section, as the one of a kanji. */
-function followWord(pushed = true, from?: HTMLElement) {
-  // Its arrows go through the results of the search, which may have changed with the address.
-  if (relatedSheet && asksForWord()) updateRelated();
-  relatedSheet?.follow(pushed, from);
-}
-/** From the link of an entry of the page, which stays under it as it is. */
+/** The view with everything about a word, from a link of an entry or from its card. */
 async function openWord(id: string, link: HTMLElement) {
   const view = showing;
   link.setAttribute('aria-busy', 'true');
@@ -190,17 +193,11 @@ async function openWord(id: string, link: HTMLElement) {
   link.toggleAttribute('data-failed', !relatedSheet);
   announcement.textContent = relatedSheet ? '' : 'No se pudo cargar. Vuelve a intentarlo.';
   if (!relatedSheet) return;
-  const address = new URL(window.location.href);
-  const inside = asksForWord();
-  address.searchParams.set('word', id);
-  if (inside) {
-    // From the card of a word, in the view of another: it changes, and whatever was open over it closes.
-    address.searchParams.delete('kanji');
-    void wordCard?.then((card) => card.dismiss());
-    kanjiDetails?.dismiss();
-    window.history.replaceState(window.history.state, '', address);
-  } else window.history.pushState(null, '', address);
-  followWord(true, link);
+  // The card or the window that has the link does not stay (word-card.ts).
+  link.closest<HTMLElement>('.word-card')?.hidePopover();
+  link.closest<HTMLDialogElement>('.word-dialog')?.close();
+  updateRelated();
+  relatedSheet.open(id, link);
 }
 
 /**
@@ -252,7 +249,7 @@ function updateRelated() {
 /** The page has drawn something else. The sheet waits for a pause in the typing, except to fold away. */
 function drawn() {
   carrySearch();
-  if (!askedForQuery && (searchBar.input.value.trim() || asksForWord())) {
+  if (!askedForQuery && (searchBar.input.value.trim() || addressHas('word'))) {
     askedForQuery = true;
     wantRelated();
   }
@@ -293,7 +290,7 @@ function errorView(section: NavigationSection | undefined, error: unknown): View
     page.append(element('p', 'collection-status load-error', error instanceof Error ? error.message : 'No se pudo cargar esta sección.'), back);
   }
   return { element: page, title: section?.kind === 'kanji' || !section ? homeTitle : `${section.label} · 80kanjis`,
-    kanji: { backLabel: section?.label }, show: () => searchBar.disable(), sync: nothing, hide: nothing, reveal: nothing };
+    show: () => searchBar.disable(), sync: nothing, hide: nothing, reveal: nothing };
 }
 
 let navigation: NavigationDocument | undefined;
@@ -352,8 +349,8 @@ function take(view: View, first = false) {
   // Before it draws: the kanji of a row open one way or another depending on the page.
   kanjiDetails?.use(view.kanji);
   view.show();
-  followKanji(first);
-  followWord(!first);
+  follow();
+  if (!first) followWindow();
   drawn();
 }
 
@@ -361,7 +358,7 @@ function letGo() {
   if (!showing) return;
   showing.hide();
   kanjiDetails?.dismiss();
-  relatedSheet?.dismiss();
+  dismissViews();
   showing = undefined;
 }
 
@@ -381,8 +378,8 @@ function stay({ section, view }: NonNullable<typeof current>) {
     return;
   }
   view.sync();
-  followKanji();
-  followWord();
+  follow();
+  followWindow();
   drawn();
 }
 
@@ -463,12 +460,13 @@ document.addEventListener('click', (event) => {
   const here = new URL(window.location.href);
   if (sectionAt(here.href) !== section || address.searchParams.get('q') !== here.searchParams.get('q') || address.searchParams.has('difficulty')
     || ['group', 'kanji', 'word'].some((name) => here.searchParams.has(name))) {
+    // Going back to this one stays in the section: the browser knows where it was, unless a view turned that off (view-stack.ts).
+    window.history.scrollRestoration = 'auto';
     window.history.pushState(null, '', address);
   }
   searchBar.input.value = queryInUrl();
   // A link of the view of a word: it goes to the entry, not back to the button that opened it.
-  relatedSheet?.dismiss();
-  document.title = current.view.title;
+  dismissViews();
   stay(current);
   if (reveal) current.view.reveal(reveal);
   else window.scrollTo({ top: 0 });
@@ -487,7 +485,10 @@ for (const type of ['pointerover', 'pointerdown', 'focusin']) {
 }
 
 window.addEventListener('popstate', () => {
-  if (!navigation) return;
+  if (!navigation) {
+    follow();
+    return;
+  }
   const section = sectionAt(window.location.href);
   if (current && !current.failed && section && section.id === current.section?.id) {
     searchBar.input.value = queryInUrl();

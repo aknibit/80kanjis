@@ -62,14 +62,14 @@ npm run check:build
 | `src/lib/word-guide.ts`, `src/word-card.ts` | La tarjeta de una palabra, al señalar sus casillas, y su ventana táctil: qué dice y cómo se dibuja |
 | `src/paper.ts`, `src/sentence-ui.ts` | Cómo se dibujan una palabra y una frase en toda la web |
 | `src/drop-down.ts` | El desplegable: el de dificultad y el de categoría de cada sección |
-| `src/view-bar.ts` | La barra de las dos vistas a pantalla completa: la del kanji y la de la palabra |
+| `src/view-bar.ts`, `src/view-stack.ts` | Las dos vistas a pantalla completa, la del kanji y la de la palabra: su barra, y cuál va sobre cuál |
 | `src/lib/` | Lógica sin DOM, con sus tests al lado (añade los nuevos a `test` en `package.json`) |
 
 - Hay un solo buscador, un desplegable de dificultad, un reproductor y una ventana de kanji para toda la web. No crees otros en una sección.
 - `check:content`, el buscador y la tarjeta de una palabra leen las frases con la misma lógica, `readSentence()`. No busques una palabra en una frase por sus caracteres: 今 no está en 今日.
 - Lo que distingue a una sección (su audio, su presentación) se declara en `navigation.json`, no con su `id` en el código.
 - Una sección no escucha eventos de `window` ni de `document`, y en `hide()` cancela sus temporizadores.
-- Todo lo que cambia lo que se ve va en la dirección: `section`, `q`, `difficulty`, `group`, `mode`, `kanji`, `word`. Abrir una vista añade una entrada al historial; moverse dentro de ella la sustituye.
+- Todo lo que cambia lo que se ve va en la dirección: `section`, `q`, `difficulty`, `group`, `mode`, `kanji`, `word`. Abrir una vista añade una entrada al historial, también desde otra igual; pasar con sus flechas la sustituye. `kanji` y `word` van en el orden en que se abrieron, y «Volver a…» nombra siempre lo que hay debajo; el 八 de la barra va directo a la página.
 - El navegador solo guarda `80kanjis-theme`, `80kanjis-difficulty`, `80kanjis-flashcards` y `80kanjis-help`. El tema y las ayudas no van en la dirección. Guardar algo más es una decisión de producto: pregunta.
 - Los tests de `related.ts` usan el contenido real: si cambias el orden de los resultados, revisa qué búsquedas cambian antes de tocar un test.
 

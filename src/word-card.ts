@@ -13,6 +13,7 @@ import type { KanjiDetails } from './kanji-ui.ts';
 import { writtenWord } from './kanji-writing.ts';
 import type { KanjiReference } from './lib/kanji-reference.ts';
 import { vocabularyItemId } from './lib/study-catalog.ts';
+import { withView } from './lib/view-address.ts';
 import type { GuidedUse, GuidedWord, WordForm, WordGuide, WordKind, WordSense } from './lib/word-guide.ts';
 import { layPaper, pressable, squaredWord } from './paper.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
@@ -215,9 +216,7 @@ export function setupWordCard({ guide, kanji, pronunciation }: WordCardTools): W
       const foot = node('div', 'word-card-foot');
       for (const { id, written: own } of links) {
         const link = node('a', 'lexicon-everything');
-        const address = new URL(current);
-        address.searchParams.set('word', id);
-        link.href = address.href;
+        link.href = withView(current, 'word', id).href;
         link.dataset.word = id;
         link.setAttribute('aria-haspopup', 'dialog');
         link.innerHTML = expandIcon;

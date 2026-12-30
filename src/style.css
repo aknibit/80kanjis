@@ -310,11 +310,11 @@ button svg { width: 20px; height: 20px; }
 @property --tile-depth { syntax: '<length>'; inherits: true; initial-value: 3px; }
 /* A tile of green wood with its kanji carved and painted, like those of mahjong or shogi: 八 here and 見 in the search
    box. The block is --tile-edge; its face (::before) and the grain on it (::after) leave --tile-depth in view below, the
-   thickness, --tile-rest while nobody presses it. Only 見 is a button: pressed, it goes down against its edge, without
-   moving what is around it, and springs back. */
+   thickness, --tile-rest while nobody presses it. Those that are buttons, 見 and the 八 of a full-screen view, go down
+   against their edge when pressed, without moving what is around them, and spring back. */
 .brand-seal, .search-icon { --tile-width: 42px; --tile-height: 45px; --tile-rest: 3px; --tile-depth: var(--tile-rest); position: relative; isolation: isolate; display: grid; place-items: center; flex: none; width: var(--tile-width); height: calc(var(--tile-height) + var(--tile-depth)); margin-top: calc(var(--tile-rest) - var(--tile-depth)); padding-bottom: var(--tile-depth); border-radius: 7px; background: var(--tile-edge); box-shadow: 0 2px 5px var(--tile-cast); color: var(--seal-text); }
-.search-icon { transition: --tile-depth .3s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s, filter .2s; }
-.search-icon.is-pressed { --tile-depth: 1px; box-shadow: 0 1px 2px var(--tile-cast); filter: brightness(.93); transition-duration: .06s; transition-timing-function: ease-out; }
+.search-icon, .kanji-focus-home .brand-seal { transition: --tile-depth .3s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s, filter .2s; }
+.search-icon.is-pressed, .kanji-focus-home:active .brand-seal { --tile-depth: 1px; box-shadow: 0 1px 2px var(--tile-cast); filter: brightness(.93); transition-duration: .06s; transition-timing-function: ease-out; }
 .brand-seal::before, .search-icon::before { content: ''; position: absolute; z-index: -2; inset: 0 0 var(--tile-depth); border-radius: inherit; background: var(--tile-face); box-shadow: var(--tile-relief); }
 @supports (mask-composite: intersect) {
   .brand-seal::after, .search-icon::after { content: ''; position: absolute; z-index: -1; inset: 0 0 var(--tile-depth); border-radius: inherit; background: var(--tile-grain); opacity: .36; mask: url('./icons/wood-grain.svg') 0 0 / 100% 100%; }
@@ -1030,11 +1030,13 @@ button.word-card-kanji:hover { background: var(--hover); }
 /* The bar spans the content below it: 640 px, or both columns on wide screens. */
 .kanji-focus-bar-content, .kanji-focus-body { max-width: 640px; }
 .kanji-focus-bar-content { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
-/* The tile of the header and, beside it, where it goes: both are the button. */
-.kanji-focus-back { display: inline-flex; flex: none; align-items: center; gap: 10px; padding: 0; border: 0; border-radius: 6px; background: none; }
-.kanji-focus-back .brand-seal { --tile-width: 34px; --tile-height: 36px; --tile-rest: 2px; border-radius: 6px; font-size: 23px; line-height: 1; }
-.kanji-focus-back-label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 10px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--surface-raised); color: var(--text); font-size: 14px; font-weight: 550; white-space: nowrap; }
-.kanji-focus-back:hover .kanji-focus-back-label { background: var(--hover); }
+/* The tile of the header, which goes to the page, and the way back to what is under the view. */
+.kanji-focus-ways { display: flex; flex: none; align-items: center; gap: 10px; }
+.kanji-focus-home { position: relative; padding: 0; border: 0; border-radius: 6px; background: none; }
+.kanji-focus-home .brand-seal { --tile-width: 34px; --tile-height: 36px; --tile-rest: 2px; border-radius: 6px; font-size: 23px; line-height: 1; }
+.kanji-focus-back { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 10px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--surface-raised); color: var(--text); font-size: 14px; font-weight: 550; white-space: nowrap; }
+.kanji-focus-back:hover { background: var(--hover); }
+.kanji-focus-back-name { font-family: var(--japanese); }
 .kanji-focus-back svg, .kanji-focus-step svg { width: 18px; height: 18px; flex-shrink: 0; }
 .kanji-focus-nav { display: flex; align-items: center; gap: 6px; }
 .kanji-focus-bar .theme-button { flex: none; width: 40px; height: 40px; }
@@ -1470,7 +1472,11 @@ button.word-card-kanji:hover { background: var(--hover); }
   .section-nav-support .section-link:first-child { margin-inline-start: auto; }
 }
 /* No room for them on phones. */
-@media (max-width: 720px) { .kanji-focus-bar :is(.brand-seal, .theme-button) { display: none; } }
+@media (max-width: 720px) { .kanji-focus-bar :is(.kanji-focus-home, .theme-button) { display: none; } }
+@media (max-width: 520px) {
+  /* Beside the arrows only a short place fits: «Volver a Kanjis», «Volver a 四個»; a longer place is only read out. */
+  .kanji-focus-bar:has(.kanji-focus-nav:not([hidden])) .kanji-focus-back-more[data-long] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
 /* No room beside the arrows: a line of its own under them, unless it would only say again that they are all. */
 @media (max-width: 900px) {
   .kanji-focus-bar-content { flex-wrap: wrap; }
@@ -1599,14 +1605,13 @@ button.word-card-kanji:hover { background: var(--hover); }
   /* The full-screen bar keeps the arrows without the next kanji; a kanji outside the list takes two lines. */
   .kanji-focus-step-kanji { display: none; }
   .kanji-focus-position { white-space: normal; max-width: 72px; }
-  .related-view .kanji-focus-back-more { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 }
 @media (max-width: 370px) {
   /* Two lines down to 320 px, also with Adjetivos y adverbios in bold. */
   .section-link { padding-inline: 6px; }
-  /* The full-screen bar fits «Todos los kanji» from 375 px; below, «Todos» alone, and the rest is still read out. */
-  .kanji-focus-back-label { padding-inline: 8px 12px; }
-  .kanji-focus-back-more { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  /* Beside the arrows, «Volver» alone. */
+  .kanji-focus-back { padding-inline: 8px 12px; }
+  .kanji-focus-bar:has(.kanji-focus-nav:not([hidden])) .kanji-focus-back-more { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1639,7 +1644,8 @@ button.word-card-kanji:hover { background: var(--hover); }
   .related-detail .related-star-actions { --action-height: 32px; }
   .related-correction-button { position: relative; }
   .related-correction-button::after { content: ''; position: absolute; inset: -11px -8px; }
-  .kanji-focus-back-label { min-height: 44px; }
+  .kanji-focus-home::after { content: ''; position: absolute; inset: -4px -5px; }
+  .kanji-focus-back { min-height: 44px; }
   .kanji-focus-bar .theme-button { width: 44px; height: 44px; }
   .kanji-focus-step { min-width: 44px; height: 44px; }
 }

@@ -23,6 +23,7 @@ import type { PronunciationControls } from './pronunciation-ui.ts';
 import { otherSentences, renderSentence } from './sentence-ui.ts';
 import type { Difficulty } from './types.ts';
 import { createViewBar } from './view-bar.ts';
+import { stackView } from './view-stack.ts';
 
 /** What the sheet uses of the page around it. */
 export interface RelatedTools {
@@ -41,13 +42,8 @@ export interface RelatedSheet {
   use(index: RelatedIndex): void;
   /** Show what there is about the search, or fold away when there is nothing. */
   update(query: string, section: NavigationSection | undefined): void;
-  /**
-   * Open, change or close the view with everything as the address says (`?word=`). `pushed` unless the site opens on it:
-   * then closing it goes back in the history, and the focus to the link that opened it, if there was one.
-   */
-  follow(pushed: boolean, from?: HTMLElement): void;
-  /** Close it without touching the address, because its section leaves the page. */
-  dismiss(): void;
+  /** Open the view with everything about an entry, from a link, which gets the focus back. */
+  open(id: string, from: HTMLElement): void;
 }
 
 const chevron = (path: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
@@ -58,15 +54,6 @@ const listSize = 6;
 const stripSize = 12;
 /** More words than fit in a line, however short they are. */
 const lineSize = 12;
-/** The search parameter of the view with everything: the id of its entry. */
-const wordParameter = 'word';
-const addressWord = () => new URL(window.location.href).searchParams.get(wordParameter);
-function wordAddress(id: string | null): URL {
-  const url = new URL(window.location.href);
-  if (id === null) url.searchParams.delete(wordParameter);
-  else url.searchParams.set(wordParameter, id);
-  return url;
-}
 const levelNames = Object.entries(difficultyLabels) as [Difficulty, string][];
 
 const levelDots = (difficulty: Difficulty | null) => (difficulty === null ? null : difficultyBadge(difficulty, 'related-level'));
@@ -431,15 +418,12 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
   /**
    * Everything about the result picked, over the whole window, as the view of a kanji (kanji-ui.ts), with its look and its
    * manners: at the left the word, its kanji and its words; at the right, all of its sentences. Its arrows step through
-   * the results, and the card behind follows them. It travels in the address, so the browser's Back closes it. The window
-   * of a kanji opens over it.
+   * the results, and the card behind follows them. It travels in the address (`?word=`): view-stack.ts opens and closes
+   * it, over the view of a kanji or under it.
    */
   function setupEverything() {
     const view = node('dialog', 'related-view');
     view.setAttribute('aria-labelledby', 'related-view-title');
-    const backLabel = node('span', '', 'Volver');
-    const backTo = node('span', 'kanji-focus-back-more');
-    backLabel.append(backTo);
     const steps = node('nav', 'kanji-focus-nav');
     const arrow = (direction: 'previous' | 'next') => {
       const button = node('button', 'kanji-focus-step');
@@ -452,10 +436,11 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     const after = arrow('next');
     const position = node('span', 'kanji-focus-position');
     steps.append(before, position, after);
-    const { element: bar, back, context } = createViewBar(backLabel, steps);
+    const bar = createViewBar(steps);
+    const { back, context } = bar;
     const title = node('h2', 'visually-hidden');
     title.id = 'related-view-title';
-    // Stepping keeps the focus on the arrow, so the new word is announced here.
+    // The dialog stays from one word to another, so the new one is announced here.
     const news = node('p', 'visually-hidden');
     news.setAttribute('role', 'status');
     const body = node('div', 'related-view-body shell');
@@ -469,15 +454,11 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
     intro.append(frame, parts, allWords);
     const said = node('section', 'related-view-sentences');
     body.append(intro, said);
-    view.append(bar, title, news, body);
+    view.append(bar.element, title, news, body);
     document.body.append(view);
 
     let entryId = '';
-    let opener: HTMLElement | null = null;
-    // Whether its address is an entry of the history that this page added: closing it goes back to the search.
-    let added = false;
-    let leaving = false;
-    let pageTitle = document.title;
+    let written = '';
 
     const heading = (text: string, count: number) => {
       const result = node('h3', 'related-view-heading', text);
@@ -508,7 +489,10 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       hush(view);
       // The arrows of the keyboard only work with the focus in the view, which may be on something of the last word.
       const focused = body.contains(document.activeElement);
+      // From another one, in the same dialog: nothing else says that it has changed.
+      news.textContent = entryId ? `${entry.written}, ${entry.meaning}.` : '';
       entryId = entry.id;
+      written = entry.written;
       title.textContent = `Todo sobre ${entry.written}`;
       const status = node('p', 'audio-status');
       status.setAttribute('role', 'status');
@@ -532,9 +516,6 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       // The arrows go through the results of the search, if it is one of them.
       const place = shown?.results.findIndex((result) => result.entry.id === entry.id) ?? -1;
       steps.hidden = place < 0 || shown!.results.length < 2;
-      const section = last?.[1];
-      // From the card of a word (word-card.ts) it can open over the window of a kanji, which is what it goes back to.
-      backTo.textContent = document.querySelector('.kanji-dialog[open]:not(.word-dialog)') ? '' : place >= 0 || !section ? ' a la búsqueda' : ` a ${section.label}`;
       // The search it comes from, also when it is its only result.
       context.hidden = place < 0;
       if (place >= 0) {
@@ -547,105 +528,57 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
         paintStep(before, previousIcon, 'anterior', shown!.results[place - 1]);
         paintStep(after, nextIcon, 'siguiente', shown!.results[place + 1]);
       }
-      document.title = `${entry.written} · 80kanjis`;
       view.scrollTop = 0;
       if (focused) back.focus({ preventScroll: true });
       settle();
     }
     /** Beside many sentences, the word stays in sight; when it is taller than the window, from its end. */
     function settle() {
-      intro.style.setProperty('--stay', `${Math.min(bar.offsetHeight + 28, view.clientHeight - intro.offsetHeight - 24)}px`);
+      intro.style.setProperty('--stay', `${Math.min(bar.element.offsetHeight + 28, view.clientHeight - intro.offsetHeight - 24)}px`);
     }
     new ResizeObserver(settle).observe(intro);
     window.addEventListener('resize', settle);
 
-    function present(entry: RelatedEntry, detail: RelatedDetail) {
-      const was = document.title;
-      if (!view.open) {
-        pageTitle = was;
-        pronunciation.stop();
-        view.showModal();
-      }
-      show(entry, detail);
-      back.focus({ preventScroll: true });
-    }
+    const placeOf = (id: string) => shown?.results.findIndex((result) => result.entry.id === id) ?? -1;
+    const stack = stackView('word', {
+      dialog: view,
+      bar,
+      find(id) {
+        const place = placeOf(id);
+        // The card and the list behind go along: closing the view finds the last one seen.
+        if (place >= 0 && place !== chosen) pick(place);
+        const found = place >= 0 ? { entry: shown!.results[place].entry, detail: detailed! } : index?.about(id, level);
+        return found ? () => show(found.entry, found.detail) : undefined;
+      },
+      name: () => written,
+      // The card may show another word by now, with another button.
+      returnFocus: (opener) => (opener?.isConnected ? opener : star.querySelector<HTMLElement>('.related-more'))?.focus({ preventScroll: true }),
+      closed() {
+        hush(view);
+        said.replaceChildren();
+        news.textContent = entryId = '';
+      },
+    });
     function step(by: 1 | -1) {
-      const place = shown?.results.findIndex((result) => result.entry.id === entryId) ?? -1;
+      const place = placeOf(entryId);
       const next = place < 0 ? undefined : shown!.results[place + by];
-      if (!next) return;
-      // The card and the list behind go along: closing the view finds the last one seen.
-      pick(place + by);
-      show(next.entry, detailed!);
-      history.replaceState(history.state, '', wordAddress(next.entry.id));
-      news.textContent = `${next.entry.written}, ${next.entry.meaning}. ${position.textContent}.`;
+      if (next && stack.move(next.entry.id)) news.textContent = `${next.entry.written}, ${next.entry.meaning}. ${position.textContent}.`;
     }
 
-    back.addEventListener('click', () => view.close());
     view.addEventListener('keydown', (event) => {
       const by = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
       if (by === 0 || steps.hidden || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       step(by);
     });
-    view.addEventListener('close', () => {
-      hush(view);
-      said.replaceChildren();
-      news.textContent = '';
-      if (leaving) {
-        leaving = added = false;
-        opener = null;
-        return;
-      }
-      document.title = pageTitle;
-      if (addressWord() !== null) {
-        if (added) history.back();
-        else history.replaceState(history.state, '', wordAddress(null));
-      }
-      added = false;
-      // The card may show another word by now, with another button.
-      (opener?.isConnected ? opener : star.querySelector<HTMLElement>('.related-more'))?.focus({ preventScroll: true });
-      opener = null;
-    });
 
-    return {
-      open() {
-        if (!shown || !detailed) return;
-        opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        const { entry } = shown.results[chosen];
-        present(entry, detailed);
-        history.pushState(history.state, '', wordAddress(entry.id));
-        added = true;
-      },
-      follow(pushed: boolean, from?: HTMLElement) {
-        const id = addressWord();
-        if (id === null) {
-          if (view.open) view.close();
-          return;
-        }
-        if (!index || (view.open && id === entryId)) return;
-        const place = shown?.results.findIndex((result) => result.entry.id === id) ?? -1;
-        if (place >= 0) pick(place);
-        const found = place >= 0 ? { entry: shown!.results[place].entry, detail: detailed! } : index.about(id, level);
-        if (!found) {
-          history.replaceState(history.state, '', wordAddress(null));
-          if (view.open) view.close();
-          return;
-        }
-        // From one word to another without closing it, it still goes back to where it was opened from.
-        const inside = view.open;
-        if (from && !inside) opener = from;
-        present(found.entry, found.detail);
-        if (!inside) added = pushed;
-      },
-      dismiss() {
-        if (!view.open) return;
-        leaving = true;
-        view.close();
-      },
+    return (id: string, opener: HTMLElement | null) => {
+      if (!view.open) pronunciation.stop();
+      stack.open(id, opener);
     };
   }
 
-  const everything = setupEverything();
+  const openEverything = setupEverything();
 
   /** The drop-down shows what a button of the sheet did, and takes the focus of that button, which is gone. */
   function choose(choice: Difficulty | 'all') {
@@ -721,7 +654,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
       more.setAttribute('aria-haspopup', 'dialog');
       // It covers the text, which may be cut: this shows it whole.
       more.title = [entry.meaning, entry.note].filter(Boolean).join('. ');
-      more.addEventListener('click', () => everything.open());
+      more.addEventListener('click', () => openEverything(entry.id, more));
       star.querySelector('.related-star-actions')!.prepend(more);
     }
     if (changed('words', [detailed.words, query, difficulty.value])) {
@@ -811,8 +744,7 @@ export function setupRelated({ host, input, sections, difficulty, pronunciation,
 
   return {
     update,
-    follow: (pushed, from) => everything.follow(pushed, from),
-    dismiss: () => everything.dismiss(),
+    open: openEverything,
     use(next) {
       index = next;
       for (const part of Object.keys(drawn) as (keyof typeof drawn)[]) drawn[part] = '';
