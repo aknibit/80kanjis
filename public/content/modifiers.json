@@ -1993,15 +1993,15 @@
           "form": "present-affirmative"
         },
         {
-          "written": "そぼの ちょう子は 先しゅうまで よろしかったです。",
-          "reading": "そぼの ちょうしは せんしゅうまで よろしかったです。",
-          "meaning": "Mi abuela estuvo bien de salud hasta la semana pasada.",
+          "written": "おばあさんの ちょう子は 先しゅうまで よろしかったです。",
+          "reading": "おばあさんの ちょうしは せんしゅうまで よろしかったです。",
+          "meaning": "Su abuela estuvo bien de salud hasta la semana pasada.",
           "form": "past-affirmative"
         },
         {
-          "written": "ちちの ちょう子は あまり よろしくないです。",
-          "reading": "ちちの ちょうしは あまり よろしくないです。",
-          "meaning": "Mi padre no está muy bien de salud.",
+          "written": "先生の ちょう子は あまり よろしくないです。",
+          "reading": "せんせいの ちょうしは あまり よろしくないです。",
+          "meaning": "El profesor no está muy bien de salud.",
           "form": "present-negative"
         },
         {

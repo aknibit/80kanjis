@@ -1946,7 +1946,7 @@
       "romaji": "demasu",
       "meaning": "salir (de un sitio); salir (en la tele)",
       "group": "main",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet",
       "note": "Con を o から: salir de un sitio. Con に: salir en la televisión.",
       "examples": [
@@ -2275,7 +2275,7 @@
       "romaji": "keshimasu",
       "meaning": "borrar; apagar",
       "group": "main",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet",
       "examples": [
         {
@@ -2744,13 +2744,13 @@
       "romaji": "renshuu shimasu",
       "meaning": "practicar",
       "group": "expressions",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "sourceId": "course-spreadsheet",
       "examples": [
         {
-          "written": "わたしは まい日 かん字を れんしゅう します。",
-          "reading": "わたしは まいにち かんじを れんしゅう します。",
-          "meaning": "Practico kanji todos los días.",
+          "written": "わたしは まい日 日本ごを れんしゅう します。",
+          "reading": "わたしは まいにち にほんごを れんしゅう します。",
+          "meaning": "Practico japonés todos los días.",
           "form": "present-affirmative"
         },
         {
@@ -2760,9 +2760,9 @@
           "form": "past-affirmative"
         },
         {
-          "written": "あには あまり うたを れんしゅう しません。",
-          "reading": "あには あまり うたを れんしゅう しません。",
-          "meaning": "Mi hermano mayor no practica mucho las canciones.",
+          "written": "あには うたを れんしゅう しません。",
+          "reading": "あには うたを れんしゅう しません。",
+          "meaning": "Mi hermano mayor no practica las canciones.",
           "form": "present-negative"
         },
         {

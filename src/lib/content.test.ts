@@ -218,7 +218,7 @@ test('counter group and difficulty filters combine, and each counts what the oth
   // Lexicon sections combine them the same way: easy food.
   const vocabulary = documents.get('vocabulary') as LexiconDocument;
   const easyFood = filterByGroupAndDifficulty(vocabulary.entries, 'topic-5', 'easy');
-  assert.equal(easyFood.entries.length, 36);
+  assert.equal(easyFood.entries.length, 38);
   assert.ok(easyFood.entries.every((entry) => entry.group === 'topic-5' && entry.difficulty === 'easy'));
   assert.equal(easyFood.difficultyCounts('all'), 68);
   assert.equal(easyFood.difficultyCounts('easy') + easyFood.difficultyCounts('medium') + easyFood.difficultyCounts('hard'), 68);

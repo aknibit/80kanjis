@@ -715,7 +715,7 @@
       "romaji": "obousan",
       "meaning": "monje",
       "group": "topic-1",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -786,7 +786,7 @@
       "romaji": "kagakusha",
       "meaning": "químico, científico",
       "group": "topic-1",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -2040,7 +2040,7 @@
       "romaji": "tiiruumu",
       "meaning": "salón de té (estilo occidental)",
       "group": "topic-3",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -2060,7 +2060,7 @@
       "romaji": "apaato",
       "meaning": "apartamento (piso)",
       "group": "topic-3",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -2141,7 +2141,7 @@
       "romaji": "chekkuauto",
       "meaning": "check-out, salida (del hotel)",
       "group": "topic-3",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "sourceId": "course-spreadsheet",
       "note": "También se usa como verbo con します."
     },
@@ -3395,7 +3395,7 @@
       "romaji": "sumuujii",
       "meaning": "batido de fruta (smoothie)",
       "group": "topic-5",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -3467,7 +3467,7 @@
       "romaji": "kurowassan",
       "meaning": "croissant",
       "group": "topic-5",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -3487,7 +3487,7 @@
       "romaji": "fondan",
       "meaning": "fondant (de chocolate)",
       "group": "topic-5",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4735,7 +4735,7 @@
       "romaji": "kaibutsu",
       "meaning": "monstruo",
       "group": "topic-9",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4765,7 +4765,7 @@
       "romaji": "hontoni",
       "meaning": "de verdad, realmente",
       "group": "topic-9",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet",
       "note": "Forma coloquial de ほんとうに; a veces se usa como intensificador."
     },
@@ -4930,7 +4930,7 @@
       "romaji": "tio",
       "meaning": "Tió (tronco de Navidad catalán)",
       "group": "topic-9",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "sourceId": "course-spreadsheet"
     },
     {
@@ -4951,7 +4951,7 @@
       "romaji": "kirisuto",
       "meaning": "Cristo",
       "group": "topic-9",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "sourceId": "course-spreadsheet",
       "note": "キリストきょう: cristianismo."
     },
@@ -5689,7 +5689,7 @@
       "romaji": "mouichido",
       "meaning": "otra vez, una vez más",
       "group": "topic-10",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet",
       "note": "Más formal que もう一かい."
     },
@@ -5700,7 +5700,7 @@
       "romaji": "mouikkai",
       "meaning": "otra vez, una vez más",
       "group": "topic-10",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sourceId": "course-spreadsheet",
       "note": "Más coloquial que もう一ど."
     },
