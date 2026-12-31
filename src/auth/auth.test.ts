@@ -99,9 +99,11 @@ test('public configuration has only public identifiers and production callback/l
   assert.throws(() => validateConfig({ ...config, cognitoDomain: 'https://user:password@example.test' }));
 });
 
-test('return navigation keeps every parameter of the study', () => {
-  const study = config.siteUrl + '?section=verbs&q=comer&group=g1&difficulty=easy&mode=flashcards&kanji=%E6%B0%B4&word=verb-tabemasu';
-  assert.equal(new URL(safeReturnTo(study, config)).search, new URL(study).search);
+test('return navigation keeps every parameter of the study, and which view is on top', () => {
+  const study = config.siteUrl + '?section=verbs&q=comer&group=g1&difficulty=easy&mode=flashcards';
+  for (const views of ['&kanji=%E6%B0%B4&word=verb-tabemasu', '&word=verb-tabemasu&kanji=%E6%B0%B4']) {
+    assert.equal(new URL(safeReturnTo(study + views, config)).search, new URL(study + views).search);
+  }
 });
 
 test('return navigation rejects external, sibling project and callback URLs and strips OAuth parameters', () => {

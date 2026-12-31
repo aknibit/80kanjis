@@ -5,15 +5,13 @@
     npm run audio                    # solo lo nuevo o cambiado
     npm run audio -- --all           # todo
 
-Escribe un MP3 por palabra del vocabulario (public/collection.json) en public/audio/words/,
-uno por frase de los kanji (public/content/kanji-sentences.json) en public/audio/sentences/
-uno por frase de los contadores (la columna «Frase» de public/content/counters.json) en
-public/audio/counters/, uno por cada una de las cuatro formas de los verbos
-(public/content/verbs.json) en public/audio/verbs/ y uno por cada ejemplo de los adjetivos
-y los adverbios (public/content/modifiers.json) en public/audio/modifiers/, cada carpeta con
-su registro en generation.json. El nombre de una
+Escribe un MP3 por palabra de los kanji (public/collection.json) en public/audio/words/, uno
+por frase de los kanji (public/content/kanji-sentences.json) en public/audio/sentences/ y uno
+por frase de cada sección que declara su carpeta en public/content/navigation.json (`audio`):
+la columna «Frase» de los contadores y los ejemplos de las palabras. Cada carpeta lleva su
+registro en generation.json. El nombre de una
 palabra sale de sus caracteres (4e00-3064.mp3 es 一つ); el de una frase de un kanji, del
-kanji y de su posición (4e00-s1.mp3 es la primera sencilla de 一), y el de una frase de un
+kanji y de su posición (4e00-s1.mp3 es la primera básica de 一), y el de una frase de un
 contador, del contador y del número (hon-3.mp3 es la de 三本; hon-q.mp3, la de la pregunta),
 y el de un verbo o un adjetivo, de su id y de la forma (verb-okimasu-past-negative.mp3 es
 起きませんでした), o de su posición si no tiene forma (adverb-totemo-1.mp3),
@@ -34,8 +32,18 @@ Antes de sintetizar, el script comprueba que lo que leería el motor coincide co
 lectura en kana de cada palabra y cada frase. Si no coincide, no escribe nada y las
 lista: corrígelas con una palabra del diccionario (DICTIONARY), una escritura estándar
 (WORD_SPELLINGS, solo para palabras) o una sustitución (REPLACEMENTS, solo para frases).
-El motor respeta el acento del diccionario, pero la comprobación no lo ve: revísalo al
-añadir palabras.
+El motor respeta el acento del diccionario, pero la comprobación no lo ve, ni las pausas:
+revísalos al añadir palabras.
+
+Al corregir una lectura:
+- Prueba por este orden: DICTIONARY, WORD_SPELLINGS (nunca con un homófono) y REPLACEMENTS
+  (con el contexto justo para no tocar otras frases). Un número con contador, en cifras: 8本.
+- Compara el campo «kana» de los generation.json antes y después: solo debe cambiar lo que
+  querías, y ningún grupo (/) debe empezar en mitad de un bloque.
+- No uses tempoDynamicsScale ni pitchScale.
+
+Ningún nativo ha revisado el audio. Dudosos: きゅうふん en 「今 ごご 一時 九分です。」, ななにん,
+さんば, じゅっぱ, なんば y なんぞく.
 """
 
 from __future__ import annotations
@@ -56,14 +64,13 @@ import urllib.parse
 import urllib.request
 import uuid
 import wave
+from functools import partial
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COLLECTION = ROOT / 'public/collection.json'
 SENTENCES = ROOT / 'public/content/kanji-sentences.json'
-COUNTERS = ROOT / 'public/content/counters.json'
-VERBS = ROOT / 'public/content/verbs.json'
-MODIFIERS = ROOT / 'public/content/modifiers.json'
+NAVIGATION = ROOT / 'public/content/navigation.json'
 AUDIO = ROOT / 'public/audio'
 WORK = ROOT / 'tmp/aivisspeech'
 
@@ -101,14 +108,12 @@ REPLACEMENTS = [
      'reason': 'En hiragana, el motor une は y うた: ちち / はうたが. 歌が suena igual; ははは うたが ya lo lee bien.'},
     {'from': '先月は えを', 'to': '先月は 絵を',
      'reason': 'En hiragana, el motor une は y え en はえ (蝿). 絵を suena igual.'},
-    {'from': 'は えいご', 'to': 'は 英語',
-     'reason': 'Tras は, el motor une は y え (はえ, mosca): わたしはえ / いごの. 英語 suena igual.'},
+    {'from': 'えいご', 'to': '英語',
+     'reason': 'El motor dice エ\'イゴ y, tras は, lo une en はえ (蝿): わたしはえ / いごの. 英語 suena igual, sin caída.'},
     {'from': 'かしま', 'to': '貸しま',
      'reason': 'El motor agrupa にさつか / しました. 貸しました suena igual; en las cuatro formas del verbo, para que suenen igual.'},
     {'from': '先しゅう', 'to': '先週',
      'reason': 'El motor lee 先 como さき (さきしゅう). 先週 suena igual: せんしゅう.'},
-    {'from': ' いしゃ', 'to': ' 医者',
-     'reason': 'Tras は, el motor oye はいしゃ (歯医者). 医者 suena igual; una palabra いしゃ en el diccionario partiría かいしゃ.'},
     {'from': '下で', 'to': 'したで',
      'reason': 'El motor lee 下で como もとで. したで suena igual; una palabra 下 en el diccionario estropearía 川下, 下校 y 下手.'},
     {'from': '今しゅう', 'to': '今週',
@@ -117,25 +122,31 @@ REPLACEMENTS = [
      'reason': 'En las negativas de きたない, el motor separa きた / なく. 汚く conserva la palabra y su lectura.'},
     {'from': '十まで', 'to': 'とおまで',
      'reason': 'Contando con つ, diez es とお; el motor dice じゅうまで.'},
-    {'from': 'かいしゃいんが', 'to': '会社員が',
-     'reason': 'El motor parte かいしゃいん en かい y しゃいん. 会社員 suena igual; en かいしゃいんです ya acierta.'},
-    {'from': 'かいしゃいんは', 'to': '会社員は', 'reason': 'Como en かいしゃいんが: el motor agrupa その かい / しゃいんは.'},
+    {'from': 'かいしゃいん', 'to': '会社員',
+     'reason': 'El motor lo parte en かい / しゃいん. 会社員 suena igual, con su acento [3]. Va antes que かいしゃ.'},
+    {'from': 'かいしゃ', 'to': '会社', 'reason': 'El motor dice カ\'イシャ. 会社 suena igual, sin caída. Va antes que いしゃ.'},
+    {'from': 'いしゃ', 'to': '医者',
+     'reason': 'El motor dice イ\'シャ y, tras は, oye はいしゃ (歯医者). 医者 suena igual, sin caída.'},
     # Words in hiragana that the engine cuts in the wrong place, although the moras are right.
     {'from': 'きのう まんがを', 'to': '昨日 まんがを', 'reason': 'El motor agrupa きの / うまんがを. 昨日 suena igual.'},
     {'from': 'にわに カラス', 'to': '庭に カラス', 'reason': 'Tras まいあさ, el motor oye に わに (cocodrilo). 庭に suena igual.'},
     {'from': 'どうぶつえん', 'to': '動物園', 'reason': 'El motor agrupa どう / ぶつえん. 動物園 suena igual, con su acento [4].'},
     {'from': 'あさ 五時', 'to': '朝 五時', 'reason': 'El motor agrupa あ / さごじに. 朝 suena igual.'},
-    {'from': 'あさの ぎゅうにゅう', 'to': '朝の ぎゅうにゅう', 'reason': 'El motor agrupa あ / さの. 朝 suena igual.'},
+    {'from': 'あさの', 'to': '朝の', 'reason': 'El motor agrupa あ / さの. 朝 suena igual.'},
+    {'from': '左がわに', 'to': '左側に', 'reason': 'El motor agrupa ひだりが / わにつくえが, y se oye わに (cocodrilo). 左側 suena igual.'},
+    {'from': '右がわに 雑誌', 'to': '右側に 雑誌', 'reason': 'Como en 左がわに. Solo aquí: en 右がわに あります ya acierta.'},
+    {'from': 'こく王', 'to': '国王', 'reason': 'El motor agrupa こく / おうは. 国王 suena igual.'},
+    {'from': '火のこ', 'to': '火の粉', 'reason': 'El motor agrupa ひの / こは. 火の粉 suena igual, como la palabra suelta.'},
+    {'from': 'ひるごはん', 'to': '昼ごはん', 'reason': 'El motor lo parte en ひる / ごはん. 昼ごはん suena igual, con su acento [3].'},
     {'from': 'えきの 人', 'to': '駅の 人', 'reason': 'El motor agrupa え / きのひとは. 駅 suena igual.'},
     {'from': '口が いた', 'to': '口が 痛', 'reason': 'El motor dice こうが いた. Con 痛い lee くちが, y suena igual.'},
     {'from': 'の りょうは', 'to': 'の 寮は', 'reason': 'El motor lee el は de りょうは como «ha», no como partícula. 寮は suena igual.'},
-    {'from': 'あさの 六時', 'to': '朝の 六時', 'reason': 'Como en あさの ぎゅうにゅう: el motor agrupa あ / さの.'},
     {'from': 'えきの じどうはんばいき', 'to': '駅の 自動販売機',
      'reason': 'El motor agrupa じどうはんば / いきは. 自動販売機 suena igual, en un grupo.'},
+    {'from': 'あには うたを', 'to': 'あには 歌を', 'reason': 'El motor une は y うた: あに / はうたを. 歌 suena igual.'},
     # Words in hiragana that the engine says with the accent of another word, or with none.
     {'from': 'おとうと', 'to': '弟', 'reason': 'En hiragana, el motor lo dice sin caída. 弟 suena igual, con su acento [4].'},
-    {'from': 'いもうとは いつも', 'to': '妹は いつも', 'reason': 'El motor dice イモ\'オト. 妹 suena igual, con su acento [4].'},
-    {'from': 'わたしの いもうと', 'to': 'わたしの 妹', 'reason': 'Como en いもうとは いつも.'},
+    {'from': 'いもうと', 'to': '妹', 'reason': 'El motor dice イモ\'オト. 妹 suena igual, con su acento [4].'},
     {'from': 'そふは', 'to': '祖父は', 'reason': 'El motor dice ソフ\'. 祖父 suena igual, con su acento [1].'},
     {'from': 'そぼは', 'to': '祖母は', 'reason': 'El motor dice ソボ\'. 祖母 suena igual, con su acento [1].'},
     {'from': 'そぼの', 'to': '祖母の', 'reason': 'Como en そぼは.'},
@@ -143,8 +154,40 @@ REPLACEMENTS = [
     {'from': ' おいは', 'to': ' 甥は', 'reason': 'El motor lo une a きのう y lo dice como la interjección おい. 甥 suena igual, sin caída.'},
     {'from': 'の いえは', 'to': 'の 家は', 'reason': 'El motor dice イ\'エ, como いえ («no»). 家 suena igual, con su acento [2].'},
     {'from': 'なつの', 'to': '夏の', 'reason': 'El motor dice ナ\'ツ. 夏 suena igual, con su acento [2].'},
-    {'from': 'けさの でんわは', 'to': '今朝の でんわは', 'reason': 'El motor une けさの y でんわ y dice デ\'ンワ. 今朝 suena igual.'},
     {'from': ' へんで', 'to': ' 変で', 'reason': 'En hiragana, el motor lo dice sin caída. 変 suena igual, con su acento [1]. Con el espacio, no toca 大へん.'},
+    {'from': 'けさの', 'to': '今朝の', 'reason': 'El motor lo une a la palabra siguiente y lo dice sin caída. 今朝 suena igual, con su acento [1].'},
+    {'from': 'らい年', 'to': '来年',
+     'reason': 'El motor dice ライ\'ネン y, tras は, une はらい (払い). 来年 suena igual, sin caída; en el diccionario se uniría a 大学.'},
+    {'from': 'きょ年', 'to': '去年',
+     'reason': 'El motor lo dice sin caída. 去年 suena igual, con su acento [1]; en el diccionario se uniría a しょうせつ.'},
+    {'from': 'おさけ', 'to': 'お酒', 'reason': 'El motor dice オサ\'ケ. お酒 suena igual, sin caída.'},
+    {'from': 'くつした', 'to': '靴下', 'reason': 'Con la palabra 靴下 del diccionario, y su acento [2].'},
+    {'from': 'ひこうき', 'to': '飛行機', 'reason': 'En hiragana, el motor lo dice sin caída. 飛行機 suena igual, con su acento [2].'},
+    {'from': 'ふゆは', 'to': '冬は', 'reason': 'El motor dice フ\'ユ. 冬 suena igual, con su acento [2].'},
+    {'from': 'きれいな', 'to': '綺麗な', 'reason': 'El motor lo une a la palabra siguiente, con un acento que no es suyo. 綺麗 suena igual, con su acento [1].'},
+    {'from': 'が すき', 'to': 'が 好き', 'reason': 'El motor lo dice sin caída. 好き suena igual, con su acento [2].'},
+    {'from': 'が きらいです', 'to': 'が 嫌いです', 'reason': 'El motor dice キ\'ライ. 嫌い suena igual, sin caída. En las negativas ya acierta.'},
+    {'from': 'が きらいでした', 'to': 'が 嫌いでした', 'reason': 'Como en が きらいです.'},
+    {'from': 'ひまでした', 'to': '暇でした', 'reason': 'El motor dice ヒマデシ\'タ. 暇 suena igual, sin caída.'},
+    {'from': '水を 一杯', 'to': '水を 1杯', 'reason': 'El motor lo dice como «lleno», sin caída; con la cifra, como cantidad, con su acento [1].'},
+    {'from': ' いいです', 'to': ' イイです', 'reason': 'El motor lo dice sin caída. En katakana suena igual, con su acento [1].'},
+    {'from': 'の 休みは', 'to': 'の ヤスミは', 'reason': 'El motor lo dice sin caída. ヤスミ está en el diccionario; una palabra 休み allí partiría 休みます.'},
+    {'from': ' 休みです', 'to': ' ヤスミです', 'reason': 'Como en の 休みは.'},
+    # The time of the day, on its own before the rest: without its accent, or said as one word with what follows.
+    {'from': 'は あさ ', 'to': 'は 朝 ', 'reason': 'El motor lo une a は y lo dice sin caída. 朝 suena igual, con su acento [1].'},
+    {'from': 'あさ ともだち', 'to': '朝 ともだち', 'reason': 'El motor lo dice sin caída. 朝 suena igual.'},
+    {'from': 'あさ 水', 'to': '朝、水', 'reason': 'Como en あさ ともだち; con la coma, porque 朝 水 se lee あさみ.'},
+    {'from': 'ひるに', 'to': '昼に', 'reason': 'El motor dice ヒ\'ル (sanguijuela). 昼 suena igual, con su acento [2].'},
+    {'from': 'ひるまで', 'to': '昼まで', 'reason': 'Como en ひるに.'},
+    {'from': 'よる ', 'to': '夜 ', 'reason': 'El motor lo dice sin caída. 夜 suena igual, con su acento [1].'},
+    {'from': 'ごぜん', 'to': '午前', 'reason': 'El motor lo dice sin caída. 午前 suena igual, con su acento [1].'},
+    {'from': 'ごご', 'to': '午後', 'reason': 'Como en ごぜん.'},
+    {'from': 'あさって ', 'to': 'あさって、', 'reason': 'Sin la coma, el motor lo une a la palabra siguiente. Su acento [2] está en el diccionario.'},
+    {'from': 'らい月 家族', 'to': '来月 家族', 'reason': 'El motor los une. 来月 suena igual, con su acento [1].'},
+    {'from': 'から ほしが', 'to': 'から 星が', 'reason': 'El motor lo une a ここから y dice ホ\'シ. 星 suena igual, sin caída.'},
+    {'from': 'その みちは', 'to': 'その 道は', 'reason': 'El motor dice ミ\'チ. 道 suena igual, sin caída.'},
+    {'from': 'さいごまで さじを', 'to': '最後まで さじを',
+     'reason': 'El motor dice さいごまでさじを en un grupo, con un solo acento. 最後 suena igual, con su acento [1].'},
     {'from': '一時 九分', 'to': '一時 きゅうふん',
      'reason': 'El motor agrupa いち / じきゅうふん, también con cifras; así, いちじ / きゅうふん, aunque sin la caída de キュ\'ウフン.'},
     # A numeral in figures takes the engine's own rules for counters (sound changes and accent), which it skips
@@ -243,6 +286,55 @@ DICTIONARY = [
      'reason': 'Los contadores lo leen なんぞく; el motor dice なんそく. Acento [1], el que da a なんそく.'},
     {'surface': 'まあまあ', 'pronunciation': 'マアマア', 'accentType': 1, 'wordType': 'COMMON_NOUN',
      'reason': 'El motor dice まあ / まあ, en dos grupos; así es una palabra, con acento [1] (マ\'アマア).'},
+    {'surface': 'ちょう子', 'pronunciation': 'チョーシ', 'accentType': 0, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento de 調子, sin caída; el motor dice ちょうこ.'},
+    {'surface': 'ふじ山', 'pronunciation': 'フジサン', 'accentType': 1, 'wordType': 'PROPER_NOUN',
+     'reason': 'Acento [1] de 富士山; el motor dice フジ\'サン.'},
+    {'surface': 'でん気', 'pronunciation': 'デンキ', 'accentType': 1, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [1] de 電気; el motor lo parte en でん / き.'},
+    # Everyday words that the engine says with the accent of another one. The accents are those of UniDic.
+    {'surface': 'えき', 'pronunciation': 'エキ', 'accentType': 1, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [1] de 駅; el motor dice エキ\'ワ.'},
+    {'surface': 'みせ', 'pronunciation': 'ミセ', 'accentType': 2, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [2] de 店; el motor dice ミ\'セ.'},
+    {'surface': 'かみ', 'pronunciation': 'カミ', 'accentType': 2, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [2] de 紙; el motor dice カ\'ミ, o sin caída.'},
+    {'surface': 'しんかんせん', 'pronunciation': 'シンカンセン', 'accentType': 3, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [3] de 新幹線; el motor lo dice sin caída.'},
+    {'surface': 'しんせつ', 'pronunciation': 'シンセツ', 'accentType': 1, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [1] de 親切; el motor lo dice sin caída.'},
+    {'surface': 'さとう', 'pronunciation': 'サトー', 'accentType': 2, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [2] de 砂糖; el motor dice サ\'トー, como el apellido.'},
+    {'surface': 'つる', 'pronunciation': 'ツル', 'accentType': 1, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [1] de 鶴; el motor dice ツル\'.'},
+    {'surface': 'とり', 'pronunciation': 'トリ', 'accentType': 0, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento, sin caída, de 鳥; el motor dice ト\'リ.'},
+    {'surface': 'ち下てつ', 'pronunciation': 'チカテツ', 'accentType': 0, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento, sin caída, de 地下鉄; el motor dice チカ\'テツ.'},
+    {'surface': '円けい', 'pronunciation': 'エンケー', 'accentType': 0, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento, sin caída, de 円形; el motor dice エ\'ンケイ.'},
+    {'surface': 'てん校', 'pronunciation': 'テンコー', 'accentType': 0, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento, sin caída, de 転校; el motor dice テ\'ンコー.'},
+    {'surface': 'おさら', 'pronunciation': 'オサラ', 'accentType': 0, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento, sin caída, de お皿; el motor dice オサ\'ラ.'},
+    {'surface': '田うえ', 'pronunciation': 'タウエ', 'accentType': 3, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [3] de 田植え; el motor dice タ\'ウエ.'},
+    {'surface': '白ぐみ', 'pronunciation': 'シログミ', 'accentType': 0, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento, sin caída, de 白組; el motor dice シロ\'グミ.'},
+    {'surface': 'あさって', 'pronunciation': 'アサッテ', 'accentType': 2, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [2] de 明後日; el motor lo dice sin caída.'},
+    {'surface': '機械', 'pronunciation': 'キカイ', 'accentType': 2, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [2] de 機械; el motor dice キ\'カイ.'},
+    {'surface': 'ジャケット', 'pronunciation': 'ジャケット', 'accentType': 2, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [2] de ジャケット; el motor lo dice sin caída.'},
+    {'surface': '木目', 'pronunciation': 'モクメ', 'accentType': 3, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [3] de 木目; el motor dice モク\'メ.'},
+    {'surface': 'き立', 'pronunciation': 'キリツ', 'accentType': 0, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento, sin caída, de 起立; el motor dice キリ\'ツ.'},
+    {'surface': '虫かご', 'pronunciation': 'ムシカゴ', 'accentType': 0, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento, sin caída, de 虫籠; el motor dice ムシ\'カゴ.'},
+    {'surface': 'ヤスミ', 'pronunciation': 'ヤスミ', 'accentType': 3, 'wordType': 'COMMON_NOUN',
+     'reason': 'Acento [3] de 休み; el motor lo dice sin caída.'},
 ]
 
 # What the engine receives for a word of the vocabulary written partly in kana: the standard
@@ -380,9 +472,9 @@ def sentences() -> list[dict]:
             for index, sentence in enumerate(entry[group])]
 
 
-def counter_sentences() -> list[dict]:
+def counter_sentences(path: Path) -> list[dict]:
     """Only the sentences of the counters, the last column of their tables: their examples have no audio."""
-    document = json.loads(COUNTERS.read_text(encoding='utf-8'))
+    document = json.loads(path.read_text(encoding='utf-8'))
     return [{'file': counter_file(entry['id'], value), 'written': sentence['written'],
              'reading': sentence['reading'], 'text': source_text(sentence['written']),
              'expected': expected_sounds(sentence['reading'])}
@@ -400,10 +492,13 @@ def lexicon_sentences(path: Path) -> list[dict]:
             for entry in document['entries'] for index, example in enumerate(entry.get('examples', []))]
 
 
-KINDS = {'words': words, 'sentences': sentences, 'counters': counter_sentences,
-         'verbs': lambda: lexicon_sentences(VERBS), 'modifiers': lambda: lexicon_sentences(MODIFIERS)}
-LABELS = {'words': 'las palabras', 'sentences': 'las frases de los kanji', 'counters': 'las frases de los contadores',
-          'verbs': 'las frases de los verbos', 'modifiers': 'las frases de los adjetivos y los adverbios'}
+KINDS = {'words': words, 'sentences': sentences}
+LABELS = {'words': 'las palabras de los kanji', 'sentences': 'las frases de los kanji'}
+for section in json.loads(NAVIGATION.read_text(encoding='utf-8'))['sections']:
+    if 'audio' in section:
+        read = {'counters': counter_sentences, 'lexicon': lexicon_sentences}[section['kind']]
+        KINDS[section['audio']] = partial(read, ROOT / 'public' / section['file'])
+        LABELS[section['audio']] = f"las frases de {section['label']}"
 
 
 # --- Engine and voice ----------------------------------------------------------------

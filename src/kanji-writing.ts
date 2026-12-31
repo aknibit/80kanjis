@@ -3,7 +3,8 @@
  * (search-related.ts): in squares of the paper to practise writing (genkou youshi), where they are written stroke by stroke, in its order, each time that it opens or is pressed. Each stroke is a mask over
  * its shapes of the glyph, uncovered along its line (lib/strokes.ts), so at the end it is the same kanji as in the text.
  */
-import { fetchFile } from './lib/content.ts';
+import { fetchFile } from './lib/load.ts';
+import { layPaper } from './paper.ts';
 import { parseStrokes, strokesDirectory, strokesFile, strokeTimes, type KanjiStrokes } from './lib/strokes.ts';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,7 +12,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const patience = 700;
 
 const requests = new Map<string, Promise<KanjiStrokes>>();
-function strokesOf(character: string): Promise<KanjiStrokes> {
+export function strokesOf(character: string): Promise<KanjiStrokes> {
   let request = requests.get(character);
   if (!request) {
     request = fetchFile(`${strokesDirectory}/${strokesFile(character)}`).then((text) => parseStrokes(text, character));
@@ -50,6 +51,13 @@ function drawing({ shapes, strokes }: KanjiStrokes, times = strokeTimes(strokes)
     mask.append(ink);
     result.append(mask, svg('path', { mask: `url(#${id}-${index})`, fill: 'currentColor', d: stroke.shapes.map((shape) => shapes[shape]).join('') }));
   });
+  return result;
+}
+
+/** The drawing for a square that was pressed: slowly, to follow it. */
+function slowDrawing(strokes: KanjiStrokes, times = strokeTimes(strokes.strokes, true)): SVGElement {
+  const result = drawing(strokes, times);
+  result.classList.add('is-slow');
   return result;
 }
 
@@ -95,7 +103,7 @@ export function writtenKanji(character: string): HTMLElement {
   square.setAttribute('type', 'button');
   square.setAttribute('aria-label', `Volver a escribir ${character}`);
   square.title = 'Volver a escribirlo';
-  square.addEventListener('click', () => { strokesOf(character).then((strokes) => write(drawing(strokes)), () => {}); });
+  square.addEventListener('click', () => { strokesOf(character).then((strokes) => write(slowDrawing(strokes)), () => {}); });
   const stop = wait([square]);
   strokesOf(character).then((strokes) => { if (stop()) write(drawing(strokes)); }, stop);
   return square;
@@ -109,24 +117,45 @@ export function writtenKanji(character: string): HTMLElement {
 export function writeWord(word: HTMLElement, squares: readonly { readonly element: HTMLElement; readonly character: string }[]): void {
   const writers = squares.map(({ element, character }) => fill(element, character));
   if (!(word instanceof HTMLButtonElement)) return;
-  const writeAll = (found: readonly (KanjiStrokes | undefined)[]) => {
-    const times = strokeTimes(found.flatMap((strokes) => strokes?.strokes ?? []));
+  const writeAll = (found: readonly (KanjiStrokes | undefined)[], slowly = false) => {
+    const times = strokeTimes(found.flatMap((strokes) => strokes?.strokes ?? []), slowly);
     let from = 0;
     found.forEach((strokes, index) => {
       if (!strokes) return;
-      writers[index](drawing(strokes, times.slice(from, from + strokes.strokes.length)));
+      writers[index]((slowly ? slowDrawing : drawing)(strokes, times.slice(from, from + strokes.strokes.length)));
       from += strokes.strokes.length;
     });
   };
   const ask = () => Promise.all(squares.map(({ character }) => strokesOf(character).catch(() => undefined)));
   word.addEventListener('click', (event) => {
     const pressed = squares.findIndex(({ element }) => event.target instanceof Node && element.contains(event.target));
-    if (pressed === -1) void ask().then(writeAll);
-    else strokesOf(squares[pressed].character).then((strokes) => writers[pressed](drawing(strokes)), () => {});
+    if (pressed === -1) void ask().then((found) => writeAll(found, true));
+    else strokesOf(squares[pressed].character).then((strokes) => writers[pressed](slowDrawing(strokes)), () => {});
   });
   const stop = wait(squares.map(({ element }) => element));
   void ask().then((found) => { if (stop()) writeAll(found); });
 }
 
-/** Whether the squares can be written: then a word in them is a button. */
-export const canWrite = () => !reducedMotion.matches;
+/**
+ * A word in large that writes itself (writeWord), without its reading. `kindOf` says which kanji have a window, for their
+ * colour.
+ */
+export function writtenWord(written: string, kindOf: (character: string) => string | undefined): HTMLElement {
+  const word = document.createElement(reducedMotion.matches ? 'p' : 'button');
+  word.className = 'related-star-written';
+  if (word instanceof HTMLButtonElement) {
+    word.type = 'button';
+    word.title = 'Volver a escribirlo';
+    word.setAttribute('aria-label', `Volver a escribir ${written}`);
+  } else word.lang = 'ja';
+  const filled: { element: HTMLElement; character: string }[] = [];
+  layPaper(word, written, (character) => {
+    const square = document.createElement('span');
+    const kind = kindOf(character);
+    if (kind) square.dataset.kind = kind;
+    filled.push({ element: square, character });
+    return square;
+  });
+  writeWord(word, filled);
+  return word;
+}

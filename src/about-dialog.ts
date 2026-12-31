@@ -26,20 +26,23 @@ const content = `
       <p>80 kanji, cada uno con sus lecturas, tres palabras y seis frases con audio. Y del primer curso: contadores, verbos, adjetivos, adverbios, vocabulario y kana. La lectura va siempre junto a cada palabra.</p>`)}
     ${topic('Buscar', `
       <p>En español, en japonés o en letras latinas (<i>mizu</i>), sin tildes si quieres. Perdona erratas, y con «comer» encuentra también «comí».</p>
-      <p>La página muestra solo lo que coincide. Bajo la caja sale lo de toda la web, en todos los niveles: <b>Ver en…</b> te lleva al resultado elegido y <b>Ver todo</b> reúne sus palabras y sus frases. La búsqueda se mantiene al cambiar de sección.</p>`)}
+      <p>La página muestra solo lo que coincide. Bajo la caja sale lo de toda la web, del nivel que elijas: <b>Ver en…</b> te lleva al resultado elegido y <b>Ver todo</b> reúne sus palabras y sus frases. También está al abrir un verbo, un adjetivo o un adverbio. La búsqueda se mantiene al cambiar de sección.</p>`)}
     ${topic('Kanji', `
       <ul class="about-legend" role="list">
-        ${kanji('水', 'own', '<b>Verde:</b> el de la fila. Púlsalo, o pulsa su columna sombreada, para verlo a pantalla completa y pasar al anterior o al siguiente.')}
+        ${kanji('水', 'own', '<b>Verde:</b> el de la fila. Pulsa la fila en cualquier parte para verlo a pantalla completa y pasar al anterior o al siguiente.')}
         ${kanji('年', 'collection', '<b>Azul:</b> otro de los 80. Abre una ventana con su significado y ejemplos.')}
         ${kanji('個', 'advanced', '<b>Rojo:</b> avanzado, fuera de los 80. También abre su ventana.')}
       </ul>
-      <p>Cada ventana se amplía a pantalla completa. Lo que va en una casilla se escribe trazo a trazo, en su orden: púlsalo para repetirlo. En las frases de las demás secciones, azul y rojo significan lo mismo.</p>`)}
+      <p>Cada ventana se amplía a pantalla completa. Su kanji grande y la palabra elegida en el buscador se escriben trazo a trazo, en su orden: púlsalos para repetirlo. En las frases de las demás secciones, azul y rojo significan lo mismo.</p>`)}
+    ${topic('Palabras', `
+      <p>Marca <b>Mostrar ayudas</b> en el desplegable de dificultad y deja el puntero sobre una palabra, también dentro de una frase: verás todos sus significados, la forma en que está y sus kanji, con un enlace a todo lo demás. En una pantalla táctil, púlsala. Este navegador lo recuerda.</p>`)}
     ${topic('Dificultad', `
       <ul class="about-levels" role="list">${dots('easy')}${dots('medium')}${dots('hard')}${dots(null)}</ul>
-      <p>El nivel que eliges junto al buscador vale para todas las secciones, y este navegador lo recuerda.</p>
-      <p>En Kanjis cuenta la entrada más difícil de la fila: para ser Fácil, las cuatro tienen que serlo. <b>Sin completar</b> son las filas a las que les falta alguna por marcar y no tienen ninguna media ni difícil.</p>`)}
+      <p>El nivel que eliges junto al buscador vale para todas las secciones, y este navegador lo recuerda. También filtra las frases del buscador y las de cada kanji. Los cuatro ejemplos de un verbo o un adjetivo salen siempre.</p>
+      <p>En Kanjis cuenta la entrada más difícil de la fila: para ser Fácil, las cuatro tienen que serlo. <b>Sin completar</b> son las filas a las que les falta alguna por marcar y no tienen ninguna media ni difícil.</p>
+      <p>Cada frase lleva también sus puntos: son los de su palabra más difícil, o un nivel más si es larga o junta muchas palabras medias.</p>`)}
     ${topic('Practicar', `
-      <p>Las traducciones de las frases están tapadas para que intentes adivinarlas: <b>Significado</b> las descubre y <b>Audio</b> las lee en japonés.</p>
+      <p>Las traducciones de las frases están tapadas para que intentes adivinarlas: <b>el ojo</b> las descubre y <b>el altavoz</b> las lee en japonés.</p>
       <p>En Vocabulario, <b>Flashcards</b> pasa el significado al reverso: pulsa una ficha para darle la vuelta. También se recuerda.</p>`)}
     ${topic('Teclado', `
       <dl class="about-keys">

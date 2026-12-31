@@ -16,7 +16,7 @@ export async function checkStorageSources() {
         const allowed = node.text === 'localStorage' && ts.isPropertyAccessExpression(property)
           && ['getItem', 'setItem', 'removeItem'].includes(property.name.text) && ts.isCallExpression(call)
           && ts.isStringLiteral(call.arguments[0])
-          && /^80kanjis-(theme|difficulty|flashcards)$/.test(call.arguments[0].text);
+          && /^80kanjis-(theme|difficulty|flashcards|help)$/.test(call.arguments[0].text);
         assert.ok(allowed, 'Unauthorized browser storage in src/' + path + ': ' + node.text);
       }
       if (ts.isPropertyAccessExpression(node) && node.expression.getText(source) === 'document' && node.name.text === 'cookie') {

@@ -48,6 +48,8 @@ export interface Vocabulary {
   readonly reading: string;
   readonly meaning: string;
   readonly difficulty: Difficulty | null;
+  /** Only the words that conjugate: a verb, which the collection keeps in dictionary form (見る), or an い adjective. */
+  readonly inflection?: 'verb' | 'i-adjective';
 }
 
 export interface KanjiDefinition extends KanjiReadings {

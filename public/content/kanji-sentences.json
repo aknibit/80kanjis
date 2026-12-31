@@ -2,7 +2,7 @@
   "$schema": "./study.schema.json#/$defs/kanjiSentences",
   "version": 1,
   "kind": "kanji-sentences",
-  "description": "Frases de los 80 kanji para su ventana de información: dos sencillas y cuatro con adjetivos, adverbios y contadores. Solo usan palabras de la web, con su lectura.",
+  "description": "Frases de los 80 kanji para su ventana de información: dos básicas y cuatro con adjetivos, adverbios y contadores. Solo usan palabras de la web, con su lectura.",
   "entries": [
     {
       "kanji": "一",
@@ -10,34 +10,40 @@
         {
           "written": "わたしは 一年生です。",
           "reading": "わたしは いちねんせいです。",
-          "meaning": "Soy alumno de primer curso."
+          "meaning": "Soy alumno de primer curso.",
+          "difficulty": "easy"
         },
         {
           "written": "一人で えきへ 行きます。",
           "reading": "ひとりで えきへ いきます。",
-          "meaning": "Voy solo a la estación."
+          "meaning": "Voy solo a la estación.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "おいしい コーヒーを 一杯 飲みました。",
           "reading": "おいしい コーヒーを いっぱい のみました。",
-          "meaning": "Me tomé una taza de café delicioso."
+          "meaning": "Me tomé una taza de café delicioso.",
+          "difficulty": "medium"
         },
         {
           "written": "ともだちと いっしょに 一週間 旅行しました。",
           "reading": "ともだちと いっしょに いっしゅうかん りょこうしました。",
-          "meaning": "Viajé una semana con un amigo."
+          "meaning": "Viajé una semana con un amigo.",
+          "difficulty": "easy"
         },
         {
           "written": "一月の あさは とても 暗いです。",
           "reading": "いちがつの あさは とても くらいです。",
-          "meaning": "En enero las mañanas son muy oscuras."
+          "meaning": "En enero las mañanas son muy oscuras.",
+          "difficulty": "easy"
         },
         {
           "written": "一年生の 宿題は すこし 難しいです。",
           "reading": "いちねんせいの しゅくだいは すこし むずかしいです。",
-          "meaning": "Los deberes de primer curso son un poco difíciles."
+          "meaning": "Los deberes de primer curso son un poco difíciles.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -47,34 +53,40 @@
         {
           "written": "二月に 旅行します。",
           "reading": "にがつに りょこうします。",
-          "meaning": "En febrero me voy de viaje."
+          "meaning": "En febrero me voy de viaje.",
+          "difficulty": "easy"
         },
         {
           "written": "二日に 大学へ 行きます。",
           "reading": "ふつかに だいがくへ いきます。",
-          "meaning": "El día 2 voy a la universidad."
+          "meaning": "El día 2 voy a la universidad.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "へやに いすが 二つ あります。",
           "reading": "へやに いすが ふたつ あります。",
-          "meaning": "En la habitación hay dos sillas."
+          "meaning": "En la habitación hay dos sillas.",
+          "difficulty": "easy"
         },
         {
           "written": "二人で 楽しい 旅行を しました。",
           "reading": "ふたりで たのしい りょこうを しました。",
-          "meaning": "Hicimos un viaje divertido los dos."
+          "meaning": "Hicimos un viaje divertido los dos.",
+          "difficulty": "medium"
         },
         {
           "written": "二月は とても 忙しかったです。",
           "reading": "にがつは とても いそがしかったです。",
-          "meaning": "En febrero estuve muy ocupado."
+          "meaning": "En febrero estuve muy ocupado.",
+          "difficulty": "easy"
         },
         {
           "written": "二日間 たくさん 寝ました。",
           "reading": "ふつかかん たくさん ねました。",
-          "meaning": "Dormí mucho durante dos días."
+          "meaning": "Dormí mucho durante dos días.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -84,34 +96,40 @@
         {
           "written": "鉛筆が 三本 あります。",
           "reading": "えんぴつが さんぼん あります。",
-          "meaning": "Hay tres lápices."
+          "meaning": "Hay tres lápices.",
+          "difficulty": "easy"
         },
         {
           "written": "三日に ともだちと テニスを します。",
           "reading": "みっかに ともだちと テニスを します。",
-          "meaning": "El día 3 juego al tenis con un amigo."
+          "meaning": "El día 3 juego al tenis con un amigo.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "面白い 雑誌を 三冊 買いました。",
           "reading": "おもしろい ざっしを さんさつ かいました。",
-          "meaning": "Compré tres revistas interesantes."
+          "meaning": "Compré tres revistas interesantes.",
+          "difficulty": "easy"
         },
         {
           "written": "三週間 日本ごを たくさん 勉強しました。",
           "reading": "さんしゅうかん にほんごを たくさん べんきょうしました。",
-          "meaning": "Estudié mucho japonés durante tres semanas."
+          "meaning": "Estudié mucho japonés durante tres semanas.",
+          "difficulty": "easy"
         },
         {
           "written": "三歳の 子どもは とても 元気です。",
           "reading": "さんさいの こどもは とても げんきです。",
-          "meaning": "El niño de tres años está lleno de energía."
+          "meaning": "El niño de tres años está lleno de energía.",
+          "difficulty": "easy"
         },
         {
           "written": "三人で 静かな レストランへ 行きました。",
           "reading": "さんにんで しずかな レストランへ いきました。",
-          "meaning": "Fuimos los tres a un restaurante tranquilo."
+          "meaning": "Fuimos los tres a un restaurante tranquilo.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -121,34 +139,40 @@
         {
           "written": "きょ年の 四月に 日本へ 行きました。",
           "reading": "きょねんの しがつに にほんへ いきました。",
-          "meaning": "En abril del año pasado fui a Japón."
+          "meaning": "En abril del año pasado fui a Japón.",
+          "difficulty": "easy"
         },
         {
           "written": "家族は 四人です。",
           "reading": "かぞくは よにんです。",
-          "meaning": "En mi familia somos cuatro."
+          "meaning": "En mi familia somos cuatro.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "四月は とても 暖かいです。",
           "reading": "しがつは とても あたたかいです。",
-          "meaning": "En abril hace una temperatura muy agradable."
+          "meaning": "En abril hace una temperatura muy agradable.",
+          "difficulty": "easy"
         },
         {
           "written": "机の 上に 白い かみが 四枚 あります。",
           "reading": "つくえの うえに しろい かみが よんまい あります。",
-          "meaning": "Hay cuatro hojas blancas encima de la mesa."
+          "meaning": "Hay cuatro hojas blancas encima de la mesa.",
+          "difficulty": "medium"
         },
         {
           "written": "おいしい 蜜柑を 四個 食べました。",
           "reading": "おいしい みかんを よんこ たべました。",
-          "meaning": "Me comí cuatro mandarinas muy ricas."
+          "meaning": "Me comí cuatro mandarinas muy ricas.",
+          "difficulty": "easy"
         },
         {
           "written": "この 四枚の 写真は とても 面白いです。",
           "reading": "この よんまいの しゃしんは とても おもしろいです。",
-          "meaning": "Estas cuatro fotos son muy divertidas."
+          "meaning": "Estas cuatro fotos son muy divertidas.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -158,34 +182,40 @@
         {
           "written": "五時に かいしゃから 帰ります。",
           "reading": "ごじに かいしゃから かえります。",
-          "meaning": "Vuelvo de la empresa a las cinco."
+          "meaning": "Vuelvo de la empresa a las cinco.",
+          "difficulty": "medium"
         },
         {
           "written": "五月は 忙しいです。",
           "reading": "ごがつは いそがしいです。",
-          "meaning": "En mayo estoy ocupado."
+          "meaning": "En mayo estoy ocupado.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "五歳の 子どもは ローマ字が すこし 分かります。",
           "reading": "ごさいの こどもは ローマじが すこし わかります。",
-          "meaning": "El niño de cinco años entiende un poco el alfabeto latino."
+          "meaning": "El niño de cinco años entiende un poco el alfabeto latino.",
+          "difficulty": "medium"
         },
         {
           "written": "あたらしい ノートを 五冊 買いました。",
           "reading": "あたらしい ノートを ごさつ かいました。",
-          "meaning": "Compré cinco libretas nuevas."
+          "meaning": "Compré cinco libretas nuevas.",
+          "difficulty": "easy"
         },
         {
           "written": "五日間の 旅行は とても 楽しかったです。",
           "reading": "いつかかんの りょこうは とても たのしかったです。",
-          "meaning": "El viaje de cinco días fue muy divertido."
+          "meaning": "El viaje de cinco días fue muy divertido.",
+          "difficulty": "hard"
         },
         {
           "written": "黒い 靴が 五足 あります。",
           "reading": "くろい くつが ごそく あります。",
-          "meaning": "Tengo cinco pares de zapatos negros."
+          "meaning": "Tengo cinco pares de zapatos negros.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -195,34 +225,40 @@
         {
           "written": "ビールを 六本 買いました。",
           "reading": "ビールを ろっぽん かいました。",
-          "meaning": "Compré seis botellas de cerveza."
+          "meaning": "Compré seis botellas de cerveza.",
+          "difficulty": "easy"
         },
         {
           "written": "卵が 六個 あります。",
           "reading": "たまごが ろっこ あります。",
-          "meaning": "Hay seis huevos."
+          "meaning": "Hay seis huevos.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "六月の 旅行は とても 楽しかったです。",
           "reading": "ろくがつの りょこうは とても たのしかったです。",
-          "meaning": "El viaje de junio fue muy divertido."
+          "meaning": "El viaje de junio fue muy divertido.",
+          "difficulty": "easy"
         },
         {
           "written": "六歳の 男の子は いつも 元気です。",
           "reading": "ろくさいの おとこのこは いつも げんきです。",
-          "meaning": "El niño de seis años siempre está lleno de energía."
+          "meaning": "El niño de seis años siempre está lleno de energía.",
+          "difficulty": "easy"
         },
         {
           "written": "一日に コーヒーを 六杯 飲みます。",
           "reading": "いちにちに コーヒーを ろっぱい のみます。",
-          "meaning": "Me tomo seis cafés al día."
+          "meaning": "Me tomo seis cafés al día.",
+          "difficulty": "medium"
         },
         {
           "written": "おいしい パンが 六個 あります。",
           "reading": "おいしい パンが ろっこ あります。",
-          "meaning": "Hay seis panecillos ricos."
+          "meaning": "Hay seis panecillos ricos.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -232,34 +268,40 @@
         {
           "written": "七月は ひまです。",
           "reading": "しちがつは ひまです。",
-          "meaning": "En julio tengo tiempo libre."
+          "meaning": "En julio tengo tiempo libre.",
+          "difficulty": "easy"
         },
         {
           "written": "七時に あさごはんを 食べます。",
           "reading": "しちじに あさごはんを たべます。",
-          "meaning": "Desayuno a las siete."
+          "meaning": "Desayuno a las siete.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "七歳の 子どもは いつも 宿題を します。",
           "reading": "ななさいの こどもは いつも しゅくだいを します。",
-          "meaning": "El niño de siete años siempre hace los deberes."
+          "meaning": "El niño de siete años siempre hace los deberes.",
+          "difficulty": "medium"
         },
         {
           "written": "七色の かさは とても 面白いです。",
           "reading": "なないろの かさは とても おもしろいです。",
-          "meaning": "El paraguas de siete colores es muy divertido."
+          "meaning": "El paraguas de siete colores es muy divertido.",
+          "difficulty": "easy"
         },
         {
           "written": "宿題に 質問が 七つ あります。",
           "reading": "しゅくだいに しつもんが ななつ あります。",
-          "meaning": "Los deberes tienen siete preguntas."
+          "meaning": "Los deberes tienen siete preguntas.",
+          "difficulty": "easy"
         },
         {
           "written": "面白い え本を 七冊 読みました。",
           "reading": "おもしろい えほんを ななさつ よみました。",
-          "meaning": "Leí siete libros ilustrados interesantes."
+          "meaning": "Leí siete libros ilustrados interesantes.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -269,34 +311,40 @@
         {
           "written": "八月に 日本へ 行きます。",
           "reading": "はちがつに にほんへ いきます。",
-          "meaning": "En agosto voy a Japón."
+          "meaning": "En agosto voy a Japón.",
+          "difficulty": "easy"
         },
         {
           "written": "八日に 帰ります。",
           "reading": "ようかに かえります。",
-          "meaning": "Vuelvo el día 8."
+          "meaning": "Vuelvo el día 8.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "八月の ふじ山は とても にぎやかです。",
           "reading": "はちがつの ふじさんは とても にぎやかです。",
-          "meaning": "En agosto el monte Fuji está muy concurrido."
+          "meaning": "En agosto el monte Fuji está muy concurrido.",
+          "difficulty": "easy"
         },
         {
           "written": "八歳の 子どもは チョコレートが 大すきです。",
           "reading": "はっさいの こどもは チョコレートが だいすきです。",
-          "meaning": "Al niño de ocho años le encanta el chocolate."
+          "meaning": "Al niño de ocho años le encanta el chocolate.",
+          "difficulty": "easy"
         },
         {
           "written": "八月は いつも 家族と 旅行します。",
           "reading": "はちがつは いつも かぞくと りょこうします。",
-          "meaning": "En agosto siempre viajo con mi familia."
+          "meaning": "En agosto siempre viajo con mi familia.",
+          "difficulty": "easy"
         },
         {
           "written": "八月に 二週間 旅行します。",
           "reading": "はちがつに にしゅうかん りょこうします。",
-          "meaning": "En agosto me voy de viaje dos semanas."
+          "meaning": "En agosto me voy de viaje dos semanas.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -306,34 +354,40 @@
         {
           "written": "ともだちは 九月に 来ます。",
           "reading": "ともだちは くがつに きます。",
-          "meaning": "Mi amigo viene en septiembre."
+          "meaning": "Mi amigo viene en septiembre.",
+          "difficulty": "easy"
         },
         {
           "written": "林檎を 九個 買いました。",
           "reading": "りんごを きゅうこ かいました。",
-          "meaning": "Compré nueve manzanas."
+          "meaning": "Compré nueve manzanas.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "九月の よるは すこし 暖かいです。",
           "reading": "くがつの よるは すこし あたたかいです。",
-          "meaning": "En septiembre las noches son algo templadas."
+          "meaning": "En septiembre las noches son algo templadas.",
+          "difficulty": "easy"
         },
         {
           "written": "九歳の 子どもは 日本ごの 本を たくさん 読みました。",
           "reading": "きゅうさいの こどもは にほんごの ほんを たくさん よみました。",
-          "meaning": "El niño de nueve años leyó muchos libros en japonés."
+          "meaning": "El niño de nueve años leyó muchos libros en japonés.",
+          "difficulty": "medium"
         },
         {
           "written": "九冊の 雑誌は とても 面白かったです。",
           "reading": "きゅうさつの ざっしは とても おもしろかったです。",
-          "meaning": "Las nueve revistas fueron muy interesantes."
+          "meaning": "Las nueve revistas fueron muy interesantes.",
+          "difficulty": "easy"
         },
         {
           "written": "黒い タクシーを 九台 見ました。",
           "reading": "くろい タクシーを きゅうだい みました。",
-          "meaning": "Vi nueve taxis negros."
+          "meaning": "Vi nueve taxis negros.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -343,34 +397,40 @@
         {
           "written": "十月に 帰ります。",
           "reading": "じゅうがつに かえります。",
-          "meaning": "Vuelvo en octubre."
+          "meaning": "Vuelvo en octubre.",
+          "difficulty": "easy"
         },
         {
           "written": "銀行で 十年 働きました。",
           "reading": "ぎんこうで じゅうねん はたらきました。",
-          "meaning": "Trabajé diez años en un banco."
+          "meaning": "Trabajé diez años en un banco.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "十日間の 旅行は すこし 長かったです。",
           "reading": "とおかかんの りょこうは すこし ながかったです。",
-          "meaning": "El viaje de diez días fue un poco largo."
+          "meaning": "El viaje de diez días fue un poco largo.",
+          "difficulty": "hard"
         },
         {
           "written": "先月 本を 十冊 読みました。",
           "reading": "せんげつ ほんを じゅっさつ よみました。",
-          "meaning": "El mes pasado leí diez libros."
+          "meaning": "El mes pasado leí diez libros.",
+          "difficulty": "easy"
         },
         {
           "written": "十月の 授業は とても 面白いです。",
           "reading": "じゅうがつの じゅぎょうは とても おもしろいです。",
-          "meaning": "Las clases de octubre son muy interesantes."
+          "meaning": "Las clases de octubre son muy interesantes.",
+          "difficulty": "easy"
         },
         {
           "written": "かばんに 黒い 鉛筆が 十本 あります。",
           "reading": "かばんに くろい えんぴつが じゅっぽん あります。",
-          "meaning": "En la mochila hay diez lápices negros."
+          "meaning": "En la mochila hay diez lápices negros.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -380,34 +440,40 @@
         {
           "written": "この のみものは 百円です。",
           "reading": "この のみものは ひゃくえんです。",
-          "meaning": "Esta bebida cuesta cien yenes."
+          "meaning": "Esta bebida cuesta cien yenes.",
+          "difficulty": "easy"
         },
         {
           "written": "百円玉が あります。",
           "reading": "ひゃくえんだまが あります。",
-          "meaning": "Tengo una moneda de cien yenes."
+          "meaning": "Tengo una moneda de cien yenes.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "百円で ノートを 二冊 買いました。",
           "reading": "ひゃくえんで ノートを にさつ かいました。",
-          "meaning": "Compré dos libretas por cien yenes."
+          "meaning": "Compré dos libretas por cien yenes.",
+          "difficulty": "easy"
         },
         {
           "written": "百円の かさは とても 便利です。",
           "reading": "ひゃくえんの かさは とても べんりです。",
-          "meaning": "El paraguas de cien yenes es muy práctico."
+          "meaning": "El paraguas de cien yenes es muy práctico.",
+          "difficulty": "easy"
         },
         {
           "written": "百日の 旅行は とても 長かったです。",
           "reading": "ひゃくにちの りょこうは とても ながかったです。",
-          "meaning": "El viaje de cien días fue muy largo."
+          "meaning": "El viaje de cien días fue muy largo.",
+          "difficulty": "easy"
         },
         {
           "written": "百円の ボールペンが たくさん あります。",
           "reading": "ひゃくえんの ボールペンが たくさん あります。",
-          "meaning": "Hay muchos bolígrafos de cien yenes."
+          "meaning": "Hay muchos bolígrafos de cien yenes.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -417,34 +483,40 @@
         {
           "written": "この 辞書は 千円です。",
           "reading": "この じしょは せんえんです。",
-          "meaning": "Este diccionario cuesta mil yenes."
+          "meaning": "Este diccionario cuesta mil yenes.",
+          "difficulty": "easy"
         },
         {
           "written": "この 大学の 学生は 千人です。",
           "reading": "この だいがくの がくせいは せんにんです。",
-          "meaning": "Esta universidad tiene mil estudiantes."
+          "meaning": "Esta universidad tiene mil estudiantes.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "千円の かばんは とても やすいです。",
           "reading": "せんえんの かばんは とても やすいです。",
-          "meaning": "Un bolso de mil yenes es muy barato."
+          "meaning": "Un bolso de mil yenes es muy barato.",
+          "difficulty": "easy"
         },
         {
           "written": "千円で ビールを 三本 買いました。",
           "reading": "せんえんで ビールを さんぼん かいました。",
-          "meaning": "Compré tres botellas de cerveza con mil yenes."
+          "meaning": "Compré tres botellas de cerveza con mil yenes.",
+          "difficulty": "easy"
         },
         {
           "written": "千円で え本を 何冊 買いましたか。",
           "reading": "せんえんで えほんを なんさつ かいましたか。",
-          "meaning": "¿Cuántos libros ilustrados compraste con mil yenes?"
+          "meaning": "¿Cuántos libros ilustrados compraste con mil yenes?",
+          "difficulty": "easy"
         },
         {
           "written": "千円の ワインは おいしくなかったです。",
           "reading": "せんえんの ワインは おいしくなかったです。",
-          "meaning": "El vino de mil yenes no estaba bueno."
+          "meaning": "El vino de mil yenes no estaba bueno.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -454,34 +526,40 @@
         {
           "written": "日よう日に テニスを します。",
           "reading": "にちようびに テニスを します。",
-          "meaning": "El domingo juego al tenis."
+          "meaning": "El domingo juego al tenis.",
+          "difficulty": "easy"
         },
         {
           "written": "ともだちは 日本人ですか。",
           "reading": "ともだちは にほんじんですか。",
-          "meaning": "¿Tu amigo es japonés?"
+          "meaning": "¿Tu amigo es japonés?",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "休日は 一日中 とても 静かでした。",
           "reading": "きゅうじつは いちにちじゅう とても しずかでした。",
-          "meaning": "El día festivo estuvo muy tranquilo de principio a fin."
+          "meaning": "El día festivo estuvo muy tranquilo de principio a fin.",
+          "difficulty": "medium"
         },
         {
           "written": "三日間 日本ごを 勉強しませんでした。",
           "reading": "みっかかん にほんごを べんきょうしませんでした。",
-          "meaning": "Estuve tres días sin estudiar japonés."
+          "meaning": "Estuve tres días sin estudiar japonés.",
+          "difficulty": "hard"
         },
         {
           "written": "日本ごの 雑誌を 二冊 読みました。",
           "reading": "にほんごの ざっしを にさつ よみました。",
-          "meaning": "Leí dos revistas en japonés."
+          "meaning": "Leí dos revistas en japonés.",
+          "difficulty": "easy"
         },
         {
           "written": "今日は 宿題が たくさん あります。",
           "reading": "きょうは しゅくだいが たくさん あります。",
-          "meaning": "Hoy tengo muchos deberes."
+          "meaning": "Hoy tengo muchos deberes.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -491,34 +569,40 @@
         {
           "written": "お月見を します。",
           "reading": "おつきみを します。",
-          "meaning": "Celebramos la fiesta de la luna."
+          "meaning": "Celebramos la fiesta de la luna.",
+          "difficulty": "medium"
         },
         {
           "written": "こんばん まん月を 見ましょう。",
           "reading": "こんばん まんげつを みましょう。",
-          "meaning": "Esta noche veamos la luna llena."
+          "meaning": "Esta noche veamos la luna llena.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "九月の まん月は とても 大きいです。",
           "reading": "くがつの まんげつは とても おおきいです。",
-          "meaning": "La luna llena de septiembre es muy grande."
+          "meaning": "La luna llena de septiembre es muy grande.",
+          "difficulty": "medium"
         },
         {
           "written": "先月 雑誌を たくさん 読みました。",
           "reading": "せんげつ ざっしを たくさん よみました。",
-          "meaning": "El mes pasado leí muchas revistas."
+          "meaning": "El mes pasado leí muchas revistas.",
+          "difficulty": "easy"
         },
         {
           "written": "月よう日は 授業が 三つ あります。",
           "reading": "げつようびは じゅぎょうが みっつ あります。",
-          "meaning": "Los lunes tengo tres clases."
+          "meaning": "Los lunes tengo tres clases.",
+          "difficulty": "easy"
         },
         {
           "written": "らい月 家族と 二週間 旅行します。",
           "reading": "らいげつ かぞくと にしゅうかん りょこうします。",
-          "meaning": "El mes que viene me voy de viaje dos semanas con mi familia."
+          "meaning": "El mes que viene me voy de viaje dos semanas con mi familia.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -528,34 +612,40 @@
         {
           "written": "火山を 見ました。",
           "reading": "かざんを みました。",
-          "meaning": "Vi un volcán."
+          "meaning": "Vi un volcán.",
+          "difficulty": "easy"
         },
         {
           "written": "火よう日に 銀行へ 行きます。",
           "reading": "かようびに ぎんこうへ いきます。",
-          "meaning": "El martes voy al banco."
+          "meaning": "El martes voy al banco.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "火のこは とても 赤いです。",
           "reading": "ひのこは とても あかいです。",
-          "meaning": "Las chispas son muy rojas."
+          "meaning": "Las chispas son muy rojas.",
+          "difficulty": "medium"
         },
         {
           "written": "ふじ山は とても 大きい 火山です。",
           "reading": "ふじさんは とても おおきい かざんです。",
-          "meaning": "El monte Fuji es un volcán muy grande."
+          "meaning": "El monte Fuji es un volcán muy grande.",
+          "difficulty": "easy"
         },
         {
           "written": "火じの 写真を 二枚 撮りました。",
           "reading": "かじの しゃしんを にまい とりました。",
-          "meaning": "Hice dos fotos del incendio."
+          "meaning": "Hice dos fotos del incendio.",
+          "difficulty": "easy"
         },
         {
           "written": "日本には 火山が たくさん あります。",
           "reading": "にほんには かざんが たくさん あります。",
-          "meaning": "En Japón hay muchos volcanes."
+          "meaning": "En Japón hay muchos volcanes.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -565,34 +655,40 @@
         {
           "written": "水よう日に 日本ごの 授業が あります。",
           "reading": "すいようびに にほんごの じゅぎょうが あります。",
-          "meaning": "El miércoles tengo clase de japonés."
+          "meaning": "El miércoles tengo clase de japonés.",
+          "difficulty": "easy"
         },
         {
           "written": "水を 飲みます。",
           "reading": "みずを のみます。",
-          "meaning": "Bebo agua."
+          "meaning": "Bebo agua.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "水よう日は いつも 忙しいです。",
           "reading": "すいようびは いつも いそがしいです。",
-          "meaning": "Los miércoles siempre estoy ocupado."
+          "meaning": "Los miércoles siempre estoy ocupado.",
+          "difficulty": "easy"
         },
         {
           "written": "あさ 水を たくさん 飲みました。",
           "reading": "あさ みずを たくさん のみました。",
-          "meaning": "Por la mañana bebí mucha agua."
+          "meaning": "Por la mañana bebí mucha agua.",
+          "difficulty": "easy"
         },
         {
           "written": "この 水は とても おいしいです。",
           "reading": "この みずは とても おいしいです。",
-          "meaning": "Esta agua está muy buena."
+          "meaning": "Esta agua está muy buena.",
+          "difficulty": "easy"
         },
         {
           "written": "水よう日に 写真を 三枚 撮りました。",
           "reading": "すいようびに しゃしんを さんまい とりました。",
-          "meaning": "El miércoles hice tres fotos."
+          "meaning": "El miércoles hice tres fotos.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -602,34 +698,40 @@
         {
           "written": "木よう日に えいがを 見ます。",
           "reading": "もくようびに えいがを みます。",
-          "meaning": "El jueves veo una película."
+          "meaning": "El jueves veo una película.",
+          "difficulty": "easy"
         },
         {
           "written": "木かげで 休みます。",
           "reading": "こかげで やすみます。",
-          "meaning": "Descanso a la sombra de un árbol."
+          "meaning": "Descanso a la sombra de un árbol.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "この 机の 木目は とても 面白いです。",
           "reading": "この つくえの もくめは とても おもしろいです。",
-          "meaning": "Las vetas de la madera de esta mesa son muy curiosas."
+          "meaning": "Las vetas de la madera de esta mesa son muy curiosas.",
+          "difficulty": "medium"
         },
         {
           "written": "大きい 庭木が 三本 あります。",
           "reading": "おおきい にわきが さんぼん あります。",
-          "meaning": "En el jardín hay tres árboles grandes."
+          "meaning": "En el jardín hay tres árboles grandes.",
+          "difficulty": "medium"
         },
         {
           "written": "木の下で いつも 本を 読みます。",
           "reading": "きのしたで いつも ほんを よみます。",
-          "meaning": "Siempre leo debajo del árbol."
+          "meaning": "Siempre leo debajo del árbol.",
+          "difficulty": "medium"
         },
         {
           "written": "木かげに 子どもが たくさん います。",
           "reading": "こかげに こどもが たくさん います。",
-          "meaning": "A la sombra del árbol hay muchos niños."
+          "meaning": "A la sombra del árbol hay muchos niños.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -639,34 +741,40 @@
         {
           "written": "金よう日に カラオケへ 行きます。",
           "reading": "きんようびに カラオケへ いきます。",
-          "meaning": "El viernes voy al karaoke."
+          "meaning": "El viernes voy al karaoke.",
+          "difficulty": "easy"
         },
         {
           "written": "銀行で ちょ金します。",
           "reading": "ぎんこうで ちょきんします。",
-          "meaning": "Ahorro en el banco."
+          "meaning": "Ahorro en el banco.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "金よう日の よるは とても にぎやかです。",
           "reading": "きんようびの よるは とても にぎやかです。",
-          "meaning": "Los viernes por la noche hay mucho ambiente."
+          "meaning": "Los viernes por la noche hay mucho ambiente.",
+          "difficulty": "easy"
         },
         {
           "written": "お金を たくさん ちょ金しました。",
           "reading": "おかねを たくさん ちょきんしました。",
-          "meaning": "Ahorré mucho dinero."
+          "meaning": "Ahorré mucho dinero.",
+          "difficulty": "medium"
         },
         {
           "written": "金色の とけいが 一つ あります。",
           "reading": "きんいろの とけいが ひとつ あります。",
-          "meaning": "Tengo un reloj dorado."
+          "meaning": "Tengo un reloj dorado.",
+          "difficulty": "easy"
         },
         {
           "written": "ちょ金は とても 楽しいです。",
           "reading": "ちょきんは とても たのしいです。",
-          "meaning": "Ahorrar es muy divertido."
+          "meaning": "Ahorrar es muy divertido.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -676,34 +784,40 @@
         {
           "written": "土よう日に 働きます。",
           "reading": "どようびに はたらきます。",
-          "meaning": "El sábado trabajo."
+          "meaning": "El sábado trabajo.",
+          "difficulty": "easy"
         },
         {
           "written": "へやに 土足で 入りません。",
           "reading": "へやに どそくで はいりません。",
-          "meaning": "En la habitación no se entra con zapatos."
+          "meaning": "En la habitación no se entra con zapatos.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "小さい 土きが 二個 あります。",
           "reading": "ちいさい どきが にこ あります。",
-          "meaning": "Hay dos piezas pequeñas de cerámica."
+          "meaning": "Hay dos piezas pequeñas de cerámica.",
+          "difficulty": "medium"
         },
         {
           "written": "赤土の 山は とても 大きいです。",
           "reading": "あかつちの やまは とても おおきいです。",
-          "meaning": "La montaña de tierra roja es muy grande."
+          "meaning": "La montaña de tierra roja es muy grande.",
+          "difficulty": "medium"
         },
         {
           "written": "日本の 土きは とても 面白いです。",
           "reading": "にほんの どきは とても おもしろいです。",
-          "meaning": "La cerámica japonesa es muy interesante."
+          "meaning": "La cerámica japonesa es muy interesante.",
+          "difficulty": "medium"
         },
         {
           "written": "土よう日に いっしょに えいがを 見ませんか。",
           "reading": "どようびに いっしょに えいがを みませんか。",
-          "meaning": "¿Vemos una película juntos el sábado?"
+          "meaning": "¿Vemos una película juntos el sábado?",
+          "difficulty": "easy"
         }
       ]
     },
@@ -713,34 +827,40 @@
         {
           "written": "ふじ山を 見ました。",
           "reading": "ふじさんを みました。",
-          "meaning": "Vi el monte Fuji."
+          "meaning": "Vi el monte Fuji.",
+          "difficulty": "easy"
         },
         {
           "written": "山いもを 食べます。",
           "reading": "やまいもを たべます。",
-          "meaning": "Como ñame japonés."
+          "meaning": "Como ñame japonés.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "山で 一週間 休みました。",
           "reading": "やまで いっしゅうかん やすみました。",
-          "meaning": "Descansé una semana en la montaña."
+          "meaning": "Descansé una semana en la montaña.",
+          "difficulty": "easy"
         },
         {
           "written": "山村の よるは とても 静かです。",
           "reading": "さんそんの よるは とても しずかです。",
-          "meaning": "Por la noche, el pueblo de montaña está muy tranquilo."
+          "meaning": "Por la noche, el pueblo de montaña está muy tranquilo.",
+          "difficulty": "medium"
         },
         {
           "written": "スペインにも 山が たくさん あります。",
           "reading": "スペインにも やまが たくさん あります。",
-          "meaning": "En España también hay muchas montañas."
+          "meaning": "En España también hay muchas montañas.",
+          "difficulty": "easy"
         },
         {
           "written": "ふじ山の 写真を たくさん 撮りました。",
           "reading": "ふじさんの しゃしんを たくさん とりました。",
-          "meaning": "Hice muchas fotos del monte Fuji."
+          "meaning": "Hice muchas fotos del monte Fuji.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -750,34 +870,40 @@
         {
           "written": "川べりで ともだちと 話しました。",
           "reading": "かわべりで ともだちと はなしました。",
-          "meaning": "Hablé con un amigo en la orilla del río."
+          "meaning": "Hablé con un amigo en la orilla del río.",
+          "difficulty": "medium"
         },
         {
           "written": "川上へ 行きます。",
           "reading": "かわかみへ いきます。",
-          "meaning": "Voy al curso alto del río."
+          "meaning": "Voy al curso alto del río.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "川べりで 本を 二冊 読みました。",
           "reading": "かわべりで ほんを にさつ よみました。",
-          "meaning": "Leí dos libros en la orilla del río."
+          "meaning": "Leí dos libros en la orilla del río.",
+          "difficulty": "medium"
         },
         {
           "written": "川下に 小さい 町が あります。",
           "reading": "かわしもに ちいさい まちが あります。",
-          "meaning": "Río abajo hay un pueblo pequeño."
+          "meaning": "Río abajo hay un pueblo pequeño.",
+          "difficulty": "medium"
         },
         {
           "written": "子どもと いっしょに 天の川を 見ました。",
           "reading": "こどもと いっしょに あまのがわを みました。",
-          "meaning": "Vi la Vía Láctea con mi hijo."
+          "meaning": "Vi la Vía Láctea con mi hijo.",
+          "difficulty": "medium"
         },
         {
           "written": "川上の 水は とても おいしいです。",
           "reading": "かわかみの みずは とても おいしいです。",
-          "meaning": "El agua del curso alto del río está muy buena."
+          "meaning": "El agua del curso alto del río está muy buena.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -787,34 +913,40 @@
         {
           "written": "竹林を 見ました。",
           "reading": "たけばやしを みました。",
-          "meaning": "Vi un bosque de bambú."
+          "meaning": "Vi un bosque de bambú.",
+          "difficulty": "medium"
         },
         {
           "written": "まつ林が あります。",
           "reading": "まつばやしが あります。",
-          "meaning": "Hay un pinar."
+          "meaning": "Hay un pinar.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "竹林は すこし 暗いです。",
           "reading": "たけばやしは すこし くらいです。",
-          "meaning": "El bosque de bambú es un poco oscuro."
+          "meaning": "El bosque de bambú es un poco oscuro.",
+          "difficulty": "medium"
         },
         {
           "written": "山林で 子どもと いっしょに 休みました。",
           "reading": "さんりんで こどもと いっしょに やすみました。",
-          "meaning": "Descansé con mi hijo en el bosque de montaña."
+          "meaning": "Descansé con mi hijo en el bosque de montaña.",
+          "difficulty": "medium"
         },
         {
           "written": "まつ林は とても 大きいです。",
           "reading": "まつばやしは とても おおきいです。",
-          "meaning": "El pinar es muy grande."
+          "meaning": "El pinar es muy grande.",
+          "difficulty": "hard"
         },
         {
           "written": "竹林の 写真を 五枚 撮りました。",
           "reading": "たけばやしの しゃしんを ごまい とりました。",
-          "meaning": "Hice cinco fotos del bosque de bambú."
+          "meaning": "Hice cinco fotos del bosque de bambú.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -824,34 +956,40 @@
         {
           "written": "森の中で 休みます。",
           "reading": "もりのなかで やすみます。",
-          "meaning": "Descanso en el bosque."
+          "meaning": "Descanso en el bosque.",
+          "difficulty": "easy"
         },
         {
           "written": "青森に 行きます。",
           "reading": "あおもりに いきます。",
-          "meaning": "Voy a Aomori."
+          "meaning": "Voy a Aomori.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "青森の 林檎は とても おいしいです。",
           "reading": "あおもりの りんごは とても おいしいです。",
-          "meaning": "Las manzanas de Aomori son muy ricas."
+          "meaning": "Las manzanas de Aomori son muy ricas.",
+          "difficulty": "medium"
         },
         {
           "written": "森の中で 本を 一冊 読みました。",
           "reading": "もりのなかで ほんを いっさつ よみました。",
-          "meaning": "Leí un libro en el bosque."
+          "meaning": "Leí un libro en el bosque.",
+          "difficulty": "easy"
         },
         {
           "written": "森の中は とても 暗かったです。",
           "reading": "もりのなかは とても くらかったです。",
-          "meaning": "En el bosque estaba muy oscuro."
+          "meaning": "En el bosque estaba muy oscuro.",
+          "difficulty": "easy"
         },
         {
           "written": "青森には 林檎が たくさん あります。",
           "reading": "あおもりには りんごが たくさん あります。",
-          "meaning": "En Aomori hay muchas manzanas."
+          "meaning": "En Aomori hay muchas manzanas.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -861,34 +999,40 @@
         {
           "written": "竹うまで 歩きます。",
           "reading": "たけうまで あるきます。",
-          "meaning": "Ando con zancos de bambú."
+          "meaning": "Ando con zancos de bambú.",
+          "difficulty": "hard"
         },
         {
           "written": "竹わを 食べました。",
           "reading": "ちくわを たべました。",
-          "meaning": "Me comí un chikuwa."
+          "meaning": "Me comí un chikuwa.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "竹うまは かなり 難しいです。",
           "reading": "たけうまは かなり むずかしいです。",
-          "meaning": "Andar con zancos de bambú es bastante difícil."
+          "meaning": "Andar con zancos de bambú es bastante difícil.",
+          "difficulty": "hard"
         },
         {
           "written": "竹わを 三本 買いました。",
           "reading": "ちくわを さんぼん かいました。",
-          "meaning": "Compré tres chikuwas."
+          "meaning": "Compré tres chikuwas.",
+          "difficulty": "hard"
         },
         {
           "written": "竹やぶに 子犬が 二匹 いました。",
           "reading": "たけやぶに こいぬが にひき いました。",
-          "meaning": "Había dos cachorros en el bambusal."
+          "meaning": "Había dos cachorros en el bambusal.",
+          "difficulty": "medium"
         },
         {
           "written": "竹わは すこし あまいです。",
           "reading": "ちくわは すこし あまいです。",
-          "meaning": "El chikuwa es un poco dulce."
+          "meaning": "El chikuwa es un poco dulce.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -898,34 +1042,40 @@
         {
           "written": "お花見に 行きませんか。",
           "reading": "おはなみに いきませんか。",
-          "meaning": "¿Vamos a ver los cerezos en flor?"
+          "meaning": "¿Vamos a ver los cerezos en flor?",
+          "difficulty": "medium"
         },
         {
           "written": "花びらは 白いです。",
           "reading": "はなびらは しろいです。",
-          "meaning": "Los pétalos son blancos."
+          "meaning": "Los pétalos son blancos.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "花だんに 白い花が たくさん あります。",
           "reading": "かだんに しろいはなが たくさん あります。",
-          "meaning": "En el parterre hay muchas flores blancas."
+          "meaning": "En el parterre hay muchas flores blancas.",
+          "difficulty": "medium"
         },
         {
           "written": "大きい 花たばを 買いました。",
           "reading": "おおきい はなたばを かいました。",
-          "meaning": "Compré un ramo de flores grande."
+          "meaning": "Compré un ramo de flores grande.",
+          "difficulty": "medium"
         },
         {
           "written": "白い花の 花びらは 五枚です。",
           "reading": "しろいはなの はなびらは ごまいです。",
-          "meaning": "La flor blanca tiene cinco pétalos."
+          "meaning": "La flor blanca tiene cinco pétalos.",
+          "difficulty": "medium"
         },
         {
           "written": "花屋の 人は いつも 忙しいです。",
           "reading": "はなやの ひとは いつも いそがしいです。",
-          "meaning": "En la floristería siempre están ocupados."
+          "meaning": "En la floristería siempre están ocupados.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -935,34 +1085,40 @@
         {
           "written": "草もちを 食べます。",
           "reading": "くさもちを たべます。",
-          "meaning": "Como mochi de artemisa."
+          "meaning": "Como mochi de artemisa.",
+          "difficulty": "medium"
         },
         {
           "written": "草はらで 休みます。",
           "reading": "くさはらで やすみます。",
-          "meaning": "Descanso en la pradera."
+          "meaning": "Descanso en la pradera.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "この 草もちは かなり あまいです。",
           "reading": "この くさもちは かなり あまいです。",
-          "meaning": "Este mochi de artemisa es bastante dulce."
+          "meaning": "Este mochi de artemisa es bastante dulce.",
+          "difficulty": "medium"
         },
         {
           "written": "中庭に ざっ草が たくさん あります。",
           "reading": "なかにわに ざっそうが たくさん あります。",
-          "meaning": "Hay muchas malas hierbas en el patio interior."
+          "meaning": "Hay muchas malas hierbas en el patio interior.",
+          "difficulty": "hard"
         },
         {
           "written": "草はらに 子どもが 三人 います。",
           "reading": "くさはらに こどもが さんにん います。",
-          "meaning": "Hay tres niños en la pradera."
+          "meaning": "Hay tres niños en la pradera.",
+          "difficulty": "hard"
         },
         {
           "written": "草はらは とても 暑かったです。",
           "reading": "くさはらは とても あつかったです。",
-          "meaning": "En la pradera hacía mucho calor."
+          "meaning": "En la pradera hacía mucho calor.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -972,34 +1128,40 @@
         {
           "written": "ほう石を 買いました。",
           "reading": "ほうせきを かいました。",
-          "meaning": "Compré una gema."
+          "meaning": "Compré una gema.",
+          "difficulty": "hard"
         },
         {
           "written": "小石で 字を 書きました。",
           "reading": "こいしで じを かきました。",
-          "meaning": "Escribí letras con piedrecitas."
+          "meaning": "Escribí letras con piedrecitas.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "この ほう石は とても きれいです。",
           "reading": "この ほうせきは とても きれいです。",
-          "meaning": "Esta gema es muy bonita."
+          "meaning": "Esta gema es muy bonita.",
+          "difficulty": "hard"
         },
         {
           "written": "小さい じ石が 四個 あります。",
           "reading": "ちいさい じしゃくが よんこ あります。",
-          "meaning": "Hay cuatro imanes pequeños."
+          "meaning": "Hay cuatro imanes pequeños.",
+          "difficulty": "hard"
         },
         {
           "written": "川べりの 小石は かなり 円いです。",
           "reading": "かわべりの こいしは かなり まるいです。",
-          "meaning": "Las piedrecitas de la orilla del río son bastante redondas."
+          "meaning": "Las piedrecitas de la orilla del río son bastante redondas.",
+          "difficulty": "hard"
         },
         {
           "written": "この 箱には ほう石が 七個 あります。",
           "reading": "この はこには ほうせきが ななこ あります。",
-          "meaning": "En esta caja hay siete gemas."
+          "meaning": "En esta caja hay siete gemas.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1009,34 +1171,40 @@
         {
           "written": "貝を 食べます。",
           "reading": "かいを たべます。",
-          "meaning": "Como moluscos."
+          "meaning": "Como moluscos.",
+          "difficulty": "hard"
         },
         {
           "written": "まき貝が います。",
           "reading": "まきがいが います。",
-          "meaning": "Hay un caracol marino."
+          "meaning": "Hay un caracol marino.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "貝がらを 十個 もらいました。",
           "reading": "かいがらを じゅっこ もらいました。",
-          "meaning": "Me dieron diez conchas."
+          "meaning": "Me dieron diez conchas.",
+          "difficulty": "hard"
         },
         {
           "written": "この 貝は かなり おいしかったです。",
           "reading": "この かいは かなり おいしかったです。",
-          "meaning": "Este molusco estaba bastante rico."
+          "meaning": "Este molusco estaba bastante rico.",
+          "difficulty": "hard"
         },
         {
           "written": "ほら貝は とても 大きいです。",
           "reading": "ほらがいは とても おおきいです。",
-          "meaning": "La caracola es muy grande."
+          "meaning": "La caracola es muy grande.",
+          "difficulty": "hard"
         },
         {
           "written": "きれいな 貝がらが 三つ あります。",
           "reading": "きれいな かいがらが みっつ あります。",
-          "meaning": "Hay tres conchas bonitas."
+          "meaning": "Hay tres conchas bonitas.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1046,34 +1214,40 @@
         {
           "written": "こん虫が 大すきです。",
           "reading": "こんちゅうが だいすきです。",
-          "meaning": "Me encantan los insectos."
+          "meaning": "Me encantan los insectos.",
+          "difficulty": "medium"
         },
         {
           "written": "虫かごに こん虫が います。",
           "reading": "むしかごに こんちゅうが います。",
-          "meaning": "Hay insectos en la jaula."
+          "meaning": "Hay insectos en la jaula.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "こん虫の 写真を 三枚 撮りました。",
           "reading": "こんちゅうの しゃしんを さんまい とりました。",
-          "meaning": "Hice tres fotos de insectos."
+          "meaning": "Hice tres fotos de insectos.",
+          "difficulty": "medium"
         },
         {
           "written": "玉虫は とても 面白い こん虫です。",
           "reading": "たまむしは とても おもしろい こんちゅうです。",
-          "meaning": "El escarabajo joya es un insecto muy interesante."
+          "meaning": "El escarabajo joya es un insecto muy interesante.",
+          "difficulty": "hard"
         },
         {
           "written": "こん虫の 本が 二冊 あります。",
           "reading": "こんちゅうの ほんが にさつ あります。",
-          "meaning": "Tengo dos libros de insectos."
+          "meaning": "Tengo dos libros de insectos.",
+          "difficulty": "medium"
         },
         {
           "written": "子どもと いっしょに こん虫を 見ました。",
           "reading": "こどもと いっしょに こんちゅうを みました。",
-          "meaning": "Miré insectos con mi hijo."
+          "meaning": "Miré insectos con mi hijo.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1083,34 +1257,40 @@
         {
           "written": "白い犬が います。",
           "reading": "しろいいぬが います。",
-          "meaning": "Hay un perro blanco."
+          "meaning": "Hay un perro blanco.",
+          "difficulty": "easy"
         },
         {
           "written": "子犬が 大すきです。",
           "reading": "こいぬが だいすきです。",
-          "meaning": "Me encantan los cachorros."
+          "meaning": "Me encantan los cachorros.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "この 白い犬は 三歳です。",
           "reading": "この しろいいぬは さんさいです。",
-          "meaning": "Este perro blanco tiene tres años."
+          "meaning": "Este perro blanco tiene tres años.",
+          "difficulty": "easy"
         },
         {
           "written": "子犬は とても 小さいです。",
           "reading": "こいぬは とても ちいさいです。",
-          "meaning": "El cachorro es muy pequeño."
+          "meaning": "El cachorro es muy pequeño.",
+          "difficulty": "easy"
         },
         {
           "written": "犬ぞりは とても 楽しいです。",
           "reading": "いぬぞりは とても たのしいです。",
-          "meaning": "Ir en trineo de perros es muy divertido."
+          "meaning": "Ir en trineo de perros es muy divertido.",
+          "difficulty": "hard"
         },
         {
           "written": "子犬と いっしょに 寝ます。",
           "reading": "こいぬと いっしょに ねます。",
-          "meaning": "Duermo con el cachorro."
+          "meaning": "Duermo con el cachorro.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1120,34 +1300,40 @@
         {
           "written": "田うえを します。",
           "reading": "たうえを します。",
-          "meaning": "Planto arroz."
+          "meaning": "Planto arroz.",
+          "difficulty": "medium"
         },
         {
           "written": "田んぼで 働きます。",
           "reading": "たんぼで はたらきます。",
-          "meaning": "Trabajo en el arrozal."
+          "meaning": "Trabajo en el arrozal.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "田うえは とても 大へんです。",
           "reading": "たうえは とても たいへんです。",
-          "meaning": "Plantar arroz es muy duro."
+          "meaning": "Plantar arroz es muy duro.",
+          "difficulty": "medium"
         },
         {
           "written": "ここには 田んぼが たくさん あります。",
           "reading": "ここには たんぼが たくさん あります。",
-          "meaning": "Aquí hay muchos arrozales."
+          "meaning": "Aquí hay muchos arrozales.",
+          "difficulty": "medium"
         },
         {
           "written": "水田の 水は すこし 暖かいです。",
           "reading": "すいでんの みずは すこし あたたかいです。",
-          "meaning": "El agua del arrozal inundado está un poco templada."
+          "meaning": "El agua del arrozal inundado está un poco templada.",
+          "difficulty": "medium"
         },
         {
           "written": "田うえを 三日 しました。",
           "reading": "たうえを みっか しました。",
-          "meaning": "Planté arroz durante tres días."
+          "meaning": "Planté arroz durante tres días.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1157,34 +1343,40 @@
         {
           "written": "らい年 日本へ 行きます。",
           "reading": "らいねん にほんへ いきます。",
-          "meaning": "El año que viene voy a Japón."
+          "meaning": "El año que viene voy a Japón.",
+          "difficulty": "easy"
         },
         {
           "written": "ともだちは 年上です。",
           "reading": "ともだちは としうえです。",
-          "meaning": "Mi amigo es mayor que yo."
+          "meaning": "Mi amigo es mayor que yo.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "今年は 日本ごの 本を 五冊 読みました。",
           "reading": "ことしは にほんごの ほんを ごさつ よみました。",
-          "meaning": "Este año he leído cinco libros en japonés."
+          "meaning": "Este año he leído cinco libros en japonés.",
+          "difficulty": "medium"
         },
         {
           "written": "わたしの 町には お年よりが たくさん います。",
           "reading": "わたしの まちには おとしよりが たくさん います。",
-          "meaning": "En mi ciudad hay mucha gente mayor."
+          "meaning": "En mi ciudad hay mucha gente mayor.",
+          "difficulty": "medium"
         },
         {
           "written": "きょ年の たん生日は とても 楽しかったです。",
           "reading": "きょねんの たんじょうびは とても たのしかったです。",
-          "meaning": "Mi cumpleaños del año pasado fue muy divertido."
+          "meaning": "Mi cumpleaños del año pasado fue muy divertido.",
+          "difficulty": "easy"
         },
         {
           "written": "十年は とても 長いです。",
           "reading": "じゅうねんは とても ながいです。",
-          "meaning": "Diez años es mucho tiempo."
+          "meaning": "Diez años es mucho tiempo.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1194,34 +1386,40 @@
         {
           "written": "空ばこが あります。",
           "reading": "からばこが あります。",
-          "meaning": "Hay una caja vacía."
+          "meaning": "Hay una caja vacía.",
+          "difficulty": "medium"
         },
         {
           "written": "今日は 青空です。",
           "reading": "きょうは あおぞらです。",
-          "meaning": "Hoy el cielo está despejado."
+          "meaning": "Hoy el cielo está despejado.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "空色の ノートが 三冊 あります。",
           "reading": "そらいろの ノートが さんさつ あります。",
-          "meaning": "Tengo tres libretas de color celeste."
+          "meaning": "Tengo tres libretas de color celeste.",
+          "difficulty": "easy"
         },
         {
           "written": "空ばこは とても 便利です。",
           "reading": "からばこは とても べんりです。",
-          "meaning": "Las cajas vacías son muy prácticas."
+          "meaning": "Las cajas vacías son muy prácticas.",
+          "difficulty": "medium"
         },
         {
           "written": "教室の 空気は すこし 悪いです。",
           "reading": "きょうしつの くうきは すこし わるいです。",
-          "meaning": "El aire del aula está un poco cargado."
+          "meaning": "El aire del aula está un poco cargado.",
+          "difficulty": "medium"
         },
         {
           "written": "青空の 下で いっしょに ひるごはんを 食べました。",
           "reading": "あおぞらの したで いっしょに ひるごはんを たべました。",
-          "meaning": "Comimos juntos bajo el cielo azul."
+          "meaning": "Comimos juntos bajo el cielo azul.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1231,34 +1429,40 @@
         {
           "written": "あしたの 天気は いいです。",
           "reading": "あしたの てんきは いいです。",
-          "meaning": "Mañana hará buen tiempo."
+          "meaning": "Mañana hará buen tiempo.",
+          "difficulty": "medium"
         },
         {
           "written": "天の川を 見ましょう。",
           "reading": "あまのがわを みましょう。",
-          "meaning": "Miremos la Vía Láctea."
+          "meaning": "Miremos la Vía Láctea.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "休日の 天気は とても よかったです。",
           "reading": "きゅうじつの てんきは とても よかったです。",
-          "meaning": "El día libre hizo muy buen tiempo."
+          "meaning": "El día libre hizo muy buen tiempo.",
+          "difficulty": "medium"
         },
         {
           "written": "先月は ほとんど 雨天でした。",
           "reading": "せんげつは ほとんど うてんでした。",
-          "meaning": "El mes pasado llovió casi todos los días."
+          "meaning": "El mes pasado llovió casi todos los días.",
+          "difficulty": "medium"
         },
         {
           "written": "今日の 天気は あまり よくないです。",
           "reading": "きょうの てんきは あまり よくないです。",
-          "meaning": "Hoy el tiempo no es muy bueno."
+          "meaning": "Hoy el tiempo no es muy bueno.",
+          "difficulty": "medium"
         },
         {
           "written": "天の川の 写真を 一枚 撮りました。",
           "reading": "あまのがわの しゃしんを いちまい とりました。",
-          "meaning": "Hice una foto de la Vía Láctea."
+          "meaning": "Hice una foto de la Vía Láctea.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1268,34 +1472,40 @@
         {
           "written": "げん気ですか。",
           "reading": "げんきですか。",
-          "meaning": "¿Qué tal estás?"
+          "meaning": "¿Qué tal estás?",
+          "difficulty": "easy"
         },
         {
           "written": "ははは げん気です。",
           "reading": "ははは げんきです。",
-          "meaning": "Mi madre está bien."
+          "meaning": "Mi madre está bien.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "赤ちゃんは あまり げん気では ありません。",
           "reading": "あかちゃんは あまり げんきでは ありません。",
-          "meaning": "El bebé no está muy bien."
+          "meaning": "El bebé no está muy bien.",
+          "difficulty": "medium"
         },
         {
           "written": "げん気な 子どもが 五人 います。",
           "reading": "げんきな こどもが ごにん います。",
-          "meaning": "Hay cinco niños llenos de energía."
+          "meaning": "Hay cinco niños llenos de energía.",
+          "difficulty": "medium"
         },
         {
           "written": "先生の 気もちが すこし 分かります。",
           "reading": "せんせいの きもちが すこし わかります。",
-          "meaning": "Entiendo un poco cómo se siente el profesor."
+          "meaning": "Entiendo un poco cómo se siente el profesor.",
+          "difficulty": "medium"
         },
         {
           "written": "山の 空気は とても おいしいです。",
           "reading": "やまの くうきは とても おいしいです。",
-          "meaning": "El aire de la montaña es muy puro."
+          "meaning": "El aire de la montaña es muy puro.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1305,34 +1515,40 @@
         {
           "written": "雨の音を 聞きます。",
           "reading": "あめのおとを ききます。",
-          "meaning": "Escucho el sonido de la lluvia."
+          "meaning": "Escucho el sonido de la lluvia.",
+          "difficulty": "medium"
         },
         {
           "written": "今日は 雨ふりです。",
           "reading": "きょうは あめふりです。",
-          "meaning": "Hoy llueve."
+          "meaning": "Hoy llueve.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "大きい 雨ぐもを 二つ 見ました。",
           "reading": "おおきい あまぐもを ふたつ みました。",
-          "meaning": "Vi dos grandes nubes de lluvia."
+          "meaning": "Vi dos grandes nubes de lluvia.",
+          "difficulty": "hard"
         },
         {
           "written": "雨ふりの 日よう日は いつも えいがを 見ます。",
           "reading": "あめふりの にちようびは いつも えいがを みます。",
-          "meaning": "Los domingos de lluvia siempre veo películas."
+          "meaning": "Los domingos de lluvia siempre veo películas.",
+          "difficulty": "medium"
         },
         {
           "written": "三日は 雨ふりでした。",
           "reading": "みっかは あめふりでした。",
-          "meaning": "El día 3 llovió."
+          "meaning": "El día 3 llovió.",
+          "difficulty": "medium"
         },
         {
           "written": "雨天の 旅行は 楽しくないです。",
           "reading": "うてんの りょこうは たのしくないです。",
-          "meaning": "Los viajes con lluvia no son divertidos."
+          "meaning": "Los viajes con lluvia no son divertidos.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1342,34 +1558,40 @@
         {
           "written": "夕がた えきで 会いましょう。",
           "reading": "ゆうがた えきで あいましょう。",
-          "meaning": "Quedemos al final de la tarde en la estación."
+          "meaning": "Quedemos al final de la tarde en la estación.",
+          "difficulty": "hard"
         },
         {
           "written": "夕ぐれに 帰ります。",
           "reading": "ゆうぐれに かえります。",
-          "meaning": "Vuelvo al anochecer."
+          "meaning": "Vuelvo al anochecer.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "夕日は とても 大きかったです。",
           "reading": "ゆうひは とても おおきかったです。",
-          "meaning": "El sol del atardecer se veía muy grande."
+          "meaning": "El sol del atardecer se veía muy grande.",
+          "difficulty": "hard"
         },
         {
           "written": "夕がた パンを 三つ 食べました。",
           "reading": "ゆうがた パンを みっつ たべました。",
-          "meaning": "Al final de la tarde me comí tres panes."
+          "meaning": "Al final de la tarde me comí tres panes.",
+          "difficulty": "hard"
         },
         {
           "written": "夕がたは ちょっと 忙しいです。",
           "reading": "ゆうがたは ちょっと いそがしいです。",
-          "meaning": "Al final de la tarde estoy un poco ocupado."
+          "meaning": "Al final de la tarde estoy un poco ocupado.",
+          "difficulty": "hard"
         },
         {
           "written": "夕ぐれの 和室は とても 静かです。",
           "reading": "ゆうぐれの わしつは とても しずかです。",
-          "meaning": "Al anochecer, la habitación japonesa está muy tranquila."
+          "meaning": "Al anochecer, la habitación japonesa está muy tranquila.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1379,34 +1601,40 @@
         {
           "written": "白い シャツを 買いました。",
           "reading": "しろい シャツを かいました。",
-          "meaning": "Compré una camisa blanca."
+          "meaning": "Compré una camisa blanca.",
+          "difficulty": "easy"
         },
         {
           "written": "わたしは 白ぐみです。",
           "reading": "わたしは しろぐみです。",
-          "meaning": "Estoy en el equipo blanco."
+          "meaning": "Estoy en el equipo blanco.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "この え本は とても 面白いです。",
           "reading": "この えほんは とても おもしろいです。",
-          "meaning": "Este libro ilustrado es muy interesante."
+          "meaning": "Este libro ilustrado es muy interesante.",
+          "difficulty": "easy"
         },
         {
           "written": "白い かみを 三枚 ください。",
           "reading": "しろい かみを さんまい ください。",
-          "meaning": "Tres hojas blancas, por favor."
+          "meaning": "Tres hojas blancas, por favor.",
+          "difficulty": "easy"
         },
         {
           "written": "教室に 白板が 二つ あります。",
           "reading": "きょうしつに はくばんが ふたつ あります。",
-          "meaning": "En el aula hay dos pizarras blancas."
+          "meaning": "En el aula hay dos pizarras blancas.",
+          "difficulty": "easy"
         },
         {
           "written": "白ぐみは とても 元気でした。",
           "reading": "しろぐみは とても げんきでした。",
-          "meaning": "El equipo blanco estuvo muy animado."
+          "meaning": "El equipo blanco estuvo muy animado.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1416,34 +1644,40 @@
         {
           "written": "青い車を 買いました。",
           "reading": "あおいくるまを かいました。",
-          "meaning": "Compré un coche azul."
+          "meaning": "Compré un coche azul.",
+          "difficulty": "medium"
         },
         {
           "written": "青空が 見えます。",
           "reading": "あおぞらが みえます。",
-          "meaning": "Se ve el cielo azul."
+          "meaning": "Se ve el cielo azul.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "その 青年は サッカーが とても 上手です。",
           "reading": "その せいねんは サッカーが とても じょうずです。",
-          "meaning": "Ese joven juega muy bien al fútbol."
+          "meaning": "Ese joven juega muy bien al fútbol.",
+          "difficulty": "medium"
         },
         {
           "written": "青い 鉛筆を 二本 買いました。",
           "reading": "あおい えんぴつを にほん かいました。",
-          "meaning": "Compré dos lápices azules."
+          "meaning": "Compré dos lápices azules.",
+          "difficulty": "medium"
         },
         {
           "written": "青い車は ちょっと 遅いです。",
           "reading": "あおいくるまは ちょっと おそいです。",
-          "meaning": "El coche azul es un poco lento."
+          "meaning": "El coche azul es un poco lento.",
+          "difficulty": "medium"
         },
         {
           "written": "青い 蜜柑は あまり おいしくないです。",
           "reading": "あおい みかんは あまり おいしくないです。",
-          "meaning": "Las mandarinas verdes no están muy ricas."
+          "meaning": "Las mandarinas verdes no están muy ricas.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1453,34 +1687,40 @@
         {
           "written": "赤い かばんを 買いました。",
           "reading": "あかい かばんを かいました。",
-          "meaning": "Compré un bolso rojo."
+          "meaning": "Compré un bolso rojo.",
+          "difficulty": "easy"
         },
         {
           "written": "赤はんを 食べました。",
           "reading": "せきはんを たべました。",
-          "meaning": "Comí arroz con judías rojas."
+          "meaning": "Comí arroz con judías rojas.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "赤ちゃんは まい日 たくさん 寝ます。",
           "reading": "あかちゃんは まいにち たくさん ねます。",
-          "meaning": "El bebé duerme mucho todos los días."
+          "meaning": "El bebé duerme mucho todos los días.",
+          "difficulty": "medium"
         },
         {
           "written": "ちちの 赤い車は すこし 小さいです。",
           "reading": "ちちの あかいくるまは すこし ちいさいです。",
-          "meaning": "El coche rojo de mi padre es un poco pequeño."
+          "meaning": "El coche rojo de mi padre es un poco pequeño.",
+          "difficulty": "easy"
         },
         {
           "written": "赤はんは とても おいしかったです。",
           "reading": "せきはんは とても おいしかったです。",
-          "meaning": "El arroz con judías rojas estaba muy rico."
+          "meaning": "El arroz con judías rojas estaba muy rico.",
+          "difficulty": "hard"
         },
         {
           "written": "赤ちゃんは 一歳です。",
           "reading": "あかちゃんは いっさいです。",
-          "meaning": "El bebé tiene un año."
+          "meaning": "El bebé tiene un año.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1490,34 +1730,40 @@
         {
           "written": "あさって 大学へ 行きます。",
           "reading": "あさって だいがくへ いきます。",
-          "meaning": "Pasado mañana voy a la universidad."
+          "meaning": "Pasado mañana voy a la universidad.",
+          "difficulty": "easy"
         },
         {
           "written": "日本の たべものが 大すきです。",
           "reading": "にほんの たべものが だいすきです。",
-          "meaning": "Me encanta la comida japonesa."
+          "meaning": "Me encanta la comida japonesa.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "大きい 箱を 二つ 買いました。",
           "reading": "おおきい はこを ふたつ かいました。",
-          "meaning": "Compré dos cajas grandes."
+          "meaning": "Compré dos cajas grandes.",
+          "difficulty": "easy"
         },
         {
           "written": "大学の 宿題は とても 大へんでした。",
           "reading": "だいがくの しゅくだいは とても たいへんでした。",
-          "meaning": "Los deberes de la universidad fueron muy duros."
+          "meaning": "Los deberes de la universidad fueron muy duros.",
+          "difficulty": "easy"
         },
         {
           "written": "大学には 教室が たくさん あります。",
           "reading": "だいがくには きょうしつが たくさん あります。",
-          "meaning": "En la universidad hay muchas aulas."
+          "meaning": "En la universidad hay muchas aulas.",
+          "difficulty": "easy"
         },
         {
           "written": "大すきな え本を 三冊 読みました。",
           "reading": "だいすきな えほんを さんさつ よみました。",
-          "meaning": "Leí tres de mis libros ilustrados favoritos."
+          "meaning": "Leí tres de mis libros ilustrados favoritos.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1527,34 +1773,40 @@
         {
           "written": "中学校に 行きます。",
           "reading": "ちゅうがっこうに いきます。",
-          "meaning": "Voy a la escuela secundaria."
+          "meaning": "Voy a la escuela secundaria.",
+          "difficulty": "medium"
         },
         {
           "written": "中庭で 休みます。",
           "reading": "なかにわで やすみます。",
-          "meaning": "Descanso en el patio interior."
+          "meaning": "Descanso en el patio interior.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "一日中 とても 忙しかったです。",
           "reading": "いちにちじゅう とても いそがしかったです。",
-          "meaning": "Estuve muy ocupado todo el día."
+          "meaning": "Estuve muy ocupado todo el día.",
+          "difficulty": "easy"
         },
         {
           "written": "一日中 本を 三冊 読みました。",
           "reading": "いちにちじゅう ほんを さんさつ よみました。",
-          "meaning": "Leí tres libros en todo el día."
+          "meaning": "Leí tres libros en todo el día.",
+          "difficulty": "easy"
         },
         {
           "written": "中庭に 学生が たくさん います。",
           "reading": "なかにわに がくせいが たくさん います。",
-          "meaning": "En el patio hay muchos estudiantes."
+          "meaning": "En el patio hay muchos estudiantes.",
+          "difficulty": "medium"
         },
         {
           "written": "中学校の 授業は すこし 長いです。",
           "reading": "ちゅうがっこうの じゅぎょうは すこし ながいです。",
-          "meaning": "Las clases de secundaria son un poco largas."
+          "meaning": "Las clases de secundaria son un poco largas.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1564,34 +1816,40 @@
         {
           "written": "わたしは 小学生です。",
           "reading": "わたしは しょうがくせいです。",
-          "meaning": "Soy alumno de primaria."
+          "meaning": "Soy alumno de primaria.",
+          "difficulty": "medium"
         },
         {
           "written": "小学校で 働きます。",
           "reading": "しょうがっこうで はたらきます。",
-          "meaning": "Trabajo en una escuela primaria."
+          "meaning": "Trabajo en una escuela primaria.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "小さい 子どもは 二歳です。",
           "reading": "ちいさい こどもは にさいです。",
-          "meaning": "El niño pequeño tiene dos años."
+          "meaning": "El niño pequeño tiene dos años.",
+          "difficulty": "easy"
         },
         {
           "written": "小学校の 授業は とても 楽しいです。",
           "reading": "しょうがっこうの じゅぎょうは とても たのしいです。",
-          "meaning": "Las clases de primaria son muy divertidas."
+          "meaning": "Las clases de primaria son muy divertidas.",
+          "difficulty": "medium"
         },
         {
           "written": "この へやは すこし 小さいです。",
           "reading": "この へやは すこし ちいさいです。",
-          "meaning": "Esta habitación es un poco pequeña."
+          "meaning": "Esta habitación es un poco pequeña.",
+          "difficulty": "easy"
         },
         {
           "written": "教室に 小学生が たくさん います。",
           "reading": "きょうしつに しょうがくせいが たくさん います。",
-          "meaning": "En el aula hay muchos alumnos de primaria."
+          "meaning": "En el aula hay muchos alumnos de primaria.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1601,34 +1859,40 @@
         {
           "written": "かばんは いすの 上に あります。",
           "reading": "かばんは いすの うえに あります。",
-          "meaning": "El bolso está encima de la silla."
+          "meaning": "El bolso está encima de la silla.",
+          "difficulty": "easy"
         },
         {
           "written": "上ぎを 買いました。",
           "reading": "うわぎを かいました。",
-          "meaning": "Compré una chaqueta."
+          "meaning": "Compré una chaqueta.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "ちちは テニスが とても 上手です。",
           "reading": "ちちは テニスが とても じょうずです。",
-          "meaning": "Mi padre juega muy bien al tenis."
+          "meaning": "Mi padre juega muy bien al tenis.",
+          "difficulty": "medium"
         },
         {
           "written": "黒い 上ぎが 二枚 あります。",
           "reading": "くろい うわぎが にまい あります。",
-          "meaning": "Tengo dos chaquetas negras."
+          "meaning": "Tengo dos chaquetas negras.",
+          "difficulty": "hard"
         },
         {
           "written": "わたしは ダンスが 上手では ありません。",
           "reading": "わたしは ダンスが じょうずでは ありません。",
-          "meaning": "No se me da bien bailar."
+          "meaning": "No se me da bien bailar.",
+          "difficulty": "medium"
         },
         {
           "written": "年上の ともだちは とても 静かな 人です。",
           "reading": "としうえの ともだちは とても しずかな ひとです。",
-          "meaning": "Mi amigo mayor es una persona muy tranquila."
+          "meaning": "Mi amigo mayor es una persona muy tranquila.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1638,34 +1902,40 @@
         {
           "written": "子どもは 下校します。",
           "reading": "こどもは げこうします。",
-          "meaning": "Los niños salen del colegio."
+          "meaning": "Los niños salen del colegio.",
+          "difficulty": "hard"
         },
         {
           "written": "ち下てつで 行きます。",
           "reading": "ちかてつで いきます。",
-          "meaning": "Voy en metro."
+          "meaning": "Voy en metro.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "わたしは えが すこし 下手です。",
           "reading": "わたしは えが すこし へたです。",
-          "meaning": "Se me da un poco mal dibujar."
+          "meaning": "Se me da un poco mal dibujar.",
+          "difficulty": "medium"
         },
         {
           "written": "ち下てつで 本を 一冊 読みました。",
           "reading": "ちかてつで ほんを いっさつ よみました。",
-          "meaning": "Leí un libro en el metro."
+          "meaning": "Leí un libro en el metro.",
+          "difficulty": "easy"
         },
         {
           "written": "木の下は すこし 暗いです。",
           "reading": "きのしたは すこし くらいです。",
-          "meaning": "Debajo del árbol está un poco oscuro."
+          "meaning": "Debajo del árbol está un poco oscuro.",
+          "difficulty": "medium"
         },
         {
           "written": "下手な 写真を たくさん 撮りました。",
           "reading": "へたな しゃしんを たくさん とりました。",
-          "meaning": "Hice muchas fotos malas."
+          "meaning": "Hice muchas fotos malas.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1675,34 +1945,40 @@
         {
           "written": "えきは 左がわです。",
           "reading": "えきは ひだりがわです。",
-          "meaning": "La estación está a la izquierda."
+          "meaning": "La estación está a la izquierda.",
+          "difficulty": "medium"
         },
         {
           "written": "左右を 見ます。",
           "reading": "さゆうを みます。",
-          "meaning": "Miro a izquierda y derecha."
+          "meaning": "Miro a izquierda y derecha.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "わたしの 左足は すこし 悪いです。",
           "reading": "わたしの ひだりあしは すこし わるいです。",
-          "meaning": "Tengo el pie izquierdo un poco mal."
+          "meaning": "Tengo el pie izquierdo un poco mal.",
+          "difficulty": "medium"
         },
         {
           "written": "左がわに 机が 三つ あります。",
           "reading": "ひだりがわに つくえが みっつ あります。",
-          "meaning": "En el lado izquierdo hay tres mesas."
+          "meaning": "En el lado izquierdo hay tres mesas.",
+          "difficulty": "medium"
         },
         {
           "written": "左がわの 教室は とても 静かです。",
           "reading": "ひだりがわの きょうしつは とても しずかです。",
-          "meaning": "El aula de la izquierda está muy tranquila."
+          "meaning": "El aula de la izquierda está muy tranquila.",
+          "difficulty": "medium"
         },
         {
           "written": "左右の 靴は すこし 大きいです。",
           "reading": "さゆうの くつは すこし おおきいです。",
-          "meaning": "Los dos zapatos me quedan un poco grandes."
+          "meaning": "Los dos zapatos me quedan un poco grandes.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1712,34 +1988,40 @@
         {
           "written": "かいだんは 右がわに あります。",
           "reading": "かいだんは みぎがわに あります。",
-          "meaning": "La escalera está a la derecha."
+          "meaning": "La escalera está a la derecha.",
+          "difficulty": "medium"
         },
         {
           "written": "右手で 食べます。",
           "reading": "みぎてで たべます。",
-          "meaning": "Como con la mano derecha."
+          "meaning": "Como con la mano derecha.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "右がわの みせの パンは とても おいしいです。",
           "reading": "みぎがわの みせの パンは とても おいしいです。",
-          "meaning": "El pan de la tienda de la derecha está muy rico."
+          "meaning": "El pan de la tienda de la derecha está muy rico.",
+          "difficulty": "medium"
         },
         {
           "written": "右がわに 雑誌が 二冊 あります。",
           "reading": "みぎがわに ざっしが にさつ あります。",
-          "meaning": "A la derecha hay dos revistas."
+          "meaning": "A la derecha hay dos revistas.",
+          "difficulty": "medium"
         },
         {
           "written": "右がわの 教室は いつも にぎやかです。",
           "reading": "みぎがわの きょうしつは いつも にぎやかです。",
-          "meaning": "El aula de la derecha siempre está animada."
+          "meaning": "El aula de la derecha siempre está animada.",
+          "difficulty": "medium"
         },
         {
           "written": "右手で てがみを たくさん 書きました。",
           "reading": "みぎてで てがみを たくさん かきました。",
-          "meaning": "Escribí muchas cartas con la mano derecha."
+          "meaning": "Escribí muchas cartas con la mano derecha.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1749,34 +2031,40 @@
         {
           "written": "この 机は 円いです。",
           "reading": "この つくえは まるいです。",
-          "meaning": "Esta mesa es redonda."
+          "meaning": "Esta mesa es redonda.",
+          "difficulty": "medium"
         },
         {
           "written": "この かさは 三千円です。",
           "reading": "この かさは さんぜんえんです。",
-          "meaning": "Este paraguas cuesta tres mil yenes."
+          "meaning": "Este paraguas cuesta tres mil yenes.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "円い 箱を 一つ 買いました。",
           "reading": "まるい はこを ひとつ かいました。",
-          "meaning": "Compré una caja redonda."
+          "meaning": "Compré una caja redonda.",
+          "difficulty": "medium"
         },
         {
           "written": "円けいの 机は とても 大きいです。",
           "reading": "えんけいの つくえは とても おおきいです。",
-          "meaning": "La mesa circular es muy grande."
+          "meaning": "La mesa circular es muy grande.",
+          "difficulty": "medium"
         },
         {
           "written": "千円の 辞書は とても 便利です。",
           "reading": "せんえんの じしょは とても べんりです。",
-          "meaning": "El diccionario de mil yenes es muy práctico."
+          "meaning": "El diccionario de mil yenes es muy práctico.",
+          "difficulty": "easy"
         },
         {
           "written": "教室に 円い 机が たくさん あります。",
           "reading": "きょうしつに まるい つくえが たくさん あります。",
-          "meaning": "En el aula hay muchas mesas redondas."
+          "meaning": "En el aula hay muchas mesas redondas.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1786,34 +2074,40 @@
         {
           "written": "力が あります。",
           "reading": "ちからが あります。",
-          "meaning": "Tiene fuerza."
+          "meaning": "Tiene fuerza.",
+          "difficulty": "medium"
         },
         {
           "written": "その 人は 力もちです。",
           "reading": "その ひとは ちからもちです。",
-          "meaning": "Esa persona es muy fuerte."
+          "meaning": "Esa persona es muy fuerte.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "学力の 試験は ちょっと 難しかったです。",
           "reading": "がくりょくの しけんは ちょっと むずかしかったです。",
-          "meaning": "El examen de nivel fue un poco difícil."
+          "meaning": "El examen de nivel fue un poco difícil.",
+          "difficulty": "hard"
         },
         {
           "written": "力もちの 男の人が 三人 います。",
           "reading": "ちからもちの おとこのひとが さんにん います。",
-          "meaning": "Hay tres hombres forzudos."
+          "meaning": "Hay tres hombres forzudos.",
+          "difficulty": "medium"
         },
         {
           "written": "その 子どもは 力が あまり ありません。",
           "reading": "その こどもは ちからが あまり ありません。",
-          "meaning": "Ese niño no tiene mucha fuerza."
+          "meaning": "Ese niño no tiene mucha fuerza.",
+          "difficulty": "medium"
         },
         {
           "written": "子どもの 学力は ぜんぜん 悪くないです。",
           "reading": "こどもの がくりょくは ぜんぜん わるくないです。",
-          "meaning": "El nivel académico del niño no es nada malo."
+          "meaning": "El nivel académico del niño no es nada malo.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1823,34 +2117,40 @@
         {
           "written": "口べにを 買いました。",
           "reading": "くちべにを かいました。",
-          "meaning": "Compré un pintalabios."
+          "meaning": "Compré un pintalabios.",
+          "difficulty": "hard"
         },
         {
           "written": "入り口は あそこです。",
           "reading": "いりぐちは あそこです。",
-          "meaning": "La entrada está allí."
+          "meaning": "La entrada está allí.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "ははは 口べにが 三本 あります。",
           "reading": "ははは くちべにが さんぼん あります。",
-          "meaning": "Mi madre tiene tres pintalabios."
+          "meaning": "Mi madre tiene tres pintalabios.",
+          "difficulty": "hard"
         },
         {
           "written": "口ぶえは とても 難しいです。",
           "reading": "くちぶえは とても むずかしいです。",
-          "meaning": "Silbar es muy difícil."
+          "meaning": "Silbar es muy difícil.",
+          "difficulty": "medium"
         },
         {
           "written": "えきの 入り口は いつも にぎやかです。",
           "reading": "えきの いりぐちは いつも にぎやかです。",
-          "meaning": "La entrada de la estación siempre está animada."
+          "meaning": "La entrada de la estación siempre está animada.",
+          "difficulty": "medium"
         },
         {
           "written": "大学の 入り口は 二つです。",
           "reading": "だいがくの いりぐちは ふたつです。",
-          "meaning": "La universidad tiene dos entradas."
+          "meaning": "La universidad tiene dos entradas.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1860,34 +2160,40 @@
         {
           "written": "目と口を 描きます。",
           "reading": "めとくちを かきます。",
-          "meaning": "Dibujo los ojos y la boca."
+          "meaning": "Dibujo los ojos y la boca.",
+          "difficulty": "medium"
         },
         {
           "written": "旅行の 目てきは 日本の りょうりです。",
           "reading": "りょこうの もくてきは にほんの りょうりです。",
-          "meaning": "El objetivo del viaje es la comida japonesa."
+          "meaning": "El objetivo del viaje es la comida japonesa.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "その 店員の 目つきは ちょっと 悪いです。",
           "reading": "その てんいんの めつきは ちょっと わるいです。",
-          "meaning": "Ese dependiente tiene una mirada un poco antipática."
+          "meaning": "Ese dependiente tiene una mirada un poco antipática.",
+          "difficulty": "medium"
         },
         {
           "written": "目てきを 三つ 書きました。",
           "reading": "もくてきを みっつ かきました。",
-          "meaning": "Escribí tres objetivos."
+          "meaning": "Escribí tres objetivos.",
+          "difficulty": "medium"
         },
         {
           "written": "鯉の 目と口は かなり 大きいです。",
           "reading": "こいの めとくちは かなり おおきいです。",
-          "meaning": "Los ojos y la boca de la carpa son bastante grandes."
+          "meaning": "Los ojos y la boca de la carpa son bastante grandes.",
+          "difficulty": "medium"
         },
         {
           "written": "この 授業の 目てきが あまり 分かりません。",
           "reading": "この じゅぎょうの もくてきが あまり わかりません。",
-          "meaning": "No entiendo bien el objetivo de esta clase."
+          "meaning": "No entiendo bien el objetivo de esta clase.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1897,34 +2203,40 @@
         {
           "written": "はく手を します。",
           "reading": "はくしゅを します。",
-          "meaning": "Aplaudimos."
+          "meaning": "Aplaudimos.",
+          "difficulty": "hard"
         },
         {
           "written": "右手で えを 描きます。",
           "reading": "みぎてで えを かきます。",
-          "meaning": "Dibujo con la mano derecha."
+          "meaning": "Dibujo con la mano derecha.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "皆さんの はく手は とても 嬉しかったです。",
           "reading": "みなさんの はくしゅは とても うれしかったです。",
-          "meaning": "Los aplausos de todos me alegraron mucho."
+          "meaning": "Los aplausos de todos me alegraron mucho.",
+          "difficulty": "hard"
         },
         {
           "written": "手帳に 質問を 三つ 書きました。",
           "reading": "てちょうに しつもんを みっつ かきました。",
-          "meaning": "Apunté tres preguntas en la agenda."
+          "meaning": "Apunté tres preguntas en la agenda.",
+          "difficulty": "hard"
         },
         {
           "written": "ははは うたが とても 上手です。",
           "reading": "ははは うたが とても じょうずです。",
-          "meaning": "Mi madre canta muy bien."
+          "meaning": "Mi madre canta muy bien.",
+          "difficulty": "medium"
         },
         {
           "written": "わたしは 手帳が 二冊 あります。",
           "reading": "わたしは てちょうが にさつ あります。",
-          "meaning": "Tengo dos agendas."
+          "meaning": "Tengo dos agendas.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1934,34 +2246,40 @@
         {
           "written": "かれの 足は 長いです。",
           "reading": "かれの あしは ながいです。",
-          "meaning": "Él tiene las piernas largas."
+          "meaning": "Él tiene las piernas largas.",
+          "difficulty": "medium"
         },
         {
           "written": "早足で えきへ 行きます。",
           "reading": "はやあしで えきへ いきます。",
-          "meaning": "Voy a la estación a paso rápido."
+          "meaning": "Voy a la estación a paso rápido.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "山みちに 馬の 足あとが たくさん あります。",
           "reading": "やまみちに うまの あしあとが たくさん あります。",
-          "meaning": "En el sendero de montaña hay muchas huellas de caballo."
+          "meaning": "En el sendero de montaña hay muchas huellas de caballo.",
+          "difficulty": "hard"
         },
         {
           "written": "早足で 長い 山みちを 歩きました。",
           "reading": "はやあしで ながい やまみちを あるきました。",
-          "meaning": "Recorrí un largo sendero de montaña a paso rápido."
+          "meaning": "Recorrí un largo sendero de montaña a paso rápido.",
+          "difficulty": "medium"
         },
         {
           "written": "きれいな 靴を 二足 買いました。",
           "reading": "きれいな くつを にそく かいました。",
-          "meaning": "Compré dos pares de zapatos bonitos."
+          "meaning": "Compré dos pares de zapatos bonitos.",
+          "difficulty": "medium"
         },
         {
           "written": "わたしの 足は ぜんぜん 速くないです。",
           "reading": "わたしの あしは ぜんぜん はやくないです。",
-          "meaning": "No corro nada rápido."
+          "meaning": "No corro nada rápido.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1971,34 +2289,40 @@
         {
           "written": "耳うちを します。",
           "reading": "みみうちを します。",
-          "meaning": "Le susurro al oído."
+          "meaning": "Le susurro al oído.",
+          "difficulty": "medium"
         },
         {
           "written": "ちちの 耳たぶは 大きいです。",
           "reading": "ちちの みみたぶは おおきいです。",
-          "meaning": "Mi padre tiene los lóbulos de las orejas grandes."
+          "meaning": "Mi padre tiene los lóbulos de las orejas grandes.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "この 子犬の 目と耳は とても いいです。",
           "reading": "この こいぬの めとみみは とても いいです。",
-          "meaning": "Este cachorro ve y oye muy bien."
+          "meaning": "Este cachorro ve y oye muy bien.",
+          "difficulty": "medium"
         },
         {
           "written": "先生の 耳うちが ぜんぜん 分かりませんでした。",
           "reading": "せんせいの みみうちが ぜんぜん わかりませんでした。",
-          "meaning": "No entendí nada de lo que me susurró el profesor."
+          "meaning": "No entendí nada de lo que me susurró el profesor.",
+          "difficulty": "medium"
         },
         {
           "written": "赤ちゃんの 耳たぶは とても 小さいです。",
           "reading": "あかちゃんの みみたぶは とても ちいさいです。",
-          "meaning": "Los lóbulos de las orejas del bebé son muy pequeños."
+          "meaning": "Los lóbulos de las orejas del bebé son muy pequeños.",
+          "difficulty": "hard"
         },
         {
           "written": "耳うちで 質問を 一つ しました。",
           "reading": "みみうちで しつもんを ひとつ しました。",
-          "meaning": "Hice una pregunta al oído."
+          "meaning": "Hice una pregunta al oído.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2008,34 +2332,40 @@
         {
           "written": "この 音色が すきです。",
           "reading": "この ねいろが すきです。",
-          "meaning": "Me gusta este timbre."
+          "meaning": "Me gusta este timbre.",
+          "difficulty": "medium"
         },
         {
           "written": "音がくを 聞きます。",
           "reading": "おんがくを ききます。",
-          "meaning": "Escucho música."
+          "meaning": "Escucho música.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "この テレビの 音は とても 悪いです。",
           "reading": "この テレビの おとは とても わるいです。",
-          "meaning": "El sonido de esta televisión es muy malo."
+          "meaning": "El sonido de esta televisión es muy malo.",
+          "difficulty": "medium"
         },
         {
           "written": "コンサートの 音は かなり 大きかったです。",
           "reading": "コンサートの おとは かなり おおきかったです。",
-          "meaning": "El sonido del concierto estaba bastante alto."
+          "meaning": "El sonido del concierto estaba bastante alto.",
+          "difficulty": "medium"
         },
         {
           "written": "音ぷを 三つ 書きました。",
           "reading": "おんぷを みっつ かきました。",
-          "meaning": "Escribí tres notas musicales."
+          "meaning": "Escribí tres notas musicales.",
+          "difficulty": "hard"
         },
         {
           "written": "音声は あまり よくなかったです。",
           "reading": "おんせいは あまり よくなかったです。",
-          "meaning": "El audio no era muy bueno."
+          "meaning": "El audio no era muy bueno.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2045,34 +2375,40 @@
         {
           "written": "みんなで 写真を 見ます。",
           "reading": "みんなで しゃしんを みます。",
-          "meaning": "Miramos las fotos todos juntos."
+          "meaning": "Miramos las fotos todos juntos.",
+          "difficulty": "easy"
         },
         {
           "written": "大学を 見学します。",
           "reading": "だいがくを けんがくします。",
-          "meaning": "Visitamos la universidad."
+          "meaning": "Visitamos la universidad.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "日本の えいがを たくさん 見ました。",
           "reading": "にほんの えいがを たくさん みました。",
-          "meaning": "Vi muchas películas japonesas."
+          "meaning": "Vi muchas películas japonesas.",
+          "difficulty": "easy"
         },
         {
           "written": "銀行の 見学は とても 面白かったです。",
           "reading": "ぎんこうの けんがくは とても おもしろかったです。",
-          "meaning": "La visita al banco fue muy interesante."
+          "meaning": "La visita al banco fue muy interesante.",
+          "difficulty": "medium"
         },
         {
           "written": "日本で 面白い かぶきを 見ました。",
           "reading": "にほんで おもしろい かぶきを みました。",
-          "meaning": "En Japón vi un kabuki muy entretenido."
+          "meaning": "En Japón vi un kabuki muy entretenido.",
+          "difficulty": "easy"
         },
         {
           "written": "火山が 二つ 見えます。",
           "reading": "かざんが ふたつ みえます。",
-          "meaning": "Se ven dos volcanes."
+          "meaning": "Se ven dos volcanes.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2082,34 +2418,40 @@
         {
           "written": "学生は 立ちます。",
           "reading": "がくせいは たちます。",
-          "meaning": "Los estudiantes se ponen de pie."
+          "meaning": "Los estudiantes se ponen de pie.",
+          "difficulty": "medium"
         },
         {
           "written": "いすから 立ちました。",
           "reading": "いすから たちました。",
-          "meaning": "Me levanté de la silla."
+          "meaning": "Me levanté de la silla.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "大きい 写真を 机の 上に 立てました。",
           "reading": "おおきい しゃしんを つくえの うえに たてました。",
-          "meaning": "Puse de pie una foto grande sobre la mesa."
+          "meaning": "Puse de pie una foto grande sobre la mesa.",
+          "difficulty": "medium"
         },
         {
           "written": "その 子どもは いつも いすの 上に 立ちます。",
           "reading": "その こどもは いつも いすの うえに たちます。",
-          "meaning": "Ese niño siempre se pone de pie encima de la silla."
+          "meaning": "Ese niño siempre se pone de pie encima de la silla.",
+          "difficulty": "medium"
         },
         {
           "written": "その 一歳の 子どもは 立ちます。",
           "reading": "その いっさいの こどもは たちます。",
-          "meaning": "Ese niño de un año se pone de pie."
+          "meaning": "Ese niño de un año se pone de pie.",
+          "difficulty": "medium"
         },
         {
           "written": "日本ごの 授業で いつも き立を 聞きます。",
           "reading": "にほんごの じゅぎょうで いつも きりつを ききます。",
-          "meaning": "En la clase de japonés siempre oigo «¡En pie!»."
+          "meaning": "En la clase de japonés siempre oigo «¡En pie!».",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2119,34 +2461,40 @@
         {
           "written": "休憩します。",
           "reading": "きゅうけいします。",
-          "meaning": "Hago una pausa."
+          "meaning": "Hago una pausa.",
+          "difficulty": "medium"
         },
         {
           "written": "今日は 休みます。",
           "reading": "きょうは やすみます。",
-          "meaning": "Hoy descanso."
+          "meaning": "Hoy descanso.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "ひる休みは いつも 教室で 食べます。",
           "reading": "ひるやすみは いつも きょうしつで たべます。",
-          "meaning": "En la pausa del mediodía siempre como en el aula."
+          "meaning": "En la pausa del mediodía siempre como en el aula.",
+          "difficulty": "medium"
         },
         {
           "written": "休憩は すこし 長かったです。",
           "reading": "きゅうけいは すこし ながかったです。",
-          "meaning": "La pausa fue un poco larga."
+          "meaning": "La pausa fue un poco larga.",
+          "difficulty": "medium"
         },
         {
           "written": "大学を 二週間 休みました。",
           "reading": "だいがくを にしゅうかん やすみました。",
-          "meaning": "Falté dos semanas a la universidad."
+          "meaning": "Falté dos semanas a la universidad.",
+          "difficulty": "easy"
         },
         {
           "written": "休日の 大学は とても 静かです。",
           "reading": "きゅうじつの だいがくは とても しずかです。",
-          "meaning": "Los días festivos la universidad está muy tranquila."
+          "meaning": "Los días festivos la universidad está muy tranquila.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2156,34 +2504,40 @@
         {
           "written": "教室を 出ます。",
           "reading": "きょうしつを でます。",
-          "meaning": "Salgo del aula."
+          "meaning": "Salgo del aula.",
+          "difficulty": "easy"
         },
         {
           "written": "らいしゅう 宿題を 出します。",
           "reading": "らいしゅう しゅくだいを だします。",
-          "meaning": "La semana que viene entrego los deberes."
+          "meaning": "La semana que viene entrego los deberes.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "出ぱつは とても 早かったです。",
           "reading": "しゅっぱつは とても はやかったです。",
-          "meaning": "La salida fue muy temprano."
+          "meaning": "La salida fue muy temprano.",
+          "difficulty": "hard"
         },
         {
           "written": "わたしは いつも 月よう日に 宿題を 出します。",
           "reading": "わたしは いつも げつようびに しゅくだいを だします。",
-          "meaning": "Siempre entrego los deberes los lunes."
+          "meaning": "Siempre entrego los deberes los lunes.",
+          "difficulty": "medium"
         },
         {
           "written": "宿題の かみを 八枚 出しました。",
           "reading": "しゅくだいの かみを はちまい だしました。",
-          "meaning": "Entregué ocho hojas de deberes."
+          "meaning": "Entregué ocho hojas de deberes.",
+          "difficulty": "medium"
         },
         {
           "written": "ノートを 二冊 机の 上に 出しました。",
           "reading": "ノートを にさつ つくえの うえに だしました。",
-          "meaning": "Saqué dos libretas encima de la mesa."
+          "meaning": "Saqué dos libretas encima de la mesa.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2193,34 +2547,40 @@
         {
           "written": "教室に 入ります。",
           "reading": "きょうしつに はいります。",
-          "meaning": "Entro en el aula."
+          "meaning": "Entro en el aula.",
+          "difficulty": "easy"
         },
         {
           "written": "大学に 入学しました。",
           "reading": "だいがくに にゅうがくしました。",
-          "meaning": "Entré en la universidad."
+          "meaning": "Entré en la universidad.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "いつも ともだちと いっしょに 教室に 入ります。",
           "reading": "いつも ともだちと いっしょに きょうしつに はいります。",
-          "meaning": "Siempre entro en el aula con mis amigos."
+          "meaning": "Siempre entro en el aula con mis amigos.",
+          "difficulty": "medium"
         },
         {
           "written": "大学の 入学は とても 嬉しかったです。",
           "reading": "だいがくの にゅうがくは とても うれしかったです。",
-          "meaning": "Entrar en la universidad me hizo muy feliz."
+          "meaning": "Entrar en la universidad me hizo muy feliz.",
+          "difficulty": "medium"
         },
         {
           "written": "六歳の 子どもは 四月に 入学します。",
           "reading": "ろくさいの こどもは しがつに にゅうがくします。",
-          "meaning": "Los niños de seis años entran en el colegio en abril."
+          "meaning": "Los niños de seis años entran en el colegio en abril.",
+          "difficulty": "medium"
         },
         {
           "written": "やすい レストランに 入りました。",
           "reading": "やすい レストランに はいりました。",
-          "meaning": "Entramos en un restaurante barato."
+          "meaning": "Entramos en un restaurante barato.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -2230,34 +2590,40 @@
         {
           "written": "女の人と 話しました。",
           "reading": "おんなのひとと はなしました。",
-          "meaning": "Hablé con una mujer."
+          "meaning": "Hablé con una mujer.",
+          "difficulty": "easy"
         },
         {
           "written": "その 女の人は いしゃです。",
           "reading": "その おんなのひとは いしゃです。",
-          "meaning": "Esa mujer es médica."
+          "meaning": "Esa mujer es médica.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "その 女の人は かばんが 二つ あります。",
           "reading": "その おんなのひとは かばんが ふたつ あります。",
-          "meaning": "Esa mujer tiene dos bolsos."
+          "meaning": "Esa mujer tiene dos bolsos.",
+          "difficulty": "easy"
         },
         {
           "written": "その 女子は とても 元気です。",
           "reading": "その じょしは とても げんきです。",
-          "meaning": "Esa chica está llena de energía."
+          "meaning": "Esa chica está llena de energía.",
+          "difficulty": "easy"
         },
         {
           "written": "女子の テニスは とても 面白いです。",
           "reading": "じょしの テニスは とても おもしろいです。",
-          "meaning": "El tenis femenino es muy interesante."
+          "meaning": "El tenis femenino es muy interesante.",
+          "difficulty": "easy"
         },
         {
           "written": "女と男の 学生は いつも いっしょに 勉強します。",
           "reading": "おんなとおとこの がくせいは いつも いっしょに べんきょうします。",
-          "meaning": "Las chicas y los chicos siempre estudian juntos."
+          "meaning": "Las chicas y los chicos siempre estudian juntos.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2267,34 +2633,40 @@
         {
           "written": "その 男の人は かいしゃいんです。",
           "reading": "その おとこのひとは かいしゃいんです。",
-          "meaning": "Ese hombre es empleado de una empresa."
+          "meaning": "Ese hombre es empleado de una empresa.",
+          "difficulty": "easy"
         },
         {
           "written": "男の子は テニスを します。",
           "reading": "おとこのこは テニスを します。",
-          "meaning": "El niño juega al tenis."
+          "meaning": "El niño juega al tenis.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "男の子の 字は すこし 小さいです。",
           "reading": "おとこのこの じは すこし ちいさいです。",
-          "meaning": "La letra del niño es un poco pequeña."
+          "meaning": "La letra del niño es un poco pequeña.",
+          "difficulty": "easy"
         },
         {
           "written": "男の子は 卵を 三個 食べました。",
           "reading": "おとこのこは たまごを さんこ たべました。",
-          "meaning": "El niño se comió tres huevos."
+          "meaning": "El niño se comió tres huevos.",
+          "difficulty": "easy"
         },
         {
           "written": "男子は いつも サッカーを します。",
           "reading": "だんしは いつも サッカーを します。",
-          "meaning": "Los chicos siempre juegan al fútbol."
+          "meaning": "Los chicos siempre juegan al fútbol.",
+          "difficulty": "easy"
         },
         {
           "written": "男の人の 靴は とても 大きいです。",
           "reading": "おとこのひとの くつは とても おおきいです。",
-          "meaning": "Los zapatos de hombre son muy grandes."
+          "meaning": "Los zapatos de hombre son muy grandes.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -2304,34 +2676,40 @@
         {
           "written": "子どもが います。",
           "reading": "こどもが います。",
-          "meaning": "Hay niños."
+          "meaning": "Hay niños.",
+          "difficulty": "easy"
         },
         {
           "written": "子犬は 白いです。",
           "reading": "こいぬは しろいです。",
-          "meaning": "El cachorro es blanco."
+          "meaning": "El cachorro es blanco.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "子どもに え本を 二冊 買いました。",
           "reading": "こどもに えほんを にさつ かいました。",
-          "meaning": "Le compré dos libros ilustrados a mi hijo."
+          "meaning": "Le compré dos libros ilustrados a mi hijo.",
+          "difficulty": "easy"
         },
         {
           "written": "その 子犬は すこし 黒いです。",
           "reading": "その こいぬは すこし くろいです。",
-          "meaning": "Ese cachorro es un poco negro."
+          "meaning": "Ese cachorro es un poco negro.",
+          "difficulty": "easy"
         },
         {
           "written": "子どもは くだものを たくさん 食べます。",
           "reading": "こどもは くだものを たくさん たべます。",
-          "meaning": "Los niños comen mucha fruta."
+          "meaning": "Los niños comen mucha fruta.",
+          "difficulty": "easy"
         },
         {
           "written": "その 子どもは あさ とても 早いです。",
           "reading": "その こどもは あさ とても はやいです。",
-          "meaning": "Ese niño madruga mucho."
+          "meaning": "Ese niño madruga mucho.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -2341,34 +2719,40 @@
         {
           "written": "わたしは スペイン人です。",
           "reading": "わたしは スペインじんです。",
-          "meaning": "Soy español."
+          "meaning": "Soy español.",
+          "difficulty": "easy"
         },
         {
           "written": "何人 いますか。",
           "reading": "なんにん いますか。",
-          "meaning": "¿Cuántas personas hay?"
+          "meaning": "¿Cuántas personas hay?",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "日よう日の 人ごみは とても 大へんです。",
           "reading": "にちようびの ひとごみは とても たいへんです。",
-          "meaning": "Las aglomeraciones del domingo son terribles."
+          "meaning": "Las aglomeraciones del domingo son terribles.",
+          "difficulty": "medium"
         },
         {
           "written": "日本人の ともだちは とても 面白いです。",
           "reading": "にほんじんの ともだちは とても おもしろいです。",
-          "meaning": "Mi amigo japonés es muy divertido."
+          "meaning": "Mi amigo japonés es muy divertido.",
+          "difficulty": "easy"
         },
         {
           "written": "えきに 人が 三人 います。",
           "reading": "えきに ひとが さんにん います。",
-          "meaning": "Hay tres personas en la estación."
+          "meaning": "Hay tres personas en la estación.",
+          "difficulty": "medium"
         },
         {
           "written": "大学に 日本人の 学生が たくさん います。",
           "reading": "だいがくに にほんじんの がくせいが たくさん います。",
-          "meaning": "En la universidad hay muchos estudiantes japoneses."
+          "meaning": "En la universidad hay muchos estudiantes japoneses.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2378,34 +2762,40 @@
         {
           "written": "ともだちの 名前は なんですか。",
           "reading": "ともだちの なまえは なんですか。",
-          "meaning": "¿Cómo se llama tu amigo?"
+          "meaning": "¿Cómo se llama tu amigo?",
+          "difficulty": "medium"
         },
         {
           "written": "本名を 言います。",
           "reading": "ほんみょうを いいます。",
-          "meaning": "Digo mi nombre real."
+          "meaning": "Digo mi nombre real.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "名犬の 名前は ちょっと 長いです。",
           "reading": "めいけんの なまえは ちょっと ながいです。",
-          "meaning": "El nombre del perro extraordinario es un poco largo."
+          "meaning": "El nombre del perro extraordinario es un poco largo.",
+          "difficulty": "hard"
         },
         {
           "written": "本名は あまり 有名では ありません。",
           "reading": "ほんみょうは あまり ゆうめいでは ありません。",
-          "meaning": "Su nombre real no es muy conocido."
+          "meaning": "Su nombre real no es muy conocido.",
+          "difficulty": "medium"
         },
         {
           "written": "名前を 三つ 覚えました。",
           "reading": "なまえを みっつ おぼえました。",
-          "meaning": "Me aprendí tres nombres."
+          "meaning": "Me aprendí tres nombres.",
+          "difficulty": "medium"
         },
         {
           "written": "名人の えは とても すてきでした。",
           "reading": "めいじんの えは とても すてきでした。",
-          "meaning": "El cuadro del maestro era precioso."
+          "meaning": "El cuadro del maestro era precioso.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2415,34 +2805,40 @@
         {
           "written": "かん字を 書きます。",
           "reading": "かんじを かきます。",
-          "meaning": "Escribo kanji."
+          "meaning": "Escribo kanji.",
+          "difficulty": "medium"
         },
         {
           "written": "ローマ字で 名前を 書きます。",
           "reading": "ローマじで なまえを かきます。",
-          "meaning": "Escribo mi nombre en alfabeto latino."
+          "meaning": "Escribo mi nombre en alfabeto latino.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "この かん字は ちょっと 難しいです。",
           "reading": "この かんじは ちょっと むずかしいです。",
-          "meaning": "Este kanji es un poco difícil."
+          "meaning": "Este kanji es un poco difícil.",
+          "difficulty": "medium"
         },
         {
           "written": "てん字の え本を 一冊 買いました。",
           "reading": "てんじの えほんを いっさつ かいました。",
-          "meaning": "Compré un libro ilustrado en braille."
+          "meaning": "Compré un libro ilustrado en braille.",
+          "difficulty": "hard"
         },
         {
           "written": "すう字は かなり 簡単です。",
           "reading": "すうじは かなり かんたんです。",
-          "meaning": "Las cifras son bastante fáciles."
+          "meaning": "Las cifras son bastante fáciles.",
+          "difficulty": "hard"
         },
         {
           "written": "てん字が ぜんぜん 分かりません。",
           "reading": "てんじが ぜんぜん わかりません。",
-          "meaning": "No entiendo nada de braille."
+          "meaning": "No entiendo nada de braille.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2452,34 +2848,40 @@
         {
           "written": "さく文を 書きます。",
           "reading": "さくぶんを かきます。",
-          "meaning": "Escribo una redacción."
+          "meaning": "Escribo una redacción.",
+          "difficulty": "medium"
         },
         {
           "written": "文学が 大すきです。",
           "reading": "ぶんがくが だいすきです。",
-          "meaning": "Me encanta la literatura."
+          "meaning": "Me encanta la literatura.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "さく文は ちょっと 長かったです。",
           "reading": "さくぶんは ちょっと ながかったです。",
-          "meaning": "La redacción fue un poco larga."
+          "meaning": "La redacción fue un poco larga.",
+          "difficulty": "medium"
         },
         {
           "written": "文なしの 青年は かなり げん気です。",
           "reading": "もんなしの せいねんは かなり げんきです。",
-          "meaning": "El joven sin dinero está bastante animado."
+          "meaning": "El joven sin dinero está bastante animado.",
+          "difficulty": "hard"
         },
         {
           "written": "さく文を 三枚 書きました。",
           "reading": "さくぶんを さんまい かきました。",
-          "meaning": "Escribí tres hojas de redacción."
+          "meaning": "Escribí tres hojas de redacción.",
+          "difficulty": "medium"
         },
         {
           "written": "文学の 授業は とても 面白いです。",
           "reading": "ぶんがくの じゅぎょうは とても おもしろいです。",
-          "meaning": "La clase de literatura es muy interesante."
+          "meaning": "La clase de literatura es muy interesante.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2489,34 +2891,40 @@
         {
           "written": "ちちは まいばん 本を 読みます。",
           "reading": "ちちは まいばん ほんを よみます。",
-          "meaning": "Mi padre lee cada noche."
+          "meaning": "Mi padre lee cada noche.",
+          "difficulty": "easy"
         },
         {
           "written": "本だなが あります。",
           "reading": "ほんだなが あります。",
-          "meaning": "Hay una estantería."
+          "meaning": "Hay una estantería.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "本だなに え本が 九冊 あります。",
           "reading": "ほんだなに えほんが きゅうさつ あります。",
-          "meaning": "En la estantería hay nueve libros ilustrados."
+          "meaning": "En la estantería hay nueve libros ilustrados.",
+          "difficulty": "medium"
         },
         {
           "written": "その 質問は 本とうに 難しかったです。",
           "reading": "その しつもんは ほんとうに むずかしかったです。",
-          "meaning": "Esa pregunta fue difícil de verdad."
+          "meaning": "Esa pregunta fue difícil de verdad.",
+          "difficulty": "easy"
         },
         {
           "written": "おいしい ビールを 二本 飲みました。",
           "reading": "おいしい ビールを にほん のみました。",
-          "meaning": "Me tomé dos botellas de una cerveza deliciosa."
+          "meaning": "Me tomé dos botellas de una cerveza deliciosa.",
+          "difficulty": "medium"
         },
         {
           "written": "この え本は すこし 長いです。",
           "reading": "この えほんは すこし ながいです。",
-          "meaning": "Este libro ilustrado es un poco largo."
+          "meaning": "Este libro ilustrado es un poco largo.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -2526,34 +2934,40 @@
         {
           "written": "わたしたちは 大学で 学びます。",
           "reading": "わたしたちは だいがくで まなびます。",
-          "meaning": "Nosotros estudiamos en la universidad."
+          "meaning": "Nosotros estudiamos en la universidad.",
+          "difficulty": "medium"
         },
         {
           "written": "わたしは 大学生です。",
           "reading": "わたしは だいがくせいです。",
-          "meaning": "Soy estudiante universitario."
+          "meaning": "Soy estudiante universitario.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "中学校の 学年は 三つ あります。",
           "reading": "ちゅうがっこうの がくねんは みっつ あります。",
-          "meaning": "La escuela secundaria tiene tres cursos."
+          "meaning": "La escuela secundaria tiene tres cursos.",
+          "difficulty": "medium"
         },
         {
           "written": "小学生は かん字を たくさん 学びます。",
           "reading": "しょうがくせいは かんじを たくさん まなびます。",
-          "meaning": "Los alumnos de primaria aprenden muchos kanji."
+          "meaning": "Los alumnos de primaria aprenden muchos kanji.",
+          "difficulty": "medium"
         },
         {
           "written": "大学の 授業は かなり 難しいです。",
           "reading": "だいがくの じゅぎょうは かなり むずかしいです。",
-          "meaning": "Las clases de la universidad son bastante difíciles."
+          "meaning": "Las clases de la universidad son bastante difíciles.",
+          "difficulty": "medium"
         },
         {
           "written": "大学の 食堂は あまり おいしくないです。",
           "reading": "だいがくの しょくどうは あまり おいしくないです。",
-          "meaning": "La comida del comedor de la universidad no es muy rica."
+          "meaning": "La comida del comedor de la universidad no es muy rica.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2563,34 +2977,40 @@
         {
           "written": "校庭で 運動します。",
           "reading": "こうていで うんどうします。",
-          "meaning": "Hago ejercicio en el patio de la escuela."
+          "meaning": "Hago ejercicio en el patio de la escuela.",
+          "difficulty": "hard"
         },
         {
           "written": "高校に 行きます。",
           "reading": "こうこうに いきます。",
-          "meaning": "Voy al instituto."
+          "meaning": "Voy al instituto.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "てん校は ちょっと 大変でした。",
           "reading": "てんこうは ちょっと たいへんでした。",
-          "meaning": "Cambiar de escuela fue un poco duro."
+          "meaning": "Cambiar de escuela fue un poco duro.",
+          "difficulty": "hard"
         },
         {
           "written": "校庭に 子どもが たくさん います。",
           "reading": "こうていに こどもが たくさん います。",
-          "meaning": "Hay muchos niños en el patio de la escuela."
+          "meaning": "Hay muchos niños en el patio de la escuela.",
+          "difficulty": "hard"
         },
         {
           "written": "高校の 先生は とても 若いです。",
           "reading": "こうこうの せんせいは とても わかいです。",
-          "meaning": "El profesor del instituto es muy joven."
+          "meaning": "El profesor del instituto es muy joven.",
+          "difficulty": "medium"
         },
         {
           "written": "校庭に 車が 四台 あります。",
           "reading": "こうていに くるまが よんだい あります。",
-          "meaning": "Hay cuatro coches en el patio de la escuela."
+          "meaning": "Hay cuatro coches en el patio de la escuela.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2600,34 +3020,40 @@
         {
           "written": "おととい 先生に 会いました。",
           "reading": "おととい せんせいに あいました。",
-          "meaning": "Anteayer vi a la profesora."
+          "meaning": "Anteayer vi a la profesora.",
+          "difficulty": "medium"
         },
         {
           "written": "先とうを 歩きます。",
           "reading": "せんとうを あるきます。",
-          "meaning": "Camino a la cabeza de la fila."
+          "meaning": "Camino a la cabeza de la fila.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "先生の 質問は ちょっと 難しかったです。",
           "reading": "せんせいの しつもんは ちょっと むずかしかったです。",
-          "meaning": "La pregunta del profesor fue un poco difícil."
+          "meaning": "La pregunta del profesor fue un poco difícil.",
+          "difficulty": "medium"
         },
         {
           "written": "足の先は とても つめたいです。",
           "reading": "あしのさきは とても つめたいです。",
-          "meaning": "Tengo los dedos de los pies muy fríos."
+          "meaning": "Tengo los dedos de los pies muy fríos.",
+          "difficulty": "hard"
         },
         {
           "written": "先生が 三人 います。",
           "reading": "せんせいが さんにん います。",
-          "meaning": "Hay tres profesores."
+          "meaning": "Hay tres profesores.",
+          "difficulty": "medium"
         },
         {
           "written": "先とうの 子どもは かなり 速いです。",
           "reading": "せんとうの こどもは かなり はやいです。",
-          "meaning": "El niño que va en cabeza es bastante rápido."
+          "meaning": "El niño que va en cabeza es bastante rápido.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2637,34 +3063,40 @@
         {
           "written": "あしたは おかあさんの たん生日です。",
           "reading": "あしたは おかあさんの たんじょうびです。",
-          "meaning": "Mañana es el cumpleaños de tu madre."
+          "meaning": "Mañana es el cumpleaños de tu madre.",
+          "difficulty": "medium"
         },
         {
           "written": "わたしは 学生です。",
           "reading": "わたしは がくせいです。",
-          "meaning": "Soy estudiante."
+          "meaning": "Soy estudiante.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "わたしは 生ものを あまり 食べません。",
           "reading": "わたしは なまものを あまり たべません。",
-          "meaning": "No como mucho pescado crudo."
+          "meaning": "No como mucho pescado crudo.",
+          "difficulty": "medium"
         },
         {
           "written": "たん生日の パイは とても おいしかったです。",
           "reading": "たんじょうびの パイは とても おいしかったです。",
-          "meaning": "La tarta de cumpleaños estaba muy rica."
+          "meaning": "La tarta de cumpleaños estaba muy rica.",
+          "difficulty": "easy"
         },
         {
           "written": "ははの たん生日は 三日です。",
           "reading": "ははの たんじょうびは みっかです。",
-          "meaning": "El cumpleaños de mi madre es el día 3."
+          "meaning": "El cumpleaños de mi madre es el día 3.",
+          "difficulty": "easy"
         },
         {
           "written": "さかなは 卵を たくさん 生みます。",
           "reading": "さかなは たまごを たくさん うみます。",
-          "meaning": "Los peces ponen muchos huevos."
+          "meaning": "Los peces ponen muchos huevos.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2674,34 +3106,40 @@
         {
           "written": "早足で 帰ります。",
           "reading": "はやあしで かえります。",
-          "meaning": "Vuelvo a casa a paso rápido."
+          "meaning": "Vuelvo a casa a paso rápido.",
+          "difficulty": "medium"
         },
         {
           "written": "あさの バスは 早いです。",
           "reading": "あさの バスは はやいです。",
-          "meaning": "El autobús de la mañana sale temprano."
+          "meaning": "El autobús de la mañana sale temprano.",
+          "difficulty": "easy"
         }
       ],
       "advanced": [
         {
           "written": "ちちの あさは いつも 早いです。",
           "reading": "ちちの あさは いつも はやいです。",
-          "meaning": "Mi padre siempre madruga."
+          "meaning": "Mi padre siempre madruga.",
+          "difficulty": "easy"
         },
         {
           "written": "旅行の 日時を 二日 早めました。",
           "reading": "りょこうの にちじを ふつか はやめました。",
-          "meaning": "Adelantamos dos días la fecha del viaje."
+          "meaning": "Adelantamos dos días la fecha del viaje.",
+          "difficulty": "medium"
         },
         {
           "written": "今日の あさは とても 早かったです。",
           "reading": "きょうの あさは とても はやかったです。",
-          "meaning": "Hoy he madrugado mucho."
+          "meaning": "Hoy he madrugado mucho.",
+          "difficulty": "easy"
         },
         {
           "written": "早い バスで 大学へ 行きました。",
           "reading": "はやい バスで だいがくへ いきました。",
-          "meaning": "Fui a la universidad en el autobús de primera hora."
+          "meaning": "Fui a la universidad en el autobús de primera hora.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -2711,34 +3149,40 @@
         {
           "written": "正かいです。",
           "reading": "せいかいです。",
-          "meaning": "Es la respuesta correcta."
+          "meaning": "Es la respuesta correcta.",
+          "difficulty": "hard"
         },
         {
           "written": "かれは 正じきです。",
           "reading": "かれは しょうじきです。",
-          "meaning": "Él es sincero."
+          "meaning": "Él es sincero.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "正しい かん字を 三つ 書きました。",
           "reading": "ただしい かんじを みっつ かきました。",
-          "meaning": "Escribí tres kanji correctos."
+          "meaning": "Escribí tres kanji correctos.",
+          "difficulty": "hard"
         },
         {
           "written": "その 店員は とても 正じきです。",
           "reading": "その てんいんは とても しょうじきです。",
-          "meaning": "Ese dependiente es muy honrado."
+          "meaning": "Ese dependiente es muy honrado.",
+          "difficulty": "hard"
         },
         {
           "written": "正かいが ほとんど ありませんでした。",
           "reading": "せいかいが ほとんど ありませんでした。",
-          "meaning": "Casi no hubo respuestas correctas."
+          "meaning": "Casi no hubo respuestas correctas.",
+          "difficulty": "hard"
         },
         {
           "written": "答え合わせで 正かいが 八つ ありました。",
           "reading": "こたえあわせで せいかいが やっつ ありました。",
-          "meaning": "Al corregir, tuve ocho respuestas correctas."
+          "meaning": "Al corregir, tuve ocho respuestas correctas.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2748,34 +3192,40 @@
         {
           "written": "王さまに 会いました。",
           "reading": "おうさまに あいました。",
-          "meaning": "Me encontré con el rey."
+          "meaning": "Me encontré con el rey.",
+          "difficulty": "medium"
         },
         {
           "written": "王かんを 作ります。",
           "reading": "おうかんを つくります。",
-          "meaning": "Hago una corona."
+          "meaning": "Hago una corona.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "金色の 王かんは とても きれいです。",
           "reading": "きんいろの おうかんは とても きれいです。",
-          "meaning": "La corona dorada es muy bonita."
+          "meaning": "La corona dorada es muy bonita.",
+          "difficulty": "hard"
         },
         {
           "written": "こく王は かなり 若いです。",
           "reading": "こくおうは かなり わかいです。",
-          "meaning": "El monarca es bastante joven."
+          "meaning": "El monarca es bastante joven.",
+          "difficulty": "medium"
         },
         {
           "written": "王さまには 子どもが 三人 います。",
           "reading": "おうさまには こどもが さんにん います。",
-          "meaning": "El rey tiene tres hijos."
+          "meaning": "El rey tiene tres hijos.",
+          "difficulty": "medium"
         },
         {
           "written": "王さまは あまり げん気では ありませんでした。",
           "reading": "おうさまは あまり げんきでは ありませんでした。",
-          "meaning": "El rey no estaba muy bien."
+          "meaning": "El rey no estaba muy bien.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2785,34 +3235,40 @@
         {
           "written": "玉虫を 見ました。",
           "reading": "たまむしを みました。",
-          "meaning": "Vi un escarabajo joya."
+          "meaning": "Vi un escarabajo joya.",
+          "difficulty": "hard"
         },
         {
           "written": "百円玉を 出します。",
           "reading": "ひゃくえんだまを だします。",
-          "meaning": "Saco una moneda de cien yenes."
+          "meaning": "Saco una moneda de cien yenes.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "その 玉手ばこは とても 大きかったです。",
           "reading": "その たまてばこは とても おおきかったです。",
-          "meaning": "Ese cofre era muy grande."
+          "meaning": "Ese cofre era muy grande.",
+          "difficulty": "hard"
         },
         {
           "written": "お年玉を ほとんど ちょ金しました。",
           "reading": "おとしだまを ほとんど ちょきんしました。",
-          "meaning": "Ahorré casi todo el dinero de Año Nuevo."
+          "meaning": "Ahorré casi todo el dinero de Año Nuevo.",
+          "difficulty": "hard"
         },
         {
           "written": "百円玉が 七枚 あります。",
           "reading": "ひゃくえんだまが ななまい あります。",
-          "meaning": "Tengo siete monedas de cien yenes."
+          "meaning": "Tengo siete monedas de cien yenes.",
+          "difficulty": "medium"
         },
         {
           "written": "その 玉虫は とても きれいでした。",
           "reading": "その たまむしは とても きれいでした。",
-          "meaning": "Ese escarabajo joya era muy bonito."
+          "meaning": "Ese escarabajo joya era muy bonito.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2822,34 +3278,40 @@
         {
           "written": "赤い糸が あります。",
           "reading": "あかいいとが あります。",
-          "meaning": "Hay un hilo rojo."
+          "meaning": "Hay un hilo rojo.",
+          "difficulty": "hard"
         },
         {
           "written": "きぬ糸を 買いました。",
           "reading": "きぬいとを かいました。",
-          "meaning": "Compré hilo de seda."
+          "meaning": "Compré hilo de seda.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "白い糸が 三本 あります。",
           "reading": "しろいいとが さんぼん あります。",
-          "meaning": "Hay tres hilos blancos."
+          "meaning": "Hay tres hilos blancos.",
+          "difficulty": "hard"
         },
         {
           "written": "きぬ糸は とても きれいです。",
           "reading": "きぬいとは とても きれいです。",
-          "meaning": "El hilo de seda es muy bonito."
+          "meaning": "El hilo de seda es muy bonito.",
+          "difficulty": "hard"
         },
         {
           "written": "赤い糸は かなり 有名です。",
           "reading": "あかいいとは かなり ゆうめいです。",
-          "meaning": "El hilo rojo del destino es bastante famoso."
+          "meaning": "El hilo rojo del destino es bastante famoso.",
+          "difficulty": "hard"
         },
         {
           "written": "赤い糸を すこし きりました。",
           "reading": "あかいいとを すこし きりました。",
-          "meaning": "Corté un poco de hilo rojo."
+          "meaning": "Corté un poco de hilo rojo.",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2859,34 +3321,40 @@
         {
           "written": "おとうさんは でん車で 行きますか。",
           "reading": "おとうさんは でんしゃで いきますか。",
-          "meaning": "¿Tu padre va en tren?"
+          "meaning": "¿Tu padre va en tren?",
+          "difficulty": "medium"
         },
         {
           "written": "じてん車の 車りんを 買いました。",
           "reading": "じてんしゃの しゃりんを かいました。",
-          "meaning": "Compré una rueda de bicicleta."
+          "meaning": "Compré una rueda de bicicleta.",
+          "difficulty": "hard"
         }
       ],
       "advanced": [
         {
           "written": "でん車は とても 便利です。",
           "reading": "でんしゃは とても べんりです。",
-          "meaning": "El tren es muy práctico."
+          "meaning": "El tren es muy práctico.",
+          "difficulty": "medium"
         },
         {
           "written": "赤い車が 二台 あります。",
           "reading": "あかいくるまが にだい あります。",
-          "meaning": "Hay dos coches rojos."
+          "meaning": "Hay dos coches rojos.",
+          "difficulty": "easy"
         },
         {
           "written": "でん車は あまり 速くないです。",
           "reading": "でんしゃは あまり はやくないです。",
-          "meaning": "El tren no es muy rápido."
+          "meaning": "El tren no es muy rápido.",
+          "difficulty": "medium"
         },
         {
           "written": "車の かぎが 二つ あります。",
           "reading": "くるまの かぎが ふたつ あります。",
-          "meaning": "Hay dos llaves del coche."
+          "meaning": "Hay dos llaves del coche.",
+          "difficulty": "easy"
         }
       ]
     },
@@ -2896,34 +3364,40 @@
         {
           "written": "村の人に 会います。",
           "reading": "むらのひとに あいます。",
-          "meaning": "Me veo con la gente del pueblo."
+          "meaning": "Me veo con la gente del pueblo.",
+          "difficulty": "medium"
         },
         {
           "written": "山村は 静かな ところです。",
           "reading": "さんそんは しずかな ところです。",
-          "meaning": "El pueblo de montaña es un lugar tranquilo."
+          "meaning": "El pueblo de montaña es un lugar tranquilo.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "村の人は ほとんど 年よりです。",
           "reading": "むらのひとは ほとんど としよりです。",
-          "meaning": "La gente del pueblo es casi toda anciana."
+          "meaning": "La gente del pueblo es casi toda anciana.",
+          "difficulty": "medium"
         },
         {
           "written": "山村の 子どもは 八人です。",
           "reading": "さんそんの こどもは はちにんです。",
-          "meaning": "En el pueblo de montaña hay ocho niños."
+          "meaning": "En el pueblo de montaña hay ocho niños.",
+          "difficulty": "medium"
         },
         {
           "written": "町村の 名前は ちょっと 難しいです。",
           "reading": "ちょうそんの なまえは ちょっと むずかしいです。",
-          "meaning": "Los nombres de los municipios son un poco difíciles."
+          "meaning": "Los nombres de los municipios son un poco difíciles.",
+          "difficulty": "medium"
         },
         {
           "written": "村の人は 林檎を 五個 買いました。",
           "reading": "むらのひとは りんごを ごこ かいました。",
-          "meaning": "La gente del pueblo compró cinco manzanas."
+          "meaning": "La gente del pueblo compró cinco manzanas.",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2933,34 +3407,40 @@
         {
           "written": "町の中を 歩きます。",
           "reading": "まちのなかを あるきます。",
-          "meaning": "Camino por el pueblo."
+          "meaning": "Camino por el pueblo.",
+          "difficulty": "medium"
         },
         {
           "written": "町なみは きれいです。",
           "reading": "まちなみは きれいです。",
-          "meaning": "Las calles son bonitas."
+          "meaning": "Las calles son bonitas.",
+          "difficulty": "medium"
         }
       ],
       "advanced": [
         {
           "written": "町の中に 銀行が 二つ あります。",
           "reading": "まちのなかに ぎんこうが ふたつ あります。",
-          "meaning": "Dentro del pueblo hay dos bancos."
+          "meaning": "Dentro del pueblo hay dos bancos.",
+          "difficulty": "medium"
         },
         {
           "written": "よるの 町なみは とても きれいです。",
           "reading": "よるの まちなみは とても きれいです。",
-          "meaning": "El paisaje urbano de noche es muy bonito."
+          "meaning": "El paisaje urbano de noche es muy bonito.",
+          "difficulty": "medium"
         },
         {
           "written": "町と村の 天気は ほとんど 同じです。",
           "reading": "まちとむらの てんきは ほとんど おなじです。",
-          "meaning": "El tiempo en el pueblo y en la aldea es casi el mismo."
+          "meaning": "El tiempo en el pueblo y en la aldea es casi el mismo.",
+          "difficulty": "hard"
         },
         {
           "written": "町の中の レストランは ちょっと 暗いです。",
           "reading": "まちのなかの レストランは ちょっと くらいです。",
-          "meaning": "El restaurante del centro es un poco oscuro."
+          "meaning": "El restaurante del centro es un poco oscuro.",
+          "difficulty": "medium"
         }
       ]
     }

@@ -40,14 +40,15 @@ export function parseStrokes(input: string, character: string): KanjiStrokes {
 
 /**
  * When each stroke starts and how long it takes, in seconds, for a character or for a whole word: a longer one takes
- * longer, and the pen lifts in between.
+ * longer, and the pen lifts in between. `slowly` is for when someone asks to see it again, to follow the order and the
+ * direction of the strokes, however many there are.
  */
-export function strokeTimes(strokes: readonly Stroke[]): { readonly at: number; readonly seconds: number }[] {
-  const lift = .06;
-  const own = strokes.map(({ length }) => .08 + length / 3400);
+export function strokeTimes(strokes: readonly Stroke[], slowly = false): { readonly at: number; readonly seconds: number }[] {
+  const lift = slowly ? .25 : .06;
+  const own = strokes.map(({ length }) => (slowly ? .2 + length / 1500 : .08 + length / 3400));
   const total = own.reduce((sum, seconds) => sum + seconds + lift, 0);
-  // With many strokes it goes faster: nobody waits more than about three seconds.
-  const pace = Math.min(1, 3 / total);
+  // With many strokes it goes faster: nobody waits more than about three seconds, unless they asked for it.
+  const pace = slowly ? 1 : Math.min(1, 3 / total);
   let at = .2;
   return own.map((seconds) => {
     const time = { at, seconds: seconds * pace };

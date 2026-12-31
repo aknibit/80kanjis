@@ -76,7 +76,7 @@ La prueba de navegador activa el opt-in local y comprueba la petición real de P
 | `localStorage` | `80kanjis.auth.epoch` | Marca no secreta contra escrituras posteriores al logout |
 | `sessionStorage` | `80kanjis.auth.tx.` | Estado, nonce, verificador PKCE y retorno; máximo 10 minutos |
 
-Las preferencias conservan sus tres claves previas. Ninguna salida borra todo el almacenamiento del origen. La marca de invalidación puede permanecer después de salir. Las transacciones se consumen al completar el callback o se limpian al detectar su caducidad; no se reutilizan.
+Las preferencias conservan sus cuatro claves (`80kanjis-theme`, `80kanjis-difficulty`, `80kanjis-flashcards` y `80kanjis-help`). Ninguna salida borra todo el almacenamiento del origen. La marca de invalidación puede permanecer después de salir. Las transacciones se consumen al completar el callback o se limpian al detectar su caducidad; no se reutilizan.
 
 Las renovaciones y el logout se serializan entre pestañas mediante Web Locks. Se vuelve a leer la última sesión dentro del bloqueo, para usar el refresh token rotado más reciente. Se requiere un navegador actualizado con Web Locks y contexto seguro. Los errores temporales de red conservan la sesión renovable; la caducidad, revocación o una identidad inválida la eliminan. `auth_time` verificado fija el máximo absoluto de siete días, sin prórroga al renovar.
 
@@ -99,10 +99,10 @@ npm run check:content
 npm test
 npm run build
 npm run check:build
-npm run test:ui
+npm run test:e2e
 ```
 
-Las pruebas de navegador usan Chrome instalado (`channel: chrome`), servidores locales de producción en `/80kanjis/` y desarrollo, y guardan capturas en `test-results/` (ignorado por Git). Las pruebas de perfil cargan el módulo fuente de Vite; no hay accesos de prueba en producción. Para un entorno sin Chrome, instalar Chromium de Playwright y ajustar el canal al navegador disponible.
+Las pruebas de navegador usan el Chromium y el WebKit de Playwright, este también como iPhone (`npx playwright install chromium webkit`), con servidores locales de producción en `/80kanjis/` y de desarrollo, los dos por HTTPS: Safari aplica `upgrade-insecure-requests` también a `127.0.0.1`. El puerto 5173 tiene que estar libre. Guardan capturas en `test-results/` (ignorado por Git). Las pruebas de perfil cargan el módulo fuente de Vite; no hay accesos de prueba en producción.
 
 La batería automática cubre PKCE real con respuestas simuladas, nonce, firma criptográfica, callback repetido/inválido, sesión persistida, límite absoluto, renovación concurrente, revocación, logout y escrituras tardías, almacenamiento denegado, fallos de red, perfil hostil/incompleto, imagen fallida, teclado/semántica ARIA, preferencias y CSP. Se revisan ambos temas y anchos táctiles de 320, 375, 390, 430, 768 y 1000 px.
 

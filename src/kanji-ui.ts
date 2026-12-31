@@ -1,21 +1,20 @@
+import { node } from './dom.ts';
 import { difficultyLabels } from './lib/difficulty.ts';
-import { createKanjiReferences, wordKanjiParts, type KanjiReference } from './lib/kanji-reference.ts';
-import { kanjiNeighbours, kanjiParameter } from './lib/kanji-sequence.ts';
+import { createReadingSplitter } from './lib/furigana.ts';
+import { createKanjiReferences, wordKanjiParts, type KanjiReference, type WordPart } from './lib/kanji-reference.ts';
+import { kanjiNeighbours } from './lib/kanji-sequence.ts';
 import { vocabularyItemId } from './lib/study-catalog.ts';
 import { sentenceAudioFile, type SentenceGroup } from './lib/audio.ts';
-import { contextText, isNarrowed, paintContext, type ListContext } from './list-context.ts';
+import { contextText, paintContext, type ListContext } from './list-context.ts';
 import { warmStrokes, writtenKanji } from './kanji-writing.ts';
-import { meaningButton, setupMeaningFilter } from './meaning-ui.ts';
+import { createViewBar } from './view-bar.ts';
+import { forgetWindow, inFront, stackView, stackWindow, toFront } from './view-stack.ts';
+import { setupMeaningFilter } from './meaning-ui.ts';
+import { squaredWord } from './paper.ts';
+import { itemControls, otherSentences, renderSentence, type SentenceOptions } from './sentence-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
-import type { ContentExample, KanjiSentences, KanjiSentencesDocument } from './content-types.ts';
-import type { CollectionDocument, KanjiReadings } from './types.ts';
-
-function node<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
-  const result = document.createElement(tag);
-  result.className = className;
-  if (text !== undefined) result.textContent = text;
-  return result;
-}
+import type { ContentExample, KanjiSentences, KanjiSentencesDocument, StudySentence } from './content-types.ts';
+import type { CollectionDocument, Difficulty, KanjiReadings } from './types.ts';
 
 function japanese(text: string, className = ''): HTMLElement {
   const result = node('span', className, text);
@@ -77,64 +76,47 @@ function audioStatus(): HTMLElement {
 }
 
 type SentenceAudio = (example: ContentExample, group: SentenceGroup, index: number) => HTMLElement | undefined;
-/** How a sentence is written out: with its kanji highlighted, or also with buttons for the other kanji. */
-type SentenceText = (written: string) => Node;
+/** The kanji of a sentence that stand out in their squares: one, or also the others, as buttons. */
+type SentenceKanji = (character: string) => HTMLElement | undefined;
 
-/** In the dialog only its kanji stands out: the sentence is plain text, so a screen reader reads it in one go. */
-function highlightKanji(character: string): SentenceText {
-  return (written) => {
+/** In the dialog only its kanji stands out. */
+const highlightKanji = (kanji: string): SentenceKanji => (character) => (character === kanji
+  ? node('span', 'kanji-link kanji-link--target kanji-link--current', character) : undefined);
+
+/** Its sentences, only of a level if there is one: then the others wait behind a button. */
+function renderSentences(sentences: KanjiSentences, kanji: SentenceKanji, level: Difficulty | null, audio?: SentenceAudio): DocumentFragment {
+  const listed = (shows: (example: StudySentence) => boolean) => {
     const fragment = document.createDocumentFragment();
-    written.split(character).forEach((part, index) => {
-      if (index > 0) fragment.append(node('span', 'kanji-sentence-target', character));
-      fragment.append(part);
-    });
+    for (const [group, label] of [['simple', 'Básicas'], ['advanced', 'Con adjetivos, adverbios y contadores']] as const) {
+      const items = node('ul', 'kanji-sentence-list');
+      items.setAttribute('aria-label', `Frases ${label.toLowerCase()}`);
+      sentences[group].forEach((example, index) => {
+        if (!shows(example)) return;
+        const item = node('li', 'kanji-sentence');
+        item.append(renderSentence(example, { button: kanji, audio: audio?.(example, group, index) }));
+        items.append(item);
+      });
+      if (items.children.length > 0) fragment.append(node('p', 'kanji-sentence-group', label), items);
+    }
     return fragment;
   };
-}
-
-/**
- * What goes at the right of a word or a sentence, in the dialog and in the full-screen view: the button that shows its
- * meaning, in a column between the Japanese and Audio, and its Audio button.
- */
-function itemControls(meaning: HTMLElement, audio: HTMLElement | undefined): HTMLElement {
-  const controls = node('div', 'kanji-item-controls');
-  controls.append(meaningButton(meaning));
-  if (audio) controls.append(audio);
-  return controls;
-}
-
-function renderSentence(example: ContentExample, text: SentenceText, audio: HTMLElement | undefined): HTMLLIElement {
-  const item = node('li', 'kanji-sentence');
-  const written = node('p', 'kanji-sentence-written');
-  written.lang = 'ja';
-  written.append(text(example.written));
-  const reading = node('p', 'kanji-sentence-reading', example.reading);
-  reading.lang = 'ja';
-  const meaning = node('p', 'kanji-sentence-meaning', example.meaning);
-  item.append(written, reading, meaning, itemControls(meaning, audio));
-  return item;
-}
-
-function renderSentences(sentences: KanjiSentences, text: SentenceText, audio?: SentenceAudio): DocumentFragment {
-  const fragment = document.createDocumentFragment();
-  for (const [group, label] of [['simple', 'Sencillas'], ['advanced', 'Con adjetivos, adverbios y contadores']] as const) {
-    const items = node('ul', 'kanji-sentence-list');
-    items.setAttribute('aria-label', `Frases ${label.toLowerCase()}`);
-    sentences[group].forEach((example, index) => items.append(renderSentence(example, text, audio?.(example, group, index))));
-    fragment.append(node('p', 'kanji-sentence-group', label), items);
-  }
+  const fragment = listed(({ difficulty }) => level === null || difficulty === level);
+  if (level === null) return fragment;
+  if (fragment.children.length === 0) fragment.append(node('p', 'kanji-sentence-status', `No tiene frases de dificultad ${difficultyLabels[level]}.`));
+  const others = [...sentences.simple, ...sentences.advanced].filter(({ difficulty }) => difficulty !== level).length;
+  if (others > 0) fragment.append(otherSentences(others, () => listed(({ difficulty }) => difficulty !== level)));
   return fragment;
 }
 
 type KanjiTab = 'vocabulary' | 'sentences';
 const kanjiTabs: Readonly<Record<KanjiTab, string>> = { vocabulary: 'Vocabulario', sentences: 'Frases' };
 
-/** How a word's own kanji opens: in the dialog, in the full-screen view, or not at all (the kanji the view shows). */
-type KanjiOpening = 'dialog' | 'focus' | 'none';
+/** How a word's own kanji opens: in the dialog, or not at all (the kanji the view shows, or the one of its row). */
+type KanjiOpening = 'dialog' | 'none';
 /** Where a kanji's details are shown: the dialog or the full-screen view. Both can be open at once. */
 type KanjiView = 'dialog' | 'focus';
 
-/** What the full-screen view needs from the kanji page. */
+/** What the full-screen view needs from the kanji page: its rows open it, and its arrows step through them. */
 export interface KanjiPage {
   /** The kanji on screen, in collection order: the view steps through them. */
   onScreen(): readonly string[];
@@ -144,42 +126,29 @@ export interface KanjiPage {
   row(character: string): HTMLElement | null;
 }
 
-/** The page that uses the dialogs. */
-export interface KanjiDetailsPage {
-  /**
-   * The kanji page: the green kanji of its rows, the large kanji and «Info kanji 01» open the full-screen view, whose
-   * arrows step through the kanji on screen. Without it, they open the dialog.
-   */
-  readonly page?: KanjiPage;
-  /** What the full-screen view's back button says on a page without rows of kanji: where it goes back to. */
-  readonly backLabel?: string;
-}
-
 const icon = (path: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
-const backIcon = icon('M19 12H5m6-6-6 6 6 6');
 const stepIcons = { previous: icon('m15 5-7 7 7 7'), next: icon('m9 5 7 7-7 7') } as const;
 const expandIcon = icon('M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5');
 
-const addressKanji = () => new URL(window.location.href).searchParams.get(kanjiParameter);
-function address(character: string | null): URL {
-  const url = new URL(window.location.href);
-  if (character === null) url.searchParams.delete(kanjiParameter);
-  else url.searchParams.set(kanjiParameter, character);
-  return url;
+/** A word and how it is read. */
+interface WordReading {
+  readonly written: string;
+  readonly reading: string;
 }
 
 export type KanjiDetails = ReturnType<typeof setupKanjiDetails>;
 
 /**
  * One native dialog for every kanji and for the whole visit; the source owns all reference content. Its words share
- * the page's audio player. Its header opens the same kanji in a full-screen view. With a `page`, the green kanji of a row opens that view
+ * the page's audio player, and its sentences are the ones of the chosen `level`. Its header opens the same kanji in a full-screen view. With a `page`, a row opens that view
  * directly, and its arrows step through the kanji on screen.
  */
 export function setupKanjiDetails(source: CollectionDocument, loadSentences: () => Promise<KanjiSentencesDocument>,
-  pronunciation?: PronunciationControls) {
+  level: () => Difficulty | null, pronunciation?: PronunciationControls) {
   // The page under the dialogs, which changes with the section (`use`).
   let page: KanjiPage | undefined;
   const references = createKanjiReferences(source);
+  const split = createReadingSplitter(source);
   const dialog = node('dialog', 'kanji-dialog');
   dialog.id = 'kanji-dialog';
   dialog.setAttribute('aria-labelledby', 'kanji-dialog-title');
@@ -206,6 +175,8 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
   // The hidden meanings of the dialog and of the full-screen view wear this filter; it is in the page before any.
   setupMeaningFilter();
   let opener: HTMLElement | null = null;
+  // What opened it on the page, while it shows another kanji over the view of a word that was opened from it.
+  let firstOpener: HTMLElement | null = null;
   // The tab stays chosen while the page is open, also from one kanji to the next and between the dialog and the
   // full-screen view. It is not stored in the browser.
   let selectedTab: KanjiTab = 'vocabulary';
@@ -225,9 +196,13 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     const trigger = opener;
     opener = null;
     dialog.close();
+    forgetWindow();
     if (character) focusView.open(character, trigger);
   });
   dialog.addEventListener('close', () => {
+    // Only brought to the front.
+    if (dialog.open) return;
+    forgetWindow();
     pronunciation?.stop();
     if (opener?.isConnected) opener.focus({ preventScroll: true });
     opener = null;
@@ -239,7 +214,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
 
-  function open(character: string, trigger: HTMLElement) {
+  function open(character: string, trigger: HTMLElement | null) {
     const reference = references.get(character);
     if (!reference) return;
     // A word playing in the previous kanji, or on the page, would lose its Parar button.
@@ -249,13 +224,27 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     category.textContent = eyebrow(reference);
     const details = renderDetails(character, reference, 'dialog');
     body.replaceChildren(...details.summary, ...details.study, details.source);
-    if (!dialog.open) {
+    // The view of a word that was opened from it can cover it.
+    if (inFront() !== dialog) {
+      if (dialog.open) firstOpener = opener;
       opener = trigger;
-      dialog.showModal();
+      toFront(dialog);
     }
     dialog.scrollTop = 0;
     close.focus({ preventScroll: true });
   }
+  stackWindow({
+    dialog,
+    follow(character) {
+      if (!character) dialog.close();
+      else if (!dialog.open || dialog.dataset.kanji !== character) open(character, firstOpener);
+      else {
+        toFront(dialog);
+        if (!dialog.contains(document.activeElement)) close.focus({ preventScroll: true });
+      }
+      firstOpener = null;
+    },
+  });
 
   /**
    * What the dialog and the full-screen view show of a kanji: its summary, its vocabulary (and sentences, in tabs) and
@@ -297,13 +286,10 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     const wordStatus = audioStatus();
     for (const word of reference.vocabulary) {
       const example = node('li', '');
-      const japanese = node('div', 'kanji-dialog-word');
-      japanese.lang = 'ja';
-      const written = node('span', 'kanji-dialog-written');
-      written.append(renderParts(word.written, character, opening));
-      japanese.append(written, node('span', 'word-reading', word.reading));
+      const written = node('div', 'kanji-dialog-written');
+      written.append(renderSquares(word, character, opening));
       const meaning = node('p', '', word.meaning);
-      example.append(japanese, meaning);
+      example.append(written, meaning);
       const audio = pronunciation?.createButton({ id: vocabularyItemId(word.written), written: word.written }, wordStatus);
       example.append(itemControls(meaning, audio));
       examples.append(example);
@@ -320,14 +306,14 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       const vocabulary = node('div', 'kanji-dialog-panel');
       vocabulary.append(wordStatus, examples);
       // In the full-screen view the other kanji of the sentences open the dialog, as in its vocabulary.
-      const text = view === 'focus' ? linkKanji(character) : highlightKanji(character);
-      study = renderTabs(prefix, { vocabulary, sentences: renderSentencePanel(character, text) });
+      const kanji = view === 'focus' ? linkedKanji(character) : highlightKanji(character);
+      study = renderTabs(prefix, { vocabulary, sentences: renderSentencePanel(character, kanji) });
     } else study = [examplesTitle, wordStatus, examples];
     return { summary: intro, study, source: attribution };
   }
 
   /** Filled once the sentences arrive, unless the panel has made way for another kanji by then. */
-  function renderSentencePanel(character: string, text: SentenceText): HTMLElement {
+  function renderSentencePanel(character: string, kanji: SentenceKanji): HTMLElement {
     const panel = node('div', 'kanji-dialog-panel');
     const status = node('p', 'kanji-sentence-status', 'Cargando frases…');
     status.setAttribute('role', 'status');
@@ -336,7 +322,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       if (!panel.isConnected) return;
       const entry = all.get(character);
       const status = audioStatus();
-      if (entry) panel.replaceChildren(status, renderSentences(entry, text, pronunciation &&((example, group, index) =>
+      if (entry) panel.replaceChildren(status, renderSentences(entry, kanji, level(), pronunciation &&((example, group, index) =>
         pronunciation.createSentenceButton(`sentence:${character}:${group}:${index + 1}`, example.written,
           sentenceAudioFile(character, group, index), status))));
       else status.textContent = 'Este kanji todavía no tiene frases.';
@@ -396,53 +382,30 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
   /**
    * The full-screen view of a kanji, opened from the dialog's header or, on the kanji page, from its row. It is a modal
    * dialog the size of the window, so the dialog of another kanji opens on top of it. Its kanji travels in the address
-   * (`?kanji=水`): the browser's Back closes it, and a link or a reload opens it again.
+   * (`?kanji=水`): view-stack.ts opens and closes it, over the view of a word or under it.
    */
   function setupFocusView() {
     const view = node('dialog', 'kanji-dialog kanji-focus');
     view.id = 'kanji-focus';
     view.setAttribute('aria-labelledby', 'kanji-focus-title');
     view.setAttribute('aria-describedby', 'kanji-focus-description');
-    const bar = node('div', 'kanji-focus-bar');
-    const barContent = node('div', 'kanji-focus-bar-content shell');
-    const back = node('button', 'kanji-focus-back');
-    back.type = 'button';
-    back.setAttribute('aria-keyshortcuts', 'Escape');
-    // On narrow phones only its first word shows; a screen reader still reads it all. Other pages name themselves. With a
-    // level or a search, behind there is not «Todos los kanji» but a list of some.
-    const backLabel = node('span', '');
-    let ownLabel = 'Volver';
-    const paintBack = (label = ownLabel) => {
-      ownLabel = label;
-      if (!page) backLabel.replaceChildren(label);
-      else if (isNarrowed(page.context())) backLabel.replaceChildren('Volver', node('span', 'kanji-focus-back-more', ' a la lista'));
-      else backLabel.replaceChildren('Todos', node('span', 'kanji-focus-back-more', ' los kanji'));
-    };
-    back.innerHTML = backIcon;
-    back.append(backLabel);
     const steps = node('nav', 'kanji-focus-nav');
     const previous = createStep('previous');
     const next = createStep('next');
     const position = node('span', 'kanji-focus-position');
     steps.append(previous, position, next);
-    const context = node('p', 'list-context');
-    barContent.append(back, context, steps);
-    bar.append(barContent);
-    // Stepping keeps the focus on the arrow, so the new kanji is announced here.
+    const bar = createViewBar(steps);
+    const { back, context } = bar;
+    // The dialog stays from one kanji to another, so the new one is announced here.
     const announcement = node('p', 'visually-hidden');
     announcement.setAttribute('role', 'status');
     const content = node('div', 'kanji-focus-body shell');
-    view.append(bar, announcement, content);
+    view.append(bar.element, announcement, content);
     document.body.append(view);
 
     let shown = '';
-    let opener: HTMLElement | null = null;
+    // The kanji that it was opened on, before its arrows went to others.
     let openedWith = '';
-    // Whether this page added the view's address to the history: closing then goes back to the list.
-    let pushed = false;
-    let pageTitle = document.title;
-    // Whether it closes because its section leaves the page, which takes the title, the address and the focus with it.
-    let leaving = false;
     const positionOf = (character: string) => {
       const reference = references.get(character);
       return reference?.kind === 'collection' ? reference.position : 0;
@@ -473,11 +436,13 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       button.title = label;
     }
 
-    function show(character: string): boolean {
-      const reference = references.get(character);
-      if (!reference) return false;
+    function show(character: string, reference: KanjiReference) {
       pronunciation?.stop();
       shown = character;
+      // From another one, in the same dialog: nothing else says that it has changed.
+      announcement.textContent = openedWith ? `${character}, ${meanings(character)}.` : '';
+      openedWith ||= character;
+      view.dataset.kanji = character;
       // Support kanji are red here too, as in their dialog.
       view.dataset.kind = reference.kind;
       const details = renderDetails(character, reference, 'focus');
@@ -496,7 +461,6 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
         paintContext(context, listed.context());
         steps.setAttribute('aria-label', contextText(listed.context()));
       }
-      paintBack();
       const onScreen = listed?.onScreen() ?? [];
       const neighbours = kanjiNeighbours(onScreen, positionOf, character);
       position.textContent = !listed ? '' : neighbours.index === -1 ? 'Fuera de la lista' : `${neighbours.index + 1} de ${onScreen.length}`;
@@ -504,36 +468,37 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       paintStep(next, 'next', neighbours.next);
       warmStrokes(neighbours.previous);
       warmStrokes(neighbours.next);
-      document.title = `${character} · 80kanjis`;
       view.scrollTop = 0;
-      return true;
     }
 
-    function present(character: string): boolean {
-      const title = document.title;
-      if (!show(character)) return false;
-      if (!view.open) {
-        pageTitle = title;
-        openedWith = character;
-        view.showModal();
-      }
-      back.focus({ preventScroll: true });
-      return true;
-    }
+    const stack = stackView('kanji', {
+      dialog: view,
+      bar,
+      find(character) {
+        const reference = references.get(character);
+        return reference && (() => show(character, reference));
+      },
+      name: () => shown,
+      returnFocus,
+      closed() {
+        pronunciation?.stop();
+        openedWith = '';
+        announcement.textContent = '';
+      },
+    });
 
     function step(button: HTMLButtonElement) {
       const character = button.dataset.kanji;
-      if (!character || !show(character)) return;
-      history.replaceState(history.state, '', address(character));
+      if (!character || !stack.move(character)) return;
       announcement.textContent = `${character}, ${meanings(character)}. ${position.textContent}.`;
     }
 
     /**
      * Back on the page: at the button that opened the view while it shows the same kanji; otherwise, on the kanji page,
-     * at the row of the last kanji seen, on its Info button. A support kanji has no row: the opener again, if it is there.
+     * at the row of the last kanji seen, on its button. A support kanji has no row: the opener again, if it is there.
      */
-    function returnFocus() {
-      const row = shown === openedWith && opener?.isConnected ? null : page?.row(shown);
+    function returnFocus(opener: HTMLElement | null, last = shown) {
+      const row = last === openedWith && opener?.isConnected ? null : page?.row(last);
       if (!row) {
         if (opener?.isConnected) opener.focus({ preventScroll: true });
         return;
@@ -543,25 +508,6 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       row.querySelector<HTMLElement>('.kanji-focus-trigger')?.focus({ preventScroll: true });
     }
 
-    back.addEventListener('click', () => view.close());
-    view.addEventListener('close', () => {
-      if (leaving) {
-        leaving = pushed = false;
-        opener = null;
-        return;
-      }
-      pronunciation?.stop();
-      document.title = pageTitle;
-      // The address of the list again: the entry before the view's, or the same one without the kanji.
-      if (addressKanji() !== null) {
-        if (pushed) history.back();
-        else history.replaceState(history.state, '', address(null));
-      }
-      pushed = false;
-      returnFocus();
-      opener = null;
-      announcement.textContent = '';
-    });
     view.addEventListener('keydown', (event) => {
       const button = event.key === 'ArrowLeft' ? previous : event.key === 'ArrowRight' ? next : null;
       if (!button || steps.hidden || event.defaultPrevented || event.isComposing
@@ -572,45 +518,7 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
       step(button);
     });
 
-    /** Follow the address: open, change or close the view. `pushedEntry` says whether the view's entry is this page's. */
-    function follow(pushedEntry: boolean) {
-      const character = addressKanji();
-      if (character === null || !references.has(character)) {
-        // A character without a dialog has no full-screen view either.
-        if (character !== null) history.replaceState(history.state, '', address(null));
-        if (view.open) view.close();
-        return;
-      }
-      if (view.open && character === shown) return;
-      if (!view.open) opener = null;
-      if (present(character)) pushed = pushedEntry;
-    }
-
-    return {
-      /**
-       * Open the view on a kanji, or change it if the view is already open (from the dialog on top of it): then it
-       * replaces the address, as the arrows do, and keeps what opened it.
-       */
-      open(character: string, trigger: HTMLElement | null) {
-        const wasOpen = view.open;
-        if (!present(character)) return;
-        if (wasOpen) {
-          history.replaceState(history.state, '', address(character));
-          announcement.textContent = `${character}, ${meanings(character)}.`;
-          return;
-        }
-        opener = trigger;
-        history.pushState(history.state, '', address(character));
-        pushed = true;
-      },
-      follow,
-      paintBack,
-      dismiss() {
-        if (!view.open) return;
-        leaving = true;
-        view.close();
-      },
-    };
+    return stack;
   }
 
   function createTrigger(character: string, className: string, opening: 'dialog' | 'focus' = 'dialog'): HTMLButtonElement {
@@ -634,95 +542,79 @@ export function setupKanjiDetails(source: CollectionDocument, loadSentences: () 
     return button;
   }
 
-  /** The kanji of a word as buttons; `target`, the kanji of the row or of the open dialog, opens as `opening` says. */
-  function renderParts(written: string, target: string | undefined, opening: KanjiOpening): DocumentFragment {
-    const fragment = document.createDocumentFragment();
-    for (const part of wordKanjiParts(written, references, target)) {
-      const className = `kanji-link kanji-link--${part.kind}`;
-      if (part.kind === 'text') fragment.append(part.text);
-      // The kanji the full-screen view already shows keeps its colour (green, or red for a support kanji), without
-      // being a button.
-      else if (opening === 'none') {
-        fragment.append(part.text === target ? node('span', `${className} kanji-link--current`, part.text)
-          : createTrigger(part.text, className));
-      } else fragment.append(createTrigger(part.text, className, part.kind === 'target' ? opening : 'dialog'));
-    }
-    return fragment;
+  /** A kanji of a word as a button; `target`, the kanji of the row or of the open dialog, opens as `opening` says. */
+  function renderKanji({ text, kind }: WordPart, target: string | undefined, opening: KanjiOpening): HTMLElement {
+    const className = `kanji-link kanji-link--${kind}`;
+    // The kanji the full-screen view already shows, or the one its row opens, keeps its colour (green, or red for a
+    // support kanji), without being a button.
+    if (opening === 'none' && text === target) return node('span', `${className} kanji-link--current`, text);
+    return createTrigger(text, className);
   }
 
-  /**
-   * A sentence of the full-screen view, whose other kanji are buttons. A button lets the line break around it, so each
-   * block between spaces stays on one line (`.kanji-sentence-block`): sentences only break at those spaces.
-   */
-  function linkKanji(character: string | undefined): SentenceText {
-    return (written) => {
-      const fragment = document.createDocumentFragment();
-      written.split(' ').forEach((part, index) => {
-        if (index > 0) fragment.append(' ');
-        const block = node('span', 'kanji-sentence-block');
-        block.append(renderParts(part, character, 'none'));
-        fragment.append(block);
-      });
-      return fragment;
+  /** The square of each kanji with a window, which opens it. */
+  function linkedKanji(target?: string, opening: KanjiOpening = 'none'): SentenceKanji {
+    return (character) => {
+      const [part] = wordKanjiParts(character, references, target);
+      if (part.kind === 'text') return undefined;
+      return renderKanji(part, target, opening);
     };
   }
 
-  /** A word of a row: its own kanji, in green, opens the full-screen view if there is one, and the rest the dialog. */
-  function renderWord(written: string, target?: string): DocumentFragment {
-    return renderParts(written, target, 'focus');
+  /** A word on squared paper, with its reading, whose kanji are buttons too. */
+  function renderSquares({ written, reading }: WordReading, target: string | undefined, opening: KanjiOpening): DocumentFragment {
+    return squaredWord(written, { reading, split, button: linkedKanji(target, opening) });
   }
 
-  /** A word of the search bar: its kanji open their window, wherever the page is. */
-  function renderLinked(written: string): DocumentFragment {
-    return renderParts(written, undefined, 'dialog');
+  /** A word of a row, on squared paper: its own kanji, in green, is the one that the row opens; the rest open the dialog. */
+  function renderWord(word: WordReading, target?: string): DocumentFragment {
+    return renderSquares(word, target, 'none');
   }
 
-  /**
-   * «Info kanji 01», which opens the full-screen view; on the kanji page it covers the whole kanji column of its row
-   * (style.css). The visible label leads the accessible name, so voice control can say it.
-   */
-  function createInfoButton(character: string, position: number): HTMLButtonElement {
-    const button = createTrigger(character, 'study-action info-button', 'focus');
-    const label = `Info kanji ${String(position).padStart(2, '0')}`;
-    const detail = `pronunciaciones e información de ${character}${page ? ' a pantalla completa' : ''}`;
-    button.innerHTML = `<svg class="study-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/><path d="M10.5 11H12v6m-1.5 0h3"/></svg><span class="study-action-label">${label}</span>`;
-    button.title = `Ver ${detail}`;
-    button.setAttribute('aria-label', `${label}: ${detail}`);
+  /** The large kanji of a row of the kanji page, which opens the full-screen view for the whole row (kanji-page.ts). */
+  function createRowButton(character: string): HTMLButtonElement {
+    const button = createTrigger(character, 'row-button', 'focus');
+    // What it says is beside it.
+    button.removeAttribute('title');
     return button;
   }
 
+  /** A sentence of another section, with the 80 kanji in blue and the support kanji in red, as buttons. */
+  function renderLinkedSentence(sentence: ContentExample, options?: Omit<SentenceOptions, 'button'>): HTMLElement {
+    return renderSentence(sentence, { ...options, button: linkedKanji() });
+  }
+
   /**
-   * Japanese of another section (the counters), with the 80 kanji in blue and the support kanji in red as buttons that
-   * open their dialog. Like the sentences of the full-screen view, it only breaks at the spaces between blocks.
+   * A note of the counters, in running text, with its kanji as buttons too. A button lets the line break around it, so
+   * each block between spaces stays on one line (`.kanji-sentence-block`).
    */
   function renderText(written: string): Node {
-    const linked = wordKanjiParts(written, references).some((part) => part.kind !== 'text');
-    return linked ? linkKanji(undefined)(written) : document.createTextNode(written);
+    const fragment = document.createDocumentFragment();
+    written.split(' ').forEach((part, index) => {
+      if (index > 0) fragment.append(' ');
+      const kanji = wordKanjiParts(part, references);
+      const block = node('span', kanji.some(({ kind }) => kind !== 'text') ? 'kanji-sentence-block' : '');
+      block.append(...kanji.map((piece) => (piece.kind === 'text' ? piece.text : renderKanji(piece, undefined, 'none'))));
+      fragment.append(block);
+    });
+    return fragment;
   }
 
   return {
-    /** The section on the page: from now on, the dialogs open and close over it. */
-    use(next: KanjiDetailsPage) {
-      page = next.page;
-      focusView.paintBack(next.backLabel);
-    },
-    /** Close whatever is open, because its section leaves the page: the next one keeps its own title and address. */
+    /** The section on the page: from now on, the dialogs open and close over it. `next` if it has rows of kanji. */
+    use(next: KanjiPage | undefined) { page = next; },
+    /** Close its window, because its section leaves the page (the full-screen view does too, in view-stack.ts). */
     dismiss() {
-      opener = null;
-      if (dialog.open) dialog.close();
-      focusView.dismiss();
+      opener = firstOpener = null;
+      dialog.close();
     },
     /** Open the window of a kanji; closing it gives the focus back to `trigger`. */
     open,
+    split,
     renderWord,
-    renderLinked,
+    renderLinkedSentence,
     /** Whether it is one of the 80 or a support kanji, for its colour; nothing if it has no window. */
     kindOf: (character: string) => references.get(character)?.kind,
     renderText,
-    createInfoButton,
-    /** After going back or forward in the history: open, change or close the full-screen view as the address says. */
-    followUrl: () => focusView.follow(true),
-    /** On load: open the full-screen view of the kanji in the address, if any. */
-    openFromUrl: () => focusView.follow(false),
+    createRowButton,
   };
 }

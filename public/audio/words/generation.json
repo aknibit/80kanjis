@@ -275,6 +275,174 @@
       "accentType": 1,
       "wordType": "COMMON_NOUN",
       "reason": "El motor dice まあ / まあ, en dos grupos; así es una palabra, con acento [1] (マ'アマア)."
+    },
+    {
+      "surface": "ちょう子",
+      "pronunciation": "チョーシ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento de 調子, sin caída; el motor dice ちょうこ."
+    },
+    {
+      "surface": "ふじ山",
+      "pronunciation": "フジサン",
+      "accentType": 1,
+      "wordType": "PROPER_NOUN",
+      "reason": "Acento [1] de 富士山; el motor dice フジ'サン."
+    },
+    {
+      "surface": "でん気",
+      "pronunciation": "デンキ",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 電気; el motor lo parte en でん / き."
+    },
+    {
+      "surface": "えき",
+      "pronunciation": "エキ",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 駅; el motor dice エキ'ワ."
+    },
+    {
+      "surface": "みせ",
+      "pronunciation": "ミセ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 店; el motor dice ミ'セ."
+    },
+    {
+      "surface": "かみ",
+      "pronunciation": "カミ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 紙; el motor dice カ'ミ, o sin caída."
+    },
+    {
+      "surface": "しんかんせん",
+      "pronunciation": "シンカンセン",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 新幹線; el motor lo dice sin caída."
+    },
+    {
+      "surface": "しんせつ",
+      "pronunciation": "シンセツ",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 親切; el motor lo dice sin caída."
+    },
+    {
+      "surface": "さとう",
+      "pronunciation": "サトー",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 砂糖; el motor dice サ'トー, como el apellido."
+    },
+    {
+      "surface": "つる",
+      "pronunciation": "ツル",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 鶴; el motor dice ツル'."
+    },
+    {
+      "surface": "とり",
+      "pronunciation": "トリ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 鳥; el motor dice ト'リ."
+    },
+    {
+      "surface": "ち下てつ",
+      "pronunciation": "チカテツ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 地下鉄; el motor dice チカ'テツ."
+    },
+    {
+      "surface": "円けい",
+      "pronunciation": "エンケー",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 円形; el motor dice エ'ンケイ."
+    },
+    {
+      "surface": "てん校",
+      "pronunciation": "テンコー",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 転校; el motor dice テ'ンコー."
+    },
+    {
+      "surface": "おさら",
+      "pronunciation": "オサラ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de お皿; el motor dice オサ'ラ."
+    },
+    {
+      "surface": "田うえ",
+      "pronunciation": "タウエ",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 田植え; el motor dice タ'ウエ."
+    },
+    {
+      "surface": "白ぐみ",
+      "pronunciation": "シログミ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 白組; el motor dice シロ'グミ."
+    },
+    {
+      "surface": "あさって",
+      "pronunciation": "アサッテ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 明後日; el motor lo dice sin caída."
+    },
+    {
+      "surface": "機械",
+      "pronunciation": "キカイ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 機械; el motor dice キ'カイ."
+    },
+    {
+      "surface": "ジャケット",
+      "pronunciation": "ジャケット",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de ジャケット; el motor lo dice sin caída."
+    },
+    {
+      "surface": "木目",
+      "pronunciation": "モクメ",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 木目; el motor dice モク'メ."
+    },
+    {
+      "surface": "き立",
+      "pronunciation": "キリツ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 起立; el motor dice キリ'ツ."
+    },
+    {
+      "surface": "虫かご",
+      "pronunciation": "ムシカゴ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 虫籠; el motor dice ムシ'カゴ."
+    },
+    {
+      "surface": "ヤスミ",
+      "pronunciation": "ヤスミ",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 休み; el motor lo dice sin caída."
     }
   ],
   "wordSpellings": {
@@ -370,9 +538,9 @@
       "reason": "En hiragana, el motor une は y え en はえ (蝿). 絵を suena igual."
     },
     {
-      "from": "は えいご",
-      "to": "は 英語",
-      "reason": "Tras は, el motor une は y え (はえ, mosca): わたしはえ / いごの. 英語 suena igual."
+      "from": "えいご",
+      "to": "英語",
+      "reason": "El motor dice エ'イゴ y, tras は, lo une en はえ (蝿): わたしはえ / いごの. 英語 suena igual, sin caída."
     },
     {
       "from": "かしま",
@@ -383,11 +551,6 @@
       "from": "先しゅう",
       "to": "先週",
       "reason": "El motor lee 先 como さき (さきしゅう). 先週 suena igual: せんしゅう."
-    },
-    {
-      "from": " いしゃ",
-      "to": " 医者",
-      "reason": "Tras は, el motor oye はいしゃ (歯医者). 医者 suena igual; una palabra いしゃ en el diccionario partiría かいしゃ."
     },
     {
       "from": "下で",
@@ -410,14 +573,19 @@
       "reason": "Contando con つ, diez es とお; el motor dice じゅうまで."
     },
     {
-      "from": "かいしゃいんが",
-      "to": "会社員が",
-      "reason": "El motor parte かいしゃいん en かい y しゃいん. 会社員 suena igual; en かいしゃいんです ya acierta."
+      "from": "かいしゃいん",
+      "to": "会社員",
+      "reason": "El motor lo parte en かい / しゃいん. 会社員 suena igual, con su acento [3]. Va antes que かいしゃ."
     },
     {
-      "from": "かいしゃいんは",
-      "to": "会社員は",
-      "reason": "Como en かいしゃいんが: el motor agrupa その かい / しゃいんは."
+      "from": "かいしゃ",
+      "to": "会社",
+      "reason": "El motor dice カ'イシャ. 会社 suena igual, sin caída. Va antes que いしゃ."
+    },
+    {
+      "from": "いしゃ",
+      "to": "医者",
+      "reason": "El motor dice イ'シャ y, tras は, oye はいしゃ (歯医者). 医者 suena igual, sin caída."
     },
     {
       "from": "きのう まんがを",
@@ -440,9 +608,34 @@
       "reason": "El motor agrupa あ / さごじに. 朝 suena igual."
     },
     {
-      "from": "あさの ぎゅうにゅう",
-      "to": "朝の ぎゅうにゅう",
+      "from": "あさの",
+      "to": "朝の",
       "reason": "El motor agrupa あ / さの. 朝 suena igual."
+    },
+    {
+      "from": "左がわに",
+      "to": "左側に",
+      "reason": "El motor agrupa ひだりが / わにつくえが, y se oye わに (cocodrilo). 左側 suena igual."
+    },
+    {
+      "from": "右がわに 雑誌",
+      "to": "右側に 雑誌",
+      "reason": "Como en 左がわに. Solo aquí: en 右がわに あります ya acierta."
+    },
+    {
+      "from": "こく王",
+      "to": "国王",
+      "reason": "El motor agrupa こく / おうは. 国王 suena igual."
+    },
+    {
+      "from": "火のこ",
+      "to": "火の粉",
+      "reason": "El motor agrupa ひの / こは. 火の粉 suena igual, como la palabra suelta."
+    },
+    {
+      "from": "ひるごはん",
+      "to": "昼ごはん",
+      "reason": "El motor lo parte en ひる / ごはん. 昼ごはん suena igual, con su acento [3]."
     },
     {
       "from": "えきの 人",
@@ -460,14 +653,14 @@
       "reason": "El motor lee el は de りょうは como «ha», no como partícula. 寮は suena igual."
     },
     {
-      "from": "あさの 六時",
-      "to": "朝の 六時",
-      "reason": "Como en あさの ぎゅうにゅう: el motor agrupa あ / さの."
-    },
-    {
       "from": "えきの じどうはんばいき",
       "to": "駅の 自動販売機",
       "reason": "El motor agrupa じどうはんば / いきは. 自動販売機 suena igual, en un grupo."
+    },
+    {
+      "from": "あには うたを",
+      "to": "あには 歌を",
+      "reason": "El motor une は y うた: あに / はうたを. 歌 suena igual."
     },
     {
       "from": "おとうと",
@@ -475,14 +668,9 @@
       "reason": "En hiragana, el motor lo dice sin caída. 弟 suena igual, con su acento [4]."
     },
     {
-      "from": "いもうとは いつも",
-      "to": "妹は いつも",
+      "from": "いもうと",
+      "to": "妹",
       "reason": "El motor dice イモ'オト. 妹 suena igual, con su acento [4]."
-    },
-    {
-      "from": "わたしの いもうと",
-      "to": "わたしの 妹",
-      "reason": "Como en いもうとは いつも."
     },
     {
       "from": "そふは",
@@ -520,14 +708,154 @@
       "reason": "El motor dice ナ'ツ. 夏 suena igual, con su acento [2]."
     },
     {
-      "from": "けさの でんわは",
-      "to": "今朝の でんわは",
-      "reason": "El motor une けさの y でんわ y dice デ'ンワ. 今朝 suena igual."
-    },
-    {
       "from": " へんで",
       "to": " 変で",
       "reason": "En hiragana, el motor lo dice sin caída. 変 suena igual, con su acento [1]. Con el espacio, no toca 大へん."
+    },
+    {
+      "from": "けさの",
+      "to": "今朝の",
+      "reason": "El motor lo une a la palabra siguiente y lo dice sin caída. 今朝 suena igual, con su acento [1]."
+    },
+    {
+      "from": "らい年",
+      "to": "来年",
+      "reason": "El motor dice ライ'ネン y, tras は, une はらい (払い). 来年 suena igual, sin caída; en el diccionario se uniría a 大学."
+    },
+    {
+      "from": "きょ年",
+      "to": "去年",
+      "reason": "El motor lo dice sin caída. 去年 suena igual, con su acento [1]; en el diccionario se uniría a しょうせつ."
+    },
+    {
+      "from": "おさけ",
+      "to": "お酒",
+      "reason": "El motor dice オサ'ケ. お酒 suena igual, sin caída."
+    },
+    {
+      "from": "くつした",
+      "to": "靴下",
+      "reason": "Con la palabra 靴下 del diccionario, y su acento [2]."
+    },
+    {
+      "from": "ひこうき",
+      "to": "飛行機",
+      "reason": "En hiragana, el motor lo dice sin caída. 飛行機 suena igual, con su acento [2]."
+    },
+    {
+      "from": "ふゆは",
+      "to": "冬は",
+      "reason": "El motor dice フ'ユ. 冬 suena igual, con su acento [2]."
+    },
+    {
+      "from": "きれいな",
+      "to": "綺麗な",
+      "reason": "El motor lo une a la palabra siguiente, con un acento que no es suyo. 綺麗 suena igual, con su acento [1]."
+    },
+    {
+      "from": "が すき",
+      "to": "が 好き",
+      "reason": "El motor lo dice sin caída. 好き suena igual, con su acento [2]."
+    },
+    {
+      "from": "が きらいです",
+      "to": "が 嫌いです",
+      "reason": "El motor dice キ'ライ. 嫌い suena igual, sin caída. En las negativas ya acierta."
+    },
+    {
+      "from": "が きらいでした",
+      "to": "が 嫌いでした",
+      "reason": "Como en が きらいです."
+    },
+    {
+      "from": "ひまでした",
+      "to": "暇でした",
+      "reason": "El motor dice ヒマデシ'タ. 暇 suena igual, sin caída."
+    },
+    {
+      "from": "水を 一杯",
+      "to": "水を 1杯",
+      "reason": "El motor lo dice como «lleno», sin caída; con la cifra, como cantidad, con su acento [1]."
+    },
+    {
+      "from": " いいです",
+      "to": " イイです",
+      "reason": "El motor lo dice sin caída. En katakana suena igual, con su acento [1]."
+    },
+    {
+      "from": "の 休みは",
+      "to": "の ヤスミは",
+      "reason": "El motor lo dice sin caída. ヤスミ está en el diccionario; una palabra 休み allí partiría 休みます."
+    },
+    {
+      "from": " 休みです",
+      "to": " ヤスミです",
+      "reason": "Como en の 休みは."
+    },
+    {
+      "from": "は あさ ",
+      "to": "は 朝 ",
+      "reason": "El motor lo une a は y lo dice sin caída. 朝 suena igual, con su acento [1]."
+    },
+    {
+      "from": "あさ ともだち",
+      "to": "朝 ともだち",
+      "reason": "El motor lo dice sin caída. 朝 suena igual."
+    },
+    {
+      "from": "あさ 水",
+      "to": "朝、水",
+      "reason": "Como en あさ ともだち; con la coma, porque 朝 水 se lee あさみ."
+    },
+    {
+      "from": "ひるに",
+      "to": "昼に",
+      "reason": "El motor dice ヒ'ル (sanguijuela). 昼 suena igual, con su acento [2]."
+    },
+    {
+      "from": "ひるまで",
+      "to": "昼まで",
+      "reason": "Como en ひるに."
+    },
+    {
+      "from": "よる ",
+      "to": "夜 ",
+      "reason": "El motor lo dice sin caída. 夜 suena igual, con su acento [1]."
+    },
+    {
+      "from": "ごぜん",
+      "to": "午前",
+      "reason": "El motor lo dice sin caída. 午前 suena igual, con su acento [1]."
+    },
+    {
+      "from": "ごご",
+      "to": "午後",
+      "reason": "Como en ごぜん."
+    },
+    {
+      "from": "あさって ",
+      "to": "あさって、",
+      "reason": "Sin la coma, el motor lo une a la palabra siguiente. Su acento [2] está en el diccionario."
+    },
+    {
+      "from": "らい月 家族",
+      "to": "来月 家族",
+      "reason": "El motor los une. 来月 suena igual, con su acento [1]."
+    },
+    {
+      "from": "から ほしが",
+      "to": "から 星が",
+      "reason": "El motor lo une a ここから y dice ホ'シ. 星 suena igual, sin caída."
+    },
+    {
+      "from": "その みちは",
+      "to": "その 道は",
+      "reason": "El motor dice ミ'チ. 道 suena igual, sin caída."
+    },
+    {
+      "from": "さいごまで さじを",
+      "to": "最後まで さじを",
+      "reason": "El motor dice さいごまでさじを en un grupo, con un solo acento. 最後 suena igual, con su acento [1]."
     },
     {
       "from": "一時 九分",
@@ -605,7 +933,7 @@
       "reading": "いっぴき",
       "sourceText": "一匹",
       "kana": "イ'ッピキ",
-      "sha256": "20044d691bd3f18178759f4ea7aeda74a9ed9cc5720b081b166f7409c17700f9"
+      "sha256": "ce28aa0e11078f9ba82d273f9e67823510f2681f2707cb89d8d9ac015bee4d6a"
     },
     {
       "file": "4e00-5e74-751f.mp3",
@@ -637,7 +965,7 @@
       "reading": "ふつか",
       "sourceText": "二日",
       "kana": "フツカ'",
-      "sha256": "3425d47763ab299bc672418e40539c1df454a4d4686535e200363ac74cec7846"
+      "sha256": "6be26733d1ebdc06d350e94cfea97953e82994b1bc432ac4a9365e4a6dcfb951"
     },
     {
       "file": "4e09-3064.mp3",
@@ -717,7 +1045,7 @@
       "reading": "むっつ",
       "sourceText": "六つ",
       "kana": "ムッツ'",
-      "sha256": "52718d4102477a0187d872caeb60cddaa9022f28c275785d6bb02909e8b5f3e3"
+      "sha256": "60904b1537f077d4eeea7430c26de8009fddec99f64d03fde73c82a6cde111d8"
     },
     {
       "file": "516d-500b.mp3",
@@ -741,7 +1069,7 @@
       "reading": "ななつ",
       "sourceText": "七つ",
       "kana": "ナナ'ツ",
-      "sha256": "850e9689085b4c18eb1f30e301d1fb573690f0acba6c81db77a6d4727164cd09"
+      "sha256": "c31c06d9f6ddfcdadb830376efb3c117f4f9f822dba018847737c66294258331"
     },
     {
       "file": "4e03-6708.mp3",
@@ -757,7 +1085,7 @@
       "reading": "なないろ",
       "sourceText": "七色",
       "kana": "ナナ'イロ",
-      "sha256": "f8d773e3e719a33624e66bf19c2ef84394c1056d87622af6aaa8b0da8241b009"
+      "sha256": "31e8d4f5d541abaf4c449235d928e54f8743a32b61d3d34d4bc4e5e9d1ca6915"
     },
     {
       "file": "516b-3064.mp3",
@@ -765,7 +1093,7 @@
       "reading": "やっつ",
       "sourceText": "八つ",
       "kana": "ヤッツ'",
-      "sha256": "a464c5f07cfe257b7bde57c12df8e2e28e851ea2a0ac689cb152eb5cdd3967ff"
+      "sha256": "7cf06200beeca2f309f975ce4e79a4e86b301f9c73c1eb9ac1d8a7d5ee8146fe"
     },
     {
       "file": "516b-6708.mp3",
@@ -845,7 +1173,7 @@
       "reading": "ひゃくえん",
       "sourceText": "百円",
       "kana": "ヒャク'エン",
-      "sha256": "c8272d940e86e4bb561d46b56f238f7749460f6f5b6ed696280bf353cb087d8d"
+      "sha256": "37f11d8be09154150f146a1dd79e4a2014d0c719f81e6b6cab72af52200062a8"
     },
     {
       "file": "767e-65e5.mp3",
@@ -853,7 +1181,7 @@
       "reading": "ひゃくにち",
       "sourceText": "百日",
       "kana": "ヒャク'ニチ",
-      "sha256": "8ad1c7c63e268b35eb9df6a91c1c19261106f14007aee760397ee88b78ede196"
+      "sha256": "8ffd200347e7878926c79fc51e1e31760ace5bdbb8627b24bf3d496ad1aef4c7"
     },
     {
       "file": "5343-5e74.mp3",
@@ -869,7 +1197,7 @@
       "reading": "せんえん",
       "sourceText": "千円",
       "kana": "セ'ンエン",
-      "sha256": "a8171e80468f8b9ff2e1a8f4565c897b156fde481b1791df622947704be3f835"
+      "sha256": "8e843e105fa96e224a588442c48948a050bafc21053a75907cbcc6152cbb54e0"
     },
     {
       "file": "5343-4eba.mp3",
@@ -877,7 +1205,7 @@
       "reading": "せんにん",
       "sourceText": "千人",
       "kana": "セ'ンニン",
-      "sha256": "1705ab5b74961ca9d13b945e6ad536a8aa6dab0392fc5c81dca63489b6f0a312"
+      "sha256": "6c0c1c797ca355ce37694a8565e9a2b4381098c08830e16283e5b1b4017b06eb"
     },
     {
       "file": "4e09-65e5.mp3",
@@ -941,7 +1269,7 @@
       "reading": "かざん",
       "sourceText": "火山",
       "kana": "カ'ザン",
-      "sha256": "203b22da71550b164c02f44bbc340d420edcf1004390ed28850a209704d59d1a"
+      "sha256": "1f18c5c189371e2a2cf4eee623dcbed106bb5aa4ad303a7cf34365cf607e5e4c"
     },
     {
       "file": "706b-306e-3053.mp3",
@@ -949,7 +1277,7 @@
       "reading": "ひのこ",
       "sourceText": "火の粉",
       "kana": "ヒ'ノコ",
-      "sha256": "29a02d28ef60c4f46462b7081659bfbff50d63715c499cec4100845c585ef8eb"
+      "sha256": "f947fede81423237ebbbade419b5b1ae72ca436f498fde8b83a241b275a6e82f"
     },
     {
       "file": "6c34-7389.mp3",
@@ -973,15 +1301,15 @@
       "reading": "すいどう",
       "sourceText": "水道",
       "kana": "スイドオ'",
-      "sha256": "daf58fd6df542f676f9c7de370db3fe22156c73959ec6882b344e1ae9ef6502e"
+      "sha256": "b4f899adf71a77232023279fdbd05922af86a6ba424fad7e6668683101eeb56a"
     },
     {
       "file": "6728-76ee.mp3",
       "written": "木目",
       "reading": "もくめ",
       "sourceText": "木目",
-      "kana": "モク'メ",
-      "sha256": "c89531076f481ee21b19d004566bf789f3fe20819f9405a19b3945a436baf240"
+      "kana": "モクメ'",
+      "sha256": "d023d55d33445cfd565e3b94312df3f0765404aca551debdb3727529ced86ff1"
     },
     {
       "file": "5ead-6728.mp3",
@@ -1068,8 +1396,8 @@
       "written": "ふじ山",
       "reading": "ふじさん",
       "sourceText": "ふじ山",
-      "kana": "フジ'サン",
-      "sha256": "e0b2664d1748b0b00c5c18183d6de705e6db88df28c399ca28e4bfee8f7a6747"
+      "kana": "フ'ジサン",
+      "sha256": "e0437a5fccfef72656a86410c6b43aae5f59a4c84397b364588fc467d3a68a7b"
     },
     {
       "file": "5ddd-4e0a.mp3",
@@ -1093,7 +1421,7 @@
       "reading": "かわべり",
       "sourceText": "川べり",
       "kana": "カワベリ'",
-      "sha256": "6a9b3c6c072f25c49db35054860790ef15d131c32dbba205b6b49218a58c01f9"
+      "sha256": "ee3f8a962501582884a652847159a941845415787052559cff9b1146fb330c3a"
     },
     {
       "file": "7af9-6797.mp3",
@@ -1117,7 +1445,7 @@
       "reading": "さんりん",
       "sourceText": "山林",
       "kana": "サンリン'",
-      "sha256": "56c0f7987768cd021afdfa7526f5f3adb7d7b52139e0fd150b0c28b608f364db"
+      "sha256": "d5fb7e4ae5349496c7c0f6682258c64b8f4cddba5af27d1ffbde95a20a69b4c4"
     },
     {
       "file": "68ee-306e-4e2d.mp3",
@@ -1133,7 +1461,7 @@
       "reading": "しんりん",
       "sourceText": "森林",
       "kana": "シンリン'",
-      "sha256": "829d75d794bc893b69f3428ab362292f237ba18a7543b7c881b35a50f8a11b00"
+      "sha256": "677f57eeb59438a9d2331a118d80216d36aa913a6e5a48c74f18e6d2fd4e813c"
     },
     {
       "file": "9752-68ee.mp3",
@@ -1157,7 +1485,7 @@
       "reading": "たけやぶ",
       "sourceText": "竹藪",
       "kana": "タケヤブ'",
-      "sha256": "943995df44e57efbb24af7620f00693e1fdd0cd73b9f5bedaf02f2e093fca568"
+      "sha256": "7f29da53bfd5567174e33b555e7da5da2f05196cbbb1349b28be4a3213e3a52a"
     },
     {
       "file": "7af9-308f.mp3",
@@ -1165,7 +1493,7 @@
       "reading": "ちくわ",
       "sourceText": "竹輪",
       "kana": "チクワ'",
-      "sha256": "ccf286ff7018ae56e1031f6b44c9b9e99dceb508d1bcf07dfb1b9876f7c59823"
+      "sha256": "8985292fd7b796af55070d4a570eebd811f50cd5a6c64e01235e624b2b1a14fe"
     },
     {
       "file": "82b1-3073-3089.mp3",
@@ -1189,7 +1517,7 @@
       "reading": "かだん",
       "sourceText": "花壇",
       "kana": "カ'ダン",
-      "sha256": "2b13eeadedac1e7704219eee9bb14837ce17b2704633bf7a623769f3726be320"
+      "sha256": "c5377d980b2749359b0df76b3b856e361d611fa7b3de7b747d2a3036355b1475"
     },
     {
       "file": "8349-306f-3089.mp3",
@@ -1213,7 +1541,7 @@
       "reading": "ざっそう",
       "sourceText": "雑草",
       "kana": "ザッソオ'",
-      "sha256": "4d088fd67a91a9164e5f5a9806a7151bc0dfc9874521f6ede97747d26dee26c5"
+      "sha256": "5288afed5112ff08520c37e895fa63571f2560c0e4694394b036d34270e6c924"
     },
     {
       "file": "5c0f-77f3.mp3",
@@ -1221,7 +1549,7 @@
       "reading": "こいし",
       "sourceText": "小石",
       "kana": "コイシ'",
-      "sha256": "10a8d665840525a2db022f967c8dfcbacb453d2cc007eb395b5954cb06b23670"
+      "sha256": "dfae81fc6a7901b53914174208fd10a4b07de716353ffa83306ebed6be267c40"
     },
     {
       "file": "3058-77f3.mp3",
@@ -1253,7 +1581,7 @@
       "reading": "まきがい",
       "sourceText": "まき貝",
       "kana": "マキ'ガイ",
-      "sha256": "00a1203f89d3774765f57ee2597f25f68fdd2bdb66af47b7ea6078d7310d932e"
+      "sha256": "96f3c34f20a9fa7ad44bc6307083ddddf6a43c33c4911e9d6388f43215539313"
     },
     {
       "file": "307b-3089-8c9d.mp3",
@@ -1277,15 +1605,15 @@
       "reading": "こんちゅう",
       "sourceText": "こん虫",
       "kana": "コンチュウ'",
-      "sha256": "be918344a77bcebed7fa6c303b1200b98729f352abed0928cb5b4ff15557ba0c"
+      "sha256": "6ddc74b6f4bc92f25f4d28ccf571ca87f138dbb037188389ad9368d5c7629965"
     },
     {
       "file": "866b-304b-3054.mp3",
       "written": "虫かご",
       "reading": "むしかご",
-      "sourceText": "虫籠",
-      "kana": "ムシ'カゴ",
-      "sha256": "1a849f5e78343f6aced81c57d2a1955f20504883abe4d9ef1e051a1b0363aa77"
+      "sourceText": "虫かご",
+      "kana": "ムシカゴ'",
+      "sha256": "bb42864143370820963f7daefd2d195084ffb2886ef23c7aa1dab664c1d4e5dd"
     },
     {
       "file": "540d-72ac.mp3",
@@ -1293,7 +1621,7 @@
       "reading": "めいけん",
       "sourceText": "名犬",
       "kana": "メエケン'",
-      "sha256": "0c8b2b330eede8e9a49c587e1d99699a9de8ad942ce9ac144d785e73a5dc6ebf"
+      "sha256": "a6a5f75a6700a1b11bec66301834d2b3e8b71ede82eae5239977252fde5b6916"
     },
     {
       "file": "767d-3044-72ac.mp3",
@@ -1331,9 +1659,9 @@
       "file": "7530-3046-3048.mp3",
       "written": "田うえ",
       "reading": "たうえ",
-      "sourceText": "田植え",
+      "sourceText": "田うえ",
       "kana": "タウエ'",
-      "sha256": "2b36c9253d12cedc8441867c60085a3bfe4b8fd13b50ed776e2c34ffaa7f3f0f"
+      "sha256": "0e03fbfd760c4f2e693cefc157257b0bab0a371d04c886e9d116584e678f0834"
     },
     {
       "file": "5e74-4e0a.mp3",
@@ -1365,7 +1693,7 @@
       "reading": "そらいろ",
       "sourceText": "空色",
       "kana": "ソライロ'",
-      "sha256": "39a03db94a3e027f383cb5293b62c6519550c6c1bb1b2fc24c7805ffcb02bcdb"
+      "sha256": "e3d8770ccf5a13a5e642de2bc117d9c89dffe33b94bf99892d7f2bc05ca0c25f"
     },
     {
       "file": "7a7a-3070-3053.mp3",
@@ -1397,7 +1725,7 @@
       "reading": "てんごく",
       "sourceText": "天国",
       "kana": "テ'ンゴク",
-      "sha256": "38caf45aef81e618851de6a9a1f49f6205544394b99ad7354a0a5694a711b93e"
+      "sha256": "da1d4e3d2a1001324a067fdd89a05de72b576d5d2908e5ed2fcf10d45ed131ab"
     },
     {
       "file": "6c17-3082-3061.mp3",
@@ -1421,7 +1749,7 @@
       "reading": "うてん",
       "sourceText": "雨天",
       "kana": "ウ'テン",
-      "sha256": "880ad34d0781bd5b6e7f5413eed3d1c21bd2136fe371e50240864515ed3d7af3"
+      "sha256": "cab7c123fc5b20a151c73a92e8ebcb8aa8a0138b9a4a87b881dff356bbe9867f"
     },
     {
       "file": "96e8-3075-308a.mp3",
@@ -1467,9 +1795,9 @@
       "file": "767d-3050-307f.mp3",
       "written": "白ぐみ",
       "reading": "しろぐみ",
-      "sourceText": "白組",
+      "sourceText": "白ぐみ",
       "kana": "シログミ'",
-      "sha256": "1b93b70ac7294b7f23d0a31ed8796d01f89dca4606bee65bacfbd637259320c0"
+      "sha256": "b0bb629e5edf6027fdc8b54ef58a5e6206768f91dd3026ceeda1e2f0d48667a4"
     },
     {
       "file": "767d-3044-82b1.mp3",
@@ -1533,7 +1861,7 @@
       "reading": "せきはん",
       "sourceText": "赤はん",
       "kana": "セキハ'ン",
-      "sha256": "7628c6863de8b4f7e00b09fb7891f6c7447ddee3b94658be55ae7265b0df35be"
+      "sha256": "fd4529f34af0b6955d7d9ee1c041bf178290a9947a8df29b72e44b7dffec1684"
     },
     {
       "file": "5927-3059-304d.mp3",
@@ -1581,7 +1909,7 @@
       "reading": "なかにわ",
       "sourceText": "中庭",
       "kana": "ナカニワ'",
-      "sha256": "5b08933a68daa2250d6d2f47efba1e4c76b8955c8d586444f98b04b2e597af7e"
+      "sha256": "bc0116ef3168671fa7a93217406e644a0f57b6127330ea19571b7b80a9e5d90a"
     },
     {
       "file": "5c0f-5b66-6821.mp3",
@@ -1637,7 +1965,7 @@
       "reading": "さげる",
       "sourceText": "下げる",
       "kana": "サゲ'ル",
-      "sha256": "8c3ce7267721492e3d567cf2ada8b4291aebd58e4a6f7534c097cf2e76695f54"
+      "sha256": "77d44aff4c1887013bbedcce53e18fdd00dd285a67067fb9c755e9efebaa5d84"
     },
     {
       "file": "4e0b-6821.mp3",
@@ -1707,9 +2035,9 @@
       "file": "5186-3051-3044.mp3",
       "written": "円けい",
       "reading": "えんけい",
-      "sourceText": "円形",
+      "sourceText": "円けい",
       "kana": "エンケエ'",
-      "sha256": "67ebcd017f46b365c36c8f802ba3a3b33f11da9db766d6baaeaa1e157ea23a4b"
+      "sha256": "780d291a327adf0ad2fc9681c853f6f0baad9c5d6a46bf0232cd2a0d85b2933c"
     },
     {
       "file": "529b-3082-3061.mp3",
@@ -1901,7 +2229,7 @@
       "reading": "たつ",
       "sourceText": "立つ",
       "kana": "タ'ツ",
-      "sha256": "7bb57aadf799c84ee26829887382617f66898c9fdb78a950ad7fd0f5b96bfcd6"
+      "sha256": "f28e6d241401ccb3093002d1767ad189d60b42796907803b02eac0a559027065"
     },
     {
       "file": "7acb-3066-308b.mp3",
@@ -1915,9 +2243,9 @@
       "file": "304d-7acb.mp3",
       "written": "き立",
       "reading": "きりつ",
-      "sourceText": "起立",
-      "kana": "キリ'ツ",
-      "sha256": "7f914a17b353bcb2ec3fd8e4bd5ab0600216ebc484d6be974e9248eace84058b"
+      "sourceText": "き立",
+      "kana": "キリツ'",
+      "sha256": "8f8a5979251e6c1531a7220218a07272288dfb3d334172512dbd01e66c5d2446"
     },
     {
       "file": "4f11-3080.mp3",
@@ -1997,7 +2325,7 @@
       "reading": "じょし",
       "sourceText": "女子",
       "kana": "ジョ'シ",
-      "sha256": "d48b96db8c8922c723f5cf0a10b68aa870fc74c36dcf0a15d2b1900efd9ce4bd"
+      "sha256": "b9f86c8450a66130b27113a1341e0b16eb2c561d8f0577f7cb74c728a6b8e137"
     },
     {
       "file": "5973-306e-4eba.mp3",
@@ -2069,7 +2397,7 @@
       "reading": "めいじん",
       "sourceText": "名人",
       "kana": "メエジ'ン",
-      "sha256": "db99a6c714c51ccb85a319ef6f0f97df229e4c6a73a9e145793d289050245915"
+      "sha256": "37c0722050d70571fcf564c479680ac0ce8588b90576a4fbe1a8c31bfac18dd4"
     },
     {
       "file": "4eba-3052-3093.mp3",
@@ -2077,7 +2405,7 @@
       "reading": "にんげん",
       "sourceText": "人間",
       "kana": "ニンゲン'",
-      "sha256": "209c74b6ff1b5a586d79425cf7bff433dff120b4cbb2de0e38a260c6ee486de8"
+      "sha256": "a9f5c6debef1200c3abbeb8013879f81ff2f7bba3253d88af6de325c21a2660a"
     },
     {
       "file": "540d-524d.mp3",
@@ -2093,7 +2421,7 @@
       "reading": "ほんみょう",
       "sourceText": "本名",
       "kana": "ホ'ンミョオ",
-      "sha256": "e19d28c903f2fa3732996f3bb00b77c1566949273ca8fc9cf407f4e2772b459d"
+      "sha256": "3f26be5ac3dfbd0c1e98646ae6f7367484e8c8f24dcfd583c586046e44ba5771"
     },
     {
       "file": "304b-3093-5b57.mp3",
@@ -2141,7 +2469,7 @@
       "reading": "もんなし",
       "sourceText": "文なし",
       "kana": "モンナシ'",
-      "sha256": "59ee486a02d946e4c3514fd391ccdbc4da91738b1b18d1ac1cfd1610c8c95b15"
+      "sha256": "f280a117ee02f0831c7a94f14d94d8168d6db7824f4e5f22e49964e8273fc60a"
     },
     {
       "file": "3048-672c.mp3",
@@ -2149,7 +2477,7 @@
       "reading": "えほん",
       "sourceText": "絵本",
       "kana": "エホ'ン",
-      "sha256": "c6cf4802411234445c096722f2618a41b321ea058c318015a24d67e65a6e8420"
+      "sha256": "a9538ea2dfa6edc52139c8b83f6a3395b52f175ef31ed857ce564fe24bf4179d"
     },
     {
       "file": "672c-3060-306a.mp3",
@@ -2157,7 +2485,7 @@
       "reading": "ほんだな",
       "sourceText": "本棚",
       "kana": "ホ'ンダナ",
-      "sha256": "f17611857b7f003a66c5fa16d5f91b81418181793dde0ff826e03ec111946e0d"
+      "sha256": "c4a4f6b4ef553485f668e617756be24976426183edfd2c09d1dc9daea3993075"
     },
     {
       "file": "672c-3068-3046.mp3",
@@ -2165,7 +2493,7 @@
       "reading": "ほんとう",
       "sourceText": "本当",
       "kana": "ホントオ'",
-      "sha256": "cfb2cdea8a943ebd0add1482db182bdefdcc26008ebe035e3ea7e92514ceb0bc"
+      "sha256": "1e0d6b9cc83eff59c5a8b80cf8c6b7a9244ccaf30c035bf62b21b13bea463e48"
     },
     {
       "file": "5b66-5e74.mp3",
@@ -2203,9 +2531,9 @@
       "file": "3066-3093-6821.mp3",
       "written": "てん校",
       "reading": "てんこう",
-      "sourceText": "転校",
+      "sourceText": "てん校",
       "kana": "テンコオ'",
-      "sha256": "25eeafa81585b1edcdbef5a4daea09a325df8718b9036a76ac390d5a55e01279"
+      "sha256": "82ab38a9cb0195119b89f521466e367caac3f922cc0599acaf6cf15ee8f004d3"
     },
     {
       "file": "5148-751f.mp3",
@@ -2253,7 +2581,7 @@
       "reading": "なまもの",
       "sourceText": "生もの",
       "kana": "ナマ'モノ",
-      "sha256": "4d59e08cb344dfdb4da666cab4e3e50dbde781f3fe8a098ce838baf03c2fc285"
+      "sha256": "738c2027bf604aaae6d8c4d8558d13069b5b21409c9725efb07f2d6e9418c129"
     },
     {
       "file": "65e9-3044.mp3",
@@ -2285,7 +2613,7 @@
       "reading": "ただしい",
       "sourceText": "正しい",
       "kana": "タダシ'イ",
-      "sha256": "d17cb0259cb7be4bd4e6963db3c4c681747b9d0430e5d1039093dfe2ecedd02a"
+      "sha256": "6608b73b44beb3f04169354fec535819b9d0a3661186ce2833fb0916ade6233b"
     },
     {
       "file": "6b63-3058-304d.mp3",
@@ -2325,7 +2653,7 @@
       "reading": "こくおう",
       "sourceText": "国王",
       "kana": "コクオ'オ",
-      "sha256": "c2aebb5c46f49dddab8d3cf47aad13003f3ff315a8e052c4cd84e9c471f64a20"
+      "sha256": "d17544ad5208cfe9e90af3db8e97e5dcea24f87074e8ec013ff7342d445bfe56"
     },
     {
       "file": "7389-866b.mp3",
@@ -2389,7 +2717,7 @@
       "reading": "でんしゃ",
       "sourceText": "でん車",
       "kana": "デンシャ'",
-      "sha256": "8c957aefda2020204319cf28690d9a97fd3ece3c8ae402fb5006cd9268b19214"
+      "sha256": "528cd6e991f990d63a852cb0ba9943930a1f023424f0eaa84e1ecd8f15efad66"
     },
     {
       "file": "8eca-308a-3093.mp3",
@@ -2413,7 +2741,7 @@
       "reading": "まちとむら",
       "sourceText": "町と村",
       "kana": "マチ'ト/ムラ'",
-      "sha256": "c0faa6fe2afc5e1a87a745c6d46498436b23bf53e1e67dd59afe0e37b7d4e2e8"
+      "sha256": "ab09b7801ab27ff7758828581b8f46381a8b7939d23669a1ad6b548c2bf2837a"
     },
     {
       "file": "5c71-6751.mp3",

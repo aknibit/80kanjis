@@ -84,7 +84,7 @@ test('CSP allows the theme, kanji meaning effect, search and keyboard navigation
   await expect(page.locator('.kanji-focus')).toBeVisible();
   await page.getByRole('button', { name: 'Significado', exact: true }).first().click();
   await page.keyboard.press('ArrowRight');
-  await page.getByRole('button', { name: /Todos los kanji/ }).click();
+  await page.getByRole('button', { name: 'Volver a Kanjis' }).click();
   await page.locator('#search').fill('agua');
   await expect(page.locator('#result-count')).not.toHaveText('80 de 80 kanji');
   await page.locator('#search').press('Enter');
@@ -92,28 +92,35 @@ test('CSP allows the theme, kanji meaning effect, search and keyboard navigation
   await clean();
 });
 
-/** How long the strokes under an element take to write: 0 when the policy blocked their times. */
+/** How long the slowest stroke under an element takes to write, in ms, also once it is written: 0 when the policy blocked
+ * its times. */
 const writing = (page: Page, selector: string) => page.locator(selector).first().evaluate((node) =>
-  Math.max(0, ...node.getAnimations({ subtree: true }).map((animation) => Number(animation.effect!.getComputedTiming().duration))));
+  Math.max(0, ...[...node.querySelectorAll('.ink path')].map((line) => parseFloat(getComputedStyle(line).animationDuration) * 1000)));
+/** Pressed, it is written again, and slowly. */
+async function writesAgain(page: Page, selector: string) {
+  const before = await writing(page, selector);
+  expect(before).toBeGreaterThan(50);
+  await page.locator(selector).first().click();
+  await expect.poll(() => writing(page, selector)).toBeGreaterThan(before);
+}
 
-test('CSP allows the first paint, the search panel and everything that writes itself', async ({ page }) => {
+test('CSP allows the first paint, the search panel and everything that writes itself', async ({ page, isMobile }) => {
   const clean = await observe(page);
   const images: string[] = [];
   page.on('response', (response) => { if (response.ok() && response.url().endsWith('.svg')) images.push(response.url()); });
   await page.goto('./');
   // The style of index.html, which paints the page before the stylesheet arrives.
   expect(await page.evaluate(() => [...document.styleSheets].some((sheet) => !sheet.href && sheet.cssRules.length === 2))).toBe(true);
-  await expect.poll(() => writing(page, '.intro-square:has(svg)')).toBeGreaterThan(50);
   await expect.poll(() => images.filter((url) => /seigaiha|wood-grain/.test(url)).length).toBe(2);
-  await page.locator('.intro-square:has(svg)').first().click();
-  await expect.poll(() => writing(page, '.intro-square:has(svg)')).toBeGreaterThan(50);
+  // Phones have no introduction.
+  if (!isMobile) await writesAgain(page, '.intro-square:has(svg)');
   await page.goto('./?kanji=水');
   await expect(page.locator('.kanji-focus .kanji-square mask')).toHaveCount(4);
   expect(await writing(page, '.kanji-focus .kanji-square')).toBeGreaterThan(50);
   await page.goto('./?q=comer');
-  await expect(page.locator('.related-detail .related-square svg')).toHaveCount(4);
-  await page.locator('.related-detail .related-square').nth(1).click();
-  await expect.poll(() => writing(page, '.related-detail .related-square:nth-child(2)')).toBeGreaterThan(50);
+  const square = '.related-detail .related-star-written .paper-square';
+  await expect(page.locator(square + ' svg')).toHaveCount(4);
+  await writesAgain(page, square + ':has(svg) >> nth=1');
   await clean();
 });
 

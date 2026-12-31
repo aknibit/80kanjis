@@ -47,8 +47,10 @@ for (const name of ['index.html', 'auth-callback.html']) {
   assert.ok(page.includes('<meta name="referrer" content="no-referrer"'), name + ' must prevent OAuth response referrers.');
   assert.doesNotMatch(page, /unsafe-inline|unsafe-eval|style="/, name + ' must not allow inline handlers or unsafe styles.');
 }
+// The development server has no policy, so nothing shows there: the browser drops these styles only once it is built.
+assert.doesNotMatch(script, /\sstyle=|["'`]style["'`]|[{,]style:/, 'The CSP drops inline styles: use element.style.setProperty() instead of a style attribute.');
 assert.ok(!(html.match(/<link rel="modulepreload"[^>]+runtime-/g)?.length), 'The public page must not preload authentication code.');
-// Auth has one audited storage adapter. Preference code retains its exact three permitted keys.
+// Auth has one audited storage adapter. Preference code retains its exact four permitted keys.
 await checkStorageSources();
 assert.doesNotMatch(script, /indexedDB|document\.cookie/, 'The bundle must not use IndexedDB or application cookies.');
 assert.doesNotMatch(script, /GOOGLE_CLIENT_SECRET|FCM_SERVICE_ACCOUNT_JSON|\/admin\/workspaces|AKIA[A-Z0-9]{16}|BEGIN (?:RSA )?PRIVATE KEY/,
@@ -65,6 +67,14 @@ assert.match(html, /<script\b[^>]*\bsrc="\.\/assets\/index-[^"]+\.js"/);
 const entryScript = html.match(/<script\b[^>]*\bsrc="\.\/assets\/(index-[^"]+\.js)"/)[1];
 assert.ok(script.includes('related-sheet') && !(await readFile(`dist/assets/${entryScript}`, 'utf8')).includes('related-sheet'),
   'The sheet of the search must stay in a file of its own.');
+// So does the card of a word, for whoever ticks «Mostrar ayudas».
+assert.ok(script.includes('word-card-senses') && !(await readFile(`dist/assets/${entryScript}`, 'utf8')).includes('word-card-senses'),
+  'The card of a word must stay in a file of its own.');
+// Nor does what the home page has no use for: the other sections and the rules of the content, which npm run check:content
+// already applied to the same files.
+assert.ok(script.includes('counter-table') && !(await readFile(`dist/assets/${entryScript}`, 'utf8')).includes('counter-table'),
+  'The sections must stay in a file of their own.');
+assert.ok(!script.includes('Hay campos de contenido desconocidos'), 'The validation of the content must stay out of the bundle.');
 assert.doesNotMatch(html, /(?:src|href)="\/(?:src|assets)\//,
   'Production HTML must use compiled, relative assets for GitHub project Pages.');
 for (const file of ['content/navigation.json', 'collection.json']) {
@@ -84,4 +94,4 @@ assert.equal(fonts.length, 3, 'Expected DM Sans, Noto Sans JP and Noto Serif JP.
 for (const font of fonts) assert.ok(assets.includes(font), `Missing font: ${font}`);
 const preloadedFont = html.match(/<link rel="preload" href="\.\/assets\/([^"]+\.woff2)" as="font" type="font\/woff2" crossorigin/)?.[1];
 assert.ok(preloadedFont && fonts.includes(preloadedFont), 'The preloaded font must be the file the stylesheet uses.');
-console.log('Static build verified: canonical content and audio, read-only difficulties, restricted preferences and auth storage, public auth configuration, CSP, preloads, and self-hosted fonts.');
+console.log('Static build verified: canonical content and audio, visible readings, read-only difficulties, restricted preferences and auth storage, public auth configuration, CSP, preloads, and self-hosted fonts.');

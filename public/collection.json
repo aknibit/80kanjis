@@ -2354,7 +2354,7 @@
       "written": "げん気",
       "reading": "げんき",
       "meaning": "salud / vitalidad",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "written": "雨天",
@@ -2413,6 +2413,7 @@
     {
       "written": "青い",
       "reading": "あおい",
+      "inflection": "i-adjective",
       "meaning": "azul (a veces verde)",
       "difficulty": "medium"
     },
@@ -2461,6 +2462,7 @@
     {
       "written": "大きい",
       "reading": "おおきい",
+      "inflection": "i-adjective",
       "meaning": "grande",
       "difficulty": "easy"
     },
@@ -2491,6 +2493,7 @@
     {
       "written": "小さい",
       "reading": "ちいさい",
+      "inflection": "i-adjective",
       "meaning": "pequeño",
       "difficulty": "easy"
     },
@@ -2503,6 +2506,7 @@
     {
       "written": "上げる",
       "reading": "あげる",
+      "inflection": "verb",
       "meaning": "levantar / subir algo",
       "difficulty": "hard"
     },
@@ -2521,6 +2525,7 @@
     {
       "written": "下げる",
       "reading": "さげる",
+      "inflection": "verb",
       "meaning": "bajar algo",
       "difficulty": "hard"
     },
@@ -2563,6 +2568,7 @@
     {
       "written": "円い",
       "reading": "まるい",
+      "inflection": "i-adjective",
       "meaning": "redondo / circular",
       "difficulty": "medium"
     },
@@ -2701,12 +2707,14 @@
     {
       "written": "見る",
       "reading": "みる",
+      "inflection": "verb",
       "meaning": "ver / mirar",
       "difficulty": "easy"
     },
     {
       "written": "見える",
       "reading": "みえる",
+      "inflection": "verb",
       "meaning": "verse / ser visible",
       "difficulty": "medium"
     },
@@ -2719,12 +2727,14 @@
     {
       "written": "立つ",
       "reading": "たつ",
+      "inflection": "verb",
       "meaning": "ponerse o estar de pie",
       "difficulty": "medium"
     },
     {
       "written": "立てる",
       "reading": "たてる",
+      "inflection": "verb",
       "meaning": "levantar o poner algo de pie",
       "difficulty": "medium"
     },
@@ -2737,12 +2747,14 @@
     {
       "written": "休む",
       "reading": "やすむ",
+      "inflection": "verb",
       "meaning": "descansar / faltar",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "written": "休める",
       "reading": "やすめる",
+      "inflection": "verb",
       "meaning": "dar descanso/reposar algo",
       "difficulty": "medium"
     },
@@ -2755,12 +2767,14 @@
     {
       "written": "出る",
       "reading": "でる",
+      "inflection": "verb",
       "meaning": "salir",
       "difficulty": "easy"
     },
     {
       "written": "出す",
       "reading": "だす",
+      "inflection": "verb",
       "meaning": "sacar",
       "difficulty": "medium"
     },
@@ -2773,6 +2787,7 @@
     {
       "written": "入る",
       "reading": "はいる",
+      "inflection": "verb",
       "meaning": "entrar",
       "difficulty": "easy"
     },
@@ -2918,7 +2933,7 @@
       "written": "本とう",
       "reading": "ほんとう",
       "meaning": "verdad / verdadero",
-      "difficulty": "medium"
+      "difficulty": "easy"
     },
     {
       "written": "学年",
@@ -2935,6 +2950,7 @@
     {
       "written": "学ぶ",
       "reading": "まなぶ",
+      "inflection": "verb",
       "meaning": "aprender / estudiar",
       "difficulty": "medium"
     },
@@ -2971,12 +2987,14 @@
     {
       "written": "生む",
       "reading": "うむ",
+      "inflection": "verb",
       "meaning": "parir / poner huevos",
       "difficulty": "hard"
     },
     {
       "written": "生きる",
       "reading": "いきる",
+      "inflection": "verb",
       "meaning": "vivir",
       "difficulty": "hard"
     },
@@ -2989,6 +3007,7 @@
     {
       "written": "早い",
       "reading": "はやい",
+      "inflection": "i-adjective",
       "meaning": "temprano",
       "difficulty": "easy"
     },
@@ -3001,12 +3020,14 @@
     {
       "written": "早める",
       "reading": "はやめる",
+      "inflection": "verb",
       "meaning": "acelerar / adelantar la hora",
       "difficulty": "medium"
     },
     {
       "written": "正しい",
       "reading": "ただしい",
+      "inflection": "i-adjective",
       "meaning": "correcto / justo",
       "difficulty": "hard"
     },

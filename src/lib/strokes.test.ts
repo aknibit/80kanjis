@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
+import { parseCollection, parseNavigation, parseStudyDocument } from './validate.ts';
 import type { StudyDocument } from '../content-types.ts';
-import { parseCollection } from './collection.ts';
-import { parseNavigation, parseStudyDocument } from './content.ts';
 import { squareCharacters } from './site-vocabulary.ts';
 import { parseStrokes, strokesDirectory, strokesFile, strokeTimes } from './strokes.ts';
 
@@ -61,6 +60,17 @@ test('the strokes follow each other, and none takes more than about three second
       if (index > 0) assert.ok(at >= times[index - 1].at + times[index - 1].seconds, character);
     });
     assert.ok(times.at(-1)!.at + times.at(-1)!.seconds <= 3.3, character);
+  }
+});
+
+test('pressed, the strokes go at half the speed or slower, one after another', async () => {
+  for (const character of characters) {
+    const { strokes } = await strokesOf(character);
+    const [quick, slow] = [strokeTimes(strokes), strokeTimes(strokes, true)];
+    slow.forEach(({ at, seconds }, index) => {
+      assert.ok(seconds >= 2 * quick[index].seconds, character);
+      if (index > 0) assert.ok(at >= slow[index - 1].at + slow[index - 1].seconds + .2, character);
+    });
   }
 });
 

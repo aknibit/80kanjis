@@ -1,8 +1,4 @@
-import type { KanjiDetailsPage } from './kanji-ui.ts';
-import type { Difficulty } from './types.ts';
-
-/** How many more results a view would show for the search at each level that the difficulty leaves out. */
-export type OtherLevels = Partial<Record<Difficulty, number>>;
+import type { KanjiPage } from './kanji-ui.ts';
 
 /**
  * A section as main.ts shows it. The header, the menu, the search bar, the audio player and the kanji dialog are there
@@ -14,8 +10,8 @@ export interface View {
   readonly element: HTMLElement;
   /** The title of the document while it shows. */
   readonly title: string;
-  /** What the kanji dialogs, which main.ts opens and closes, need from it. */
-  readonly kanji: KanjiDetailsPage;
+  /** Its rows of kanji, if it has them, for the full-screen view of a kanji. */
+  readonly kanji?: KanjiPage;
   /**
    * It is on the page: take over the search bar and the difficulty, and draw what the address and the box say. When the
    * site opens on it, the box may already have something typed.
@@ -25,7 +21,6 @@ export interface View {
   sync(): void;
   /** It is about to leave the page: let go of all of that, with no timer left that could touch the next address. */
   hide(): void;
-  otherLevels(): OtherLevels;
   /** Go to one of its entries, which a link asked for: open it and light it up for a moment. */
   reveal(id: string): void;
 }

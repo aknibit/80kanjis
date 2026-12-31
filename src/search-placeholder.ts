@@ -1,3 +1,5 @@
+import type { StudyDocument } from './content-types.ts';
+
 /** The hints of a search box, from the longest text to the shortest. */
 export type SearchHints = readonly [string, ...string[]];
 
@@ -24,3 +26,14 @@ export function fitPlaceholder(input: HTMLInputElement): (hints: SearchHints) =>
     update();
   };
 }
+
+/**
+ * What each kind of section can find, from the longest text to the shortest: the search box shows the first that fits.
+ * All start with «Busca»: the box has no magnifier to say it.
+ */
+export const studySearchHints: Record<StudyDocument['kind'], SearchHints> = {
+  counters: ['Busca qué contar, un contador o una lectura…', 'Busca un contador o una lectura…', 'Busca qué contar…', 'Busca lecturas…'],
+  lexicon: ['Busca en japonés o español: escritura, lectura o significado…', 'Busca palabra, lectura o significado…',
+    'Busca palabra o significado…', 'Busca una palabra…', 'Busca palabras…'],
+  kana: ['Busca un kana o su lectura en letras latinas…', 'Busca un kana: ka, shi…'],
+};

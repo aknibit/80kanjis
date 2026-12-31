@@ -117,25 +117,29 @@
           "written": "まい日 ははと いっしょに 起きます。",
           "reading": "まいにち ははと いっしょに おきます。",
           "meaning": "Todos los días me levanto a la vez que mi madre.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "日よう日は ひるに 起きました。",
           "reading": "にちようびは ひるに おきました。",
           "meaning": "El domingo me levanté a mediodía.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "土よう日は あさ 起きません。",
           "reading": "どようびは あさ おきません。",
           "meaning": "Los sábados no me levanto por la mañana.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "おとといは ひるまで 起きませんでした。",
           "reading": "おとといは ひるまで おきませんでした。",
           "meaning": "Anteayer no me levanté hasta mediodía.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -153,25 +157,29 @@
           "written": "家族と 晩ご飯を 食べます。",
           "reading": "かぞくと ばんごはんを たべます。",
           "meaning": "Ceno con mi familia.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "レストランで さかなを 食べました。",
           "reading": "レストランで さかなを たべました。",
           "meaning": "Comí pescado en el restaurante.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "わたしは 肉を 食べません。",
           "reading": "わたしは にくを たべません。",
           "meaning": "No como carne.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは あさごはんを 食べませんでした。",
           "reading": "きのうは あさごはんを たべませんでした。",
           "meaning": "Ayer no desayuné.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -189,25 +197,29 @@
           "written": "ちちは かいしゃで 働きます。",
           "reading": "ちちは かいしゃで はたらきます。",
           "meaning": "Mi padre trabaja en una empresa.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "きょ年は 銀行で 働きました。",
           "reading": "きょねんは ぎんこうで はたらきました。",
           "meaning": "El año pasado trabajé en un banco.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "日よう日は 働きません。",
           "reading": "にちようびは はたらきません。",
           "meaning": "Los domingos no trabajo.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "先しゅうは 働きませんでした。",
           "reading": "せんしゅうは はたらきませんでした。",
           "meaning": "La semana pasada no trabajé.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -225,25 +237,29 @@
           "written": "まい日 日本ごを 勉強します。",
           "reading": "まいにち にほんごを べんきょうします。",
           "meaning": "Estudio japonés todos los días.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "大学で えいごを 勉強しました。",
           "reading": "だいがくで えいごを べんきょうしました。",
           "meaning": "Estudié inglés en la universidad.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "よるは 勉強しません。",
           "reading": "よるは べんきょうしません。",
           "meaning": "Por la noche no estudio.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは 勉強しませんでした。",
           "reading": "きのうは べんきょうしませんでした。",
           "meaning": "Ayer no estudié.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -256,30 +272,35 @@
       "group": "essentials",
       "difficulty": "easy",
       "sourceId": "verbs-note",
+      "sameAs": "word:休む",
       "examples": [
         {
           "written": "あしたは しごとを 休みます。",
           "reading": "あしたは しごとを やすみます。",
           "meaning": "Mañana me tomo el día libre en el trabajo.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "授業を 休みました。",
           "reading": "じゅぎょうを やすみました。",
           "meaning": "Falté a clase.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "月よう日は 授業を 休みません。",
           "reading": "げつようびは じゅぎょうを やすみません。",
           "meaning": "Los lunes no falto a clase.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは 大学を 休みませんでした。",
           "reading": "きのうは だいがくを やすみませんでした。",
           "meaning": "Ayer no falté a la universidad.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -297,25 +318,29 @@
           "written": "まいあさ おちゃを 飲みます。",
           "reading": "まいあさ おちゃを のみます。",
           "meaning": "Cada mañana tomo té.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは ともだちと ワインを 飲みました。",
           "reading": "きのうは ともだちと ワインを のみました。",
           "meaning": "Ayer bebí vino con un amigo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "わたしは ビールを 飲みません。",
           "reading": "わたしは ビールを のみません。",
           "meaning": "No bebo cerveza.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "今日は コーヒーを 飲みませんでした。",
           "reading": "きょうは コーヒーを のみませんでした。",
           "meaning": "Hoy no he tomado café.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -333,25 +358,29 @@
           "written": "今日の 授業は ひるに 終わります。",
           "reading": "きょうの じゅぎょうは ひるに おわります。",
           "meaning": "La clase de hoy termina a mediodía.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "日本ごの 授業は 終わりました。",
           "reading": "にほんごの じゅぎょうは おわりました。",
           "meaning": "La clase de japonés ha terminado.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "宿題は 終わりません。",
           "reading": "しゅくだいは おわりません。",
           "meaning": "Los deberes no se acaban.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうの しごとは 終わりませんでした。",
           "reading": "きのうの しごとは おわりませんでした。",
           "meaning": "El trabajo de ayer no se terminó.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -369,25 +398,29 @@
           "written": "まい日 バスで 大学へ 行きます。",
           "reading": "まいにち バスで だいがくへ いきます。",
           "meaning": "Voy a la universidad en autobús todos los días.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "先月 日本へ 行きました。",
           "reading": "せんげつ にほんへ いきました。",
           "meaning": "El mes pasado fui a Japón.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "あしたは かいしゃへ 行きません。",
           "reading": "あしたは かいしゃへ いきません。",
           "meaning": "Mañana no voy a la empresa.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは どこへも 行きませんでした。",
           "reading": "きのうは どこへも いきませんでした。",
           "meaning": "Ayer no fui a ningún sitio.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -405,25 +438,29 @@
           "written": "ちちは あした 日本から 来ます。",
           "reading": "ちちは あした にほんから きます。",
           "meaning": "Mi padre viene mañana desde Japón.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "ともだちは きのう わたしの へやへ 来ました。",
           "reading": "ともだちは きのう わたしの へやへ きました。",
           "meaning": "Ayer mi amigo vino a mi habitación.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "バスは 来ません。",
           "reading": "バスは きません。",
           "meaning": "El autobús no viene.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "ともだちは コンサートに 来ませんでした。",
           "reading": "ともだちは コンサートに きませんでした。",
           "meaning": "Mi amigo no vino al concierto.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -441,25 +478,29 @@
           "written": "森の中で きれいな 空気を 吸います。",
           "reading": "もりのなかで きれいな くうきを すいます。",
           "meaning": "En el bosque respiro aire limpio.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "山で つめたい 空気を 吸いました。",
           "reading": "やまで つめたい くうきを すいました。",
           "meaning": "En la montaña respiré aire frío.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "わたしは たばこを 吸いません。",
           "reading": "わたしは たばこを すいません。",
           "meaning": "No fumo.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "ちちは 一日中 たばこを 吸いませんでした。",
           "reading": "ちちは いちにちじゅう たばこを すいませんでした。",
           "meaning": "Mi padre no fumó en todo el día.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -477,25 +518,29 @@
           "written": "まいばん 音がくを 聞きます。",
           "reading": "まいばん おんがくを ききます。",
           "meaning": "Escucho música cada noche.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "ともだちに 宿題を 聞きました。",
           "reading": "ともだちに しゅくだいを ききました。",
           "meaning": "Le pregunté a un amigo por los deberes.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "わたしは えいごの うたを 聞きません。",
           "reading": "わたしは えいごの うたを ききません。",
           "meaning": "No escucho canciones en inglés.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "ちちには 聞きませんでした。",
           "reading": "ちちには ききませんでした。",
           "meaning": "A mi padre no le pregunté.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -508,30 +553,35 @@
       "group": "essentials",
       "difficulty": "easy",
       "sourceId": "verbs-note",
+      "sameAs": "word:見る",
       "examples": [
         {
           "written": "家族の 写真を 見ます。",
           "reading": "かぞくの しゃしんを みます。",
           "meaning": "Miro las fotos de mi familia.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "テレビで サッカーを 見ました。",
           "reading": "テレビで サッカーを みました。",
           "meaning": "Vi el fútbol en la tele.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "よるは テレビを 見ません。",
           "reading": "よるは テレビを みません。",
           "meaning": "Por la noche no veo la tele.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "先月は えいがを 見ませんでした。",
           "reading": "せんげつは えいがを みませんでした。",
           "meaning": "El mes pasado no vi ninguna película.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -549,25 +599,29 @@
           "written": "ボールペンで てがみを 書きます。",
           "reading": "ボールペンで てがみを かきます。",
           "meaning": "Escribo una carta con bolígrafo.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "ノートに 質問を 書きました。",
           "reading": "ノートに しつもんを かきました。",
           "meaning": "Escribí la pregunta en la libreta.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "よるは てがみを 書きません。",
           "reading": "よるは てがみを かきません。",
           "meaning": "Por la noche no escribo cartas.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは 日本ごで 書きませんでした。",
           "reading": "きのうは にほんごで かきませんでした。",
           "meaning": "Ayer no escribí en japonés.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -585,25 +639,29 @@
           "written": "みせで やさいを 買います。",
           "reading": "みせで やさいを かいます。",
           "meaning": "Compro verdura en la tienda.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "雑誌を 二冊 買いました。",
           "reading": "ざっしを にさつ かいました。",
           "meaning": "Compré dos revistas.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "わたしは ワインを 買いません。",
           "reading": "わたしは ワインを かいません。",
           "meaning": "No compro vino.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは かばんを 買いませんでした。",
           "reading": "きのうは かばんを かいませんでした。",
           "meaning": "Ayer no compré el bolso.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -621,25 +679,29 @@
           "written": "えきで ともだちに 会います。",
           "reading": "えきで ともだちに あいます。",
           "meaning": "Quedo con un amigo en la estación.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "土よう日に 家族に 会いました。",
           "reading": "どようびに かぞくに あいました。",
           "meaning": "El sábado vi a mi familia.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "かれには あまり 会いません。",
           "reading": "かれには あまり あいません。",
           "meaning": "A él no lo veo mucho.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "きのうは 先生に 会いませんでした。",
           "reading": "きのうは せんせいに あいませんでした。",
           "meaning": "Ayer no vi al profesor.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -657,25 +719,29 @@
           "written": "まいあさ しんぶんを 読みます。",
           "reading": "まいあさ しんぶんを よみます。",
           "meaning": "Leo el periódico cada mañana.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "きのう 日本ごの 本を 読みました。",
           "reading": "きのう にほんごの ほんを よみました。",
           "meaning": "Ayer leí un libro en japonés.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "わたしは 雑誌を 読みません。",
           "reading": "わたしは ざっしを よみません。",
           "meaning": "No leo revistas.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは しんぶんを 読みませんでした。",
           "reading": "きのうは しんぶんを よみませんでした。",
           "meaning": "Ayer no leí el periódico.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -693,25 +759,29 @@
           "written": "家族の 写真を 撮ります。",
           "reading": "かぞくの しゃしんを とります。",
           "meaning": "Hago fotos a mi familia.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "日本で たくさん 写真を 撮りました。",
           "reading": "にほんで たくさん しゃしんを とりました。",
           "meaning": "En Japón saqué muchas fotos.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "教室で 写真を 撮りません。",
           "reading": "きょうしつで しゃしんを とりません。",
           "meaning": "No saco fotos en el aula.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "コンサートで 写真を 撮りませんでした。",
           "reading": "コンサートで しゃしんを とりませんでした。",
           "meaning": "No saqué fotos en el concierto.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -729,25 +799,29 @@
           "written": "土よう日は テニスを します。",
           "reading": "どようびは てにすを します。",
           "meaning": "Los sábados juego al tenis.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "ともだちと テニスを しました。",
           "reading": "ともだちと てにすを しました。",
           "meaning": "Jugué al tenis con un amigo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "よるは テニスを しません。",
           "reading": "よるは てにすを しません。",
           "meaning": "Por la noche no juego al tenis.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "先月は テニスを しませんでした。",
           "reading": "せんげつは てにすを しませんでした。",
           "meaning": "El mes pasado no jugué al tenis.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -765,25 +839,29 @@
           "written": "らい月 スペインへ 帰ります。",
           "reading": "らいげつ スペインへ かえります。",
           "meaning": "El mes que viene vuelvo a España.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "タクシーで 帰りました。",
           "reading": "タクシーで かえりました。",
           "meaning": "Volví en taxi.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "今年は 日本へ 帰りません。",
           "reading": "ことしは にほんへ かえりません。",
           "meaning": "Este año no vuelvo a Japón.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "ちちは きのう 帰りませんでした。",
           "reading": "ちちは きのう かえりませんでした。",
           "meaning": "Mi padre no volvió a casa ayer.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -801,25 +879,29 @@
           "written": "まいばん へやで 寝ます。",
           "reading": "まいばん へやで ねます。",
           "meaning": "Todas las noches duermo en mi habitación.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "日よう日は 一日中 寝ました。",
           "reading": "にちようびは いちにちじゅう ねました。",
           "meaning": "El domingo dormí todo el día.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "土よう日は ひるに 寝ません。",
           "reading": "どようびは ひるに ねません。",
           "meaning": "Los sábados no duermo la siesta.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのう 子どもは 寝ませんでした。",
           "reading": "きのう こどもは ねませんでした。",
           "meaning": "Ayer el niño no durmió.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -837,25 +919,29 @@
           "written": "先生に あいさつします。",
           "reading": "せんせいに あいさつします。",
           "meaning": "Saludo al profesor.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "あさ ともだちに あいさつしました。",
           "reading": "あさ ともだちに あいさつしました。",
           "meaning": "Por la mañana saludé a un amigo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "かれは あいさつしません。",
           "reading": "かれは あいさつしません。",
           "meaning": "Él no saluda.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "けさは みんなに あいさつしませんでした。",
           "reading": "けさは みんなに あいさつしませんでした。",
           "meaning": "Esta mañana no saludé a todo el mundo.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -873,25 +959,29 @@
           "written": "ははに 花を あげます。",
           "reading": "ははに はなを あげます。",
           "meaning": "Le doy flores a mi madre.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ともだちに おみやげを あげました。",
           "reading": "ともだちに おみやげを あげました。",
           "meaning": "Le di un recuerdo del viaje a un amigo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "子どもに お金を あげません。",
           "reading": "こどもに おかねを あげません。",
           "meaning": "No le doy dinero al niño.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "今年は ちちに プレゼントを あげませんでした。",
           "reading": "ことしは ちちに プレゼントを あげませんでした。",
           "meaning": "Este año no le di ningún regalo a mi padre.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -909,25 +999,29 @@
           "written": "川べりを 歩きます。",
           "reading": "かわべりを あるきます。",
           "meaning": "Camino por la orilla del río.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "大学まで 歩きました。",
           "reading": "だいがくまで あるきました。",
           "meaning": "Fui andando hasta la universidad.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "ちちは あまり 歩きません。",
           "reading": "ちちは あまり あるきません。",
           "meaning": "Mi padre no camina mucho.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "きのうは ぜんぜん 歩きませんでした。",
           "reading": "きのうは ぜんぜん あるきませんでした。",
           "meaning": "Ayer no caminé nada.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -945,25 +1039,29 @@
           "written": "机の 上に 辞書が あります。",
           "reading": "つくえの うえに じしょが あります。",
           "meaning": "Hay un diccionario encima del escritorio.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは しごとが ありました。",
           "reading": "きのうは しごとが ありました。",
           "meaning": "Ayer tuve trabajo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "この へやには テレビが ありません。",
           "reading": "この へやには テレビが ありません。",
           "meaning": "En esta habitación no hay tele.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "先しゅうは 授業が ありませんでした。",
           "reading": "せんしゅうは じゅぎょうが ありませんでした。",
           "meaning": "La semana pasada no hubo clase.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -981,25 +1079,29 @@
           "written": "あした 家族に 言います。",
           "reading": "あした かぞくに いいます。",
           "meaning": "Mañana se lo digo a mi familia.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "ともだちに 日本ごで 言いました。",
           "reading": "ともだちに にほんごで いいました。",
           "meaning": "Se lo dije a un amigo en japonés.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "ははには 言いません。",
           "reading": "ははには いいません。",
           "meaning": "A mi madre no se lo digo.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "かいしゃの 人には 言いませんでした。",
           "reading": "かいしゃの ひとには いいませんでした。",
           "meaning": "A la gente de la empresa no se lo dije.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1017,25 +1119,29 @@
           "written": "へやに 子犬が います。",
           "reading": "へやに こいぬが います。",
           "meaning": "Hay un cachorro en la habitación.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "森の中に 白い犬が いました。",
           "reading": "もりのなかに しろいいぬが いました。",
           "meaning": "En el bosque había un perro blanco.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "日よう日は 教室に 学生が いません。",
           "reading": "にちようびは きょうしつに がくせいが いません。",
           "meaning": "Los domingos no hay estudiantes en el aula.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは びょういんに いしゃが いませんでした。",
           "reading": "きのうは びょういんに いしゃが いませんでした。",
           "meaning": "Ayer no había médico en el hospital.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1053,25 +1159,29 @@
           "written": "試験を 受けます。",
           "reading": "しけんを うけます。",
           "meaning": "Me presento a un examen.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "和室で 授業を 受けました。",
           "reading": "わしつで じゅぎょうを うけました。",
           "meaning": "Tuve clase en una sala de estilo japonés.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "らい年は 試験を 受けません。",
           "reading": "らいねんは しけんを うけません。",
           "meaning": "El año que viene no me presento al examen.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "先月は 日本ごの 授業を 受けませんでした。",
           "reading": "せんげつは にほんごの じゅぎょうを うけませんでした。",
           "meaning": "El mes pasado no fui a clases de japonés.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1089,25 +1199,29 @@
           "written": "赤ちゃんは らい月 生まれます。",
           "reading": "あかちゃんは らいげつ うまれます。",
           "meaning": "El bebé nace el mes que viene.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "子犬は きのう 生まれました。",
           "reading": "こいぬは きのう うまれました。",
           "meaning": "El cachorro nació ayer.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "赤ちゃんは まだ 生まれません。",
           "reading": "あかちゃんは まだ うまれません。",
-          "meaning": "El bebé todavía no ha nacido.",
-          "form": "present-negative"
+          "meaning": "El bebé todavía no nace.",
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "ちちは スペインで 生まれませんでした。",
           "reading": "ちちは スペインで うまれませんでした。",
           "meaning": "Mi padre no nació en España.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1125,25 +1239,29 @@
           "written": "日本の 家族に にもつを おくります。",
           "reading": "にほんの かぞくに にもつを おくります。",
           "meaning": "Le envío un paquete a mi familia de Japón.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ともだちに てがみを おくりました。",
           "reading": "ともだちに てがみを おくりました。",
           "meaning": "Le envié una carta a un amigo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "今年は 年賀状を おくりません。",
           "reading": "ことしは ねんがじょうを おくりません。",
           "meaning": "Este año no envío postales de Año Nuevo.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "ともだちに 写真を おくりませんでした。",
           "reading": "ともだちに しゃしんを おくりませんでした。",
           "meaning": "No le envié las fotos a mi amigo.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1161,25 +1279,29 @@
           "written": "先生は 日本ごを おしえます。",
           "reading": "せんせいは にほんごを おしえます。",
           "meaning": "La profesora enseña japonés.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "ともだちに スペインごを おしえました。",
           "reading": "ともだちに スペインごを おしえました。",
           "meaning": "Le enseñé español a un amigo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "わたしは えいごを おしえません。",
           "reading": "わたしは えいごを おしえません。",
           "meaning": "Yo no enseño inglés.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "かれは 名前を おしえませんでした。",
           "reading": "かれは なまえを おしえませんでした。",
           "meaning": "Él no me dijo su nombre.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1197,25 +1319,29 @@
           "written": "鉛筆で 花を 描きます。",
           "reading": "えんぴつで はなを かきます。",
           "meaning": "Dibujo flores a lápiz.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "日よう日に 山の えを 描きました。",
           "reading": "にちようびに やまの えを かきました。",
           "meaning": "El domingo pinté un cuadro de la montaña.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "わたしは 人の えを 描きません。",
           "reading": "わたしは ひとの えを かきません。",
           "meaning": "No dibujo personas.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "先月は えを 描きませんでした。",
           "reading": "せんげつは えを かきませんでした。",
           "meaning": "El mes pasado no pinté ningún cuadro.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1233,25 +1359,29 @@
           "written": "ともだちに じてん車を かします。",
           "reading": "ともだちに じてんしゃを かします。",
           "meaning": "Le presto la bici a un amigo.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ともだちに 本を 二冊 かしました。",
           "reading": "ともだちに ほんを にさつ かしました。",
           "meaning": "Le presté dos libros a un amigo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ともだちに お金を かしません。",
           "reading": "ともだちに おかねを かしません。",
           "meaning": "No les presto dinero a mis amigos.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "その 人に かさを かしませんでした。",
           "reading": "その ひとに かさを かしませんでした。",
           "meaning": "A esa persona no le presté el paraguas.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1269,25 +1399,29 @@
           "written": "ともだちに ノートを かります。",
           "reading": "ともだちに ノートを かります。",
           "meaning": "Le pido prestada la libreta a un amigo.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "図書館で 本を かりました。",
           "reading": "としょかんで ほんを かりました。",
           "meaning": "Saqué un libro de la biblioteca.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ともだちに お金を かりません。",
           "reading": "ともだちに おかねを かりません。",
           "meaning": "No les pido dinero prestado a mis amigos.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "きのうは 辞書を かりませんでした。",
           "reading": "きのうは じしょを かりませんでした。",
           "meaning": "Ayer no tomé prestado el diccionario.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1305,25 +1439,29 @@
           "written": "はさみで かみを きります。",
           "reading": "はさみで かみを きります。",
           "meaning": "Corto el papel con las tijeras.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "ナイフで パンを きりました。",
           "reading": "ナイフで パンを きりました。",
           "meaning": "Corté el pan con un cuchillo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "はさみで パンを きりません。",
           "reading": "はさみで パンを きりません。",
           "meaning": "No corto el pan con tijeras.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "ちちは 林檎を きりませんでした。",
           "reading": "ちちは りんごを きりませんでした。",
           "meaning": "Mi padre no cortó la manzana.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1341,25 +1479,29 @@
           "written": "二つの 写真を 比べます。",
           "reading": "ふたつの しゃしんを くらべます。",
           "meaning": "Comparo dos fotos.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "日本と スペインの りょうりを 比べました。",
           "reading": "にほんと スペインの りょうりを くらべました。",
           "meaning": "Comparé la cocina japonesa con la española.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ほかの 人と 自分を 比べません。",
           "reading": "ほかの ひとと じぶんを くらべません。",
           "meaning": "No me comparo con los demás.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "先生は 学生を 比べませんでした。",
           "reading": "せんせいは がくせいを くらべませんでした。",
           "meaning": "El profesor no comparó a los alumnos.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1377,25 +1519,29 @@
           "written": "ともだちは いつも おみやげを くれます。",
           "reading": "ともだちは いつも おみやげを くれます。",
           "meaning": "Mis amigos siempre me traen algún recuerdo de sus viajes.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "先生は 辞書を くれました。",
           "reading": "せんせいは じしょを くれました。",
           "meaning": "El profesor me dio un diccionario.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ちちは お金を くれません。",
           "reading": "ちちは おかねを くれません。",
           "meaning": "Mi padre no me da dinero.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "かれは プレゼントを くれませんでした。",
           "reading": "かれは プレゼントを くれませんでした。",
           "meaning": "Él no me hizo ningún regalo.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1413,25 +1559,29 @@
           "written": "日本ごの かん字に 苦しみます。",
           "reading": "にほんごの かんじに くるしみます。",
           "meaning": "Sufro con los kanji del japonés.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "きょ年は 試験に 苦しみました。",
           "reading": "きょねんは しけんに くるしみました。",
           "meaning": "El año pasado sufrí con los exámenes.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "かん字には もう 苦しみません。",
           "reading": "かんじには もう くるしみません。",
           "meaning": "Con los kanji ya no sufro.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "この 宿題には 苦しみませんでした。",
           "reading": "この しゅくだいには くるしみませんでした。",
           "meaning": "Con estos deberes no sufrí.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1449,25 +1599,29 @@
           "written": "授業で 答え合わせを します。",
           "reading": "じゅぎょうで こたえあわせを します。",
           "meaning": "Corregimos las respuestas en clase.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "宿題の 答え合わせを しました。",
           "reading": "しゅくだいの こたえあわせを しました。",
           "meaning": "Corregí las respuestas de los deberes.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "今日は 答え合わせを しません。",
           "reading": "きょうは こたえあわせを しません。",
           "meaning": "Hoy no corregimos las respuestas.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "きのうは 試験の 答え合わせを しませんでした。",
           "reading": "きのうは しけんの こたえあわせを しませんでした。",
           "meaning": "Ayer no corregimos las respuestas del examen.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1485,25 +1639,29 @@
           "written": "宿題を します。",
           "reading": "しゅくだいを します。",
           "meaning": "Hago los deberes.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "日よう日に ともだちと サッカーを しました。",
           "reading": "にちようびに ともだちと サッカーを しました。",
           "meaning": "El domingo jugué al fútbol con unos amigos.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "わたしは スポーツを しません。",
           "reading": "わたしは スポーツを しません。",
           "meaning": "No hago deporte.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは しごとを しませんでした。",
           "reading": "きのうは しごとを しませんでした。",
           "meaning": "Ayer no trabajé.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1521,25 +1679,29 @@
           "written": "いすに 座ります。",
           "reading": "いすに すわります。",
           "meaning": "Me siento en la silla.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "子どもは 木の下に 座りました。",
           "reading": "こどもは きのしたに すわりました。",
           "meaning": "El niño se sentó debajo del árbol.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "でん車で 座りません。",
           "reading": "でんしゃで すわりません。",
           "meaning": "En el tren no me siento.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "きのうは 一日中 座りませんでした。",
           "reading": "きのうは いちにちじゅう すわりませんでした。",
           "meaning": "Ayer no me senté en todo el día.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1557,25 +1719,29 @@
           "written": "晩ご飯を 作ります。",
           "reading": "ばんごはんを つくります。",
           "meaning": "Preparo la cena.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "日本の りょうりを 作りました。",
           "reading": "にほんの りょうりを つくりました。",
           "meaning": "Hice un plato japonés.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "わたしは あさごはんを 作りません。",
           "reading": "わたしは あさごはんを つくりません。",
           "meaning": "No preparo el desayuno.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "きのうは ひるごはんを 作りませんでした。",
           "reading": "きのうは ひるごはんを つくりませんでした。",
           "meaning": "Ayer no hice la comida.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1593,25 +1759,29 @@
           "written": "牛は よく 鳴きます。",
           "reading": "うしは よく なきます。",
           "meaning": "Las vacas mugen a menudo.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "きのう 子どもは たくさん 泣きました。",
           "reading": "きのう こどもは たくさん なきました。",
           "meaning": "Ayer el niño lloró mucho.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "この 赤ちゃんは 泣きません。",
           "reading": "この あかちゃんは なきません。",
           "meaning": "Este bebé no llora.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "きのう 子犬は 鳴きませんでした。",
           "reading": "きのう こいぬは なきませんでした。",
           "meaning": "Ayer el cachorro no ladró.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1629,25 +1799,29 @@
           "written": "先生に 日本ごを 習います。",
           "reading": "せんせいに にほんごを ならいます。",
           "meaning": "Aprendo japonés con una profesora.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ともだちに ダンスを 習いました。",
           "reading": "ともだちに ダンスを ならいました。",
           "meaning": "Un amigo me enseñó a bailar.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "わたしは えいごを 習いません。",
           "reading": "わたしは えいごを ならいません。",
           "meaning": "No estudio inglés.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "きょ年は テニスを 習いませんでした。",
           "reading": "きょねんは テニスを ならいませんでした。",
           "meaning": "El año pasado no fui a clases de tenis.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1665,25 +1839,29 @@
           "written": "赤ちゃんは 一日中 眠ります。",
           "reading": "あかちゃんは いちにちじゅう ねむります。",
           "meaning": "El bebé duerme todo el día.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "授業で 眠りました。",
           "reading": "じゅぎょうで ねむりました。",
           "meaning": "Me quedé dormido en clase.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "子犬は よる 眠りません。",
           "reading": "こいぬは よる ねむりません。",
           "meaning": "El cachorro no duerme por la noche.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "きのうは あまり 眠りませんでした。",
           "reading": "きのうは あまり ねむりませんでした。",
           "meaning": "Ayer no dormí mucho.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1701,25 +1879,29 @@
           "written": "授業は 八時に 始まります。",
           "reading": "じゅぎょうは はちじに はじまります。",
           "meaning": "La clase empieza a las ocho.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "コンサートは 七時に 始まりました。",
           "reading": "コンサートは しちじに はじまりました。",
           "meaning": "El concierto empezó a las siete.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "えいがは まだ 始まりません。",
           "reading": "えいがは まだ はじまりません。",
           "meaning": "La película todavía no empieza.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "授業は 九時に 始まりませんでした。",
           "reading": "じゅぎょうは くじに はじまりませんでした。",
           "meaning": "La clase no empezó a las nueve.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1737,25 +1919,29 @@
           "written": "宿題を 始めます。",
           "reading": "しゅくだいを はじめます。",
           "meaning": "Empiezo los deberes.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "先生は 授業を 始めました。",
           "reading": "せんせいは じゅぎょうを はじめました。",
           "meaning": "El profesor empezó la clase.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "らい月まで 準備を 始めません。",
           "reading": "らいげつまで じゅんびを はじめません。",
           "meaning": "No empiezo los preparativos hasta el mes que viene.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "きのうは しごとを 始めませんでした。",
           "reading": "きのうは しごとを はじめませんでした。",
           "meaning": "Ayer no empecé a trabajar.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1773,25 +1959,29 @@
           "written": "でんわで 家族と 話します。",
           "reading": "でんわで かぞくと はなします。",
           "meaning": "Hablo con mi familia por teléfono.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "ともだちと 日本ごで 話しました。",
           "reading": "ともだちと にほんごで はなしました。",
           "meaning": "Hablé en japonés con un amigo.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "家族と えいごで 話しません。",
           "reading": "かぞくと えいごで はなしません。",
           "meaning": "Con mi familia no hablo en inglés.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうは ちちと 話しませんでした。",
           "reading": "きのうは ちちと はなしませんでした。",
           "meaning": "Ayer no hablé con mi padre.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1809,25 +1999,29 @@
           "written": "子どもは お年玉を もらいます。",
           "reading": "こどもは おとしだまを もらいます。",
           "meaning": "Los niños reciben dinero de Año Nuevo.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "先生に 辞書を もらいました。",
           "reading": "せんせいに じしょを もらいました。",
           "meaning": "Recibí un diccionario del profesor.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "お客さんから お金を もらいません。",
           "reading": "おきゃくさんから おかねを もらいません。",
           "meaning": "No acepto dinero de los clientes.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "たん生日に プレゼントを もらいませんでした。",
           "reading": "たんじょうびに プレゼントを もらいませんでした。",
           "meaning": "Por mi cumpleaños no me hicieron ningún regalo.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -1845,25 +2039,29 @@
           "written": "えいごの てがみを 訳します。",
           "reading": "えいごの てがみを やくします。",
           "meaning": "Traduzco una carta en inglés.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "日本ごの うたを スペインごに 訳しました。",
           "reading": "にほんごの うたを スペインごに やくしました。",
           "meaning": "Traduje una canción japonesa al español.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "わたしは 名前を 訳しません。",
           "reading": "わたしは なまえを やくしません。",
           "meaning": "No traduzco los nombres.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "その しんぶんを 訳しませんでした。",
           "reading": "その しんぶんを やくしませんでした。",
           "meaning": "No traduje ese periódico.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1881,25 +2079,29 @@
           "written": "授業を 録音します。",
           "reading": "じゅぎょうを ろくおんします。",
           "meaning": "Grabo la clase.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "雨の音を 録音しました。",
           "reading": "あめのおとを ろくおんしました。",
           "meaning": "Grabé el sonido de la lluvia.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "わたしは コンサートを 録音しません。",
           "reading": "わたしは コンサートを ろくおんしません。",
           "meaning": "No grabo los conciertos.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "きのうの 授業を 録音しませんでした。",
           "reading": "きのうの じゅぎょうを ろくおんしませんでした。",
           "meaning": "No grabé la clase de ayer.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1917,25 +2119,437 @@
           "written": "先生の 質問に 日本ごで こたえます。",
           "reading": "せんせいの しつもんに にほんごで こたえます。",
           "meaning": "Respondo en japonés a las preguntas del profesor.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "宿題の もんだいに ぜんぶ こたえました。",
           "reading": "しゅくだいの もんだいに ぜんぶ こたえました。",
           "meaning": "Respondí a todas las preguntas de los deberes.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "むすこは わたしの 質問に こたえません。",
           "reading": "むすこは わたしの しつもんに こたえません。",
           "meaning": "Mi hijo no responde a mis preguntas.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "試験の さいごの もんだいに こたえませんでした。",
           "reading": "しけんの さいごの もんだいに こたえませんでした。",
           "meaning": "No respondí a la última pregunta del examen.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-demasu",
+      "written": "出ます",
+      "reading": "でます",
+      "romaji": "demasu",
+      "meaning": "salir (de un sitio); salir (en la tele)",
+      "group": "main",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "sameAs": "word:出る",
+      "note": "Con を o から: salir de un sitio. Con に: salir en la televisión.",
+      "examples": [
+        {
+          "written": "あには らい年 大学を 出ます。",
+          "reading": "あには らいねん だいがくを でます。",
+          "meaning": "Mi hermano mayor termina la universidad el año que viene.",
+          "form": "present-affirmative",
+          "difficulty": "easy"
+        },
+        {
+          "written": "ともだちは きのう テレビに 出ました。",
+          "reading": "ともだちは きのう てれびに でました。",
+          "meaning": "Mi amigo salió ayer en la tele.",
+          "form": "past-affirmative",
+          "difficulty": "easy"
+        },
+        {
+          "written": "バスは この えきから 出ません。",
+          "reading": "ばすは この えきから でません。",
+          "meaning": "El autobús no sale de esta estación.",
+          "form": "present-negative",
+          "difficulty": "easy"
+        },
+        {
+          "written": "いもうとは へやを 出ませんでした。",
+          "reading": "いもうとは へやを でませんでした。",
+          "meaning": "Mi hermana menor no salió de su habitación.",
+          "form": "past-negative",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "verb-manabimasu",
+      "written": "学びます",
+      "reading": "まなびます",
+      "romaji": "manabimasu",
+      "meaning": "aprender, asimilar",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "sameAs": "word:学ぶ",
+      "examples": [
+        {
+          "written": "わたしは 日本の ぶんかを 学びます。",
+          "reading": "わたしは にほんの ぶんかを まなびます。",
+          "meaning": "Aprendo la cultura japonesa.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "ちちは 大学で 文学を 学びました。",
+          "reading": "ちちは だいがくで ぶんがくを まなびました。",
+          "meaning": "Mi padre estudió literatura en la universidad.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "あには 学校で えいごを 学びません。",
+          "reading": "あには がっこうで えいごを まなびません。",
+          "meaning": "Mi hermano mayor no estudia inglés en la escuela.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "おとうとは 先しゅうの かん字を 学びませんでした。",
+          "reading": "おとうとは せんしゅうの かんじを まなびませんでした。",
+          "meaning": "Mi hermano menor no aprendió los kanji de la semana pasada.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-susumemasu",
+      "written": "すすめます",
+      "reading": "すすめます",
+      "romaji": "susumemasu",
+      "meaning": "recomendar",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "店員は この ワインを すすめます。",
+          "reading": "てんいんは この わいんを すすめます。",
+          "meaning": "El dependiente recomienda este vino.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "先生は この 本を すすめました。",
+          "reading": "せんせいは この ほんを すすめました。",
+          "meaning": "El profesor recomendó este libro.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "いしゃは おさけを すすめません。",
+          "reading": "いしゃは おさけを すすめません。",
+          "meaning": "El médico no recomienda el alcohol.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "ともだちは わたしに インドの レストランを すすめませんでした。",
+          "reading": "ともだちは わたしに いんどの れすとらんを すすめませんでした。",
+          "meaning": "Mi amigo no me recomendó el restaurante indio.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-chigaimasu",
+      "written": "ちがいます",
+      "reading": "ちがいます",
+      "romaji": "chigaimasu",
+      "meaning": "ser diferente; estar equivocado",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "その 名前は ちがいます。",
+          "reading": "その なまえは ちがいます。",
+          "meaning": "Ese nombre no es correcto.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "きのうの 試験の こたえは ちがいました。",
+          "reading": "きのうの しけんの こたえは ちがいました。",
+          "meaning": "Las respuestas del examen de ayer estaban mal.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "日本の パンと スペインの パンは あまり ちがいません。",
+          "reading": "にほんの ぱんと すぺいんの ぱんは あまり ちがいません。",
+          "meaning": "El pan de Japón y el de España no son muy diferentes.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "先生の かんがえと わたしの かんがえは ちがいませんでした。",
+          "reading": "せんせいの かんがえと わたしの かんがえは ちがいませんでした。",
+          "meaning": "La idea del profesor y la mía no eran diferentes.",
+          "form": "past-negative",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "id": "verb-miemasu",
+      "written": "見えます",
+      "reading": "みえます",
+      "romaji": "miemasu",
+      "meaning": "verse, poder verse",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "sameAs": "word:見える",
+      "note": "Cosa que se ve; distinto de 見ます (mirar).",
+      "examples": [
+        {
+          "written": "わたしの へやから こうえんが 見えます。",
+          "reading": "わたしの へやから こうえんが みえます。",
+          "meaning": "Desde mi habitación se ve el parque.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "ひこうきから ふじ山が 見えました。",
+          "reading": "ひこうきから ふじさんが みえました。",
+          "meaning": "Desde el avión se veía el monte Fuji.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "ここから ほしが 見えません。",
+          "reading": "ここから ほしが みえません。",
+          "meaning": "Desde aquí no se ven las estrellas.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "前の いえから 山が 見えませんでした。",
+          "reading": "まえの いえから やまが みえませんでした。",
+          "meaning": "Desde mi casa de antes no se veía la montaña.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-ochimasu",
+      "written": "おちます",
+      "reading": "おちます",
+      "romaji": "ochimasu",
+      "meaning": "suspender (un examen); caer",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "あには よく 試験に おちます。",
+          "reading": "あには よく しけんに おちます。",
+          "meaning": "Mi hermano mayor suspende a menudo los exámenes.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "わたしの ボールペンは 机から おちました。",
+          "reading": "わたしの ぼーるぺんは つくえから おちました。",
+          "meaning": "Mi bolígrafo se cayó de la mesa.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "この 大学の 学生は あまり 試験に おちません。",
+          "reading": "この だいがくの がくせいは あまり しけんに おちません。",
+          "meaning": "Los alumnos de esta universidad no suelen suspender.",
+          "form": "present-negative",
+          "difficulty": "hard"
+        },
+        {
+          "written": "おとうとは 日本ごの 試験に おちませんでした。",
+          "reading": "おとうとは にほんごの しけんに おちませんでした。",
+          "meaning": "Mi hermano menor no suspendió el examen de japonés.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-tsuzukimasu",
+      "written": "つづきます",
+      "reading": "つづきます",
+      "romaji": "tsuzukimasu",
+      "meaning": "continuar (algo sigue)",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Intransitivo; para continuar algo se usa つづけます.",
+      "examples": [
+        {
+          "written": "授業は 三時まで つづきます。",
+          "reading": "じゅぎょうは さんじまで つづきます。",
+          "meaning": "La clase dura hasta las tres.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "先月の 雨ふりは 一週間 つづきました。",
+          "reading": "せんげつの あめふりは いっしゅうかん つづきました。",
+          "meaning": "Las lluvias del mes pasado duraron una semana.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "日本の 学校の 休みは 二か月 つづきません。",
+          "reading": "にほんの がっこうの やすみは にかげつ つづきません。",
+          "meaning": "En Japón las vacaciones escolares no duran dos meses.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "その みちは 町まで つづきませんでした。",
+          "reading": "その みちは まちまで つづきませんでした。",
+          "meaning": "Ese camino no llegaba hasta la ciudad.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-tsuzukemasu",
+      "written": "つづけます",
+      "reading": "つづけます",
+      "romaji": "tsuzukemasu",
+      "meaning": "continuar (con algo)",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Transitivo; para que algo siga se usa つづきます.",
+      "examples": [
+        {
+          "written": "わたしは らい年も 日本ごの べんきょうを つづけます。",
+          "reading": "わたしは らいねんも にほんごの べんきょうを つづけます。",
+          "meaning": "El año que viene también seguiré estudiando japonés.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "あねは 大学で テニスを つづけました。",
+          "reading": "あねは だいがくで てにすを つづけました。",
+          "meaning": "Mi hermana mayor siguió jugando al tenis en la universidad.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "わたしは この しごとを つづけません。",
+          "reading": "わたしは この しごとを つづけません。",
+          "meaning": "No voy a seguir con este trabajo.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "いもうとは ダンスを つづけませんでした。",
+          "reading": "いもうとは だんすを つづけませんでした。",
+          "meaning": "Mi hermana menor no siguió con el baile.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-modorimasu",
+      "written": "もどります",
+      "reading": "もどります",
+      "romaji": "modorimasu",
+      "meaning": "volver (a donde estaba)",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "note": "Para volver a casa se usa かえります.",
+      "examples": [
+        {
+          "written": "ちちは 十二時に かいしゃに もどります。",
+          "reading": "ちちは じゅうにじに かいしゃに もどります。",
+          "meaning": "Mi padre vuelve a la empresa a las doce.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "学生は 教室に もどりました。",
+          "reading": "がくせいは きょうしつに もどりました。",
+          "meaning": "Los alumnos volvieron al aula.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "この バスは えきに もどりません。",
+          "reading": "この ばすは えきに もどりません。",
+          "meaning": "Este autobús no vuelve a la estación.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "犬は こうえんから もどりませんでした。",
+          "reading": "いぬは こうえんから もどりませんでした。",
+          "meaning": "El perro no volvió del parque.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-keshimasu",
+      "written": "けします",
+      "reading": "けします",
+      "romaji": "keshimasu",
+      "meaning": "borrar; apagar",
+      "group": "main",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "ははは いつも でん気を けします。",
+          "reading": "ははは いつも でんきを けします。",
+          "meaning": "Mi madre siempre apaga la luz.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "学生は 白板を けしました。",
+          "reading": "がくせいは はくばんを けしました。",
+          "meaning": "El alumno borró la pizarra.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "おとうとは テレビを けしません。",
+          "reading": "おとうとは てれびを けしません。",
+          "meaning": "Mi hermano menor no apaga la tele.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "ノートの 字を けしませんでした。",
+          "reading": "のーとの じを けしませんでした。",
+          "meaning": "No borré lo que había escrito en el cuaderno.",
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -1953,25 +2567,29 @@
           "written": "ちちは えいごが すこし 分かります。",
           "reading": "ちちは えいごが すこし わかります。",
           "meaning": "Mi padre entiende un poco de inglés.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "質問が 分かりました。",
           "reading": "しつもんが わかりました。",
           "meaning": "He entendido la pregunta.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "easy"
         },
         {
           "written": "この 宿題が 分かりません。",
           "reading": "この しゅくだいが わかりません。",
           "meaning": "No entiendo estos deberes.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "easy"
         },
         {
           "written": "きのうの 授業が 分かりませんでした。",
           "reading": "きのうの じゅぎょうが わかりませんでした。",
           "meaning": "No entendí la clase de ayer.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "easy"
         }
       ]
     },
@@ -1989,25 +2607,29 @@
           "written": "かん字を たくさん 覚えて います。",
           "reading": "かんじを たくさん おぼえて います。",
           "meaning": "Me sé muchos kanji.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "かれは わたしの たん生日を 覚えて いました。",
           "reading": "かれは わたしの たんじょうびを おぼえて いました。",
           "meaning": "Él se acordaba de mi cumpleaños.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "その 人の 名前は 覚えて いません。",
           "reading": "その ひとの なまえは おぼえて いません。",
           "meaning": "No recuerdo el nombre de esa persona.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "子どもは えいごの うたを 覚えて いませんでした。",
           "reading": "こどもは えいごの うたを おぼえて いませんでした。",
           "meaning": "El niño no se acordaba de la canción en inglés.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2025,25 +2647,29 @@
           "written": "テニスが できます。",
           "reading": "テニスが できます。",
           "meaning": "Sé jugar al tenis.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "晩ご飯が できました。",
           "reading": "ばんごはんが できました。",
           "meaning": "La cena está lista.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "わたしは ダンスが できません。",
           "reading": "わたしは ダンスが できません。",
           "meaning": "No sé bailar.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "きのうは 宿題が できませんでした。",
           "reading": "きのうは しゅくだいが できませんでした。",
           "meaning": "Ayer no pude hacer los deberes.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2061,25 +2687,29 @@
           "written": "長い 宿題で 心が 折れます。",
           "reading": "ながい しゅくだいで こころが おれます。",
           "meaning": "Los deberes largos me desaniman.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "難しい 試験で 心が 折れました。",
           "reading": "むずかしい しけんで こころが おれました。",
           "meaning": "Me desanimé con un examen difícil.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ははは しごとで 心が 折れません。",
           "reading": "ははは しごとで こころが おれません。",
           "meaning": "Mi madre no se desanima con el trabajo.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "きのうの 試験で 心が 折れませんでした。",
           "reading": "きのうの しけんで こころが おれませんでした。",
           "meaning": "En el examen de ayer no me desanimé.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2097,25 +2727,29 @@
           "written": "先生は 日本の りょうりを 召し上がります。",
           "reading": "せんせいは にほんの りょうりを めしあがります。",
           "meaning": "La profesora come comida japonesa.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "お客さんは コーヒーを 召し上がりました。",
           "reading": "おきゃくさんは コーヒーを めしあがりました。",
           "meaning": "El invitado tomó café.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "先生は おさけを 召し上がりません。",
           "reading": "せんせいは おさけを めしあがりません。",
           "meaning": "El profesor no bebe alcohol.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "お客さんは 肉を 召し上がりませんでした。",
           "reading": "おきゃくさんは にくを めしあがりませんでした。",
           "meaning": "El invitado no comió carne.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2133,25 +2767,29 @@
           "written": "ちちは じてん車を 修理します。",
           "reading": "ちちは じてんしゃを しゅうりします。",
           "meaning": "Mi padre arregla la bicicleta.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "靴を 修理しました。",
           "reading": "くつを しゅうりしました。",
           "meaning": "Arreglé los zapatos.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "この みせで パソコンを 修理しません。",
           "reading": "この みせで パソコンを しゅうりしません。",
           "meaning": "En esta tienda no arreglan ordenadores.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "その とけいを 修理しませんでした。",
           "reading": "その とけいを しゅうりしませんでした。",
           "meaning": "No arreglé ese reloj.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2169,25 +2807,29 @@
           "written": "先生は 授業を 準備します。",
           "reading": "せんせいは じゅぎょうを じゅんびします。",
           "meaning": "El profesor prepara la clase.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "晩ご飯を 準備しました。",
           "reading": "ばんごはんを じゅんびしました。",
           "meaning": "Preparé la cena.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "ちちは あさごはんを 準備しません。",
           "reading": "ちちは あさごはんを じゅんびしません。",
           "meaning": "Mi padre no prepara el desayuno.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "旅行の にもつを 準備しませんでした。",
           "reading": "りょこうの にもつを じゅんびしませんでした。",
           "meaning": "No preparé el equipaje del viaje.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     },
@@ -2205,25 +2847,29 @@
           "written": "まい日 すこし 運動します。",
           "reading": "まいにち すこし うんどうします。",
           "meaning": "Hago un poco de ejercicio todos los días.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "日よう日に 川べりで 運動しました。",
           "reading": "にちようびに かわべりで うんどうしました。",
           "meaning": "El domingo hice ejercicio en la orilla del río.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "さむい あさは 運動しません。",
           "reading": "さむい あさは うんどうしません。",
           "meaning": "Las mañanas frías no hago ejercicio.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "先しゅうは ぜんぜん 運動しませんでした。",
           "reading": "せんしゅうは ぜんぜん うんどうしませんでした。",
           "meaning": "La semana pasada no hice nada de ejercicio.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2242,25 +2888,29 @@
           "written": "まいばん 家族に でんわを かけます。",
           "reading": "まいばん かぞくに でんわを かけます。",
           "meaning": "Cada noche llamo a mi familia.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "きのう 先生に でんわを かけました。",
           "reading": "きのう せんせいに でんわを かけました。",
           "meaning": "Ayer llamé a la profesora.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "かれには でんわを かけません。",
           "reading": "かれには でんわを かけません。",
           "meaning": "A él no lo llamo.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "きのうは ははに でんわを かけませんでした。",
           "reading": "きのうは ははに でんわを かけませんでした。",
           "meaning": "Ayer no llamé a mi madre.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2278,25 +2928,29 @@
           "written": "この ふるい いすは 音を たてます。",
           "reading": "この ふるい いすは おとを たてます。",
           "meaning": "Esta silla vieja hace ruido.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "子犬は かいだんで 音を たてました。",
           "reading": "こいぬは かいだんで おとを たてました。",
           "meaning": "El cachorro hizo ruido en la escalera.",
-          "form": "past-affirmative"
+          "form": "past-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "図書館で 音を たてません。",
           "reading": "としょかんで おとを たてません。",
           "meaning": "En la biblioteca no hago ruido.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "medium"
         },
         {
           "written": "赤ちゃんの へやで 音を たてませんでした。",
           "reading": "あかちゃんの へやで おとを たてませんでした。",
           "meaning": "No hice ruido en la habitación del bebé.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
         }
       ]
     },
@@ -2314,25 +2968,150 @@
           "written": "らい年 大学の 試験に ごうかくします。",
           "reading": "らいねん だいがくの しけんに ごうかくします。",
           "meaning": "El año que viene aprobaré el examen de la universidad.",
-          "form": "present-affirmative"
+          "form": "present-affirmative",
+          "difficulty": "medium"
         },
         {
           "written": "むすめは 高校の 試験に ごうかくしました。",
           "reading": "むすめは こうこうの しけんに ごうかくしました。",
-          "meaning": "Mi hija aprobó el examen de bachillerato.",
-          "form": "past-affirmative"
+          "meaning": "Mi hija aprobó el examen de acceso al instituto.",
+          "form": "past-affirmative",
+          "difficulty": "hard"
         },
         {
           "written": "おとうとは えいごの 試験に ぜんぜん ごうかくしません。",
           "reading": "おとうとは えいごの しけんに ぜんぜん ごうかくしません。",
           "meaning": "Mi hermano menor no aprueba ni un examen de inglés.",
-          "form": "present-negative"
+          "form": "present-negative",
+          "difficulty": "hard"
         },
         {
           "written": "きょ年は 日本ごの 試験に ごうかくしませんでした。",
           "reading": "きょねんは にほんごの しけんに ごうかくしませんでした。",
           "meaning": "El año pasado no aprobé el examen de japonés.",
-          "form": "past-negative"
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-bikkuri-shimasu",
+      "written": "びっくりします",
+      "reading": "びっくりします",
+      "romaji": "bikkuri shimasu",
+      "meaning": "asustarse, sorprenderse",
+      "group": "expressions",
+      "difficulty": "medium",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "わたしの 犬は 大きい 音に びっくりします。",
+          "reading": "わたしの いぬは おおきい おとに びっくりします。",
+          "meaning": "Mi perro se asusta con los ruidos fuertes.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "きのう じしんに びっくりしました。",
+          "reading": "きのう じしんに びっくりしました。",
+          "meaning": "Ayer me asusté con el terremoto.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "あには こわい えいがに びっくりしません。",
+          "reading": "あには こわい えいがに びっくりしません。",
+          "meaning": "A mi hermano mayor no le asustan las películas de miedo.",
+          "form": "present-negative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "赤ちゃんは その 音に びっくりしませんでした。",
+          "reading": "あかちゃんは その おとに びっくりしませんでした。",
+          "meaning": "El bebé no se asustó con ese ruido.",
+          "form": "past-negative",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "id": "verb-renshuu-shimasu",
+      "written": "れんしゅうします",
+      "reading": "れんしゅうします",
+      "romaji": "renshuu shimasu",
+      "meaning": "practicar",
+      "group": "expressions",
+      "difficulty": "easy",
+      "sourceId": "course-spreadsheet",
+      "examples": [
+        {
+          "written": "わたしは まい日 日本ごを れんしゅう します。",
+          "reading": "わたしは まいにち にほんごを れんしゅう します。",
+          "meaning": "Practico japonés todos los días.",
+          "form": "present-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "ともだちと こうえんで テニスを れんしゅう しました。",
+          "reading": "ともだちと こうえんで てにすを れんしゅう しました。",
+          "meaning": "Practiqué tenis con mi amigo en el parque.",
+          "form": "past-affirmative",
+          "difficulty": "medium"
+        },
+        {
+          "written": "あには うたを れんしゅう しません。",
+          "reading": "あには うたを れんしゅう しません。",
+          "meaning": "Mi hermano mayor no practica las canciones.",
+          "form": "present-negative",
+          "difficulty": "easy"
+        },
+        {
+          "written": "先しゅうは ダンスを れんしゅう しませんでした。",
+          "reading": "せんしゅうは だんすを れんしゅう しませんでした。",
+          "meaning": "La semana pasada no practiqué baile.",
+          "form": "past-negative",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "id": "verb-saji-wo-nagemasu",
+      "written": "さじをなげます",
+      "reading": "さじを なげます",
+      "romaji": "saji o nagemasu",
+      "meaning": "rendirse",
+      "group": "expressions",
+      "difficulty": "hard",
+      "sourceId": "course-spreadsheet",
+      "note": "Literalmente, «lanzar la cuchara».",
+      "examples": [
+        {
+          "written": "あには いつも さじを なげます。",
+          "reading": "あには いつも さじを なげます。",
+          "meaning": "Mi hermano mayor siempre se rinde.",
+          "form": "present-affirmative",
+          "difficulty": "hard"
+        },
+        {
+          "written": "いしゃは さじを なげました。",
+          "reading": "いしゃは さじを なげました。",
+          "meaning": "El médico se dio por vencido.",
+          "form": "past-affirmative",
+          "difficulty": "hard"
+        },
+        {
+          "written": "いもうとは まだ さじを なげません。",
+          "reading": "いもうとは まだ さじを なげません。",
+          "meaning": "Mi hermana menor todavía no se rinde.",
+          "form": "present-negative",
+          "difficulty": "hard"
+        },
+        {
+          "written": "ちちは さいごまで さじを なげませんでした。",
+          "reading": "ちちは さいごまで さじを なげませんでした。",
+          "meaning": "Mi padre no se rindió hasta el final.",
+          "form": "past-negative",
+          "difficulty": "hard"
         }
       ]
     }

@@ -23,6 +23,9 @@ export const authMessages: Record<AuthFailure, string> = {
   network: 'No se pudo comprobar la sesión. Revisa la conexión y vuelve a intentarlo.',
 };
 
+/** Those of the address of the study (AGENTS.md): any other is lost on the way back from the account. */
+const studyParameters = new Set(['section', 'q', 'group', 'difficulty', 'mode', 'kanji', 'word']);
+
 /** Navigation is restricted to the study entry point, not just an arbitrary same-origin URL. */
 export function safeReturnTo(value: unknown, config: Readonly<AuthConfig>): string {
   const base = new URL(config.siteUrl);
@@ -31,9 +34,9 @@ export function safeReturnTo(value: unknown, config: Readonly<AuthConfig>): stri
     const url = new URL(value, base);
     if (url.origin !== base.origin || url.username || url.password
       || (url.pathname !== base.pathname && url.pathname !== base.pathname + 'index.html')) return base.href;
-    for (const name of ['section', 'q', 'group', 'difficulty', 'mode', 'kanji', 'word']) {
-      const item = url.searchParams.get(name);
-      if (item) base.searchParams.set(name, item);
+    // In their own order: of `kanji` and `word`, the last one is the view on top (lib/view-address.ts).
+    for (const [name, item] of url.searchParams) {
+      if (studyParameters.has(name) && item && !base.searchParams.has(name)) base.searchParams.set(name, item);
     }
     return base.href;
   } catch { return base.href; }

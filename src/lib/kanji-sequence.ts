@@ -1,6 +1,3 @@
-/** The search parameter of the full-screen view of a kanji: `?kanji=水`. */
-export const kanjiParameter = 'kanji';
-
 export interface KanjiNeighbours {
   /** Its place among the kanji on screen, from 0, or -1 when it is not one of them. */
   readonly index: number;

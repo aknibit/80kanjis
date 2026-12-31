@@ -109,6 +109,10 @@
             "na-adjective",
             "verb"
           ]
+        },
+        "use": {
+          "description": "Solo en un grupo léxico que no se conjuga: sus entradas son adverbios, que las frases avanzadas de los kanji tienen que usar.",
+          "const": "adverb"
         }
       },
       "required": [
@@ -153,9 +157,90 @@
       ],
       "additionalProperties": false
     },
+    "leveledExample": {
+      "type": "object",
+      "description": "Frase de una entrada léxica: como las de las guías, con su dificultad.",
+      "properties": {
+        "written": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reading": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[ぁ-ゖァ-ヶー\\s、。？！]+$"
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "form": {
+          "description": "Solo en entradas de un grupo con inflection: la forma con la que termina la frase. Van en este orden.",
+          "enum": [
+            "present-affirmative",
+            "past-affirmative",
+            "present-negative",
+            "past-negative"
+          ]
+        },
+        "difficulty": {
+          "description": "Lo que cuesta entender la frase: nunca menos que su palabra más difícil. Los puntos se ven junto a sus botones.",
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        }
+      },
+      "required": [
+        "written",
+        "reading",
+        "meaning",
+        "difficulty"
+      ],
+      "additionalProperties": false
+    },
     "sentence": {
       "type": "object",
       "description": "Frase que escribe el kanji: escritura con bloques separados por espacios, lectura en kana con los mismos bloques y traducción.",
+      "properties": {
+        "written": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reading": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[ぁ-ゖァ-ヶー\\s、。？！]+$"
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "difficulty": {
+          "description": "Lo que cuesta entender la frase: nunca menos que su palabra más difícil. Los puntos se ven junto a sus botones.",
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        }
+      },
+      "required": [
+        "written",
+        "reading",
+        "meaning",
+        "difficulty"
+      ],
+      "additionalProperties": false
+    },
+    "counterExample": {
+      "type": "object",
+      "description": "Uso real de la forma o la pregunta: escritura con bloques separados por espacios, que incluye la forma; lectura en kana con los mismos bloques, que usa una de sus lecturas; y traducción.",
       "properties": {
         "written": {
           "type": "string",
@@ -180,9 +265,9 @@
       ],
       "additionalProperties": false
     },
-    "counterExample": {
+    "counterSentence": {
       "type": "object",
-      "description": "Uso real de la forma o la pregunta (example) o frase completa de uso diario (sentence): escritura con bloques separados por espacios, que incluye la forma; lectura en kana con los mismos bloques, que usa una de sus lecturas; y traducción. La frase termina en 。, ？ o ！.",
+      "description": "Frase completa de uso diario de la forma o la pregunta: como su ejemplo, terminada en 。, ？ o ！ y con su dificultad.",
       "properties": {
         "written": {
           "type": "string",
@@ -198,12 +283,21 @@
           "type": "string",
           "minLength": 1,
           "pattern": "\\S"
+        },
+        "difficulty": {
+          "description": "Lo que cuesta entender la frase: nunca menos que su palabra más difícil. Los puntos se ven junto a sus botones.",
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
         }
       },
       "required": [
         "written",
         "reading",
-        "meaning"
+        "meaning",
+        "difficulty"
       ],
       "additionalProperties": false
     },
@@ -293,6 +387,17 @@
               },
               "layout": {
                 "const": "cards"
+              },
+              "audio": {
+                "description": "La carpeta de public/audio/ con las grabaciones de sus frases. La lleva toda sección con frases.",
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "not": {
+                  "enum": [
+                    "words",
+                    "sentences"
+                  ]
+                }
               }
             },
             "required": [
@@ -518,7 +623,7 @@
                       "$ref": "#/$defs/counterExample"
                     },
                     "sentence": {
-                      "$ref": "#/$defs/counterExample"
+                      "$ref": "#/$defs/counterSentence"
                     }
                   },
                   "required": [
@@ -556,7 +661,7 @@
                     "$ref": "#/$defs/counterExample"
                   },
                   "sentence": {
-                    "$ref": "#/$defs/counterExample"
+                    "$ref": "#/$defs/counterSentence"
                   }
                 },
                 "required": [
@@ -830,10 +935,15 @@
                 "minLength": 1,
                 "pattern": "\\S"
               },
+              "sameAs": {
+                "description": "La palabra de collection.json que es esta misma, aunque allí se escriba de otra forma: word:げん気 en 元気. Comparten las frases y, si suenan igual, la grabación.",
+                "type": "string",
+                "pattern": "^word:\\S+$"
+              },
               "examples": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/$defs/example"
+                  "$ref": "#/$defs/leveledExample"
                 },
                 "minItems": 1,
                 "maxItems": 5000
@@ -869,7 +979,7 @@
     },
     "kanjiSentences": {
       "type": "object",
-      "description": "Frases de los 80 kanji para su ventana de información: dos sencillas y cuatro con adjetivos, adverbios y contadores. Solo usan palabras de la web.",
+      "description": "Frases de los 80 kanji para su ventana de información: dos básicas y cuatro con adjetivos, adverbios y contadores. Solo usan palabras de la web.",
       "properties": {
         "$schema": {
           "type": "string"

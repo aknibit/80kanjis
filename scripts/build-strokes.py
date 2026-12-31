@@ -11,7 +11,11 @@ glyph, says which contours it writes and in which direction: src/kanji-writing.t
 
 It needs the font sources of `npm run fonts`, and downloads a fixed release of KanjiVG once. The output is deterministic.
 It stops if a line would leave part of its kanji uncovered, or goes in other directions than in KanjiVG. Look at the
-characters that change all the same: nothing else checks that a stroke got the right contours.
+characters that change all the same: nothing else checks that a stroke got the right contours. If Noto draws a stroke far
+from its place in KanjiVG, move it in MOVED; never edit the JSON files by hand.
+
+The home page's introduction carries its own strokes for 80 and 240, in src/home-intro.ts, and takes from here those of
+the other numbers. If you change a mask there, check that the finished kanji is whole.
 """
 
 import gzip
@@ -380,7 +384,8 @@ def write(job):
 
 
 def written_characters():
-    """What the squares of the site can show: the kanji that open and every entry of the sections, but not 〜 nor ／."""
+    """What can be written stroke by stroke: the kanji that open and every entry of the sections, but not 〜 nor ／.
+    Keep in sync with squareCharacters() in src/lib/site-vocabulary.ts."""
     read = lambda file: json.loads((ROOT / 'public' / file).read_text('utf-8'))
     collection = read('collection.json')
     texts = [entry['character'] for entry in collection['kanji'] + collection['supportingKanji']]
