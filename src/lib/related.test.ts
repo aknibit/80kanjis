@@ -2,19 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
+import { kanjiSentencesFile } from './load.ts';
+import { parseKanjiSentences, parseNavigation, parseStudyDocument } from './validate.ts';
 import { collectionDocument, kanji } from '../../tests/collection-fixture.ts';
-import { counterAudioDirectory, modifierAudioDirectory, verbAudioDirectory } from './audio.ts';
-import { kanjiSentencesFile, parseKanjiSentences, parseNavigation, parseStudyDocument, searchContent } from './content.ts';
+import { difficulties, filterByGroupAndDifficulty, searchContent } from './content.ts';
+import { collectionDifficulties } from './difficulty.ts';
 import { createRelatedIndex, resultLimit, slips, type RelatedEntry, type RelatedResult } from './related.ts';
-import { rowDifficultyFilters, type RowDifficultyFilter } from './row-difficulty.ts';
+import { getRowDifficulty, rowDifficultyFilters, type RowDifficultyFilter } from './row-difficulty.ts';
 import { createKanjiSearch, normalizeSearch } from './search.ts';
+import { createStudyCatalog } from './study-catalog.ts';
+import type { Difficulty } from '../types.ts';
 
 const root = new URL('../../public/', import.meta.url);
 const read = (file: string) => readFile(new URL(file, root), 'utf8');
 const navigation = parseNavigation(await read('content/navigation.json'));
-const audio = new Map([['counters', counterAudioDirectory], ['verbs', verbAudioDirectory], ['modifiers', modifierAudioDirectory]]);
 const sections = await Promise.all(navigation.sections.filter((section) => section.kind !== 'kanji')
-  .map(async (section) => ({ section, data: parseStudyDocument(await read(section.file), section.kind), audio: audio.get(section.id) })));
+  .map(async (section) => ({ section, data: parseStudyDocument(await read(section.file), section.kind) })));
 const sentences = parseKanjiSentences(await read(kanjiSentencesFile), collectionDocument.kanji.map((entry) => entry.character));
 const index = createRelatedIndex({ collection: collectionDocument, sentences, sections });
 
@@ -29,7 +32,7 @@ const sentencesFor = (query: string) => detail(query).sentences;
 /** The letters of a result that were typed, joined. */
 const typedIn = ({ text, marks }: RelatedResult) => normalizeSearch(marks.map((at) => text[at]).join(''));
 /** What fits in the first page of the list (search-related.ts). */
-const page = 8;
+const page = 6;
 const queries = ['agua', 'comer', 'ver', 'sol', 'casa', 'mizu', '水', 'みず', 'libros', 'roja', 'lunes', 'escuela', 'gato', 'tres', 'papel',
   'pan', 'día', 'grande', 'ir', 'rápido', '本', 'ほん', '食べました', 'beber agua', '学校', 'a', 'か', 'fu', 'cmr', 'hoja'];
 
@@ -39,8 +42,8 @@ test('the first result is the closest of the whole site', () => {
     ['tren bala', 'しんかんせん'], ['hoja', '〜枚'], ['5', '五'], ['el perro', '犬'], ['grande', '大きい']] as const) assert.equal(first(query), expected, query);
 });
 
-test('«fu» is fuego, fuerza and flauta, all in the first page, after its kana', () => {
-  const top = written('fu').slice(0, page);
+test('«fu» is fuego, fuerza and flauta, all among the first, after its kana', () => {
+  const top = written('fu').slice(0, 8);
   assert.equal(top[0], 'ふ');
   for (const expected of ['火', '力', '笛', 'ふあん', 'ふね', 'ふゆ']) assert.ok(top.includes(expected), `${expected} in ${top.join(' ')}`);
   // Skipping letters: fruta. Last, but there.
@@ -76,7 +79,8 @@ test('what was asked for goes before what only has its letters, and there is a l
     const steps = index.find(query)!.results.map(({ marks }) => Number(marks.some((at, place) => place > 0 && at !== marks[place - 1] + 1)));
     assert.deepEqual(steps, [...steps].sort(), query);
   }
-  assert.deepEqual(written('ver').slice(0, 3), ['見ます', '見る', '見']);
+  // 見る is 見ます, and of the same level: once is enough.
+  assert.deepEqual(written('ver').slice(0, 3), ['見ます', '見', '見えます']);
   assert.ok(written('ver').includes('みどり') && written('ver').indexOf('みどり') > 2);
   for (const query of ['a', 'c', 's', 'ma', 'sh', 'la']) assert.ok(written(query).length <= resultLimit && written(query).length > 30, query);
   assert.ok(!written('l').slice(0, page).includes('先しゅう'), 'an article is not a beginning');
@@ -126,7 +130,7 @@ test('every entry that is what was asked for is there, with what tells them apar
   assert.deepEqual(written('かみ').slice(0, 2), ['かみ', '上']);
 });
 
-test('results, words and sentences come once, and the chosen level goes first among equals', () => {
+test('results, words and sentences come once', () => {
   const once = (entries: readonly RelatedEntry[]) => entries.map((entry) => `${entry.kind}:${entry.written}:${entry.reading}`);
   for (const query of queries) {
     const { results } = index.find(query)!;
@@ -138,9 +142,60 @@ test('results, words and sentences come once, and the chosen level goes first am
     assert.equal(new Set(said).size, said.length, query);
   }
   assert.ok(around('lunes').slice(0, 6).every((word) => word.endsWith('よう日')));
-  const medium = index.find('fu', 'medium')!.results.map(({ entry }) => entry);
-  assert.equal(medium[0].written, 'ふ', 'the level does not go before the closest');
-  assert.equal(medium[1].difficulty, 'medium');
+});
+
+test('with a level, the results, the words and the sentences are of that level, in the same order', () => {
+  for (const query of queries) {
+    const everything = index.find(query)!;
+    assert.equal(everything.levels.size, 0);
+    for (const level of difficulties) {
+      const related = index.find(query, level)!;
+      assert.equal(related.query, everything.query, 'the level does not correct the search');
+      const listed = related.results.map(({ entry }) => entry);
+      assert.ok(listed.every((entry) => entry.difficulty === level || entry.kind === 'kana'), `${query}, ${level}`);
+      assert.equal(related.levels.get(level), listed.filter((entry) => entry.kind !== 'kana').length);
+      for (const other of difficulties) assert.equal(related.levels.get(other), index.find(query, other)!.levels.get(other), 'each one counts what choosing it shows');
+      for (const result of related.results.slice(0, page)) {
+        const { words, sentences: said, otherSentences: others } = related.detail(result);
+        assert.ok(words.every((entry) => entry.difficulty === level), `${query}: words of ${result.entry.written}`);
+        const examples = new Set(sections.flatMap(({ data }) => (data.kind === 'lexicon' ? data.entries : []))
+          .find(({ id }) => id === result.entry.id)?.examples?.map(({ written: text }) => text));
+        assert.ok(said.every((sentence) => sentence.difficulty === level || examples.has(sentence.written)), `${query}: sentences of ${result.entry.written}`);
+        assert.ok(others.every((sentence) => sentence.difficulty !== level));
+      }
+    }
+  }
+  // «comer» is easy and its respectful form is hard: each one shows at its level.
+  assert.deepEqual(['easy', 'hard'].map((level) => index.find('comer', level as Difficulty)!.results[0].entry.written), ['食べます', '召し上がります']);
+  assert.equal(index.find('fu', 'medium')!.results[0].entry.written, 'ふ', 'kana have no level: none leaves them out');
+});
+
+test('no level splits the four forms of a verb or an adjective', () => {
+  let mixed = 0;
+  for (const { data } of sections) {
+    if (data.kind !== 'lexicon') continue;
+    for (const entry of data.entries.filter(({ examples }) => examples?.[0].form)) {
+      mixed += Number(new Set(entry.examples!.map(({ difficulty }) => difficulty)).size > 1);
+      for (const level of difficulties) {
+        const said = index.about(entry.id, level)!.detail.sentences.map((sentence) => sentence.written);
+        assert.ok(entry.examples!.every((example) => said.includes(example.written)), `${entry.written}, ${level}`);
+      }
+    }
+  }
+  assert.ok(mixed > 0, 'some have examples of several levels');
+});
+
+test('when all there is is of another level, it says how many there are of each', () => {
+  const empty = index.find('muzukashi', 'hard')!;
+  assert.deepEqual(empty.results, []);
+  assert.ok(empty.levels.get('easy')! > 0 && empty.levels.get('hard') === 0);
+  assert.equal(index.find('zzzz', 'easy'), null);
+  // The sentences that a level leaves out are there, apart.
+  const all = index.about('modifier-muzukashii')!.detail;
+  const easy = index.about('modifier-muzukashii', 'easy')!.detail;
+  assert.deepEqual(all.otherSentences, []);
+  assert.ok(easy.sentences.length > 0 && easy.otherSentences.length > 0);
+  assert.equal(easy.sentences.length + easy.otherSentences.length, all.sentences.length);
 });
 
 test('each result has its own sentences, which use it, and the blocks that do are marked', () => {
@@ -168,18 +223,75 @@ test('all there is about a word: its kanji, its words and every sentence that us
   assert.equal(index.about('nothing'), null);
 });
 
+test('the sentences of a word use that word, not another one written with its kanji', () => {
+  const said = (id: string) => index.about(id)!.detail.sentences.map((sentence) => sentence.written.replace(/\s/gu, ''));
+  // Without the other words, it is still there: 日本ごの 本を 読みました。
+  for (const [id, word, others] of [['vocab-hon', '本', /日本|本だな|本名|え本/gu], ['vocab-ima', '今', /今日|今年|今月/gu], ['vocab-tabi', '旅', /旅行/gu],
+    ['vocab-kuruma', '車', /でん車|じてん車|じどう車/gu], ['verb-arimasu', 'あり', /ではありません/gu], ['vocab-ka', 'か', /かなり|かなしい|かのじょ/gu]] as const) {
+    for (const sentence of said(id)) assert.ok(sentence.replace(others, '').includes(word), `${id}: ${sentence}`);
+  }
+  assert.deepEqual(said('vocab-fude'), [], '筆 is only in 鉛筆, which does not sound like it');
+  assert.ok(said('vocab-hon').length > 15 && said('verb-arimasu').length > 90);
+  assert.ok(said('modifier-shiroi').includes('白い犬がいます。'), 'a phrase says its words');
+  // No sentence says 年: it has the ones of the words that contain it and sound like it, but not 一年生 nor 十年.
+  assert.ok(said('vocab-toshi').length > 0 && said('vocab-toshi').every((sentence) => /年上|年より|お年玉|今年/u.test(sentence)));
+  // Written in kana, しま would be in every します.
+  assert.deepEqual(said('vocab-shima'), []);
+});
+
+test('the same word in two sections shares its sentences and, if it sounds the same, its recording', () => {
+  const about = (id: string) => index.about(id)!;
+  const said = (id: string) => about(id).detail.sentences.map((sentence) => sentence.written).sort();
+  for (const [one, other] of [['modifier-genki', 'word:げん気'], ['verb-yasumimasu', 'word:休む'], ['verb-mimasu', 'word:見る'], ['modifier-aoi', 'word:青い']]) {
+    assert.ok(said(one).length > 0);
+    assert.deepEqual(said(one), said(other), one);
+  }
+  assert.equal(about('modifier-genki').entry.recording, about('word:げん気').entry.recording);
+  assert.equal(about('modifier-aoi').entry.recording, '9752-3044.mp3');
+  assert.equal(about('verb-yasumimasu').entry.recording, undefined, '休む does not sound like 休みます');
+  assert.equal(about('modifier-hayai').entry.recording, undefined);
+  // Once with one level, twice with two.
+  for (const query of ['見る', 'ver']) assert.equal(written(query).filter((word) => ['見る', '見ます'].includes(word)).length, 1, query);
+  const both = (data: typeof sections) => createRelatedIndex({ collection: collectionDocument, sentences, sections: data }).find('げんき')!.results
+    .map(({ entry }) => entry.written).filter((word) => ['元気', 'げん気'].includes(word));
+  assert.deepEqual(both(sections), ['元気']);
+  const apart = structuredClone(sections) as any[];
+  apart.flatMap(({ data }) => data.entries).find((entry: { id: string }) => entry.id === 'modifier-genki').difficulty = 'hard';
+  assert.deepEqual(both(apart).sort(), ['げん気', '元気']);
+});
+
+test('every sentence of an entry has the blocks that say it marked', () => {
+  const ids = [...collectionDocument.kanji.map(({ character }) => `kanji:${character}`), ...collectionDocument.vocabulary.map((word) => `word:${word.written}`),
+    ...sections.filter(({ data }) => data.kind !== 'kana').flatMap(({ data }) => data.entries.map(({ id }) => id))];
+  for (const id of ids) {
+    const { sentences: said, marks } = index.about(id)!.detail;
+    for (const { written: sentence } of said) assert.ok(sentence.split(' ').some(marks), `${id}: ${sentence}`);
+  }
+});
+
 test('an entry of a section with two names knows which one is its own', () => {
   assert.equal(index.find('muzukashi')!.results[0].entry.shelf, 'Adjetivos');
   assert.equal(index.find('totemo')!.results[0].entry.shelf, 'Adverbios');
   assert.equal(index.find('comer')!.results[0].entry.shelf, undefined);
 });
 
-test('each section counts what it shows for the same search', () => {
+test('each section counts what it shows for the same search and level', () => {
   const search = createKanjiSearch(kanji);
+  const ratings = collectionDifficulties(collectionDocument);
+  const rowLevels = new Map(createStudyCatalog(kanji).rows.map((row) => [row.id, getRowDifficulty(row, (id) => ratings.get(id) ?? null)]));
   for (const query of queries.filter((item) => item !== 'a')) {
     const counts = index.find(query)!.sections;
     assert.equal(counts.get('kanji'), search(query).length, query);
     for (const { section, data } of sections) assert.equal(counts.get(section.id), searchContent([...data.entries], query).length, `${query}, ${section.id}`);
+  }
+  for (const query of ['agua', '本', 'ver']) {
+    for (const level of difficulties) {
+      const counts = index.find(query, level)!.sections;
+      assert.equal(counts.get('kanji'), search(query).filter((row) => rowLevels.get(row.id) === level).length, query);
+      for (const { section, data } of sections) {
+        assert.equal(counts.get(section.id), filterByGroupAndDifficulty(searchContent([...data.entries], query), 'all', data.kind === 'kana' ? 'all' : level).entries.length, `${query}, ${section.id}`);
+      }
+    }
   }
   // One Latin letter is everywhere.
   assert.deepEqual([...index.find('a')!.sections.keys()], ['kana']);

@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
+import { kanjiSentencesFile } from './load.ts';
+import { parseKanjiSentences, parseNavigation, parseStudyDocument } from './validate.ts';
 import { collectionDocument, studyCatalog } from '../../tests/collection-fixture.ts';
-import { kanjiSentencesFile, parseKanjiSentences, parseStudyDocument } from './content.ts';
 import {
-  audioProblems, audioSource, counterAudioDirectory, counterSentenceAudio, counterSentenceAudioFile, exampleAudio,
-  exampleAudioFile, modifierAudioDirectory, sentenceAudio, sentenceAudioDirectory, sentenceAudioFile, verbAudioDirectory,
-  wordAudio, wordAudioDirectory, wordAudioFile, type AudioEntry,
+  audioProblems, audioSource, counterSentenceAudio, counterSentenceAudioFile, exampleAudio, exampleAudioFile, sectionAudio,
+  sentenceAudio, sentenceAudioDirectory, sentenceAudioFile, wordAudio, wordAudioDirectory, wordAudioFile, type AudioEntry,
 } from './audio.ts';
 import type { CounterDocument, KanjiSentencesDocument, LexiconDocument } from '../content-types.ts';
 
@@ -33,14 +33,17 @@ async function generated(directory: string) {
 const sentences = parseKanjiSentences(await readFile(new URL(kanjiSentencesFile, root), 'utf8'),
   collectionDocument.kanji.map((entry) => entry.character));
 const vocabulary = studyCatalog.items.filter((item) => item.type === 'vocabulary');
+// Each section says its folder in the menu.
+const { sections } = parseNavigation(await readFile(new URL('content/navigation.json', root), 'utf8'));
+const directoryOf = (id: string) => sections.find((section) => section.id === id)!.audio!;
 const words = await generated(wordAudioDirectory);
 const sentenceAudios = await generated(sentenceAudioDirectory);
 const counters = parseStudyDocument(await readFile(new URL('content/counters.json', root), 'utf8'), 'counters') as CounterDocument;
-const counterAudios = await generated(counterAudioDirectory);
+const counterAudios = await generated(directoryOf('counters'));
 const verbs = parseStudyDocument(await readFile(new URL('content/verbs.json', root), 'utf8'), 'lexicon') as LexiconDocument;
-const verbAudios = await generated(verbAudioDirectory);
+const verbAudios = await generated(directoryOf('verbs'));
 const modifiers = parseStudyDocument(await readFile(new URL('content/modifiers.json', root), 'utf8'), 'lexicon') as LexiconDocument;
-const modifierAudios = await generated(modifierAudioDirectory);
+const modifierAudios = await generated(directoryOf('modifiers'));
 
 function assertMp3s(data: ReadonlyMap<string, Buffer>, name: RegExp) {
   for (const [file, bytes] of data) {
@@ -88,6 +91,19 @@ test('each of the four forms of every verb has an MP3 generated from its current
   assertMp3s(verbAudios.data, /^verb-[a-z0-9-]+-(?:present|past)-(?:affirmative|negative)\.mp3$/);
 });
 
+test('a section with sentences says where their audio is, and only one with them does', async () => {
+  for (const { id, kind, file, audio } of sections) {
+    if (kind === 'kanji') continue;
+    const spoken = sectionAudio(parseStudyDocument(await readFile(new URL(file, root), 'utf8'), kind));
+    assert.equal(audio !== undefined, spoken.length > 0, id);
+  }
+  const menu = (audio: unknown, place = 1) => JSON.stringify({ version: 1, sections: sections.map((section, index) => (index === place ? { ...section, audio } : section)) });
+  assert.equal(parseNavigation(menu('otra')).sections[1].audio, 'otra');
+  // Not the folder of another section, the ones of the kanji, a path or one for the kanji page.
+  for (const audio of ['verbs', 'words', 'sentences', '../verbs', '', 3]) assert.throws(() => parseNavigation(menu(audio)), String(audio));
+  assert.throws(() => parseNavigation(menu('kanji', 0)), /Carpeta de audio/);
+});
+
 test('the engine reads the verbs as their sentences do', () => {
   const kana = verbAudios.kana;
   // 先しゅう is せんしゅう, not さきしゅう; は and えいご, or は and え, do not merge into はえ (fly).
@@ -118,7 +134,7 @@ test('the engine reads the counters as their tables do', () => {
   assert.match(kana('ちちの かいしゃには かいしゃいんが 七人 います。')!, /ナナ'ニン/);
   assert.match(kana('えきに ハトが 三羽 います。')!, /サ'ンバ/);
   assert.match(kana('靴を 何足 買いましたか。')!, /ナ'ンゾク/);
-  assert.match(kana('靴下を 二足 買いました。')!, /^クツ'シタオ/);
+  assert.match(kana('くつしたを 二足 買いました。')!, /^クツ'シタオ/);
   // Numerals in figures for the engine: はっぽん, not はちほん; じゅうがつ とおか, not とつきとおか; ふん, not ぶ.
   assert.match(kana('花屋で 花を 八本 買いました。')!, /ハ'ッポン/);
   assert.match(kana('十月 十日から 休みです。')!, /^ジュウガツ'\/トオカカラ/);
@@ -141,12 +157,13 @@ test('all the audio is credited to AivisSpeech, with the morioki voice and its l
   const credits = await readFile(new URL('audio/CREDITS.txt', root), 'utf8');
   assert.match(credits, new RegExp(`WORDS \\(${vocabulary.length}\\), SENTENCES \\(480\\), COUNTER SENTENCES \\(${counterAudios.data.size}\\), VERB SENTENCES \\(${verbAudios.data.size}\\) AND ADJECTIVE AND ADVERB SENTENCES \\(${modifierAudios.data.size}\\) — AivisSpeech \\(morioki\\)`));
   assert.match(credits, /Aivis Common Model License \(ACML\) 1\.0/);
-  for (const directory of [wordAudioDirectory, sentenceAudioDirectory, counterAudioDirectory, verbAudioDirectory, modifierAudioDirectory]) {
+  const directories = [wordAudioDirectory, sentenceAudioDirectory, ...sections.flatMap(({ audio }) => audio ?? [])];
+  for (const directory of directories) {
     assert.ok(credits.includes(`${directory}/generation.json`), directory);
   }
   // Nothing is left of the previous recordings and voice (hidden files such as .DS_Store are ignored by Git).
   assert.deepEqual((await readdir(new URL('audio/', root))).filter((file) => !file.startsWith('.')).sort(),
-    ['CREDITS.txt', counterAudioDirectory, modifierAudioDirectory, sentenceAudioDirectory, verbAudioDirectory, wordAudioDirectory].sort());
+    ['CREDITS.txt', ...directories].sort());
 });
 
 test('the engine reads the words that the vocabulary spells in mixed kana and kanji as the collection does', () => {

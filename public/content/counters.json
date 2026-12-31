@@ -103,7 +103,8 @@
           "sentence": {
             "written": "質問が 一つ あります。",
             "reading": "しつもんが ひとつ あります。",
-            "meaning": "Tengo una pregunta."
+            "meaning": "Tengo una pregunta.",
+            "difficulty": "easy"
           }
         },
         {
@@ -121,7 +122,8 @@
           "sentence": {
             "written": "いい アイデアが 二つ あります。",
             "reading": "いい アイデアが ふたつ あります。",
-            "meaning": "Tengo dos buenas ideas."
+            "meaning": "Tengo dos buenas ideas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -139,7 +141,8 @@
           "sentence": {
             "written": "今日は ようじが 三つ あります。",
             "reading": "きょうは ようじが みっつ あります。",
-            "meaning": "Hoy tengo tres recados."
+            "meaning": "Hoy tengo tres recados.",
+            "difficulty": "medium"
           }
         },
         {
@@ -157,7 +160,8 @@
           "sentence": {
             "written": "日本には 季節が 四つ あります。",
             "reading": "にほんには きせつが よっつ あります。",
-            "meaning": "En Japón hay cuatro estaciones."
+            "meaning": "En Japón hay cuatro estaciones.",
+            "difficulty": "medium"
           }
         },
         {
@@ -175,7 +179,8 @@
           "sentence": {
             "written": "試験の ポイントは 五つです。",
             "reading": "しけんの ポイントは いつつです。",
-            "meaning": "El examen tiene cinco puntos clave."
+            "meaning": "El examen tiene cinco puntos clave.",
+            "difficulty": "medium"
           }
         },
         {
@@ -193,7 +198,8 @@
           "sentence": {
             "written": "今しゅうは やくそくが 六つ あります。",
             "reading": "こんしゅうは やくそくが むっつ あります。",
-            "meaning": "Esta semana tengo seis compromisos."
+            "meaning": "Esta semana tengo seis compromisos.",
+            "difficulty": "hard"
           }
         },
         {
@@ -211,7 +217,8 @@
           "sentence": {
             "written": "ねがいが 七つ あります。",
             "reading": "ねがいが ななつ あります。",
-            "meaning": "Tengo siete deseos."
+            "meaning": "Tengo siete deseos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -229,7 +236,8 @@
           "sentence": {
             "written": "この 教室には 規則が 八つ あります。",
             "reading": "この きょうしつには きそくが やっつ あります。",
-            "meaning": "Esta aula tiene ocho normas."
+            "meaning": "Esta aula tiene ocho normas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -247,7 +255,8 @@
           "sentence": {
             "written": "試験に もんだいが 九つ ありました。",
             "reading": "しけんに もんだいが ここのつ ありました。",
-            "meaning": "El examen tenía nueve problemas."
+            "meaning": "El examen tenía nueve problemas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -265,7 +274,8 @@
           "sentence": {
             "written": "日本ごで 十まで かぞえましょう。",
             "reading": "にほんごで とおまで かぞえましょう。",
-            "meaning": "Contemos hasta diez en japonés."
+            "meaning": "Contemos hasta diez en japonés.",
+            "difficulty": "hard"
           }
         }
       ],
@@ -282,7 +292,8 @@
         "sentence": {
           "written": "先生に 質問を いくつ しましたか。",
           "reading": "せんせいに しつもんを いくつ しましたか。",
-          "meaning": "¿Cuántas preguntas le hiciste a la profesora?"
+          "meaning": "¿Cuántas preguntas le hiciste a la profesora?",
+          "difficulty": "hard"
         }
       },
       "notes": [
@@ -317,7 +328,8 @@
           "sentence": {
             "written": "林檎を 一個 ください。",
             "reading": "りんごを いっこ ください。",
-            "meaning": "Una manzana, por favor."
+            "meaning": "Una manzana, por favor.",
+            "difficulty": "easy"
           }
         },
         {
@@ -335,7 +347,8 @@
           "sentence": {
             "written": "あさごはんに 卵を 二個 食べました。",
             "reading": "あさごはんに たまごを にこ たべました。",
-            "meaning": "Desayuné dos huevos."
+            "meaning": "Desayuné dos huevos.",
+            "difficulty": "easy"
           }
         },
         {
@@ -353,7 +366,8 @@
           "sentence": {
             "written": "オレンジを 三個 買いました。",
             "reading": "オレンジを さんこ かいました。",
-            "meaning": "Compré tres naranjas."
+            "meaning": "Compré tres naranjas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -371,7 +385,8 @@
           "sentence": {
             "written": "あめを 四個 食べました。",
             "reading": "あめを よんこ たべました。",
-            "meaning": "Me comí cuatro caramelos."
+            "meaning": "Me comí cuatro caramelos.",
+            "difficulty": "easy"
           }
         },
         {
@@ -389,7 +404,8 @@
           "sentence": {
             "written": "シャツに ボタンが 五個 あります。",
             "reading": "シャツに ボタンが ごこ あります。",
-            "meaning": "La camisa tiene cinco botones."
+            "meaning": "La camisa tiene cinco botones.",
+            "difficulty": "easy"
           }
         },
         {
@@ -407,7 +423,8 @@
           "sentence": {
             "written": "かばんに けしゴムが 六個 あります。",
             "reading": "かばんに けしゴムが ろっこ あります。",
-            "meaning": "En la mochila hay seis gomas de borrar."
+            "meaning": "En la mochila hay seis gomas de borrar.",
+            "difficulty": "easy"
           }
         },
         {
@@ -425,7 +442,8 @@
           "sentence": {
             "written": "ボールが 七個 あります。",
             "reading": "ボールが ななこ あります。",
-            "meaning": "Hay siete pelotas."
+            "meaning": "Hay siete pelotas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -443,7 +461,8 @@
           "sentence": {
             "written": "トマトを 八個 ください。",
             "reading": "トマトを はっこ ください。",
-            "meaning": "Ocho tomates, por favor."
+            "meaning": "Ocho tomates, por favor.",
+            "difficulty": "easy"
           }
         },
         {
@@ -461,7 +480,8 @@
           "sentence": {
             "written": "みんなで おにぎりを 九個 食べました。",
             "reading": "みんなで おにぎりを きゅうこ たべました。",
-            "meaning": "Entre todos nos comimos nueve bolas de arroz."
+            "meaning": "Entre todos nos comimos nueve bolas de arroz.",
+            "difficulty": "easy"
           }
         },
         {
@@ -480,7 +500,8 @@
           "sentence": {
             "written": "大きい 箱を 十個 ください。",
             "reading": "おおきい はこを じゅっこ ください。",
-            "meaning": "Diez cajas grandes, por favor."
+            "meaning": "Diez cajas grandes, por favor.",
+            "difficulty": "easy"
           }
         }
       ],
@@ -497,7 +518,8 @@
         "sentence": {
           "written": "卵を 何個 買いますか。",
           "reading": "たまごを なんこ かいますか。",
-          "meaning": "¿Cuántos huevos compramos?"
+          "meaning": "¿Cuántos huevos compramos?",
+          "difficulty": "easy"
         }
       },
       "notes": []
@@ -531,7 +553,8 @@
           "sentence": {
             "written": "教室に 学生が 一人 います。",
             "reading": "きょうしつに がくせいが ひとり います。",
-            "meaning": "Hay un estudiante en el aula."
+            "meaning": "Hay un estudiante en el aula.",
+            "difficulty": "medium"
           }
         },
         {
@@ -549,7 +572,8 @@
           "sentence": {
             "written": "日本に ともだちが 二人 います。",
             "reading": "にほんに ともだちが ふたり います。",
-            "meaning": "Tengo dos amigas en Japón."
+            "meaning": "Tengo dos amigas en Japón.",
+            "difficulty": "medium"
           }
         },
         {
@@ -567,7 +591,8 @@
           "sentence": {
             "written": "この びょういんには いしゃが 三人 います。",
             "reading": "この びょういんには いしゃが さんにん います。",
-            "meaning": "En este hospital hay tres médicos."
+            "meaning": "En este hospital hay tres médicos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -585,7 +610,8 @@
           "sentence": {
             "written": "日本ごの 先生は 四人です。",
             "reading": "にほんごの せんせいは よにんです。",
-            "meaning": "Hay cuatro profesoras de japonés."
+            "meaning": "Hay cuatro profesoras de japonés.",
+            "difficulty": "medium"
           }
         },
         {
@@ -603,7 +629,8 @@
           "sentence": {
             "written": "中庭に 子どもが 五人 います。",
             "reading": "なかにわに こどもが ごにん います。",
-            "meaning": "Hay cinco niños en el patio."
+            "meaning": "Hay cinco niños en el patio.",
+            "difficulty": "medium"
           }
         },
         {
@@ -621,7 +648,8 @@
           "sentence": {
             "written": "レストランに お客さんが 六人 います。",
             "reading": "レストランに おきゃくさんが ろくにん います。",
-            "meaning": "En el restaurante hay seis clientes."
+            "meaning": "En el restaurante hay seis clientes.",
+            "difficulty": "medium"
           }
         },
         {
@@ -639,7 +667,8 @@
           "sentence": {
             "written": "ちちの かいしゃには かいしゃいんが 七人 います。",
             "reading": "ちちの かいしゃには かいしゃいんが ななにん います。",
-            "meaning": "La empresa de mi padre tiene siete empleados."
+            "meaning": "La empresa de mi padre tiene siete empleados.",
+            "difficulty": "medium"
           }
         },
         {
@@ -657,7 +686,8 @@
           "sentence": {
             "written": "クラスメートは 八人です。",
             "reading": "クラスメートは はちにんです。",
-            "meaning": "Somos ocho compañeros de clase."
+            "meaning": "Somos ocho compañeros de clase.",
+            "difficulty": "medium"
           }
         },
         {
@@ -675,7 +705,8 @@
           "sentence": {
             "written": "大学生 九人で カラオケに 行きました。",
             "reading": "だいがくせい きゅうにんで カラオケに いきました。",
-            "meaning": "Fuimos nueve universitarios al karaoke."
+            "meaning": "Fuimos nueve universitarios al karaoke.",
+            "difficulty": "medium"
           }
         },
         {
@@ -693,7 +724,8 @@
           "sentence": {
             "written": "この デパートには 店員が 十人 います。",
             "reading": "この デパートには てんいんが じゅうにん います。",
-            "meaning": "Estos grandes almacenes tienen diez dependientes."
+            "meaning": "Estos grandes almacenes tienen diez dependientes.",
+            "difficulty": "medium"
           }
         }
       ],
@@ -710,7 +742,8 @@
         "sentence": {
           "written": "ご家族は 何人 いますか。",
           "reading": "ごかぞくは なんにん いますか。",
-          "meaning": "¿Cuántos sois en tu familia?"
+          "meaning": "¿Cuántos sois en tu familia?",
+          "difficulty": "medium"
         }
       },
       "notes": [
@@ -745,7 +778,8 @@
           "sentence": {
             "written": "かみを 一枚 ください。",
             "reading": "かみを いちまい ください。",
-            "meaning": "Una hoja de papel, por favor."
+            "meaning": "Una hoja de papel, por favor.",
+            "difficulty": "easy"
           }
         },
         {
@@ -763,7 +797,8 @@
           "sentence": {
             "written": "写真を 二枚 撮りました。",
             "reading": "しゃしんを にまい とりました。",
-            "meaning": "Saqué dos fotos."
+            "meaning": "Saqué dos fotos.",
+            "difficulty": "easy"
           }
         },
         {
@@ -781,7 +816,8 @@
           "sentence": {
             "written": "あの みせで シャツを 三枚 買いました。",
             "reading": "あの みせで シャツを さんまい かいました。",
-            "meaning": "Compré tres camisas en aquella tienda."
+            "meaning": "Compré tres camisas en aquella tienda.",
+            "difficulty": "easy"
           }
         },
         {
@@ -799,7 +835,8 @@
           "sentence": {
             "written": "えを 四枚 描きました。",
             "reading": "えを よんまい かきました。",
-            "meaning": "Hice cuatro dibujos."
+            "meaning": "Hice cuatro dibujos.",
+            "difficulty": "easy"
           }
         },
         {
@@ -817,7 +854,8 @@
           "sentence": {
             "written": "白い おさらを 五枚 買いました。",
             "reading": "しろい おさらを ごまい かいました。",
-            "meaning": "Compré cinco platos blancos."
+            "meaning": "Compré cinco platos blancos.",
+            "difficulty": "easy"
           }
         },
         {
@@ -835,7 +873,8 @@
           "sentence": {
             "written": "わたしたちは ピザを 六枚 食べました。",
             "reading": "わたしたちは ピザを ろくまい たべました。",
-            "meaning": "Nos comimos seis pizzas."
+            "meaning": "Nos comimos seis pizzas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -853,7 +892,8 @@
           "sentence": {
             "written": "はがきを 七枚 書きました。",
             "reading": "はがきを ななまい かきました。",
-            "meaning": "Escribí siete postales."
+            "meaning": "Escribí siete postales.",
+            "difficulty": "easy"
           }
         },
         {
@@ -871,7 +911,8 @@
           "sentence": {
             "written": "ハンカチを 八枚 買いました。",
             "reading": "ハンカチを はちまい かいました。",
-            "meaning": "Compré ocho pañuelos."
+            "meaning": "Compré ocho pañuelos.",
+            "difficulty": "easy"
           }
         },
         {
@@ -889,7 +930,8 @@
           "sentence": {
             "written": "コピーを 九枚 おねがいします。",
             "reading": "コピーを きゅうまい おねがいします。",
-            "meaning": "Nueve copias, por favor."
+            "meaning": "Nueve copias, por favor.",
+            "difficulty": "easy"
           }
         },
         {
@@ -907,7 +949,8 @@
           "sentence": {
             "written": "千円さつを 十枚 ください。",
             "reading": "せんえんさつを じゅうまい ください。",
-            "meaning": "Diez billetes de mil yenes, por favor."
+            "meaning": "Diez billetes de mil yenes, por favor.",
+            "difficulty": "easy"
           }
         }
       ],
@@ -924,7 +967,8 @@
         "sentence": {
           "written": "写真を 何枚 撮りましたか。",
           "reading": "しゃしんを なんまい とりましたか。",
-          "meaning": "¿Cuántas fotos sacaste?"
+          "meaning": "¿Cuántas fotos sacaste?",
+          "difficulty": "easy"
         }
       },
       "notes": []
@@ -957,7 +1001,8 @@
           "sentence": {
             "written": "わたしは じてん車が 一台 あります。",
             "reading": "わたしは じてんしゃが いちだい あります。",
-            "meaning": "Tengo una bicicleta."
+            "meaning": "Tengo una bicicleta.",
+            "difficulty": "easy"
           }
         },
         {
@@ -975,7 +1020,8 @@
           "sentence": {
             "written": "家族の 車は 二台です。",
             "reading": "かぞくの くるまは にだいです。",
-            "meaning": "Mi familia tiene dos coches."
+            "meaning": "Mi familia tiene dos coches.",
+            "difficulty": "easy"
           }
         },
         {
@@ -993,7 +1039,8 @@
           "sentence": {
             "written": "ちちは カメラが 三台 あります。",
             "reading": "ちちは カメラが さんだい あります。",
-            "meaning": "Mi padre tiene tres cámaras."
+            "meaning": "Mi padre tiene tres cámaras.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1011,7 +1058,8 @@
           "sentence": {
             "written": "えきに タクシーが 四台 あります。",
             "reading": "えきに タクシーが よんだい あります。",
-            "meaning": "Hay cuatro taxis en la estación."
+            "meaning": "Hay cuatro taxis en la estación.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1029,7 +1077,8 @@
           "sentence": {
             "written": "この みせには テレビが 五台 あります。",
             "reading": "この みせには テレビが ごだい あります。",
-            "meaning": "Esta tienda tiene cinco televisores."
+            "meaning": "Esta tienda tiene cinco televisores.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1047,7 +1096,8 @@
           "sentence": {
             "written": "ちちの かいしゃは トラックが 六台 あります。",
             "reading": "ちちの かいしゃは トラックが ろくだい あります。",
-            "meaning": "La empresa de mi padre tiene seis camiones."
+            "meaning": "La empresa de mi padre tiene seis camiones.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1065,7 +1115,8 @@
           "sentence": {
             "written": "大学に バイクが 七台 あります。",
             "reading": "だいがくに バイクが ななだい あります。",
-            "meaning": "En la universidad hay siete motos."
+            "meaning": "En la universidad hay siete motos.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1083,7 +1134,8 @@
           "sentence": {
             "written": "この びょういんの エレベーターは 八台です。",
             "reading": "この びょういんの エレベーターは はちだいです。",
-            "meaning": "Este hospital tiene ocho ascensores."
+            "meaning": "Este hospital tiene ocho ascensores.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1101,7 +1153,8 @@
           "sentence": {
             "written": "かいしゃに プリンターが 九台 あります。",
             "reading": "かいしゃに プリンターが きゅうだい あります。",
-            "meaning": "En la empresa hay nueve impresoras."
+            "meaning": "En la empresa hay nueve impresoras.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1119,7 +1172,8 @@
           "sentence": {
             "written": "えきに バスが 十台 あります。",
             "reading": "えきに バスが じゅうだい あります。",
-            "meaning": "En la estación hay diez autobuses."
+            "meaning": "En la estación hay diez autobuses.",
+            "difficulty": "easy"
           }
         }
       ],
@@ -1136,7 +1190,8 @@
         "sentence": {
           "written": "あの かいしゃには 車が 何台 ありますか。",
           "reading": "あの かいしゃには くるまが なんだい ありますか。",
-          "meaning": "¿Cuántos coches tiene aquella empresa?"
+          "meaning": "¿Cuántos coches tiene aquella empresa?",
+          "difficulty": "easy"
         }
       },
       "notes": []
@@ -1169,7 +1224,8 @@
           "sentence": {
             "written": "まいしゅう 本を 一冊 読みます。",
             "reading": "まいしゅう ほんを いっさつ よみます。",
-            "meaning": "Leo un libro a la semana."
+            "meaning": "Leo un libro a la semana.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1187,7 +1243,8 @@
           "sentence": {
             "written": "かばんに ノートが 二冊 あります。",
             "reading": "かばんに ノートが にさつ あります。",
-            "meaning": "En la mochila hay dos libretas."
+            "meaning": "En la mochila hay dos libretas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1205,7 +1262,8 @@
           "sentence": {
             "written": "へやに 雑誌が 三冊 あります。",
             "reading": "へやに ざっしが さんさつ あります。",
-            "meaning": "En la habitación hay tres revistas."
+            "meaning": "En la habitación hay tres revistas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1223,7 +1281,8 @@
           "sentence": {
             "written": "この 教室の 辞書は 四冊です。",
             "reading": "この きょうしつの じしょは よんさつです。",
-            "meaning": "En esta aula hay cuatro diccionarios."
+            "meaning": "En esta aula hay cuatro diccionarios.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1241,7 +1300,8 @@
           "sentence": {
             "written": "きのう まんがを 五冊 読みました。",
             "reading": "きのう まんがを ごさつ よみました。",
-            "meaning": "Ayer leí cinco mangas."
+            "meaning": "Ayer leí cinco mangas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1259,7 +1319,8 @@
           "sentence": {
             "written": "え本を 六冊 買いました。",
             "reading": "えほんを ろくさつ かいました。",
-            "meaning": "Compré seis libros ilustrados."
+            "meaning": "Compré seis libros ilustrados.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1277,7 +1338,8 @@
           "sentence": {
             "written": "今年は きょうかしょが 七冊です。",
             "reading": "ことしは きょうかしょが ななさつです。",
-            "meaning": "Este año tenemos siete libros de texto."
+            "meaning": "Este año tenemos siete libros de texto.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1295,7 +1357,8 @@
           "sentence": {
             "written": "家族の アルバムを 八冊 見ました。",
             "reading": "かぞくの アルバムを はっさつ みました。",
-            "meaning": "Vi ocho álbumes de fotos de la familia."
+            "meaning": "Vi ocho álbumes de fotos de la familia.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1313,7 +1376,8 @@
           "sentence": {
             "written": "きょ年 しょうせつを 九冊 読みました。",
             "reading": "きょねん しょうせつを きゅうさつ よみました。",
-            "meaning": "El año pasado leí nueve novelas."
+            "meaning": "El año pasado leí nueve novelas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1332,7 +1396,8 @@
           "sentence": {
             "written": "ガイドブックが 十冊 あります。",
             "reading": "ガイドブックが じゅっさつ あります。",
-            "meaning": "Hay diez guías de viaje."
+            "meaning": "Hay diez guías de viaje.",
+            "difficulty": "easy"
           }
         }
       ],
@@ -1349,7 +1414,8 @@
         "sentence": {
           "written": "先月 本を 何冊 買いましたか。",
           "reading": "せんげつ ほんを なんさつ かいましたか。",
-          "meaning": "¿Cuántos libros compraste el mes pasado?"
+          "meaning": "¿Cuántos libros compraste el mes pasado?",
+          "difficulty": "easy"
         }
       },
       "notes": []
@@ -1384,7 +1450,8 @@
           "sentence": {
             "written": "鉛筆を 一本 ください。",
             "reading": "えんぴつを いっぽん ください。",
-            "meaning": "Un lápiz, por favor."
+            "meaning": "Un lápiz, por favor.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1402,7 +1469,8 @@
           "sentence": {
             "written": "ワインを 二本 買いました。",
             "reading": "ワインを にほん かいました。",
-            "meaning": "Compré dos botellas de vino."
+            "meaning": "Compré dos botellas de vino.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1420,7 +1488,8 @@
           "sentence": {
             "written": "うけつけに かさが 三本 あります。",
             "reading": "うけつけに かさが さんぼん あります。",
-            "meaning": "En la recepción hay tres paraguas."
+            "meaning": "En la recepción hay tres paraguas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1438,7 +1507,8 @@
           "sentence": {
             "written": "バナナを 四本 食べました。",
             "reading": "バナナを よんほん たべました。",
-            "meaning": "Me comí cuatro plátanos."
+            "meaning": "Me comí cuatro plátanos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1456,7 +1526,8 @@
           "sentence": {
             "written": "小学校に さくらが 五本 あります。",
             "reading": "しょうがっこうに さくらが ごほん あります。",
-            "meaning": "En la escuela primaria hay cinco cerezos."
+            "meaning": "En la escuela primaria hay cinco cerezos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1474,7 +1545,8 @@
           "sentence": {
             "written": "ボールペンを 六本 買いました。",
             "reading": "ボールペンを ろっぽん かいました。",
-            "meaning": "Compré seis bolígrafos."
+            "meaning": "Compré seis bolígrafos.",
+            "difficulty": "easy"
           }
         },
         {
@@ -1492,7 +1564,8 @@
           "sentence": {
             "written": "先月 えいがを 七本 見ました。",
             "reading": "せんげつ えいがを ななほん みました。",
-            "meaning": "El mes pasado vi siete películas."
+            "meaning": "El mes pasado vi siete películas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1510,7 +1583,8 @@
           "sentence": {
             "written": "花屋で 花を 八本 買いました。",
             "reading": "はなやで はなを はっぽん かいました。",
-            "meaning": "Compré ocho flores en la floristería."
+            "meaning": "Compré ocho flores en la floristería.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1528,7 +1602,8 @@
           "sentence": {
             "written": "ちちは ネクタイが 九本 あります。",
             "reading": "ちちは ネクタイが きゅうほん あります。",
-            "meaning": "Mi padre tiene nueve corbatas."
+            "meaning": "Mi padre tiene nueve corbatas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1547,7 +1622,8 @@
           "sentence": {
             "written": "今日は でんわを 十本 かけました。",
             "reading": "きょうは でんわを じゅっぽん かけました。",
-            "meaning": "Hoy he hecho diez llamadas."
+            "meaning": "Hoy he hecho diez llamadas.",
+            "difficulty": "medium"
           }
         }
       ],
@@ -1564,7 +1640,8 @@
         "sentence": {
           "written": "鉛筆を 何本 買いましたか。",
           "reading": "えんぴつを なんぼん かいましたか。",
-          "meaning": "¿Cuántos lápices compraste?"
+          "meaning": "¿Cuántos lápices compraste?",
+          "difficulty": "medium"
         }
       },
       "notes": []
@@ -1599,7 +1676,8 @@
           "sentence": {
             "written": "うちに 子犬が 一匹 います。",
             "reading": "うちに こいぬが いっぴき います。",
-            "meaning": "En casa tenemos un cachorro."
+            "meaning": "En casa tenemos un cachorro.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1617,7 +1695,8 @@
           "sentence": {
             "written": "うちに ねこが 二匹 います。",
             "reading": "うちに ねこが にひき います。",
-            "meaning": "En casa tenemos dos gatos."
+            "meaning": "En casa tenemos dos gatos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1635,7 +1714,8 @@
           "sentence": {
             "written": "スーパーで さかなを 三匹 買いました。",
             "reading": "スーパーで さかなを さんびき かいました。",
-            "meaning": "Compré tres pescados en el súper."
+            "meaning": "Compré tres pescados en el súper.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1653,7 +1733,8 @@
           "sentence": {
             "written": "へやに ネズミが 四匹 いました。",
             "reading": "へやに ネズミが よんひき いました。",
-            "meaning": "Había cuatro ratones en la habitación."
+            "meaning": "Había cuatro ratones en la habitación.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1671,7 +1752,8 @@
           "sentence": {
             "written": "中庭に 鯉が 五匹 います。",
             "reading": "なかにわに こいが ごひき います。",
-            "meaning": "En el patio hay cinco carpas."
+            "meaning": "En el patio hay cinco carpas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1689,7 +1771,8 @@
           "sentence": {
             "written": "田んぼに カエルが 六匹 います。",
             "reading": "たんぼに カエルが ろっぴき います。",
-            "meaning": "Hay seis ranas en el arrozal."
+            "meaning": "Hay seis ranas en el arrozal.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1707,7 +1790,8 @@
           "sentence": {
             "written": "ペットショップに ハムスターが 七匹 います。",
             "reading": "ペットショップに ハムスターが ななひき います。",
-            "meaning": "En la tienda de animales hay siete hámsteres."
+            "meaning": "En la tienda de animales hay siete hámsteres.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1725,7 +1809,8 @@
           "sentence": {
             "written": "川べりで カメを 八匹 見ました。",
             "reading": "かわべりで カメを はっぴき みました。",
-            "meaning": "Vi ocho tortugas en la orilla del río."
+            "meaning": "Vi ocho tortugas en la orilla del río.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1743,7 +1828,8 @@
           "sentence": {
             "written": "ケーキに アリが 九匹 いました。",
             "reading": "ケーキに アリが きゅうひき いました。",
-            "meaning": "Había nueve hormigas en el pastel."
+            "meaning": "Había nueve hormigas en el pastel.",
+            "difficulty": "medium"
           }
         },
         {
@@ -1762,7 +1848,8 @@
           "sentence": {
             "written": "花に ハチが 十匹 います。",
             "reading": "はなに ハチが じゅっぴき います。",
-            "meaning": "Hay diez abejas en las flores."
+            "meaning": "Hay diez abejas en las flores.",
+            "difficulty": "medium"
           }
         }
       ],
@@ -1779,7 +1866,8 @@
         "sentence": {
           "written": "さかなを 何匹 買いましたか。",
           "reading": "さかなを なんびき かいましたか。",
-          "meaning": "¿Cuántos pescados compraste?"
+          "meaning": "¿Cuántos pescados compraste?",
+          "difficulty": "medium"
         }
       },
       "notes": [
@@ -1816,7 +1904,8 @@
           "sentence": {
             "written": "木の 上に とりが 一羽 います。",
             "reading": "きの うえに とりが いちわ います。",
-            "meaning": "Hay un pájaro en el árbol."
+            "meaning": "Hay un pájaro en el árbol.",
+            "difficulty": "hard"
           }
         },
         {
@@ -1834,7 +1923,8 @@
           "sentence": {
             "written": "うちに ニワトリが 二羽 います。",
             "reading": "うちに ニワトリが にわ います。",
-            "meaning": "En casa tenemos dos gallinas."
+            "meaning": "En casa tenemos dos gallinas.",
+            "difficulty": "hard"
           }
         },
         {
@@ -1852,7 +1942,8 @@
           "sentence": {
             "written": "えきに ハトが 三羽 います。",
             "reading": "えきに ハトが さんば います。",
-            "meaning": "Hay tres palomas en la estación."
+            "meaning": "Hay tres palomas en la estación.",
+            "difficulty": "hard"
           }
         },
         {
@@ -1870,7 +1961,8 @@
           "sentence": {
             "written": "川下に アヒルが 四羽 います。",
             "reading": "かわしもに アヒルが よんわ います。",
-            "meaning": "Hay cuatro patos río abajo."
+            "meaning": "Hay cuatro patos río abajo.",
+            "difficulty": "hard"
           }
         },
         {
@@ -1888,7 +1980,8 @@
           "sentence": {
             "written": "まいあさ にわに カラスが 五羽 います。",
             "reading": "まいあさ にわに カラスが ごわ います。",
-            "meaning": "Todas las mañanas hay cinco cuervos en el jardín."
+            "meaning": "Todas las mañanas hay cinco cuervos en el jardín.",
+            "difficulty": "hard"
           }
         },
         {
@@ -1906,7 +1999,8 @@
           "sentence": {
             "written": "ベランダに スズメが 六羽 います。",
             "reading": "ベランダに スズメが ろくわ います。",
-            "meaning": "Hay seis gorriones en el balcón."
+            "meaning": "Hay seis gorriones en el balcón.",
+            "difficulty": "hard"
           }
         },
         {
@@ -1925,7 +2019,8 @@
           "sentence": {
             "written": "森の 中に 梟が 七羽 います。",
             "reading": "もりの なかに ふくろうが ななわ います。",
-            "meaning": "Hay siete búhos en el bosque."
+            "meaning": "Hay siete búhos en el bosque.",
+            "difficulty": "hard"
           }
         },
         {
@@ -1943,7 +2038,8 @@
           "sentence": {
             "written": "かみで つるを 八羽 作りました。",
             "reading": "かみで つるを はちわ つくりました。",
-            "meaning": "Hice ocho grullas de papel."
+            "meaning": "Hice ocho grullas de papel.",
+            "difficulty": "hard"
           }
         },
         {
@@ -1961,7 +2057,8 @@
           "sentence": {
             "written": "テレビで ペンギンを 九羽 見ました。",
             "reading": "テレビで ペンギンを きゅうわ みました。",
-            "meaning": "Vi nueve pingüinos en la tele."
+            "meaning": "Vi nueve pingüinos en la tele.",
+            "difficulty": "hard"
           }
         },
         {
@@ -1980,7 +2077,8 @@
           "sentence": {
             "written": "ふねの 上に カモメが 十羽 います。",
             "reading": "ふねの うえに カモメが じゅっぱ います。",
-            "meaning": "Hay diez gaviotas sobre el barco."
+            "meaning": "Hay diez gaviotas sobre el barco.",
+            "difficulty": "hard"
           }
         }
       ],
@@ -1997,7 +2095,8 @@
         "sentence": {
           "written": "ひよこは 何羽 生まれましたか。",
           "reading": "ひよこは なんば うまれましたか。",
-          "meaning": "¿Cuántos pollitos nacieron?"
+          "meaning": "¿Cuántos pollitos nacieron?",
+          "difficulty": "hard"
         }
       },
       "notes": [
@@ -2033,7 +2132,8 @@
           "sentence": {
             "written": "靴を 一足 買いました。",
             "reading": "くつを いっそく かいました。",
-            "meaning": "Compré un par de zapatos."
+            "meaning": "Compré un par de zapatos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2044,14 +2144,15 @@
           ],
           "special": false,
           "example": {
-            "written": "二足の 靴下",
+            "written": "二足の くつした",
             "reading": "にそくの くつした",
             "meaning": "dos pares de calcetines"
           },
           "sentence": {
-            "written": "靴下を 二足 買いました。",
+            "written": "くつしたを 二足 買いました。",
             "reading": "くつしたを にそく かいました。",
-            "meaning": "Compré dos pares de calcetines."
+            "meaning": "Compré dos pares de calcetines.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2069,7 +2170,8 @@
           "sentence": {
             "written": "わたしは サンダルが 三足 あります。",
             "reading": "わたしは サンダルが さんぞく あります。",
-            "meaning": "Tengo tres pares de sandalias."
+            "meaning": "Tengo tres pares de sandalias.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2087,7 +2189,8 @@
           "sentence": {
             "written": "へやに ブーツが 四足 あります。",
             "reading": "へやに ブーツが よんそく あります。",
-            "meaning": "En la habitación hay cuatro pares de botas."
+            "meaning": "En la habitación hay cuatro pares de botas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2105,7 +2208,8 @@
           "sentence": {
             "written": "デパートで スニーカーを 五足 見ました。",
             "reading": "デパートで スニーカーを ごそく みました。",
-            "meaning": "Vi cinco pares de zapatillas en los grandes almacenes."
+            "meaning": "Vi cinco pares de zapatillas en los grandes almacenes.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2123,7 +2227,8 @@
           "sentence": {
             "written": "ストッキングを 六足 買いました。",
             "reading": "ストッキングを ろくそく かいました。",
-            "meaning": "Compré seis pares de medias."
+            "meaning": "Compré seis pares de medias.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2141,7 +2246,8 @@
           "sentence": {
             "written": "ビーチサンダルが 七足 あります。",
             "reading": "ビーチサンダルが ななそく あります。",
-            "meaning": "Hay siete pares de chanclas."
+            "meaning": "Hay siete pares de chanclas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2159,7 +2265,8 @@
           "sentence": {
             "written": "スリッパを 八足 ください。",
             "reading": "スリッパを はっそく ください。",
-            "meaning": "Ocho pares de zapatillas de casa, por favor."
+            "meaning": "Ocho pares de zapatillas de casa, por favor.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2177,7 +2284,8 @@
           "sentence": {
             "written": "かのじょは ハイヒールが 九足 あります。",
             "reading": "かのじょは ハイヒールが きゅうそく あります。",
-            "meaning": "Ella tiene nueve pares de zapatos de tacón."
+            "meaning": "Ella tiene nueve pares de zapatos de tacón.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2196,7 +2304,8 @@
           "sentence": {
             "written": "小学校に ながぐつが 十足 あります。",
             "reading": "しょうがっこうに ながぐつが じゅっそく あります。",
-            "meaning": "En la escuela primaria hay diez pares de botas de lluvia."
+            "meaning": "En la escuela primaria hay diez pares de botas de lluvia.",
+            "difficulty": "medium"
           }
         }
       ],
@@ -2213,7 +2322,8 @@
         "sentence": {
           "written": "靴を 何足 買いましたか。",
           "reading": "くつを なんぞく かいましたか。",
-          "meaning": "¿Cuántos pares de zapatos compraste?"
+          "meaning": "¿Cuántos pares de zapatos compraste?",
+          "difficulty": "medium"
         }
       },
       "notes": []
@@ -2248,7 +2358,8 @@
           "sentence": {
             "written": "水を 一杯 ください。",
             "reading": "みずを いっぱい ください。",
-            "meaning": "Un vaso de agua, por favor."
+            "meaning": "Un vaso de agua, por favor.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2266,7 +2377,8 @@
           "sentence": {
             "written": "まいあさ コーヒーを 二杯 飲みます。",
             "reading": "まいあさ コーヒーを にはい のみます。",
-            "meaning": "Cada mañana me tomo dos cafés."
+            "meaning": "Cada mañana me tomo dos cafés.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2284,7 +2396,8 @@
           "sentence": {
             "written": "ビールを 三杯 飲みました。",
             "reading": "ビールを さんばい のみました。",
-            "meaning": "Me bebí tres cervezas."
+            "meaning": "Me bebí tres cervezas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2302,7 +2415,8 @@
           "sentence": {
             "written": "おちゃを 四杯 飲みました。",
             "reading": "おちゃを よんはい のみました。",
-            "meaning": "Me tomé cuatro tazas de té."
+            "meaning": "Me tomé cuatro tazas de té.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2320,7 +2434,8 @@
           "sentence": {
             "written": "かれは ごはんを 五杯 食べました。",
             "reading": "かれは ごはんを ごはい たべました。",
-            "meaning": "Él se comió cinco cuencos de arroz."
+            "meaning": "Él se comió cinco cuencos de arroz.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2338,7 +2453,8 @@
           "sentence": {
             "written": "ワインを 六杯 ください。",
             "reading": "ワインを ろっぱい ください。",
-            "meaning": "Seis copas de vino, por favor."
+            "meaning": "Seis copas de vino, por favor.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2356,7 +2472,8 @@
           "sentence": {
             "written": "コーヒーに さとうを 七杯 いれました。",
             "reading": "コーヒーに さとうを ななはい いれました。",
-            "meaning": "Le eché siete cucharadas de azúcar al café."
+            "meaning": "Le eché siete cucharadas de azúcar al café.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2374,7 +2491,8 @@
           "sentence": {
             "written": "子どもたちは ジュースを 八杯 飲みました。",
             "reading": "こどもたちは ジュースを はっぱい のみました。",
-            "meaning": "Los niños se bebieron ocho vasos de zumo."
+            "meaning": "Los niños se bebieron ocho vasos de zumo.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2392,7 +2510,8 @@
           "sentence": {
             "written": "今月は ラーメンを 九杯 食べました。",
             "reading": "こんげつは ラーメンを きゅうはい たべました。",
-            "meaning": "Este mes me he comido nueve cuencos de ramen."
+            "meaning": "Este mes me he comido nueve cuencos de ramen.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2411,7 +2530,8 @@
           "sentence": {
             "written": "まいしゅう ぎゅうにゅうを 十杯 飲みます。",
             "reading": "まいしゅう ぎゅうにゅうを じゅっぱい のみます。",
-            "meaning": "Me bebo diez vasos de leche a la semana."
+            "meaning": "Me bebo diez vasos de leche a la semana.",
+            "difficulty": "medium"
           }
         }
       ],
@@ -2428,7 +2548,8 @@
         "sentence": {
           "written": "きのう コーヒーを 何杯 飲みましたか。",
           "reading": "きのう コーヒーを なんばい のみましたか。",
-          "meaning": "¿Cuántos cafés te tomaste ayer?"
+          "meaning": "¿Cuántos cafés te tomaste ayer?",
+          "difficulty": "medium"
         }
       },
       "notes": []
@@ -2461,7 +2582,8 @@
           "sentence": {
             "written": "どうぶつえんに ぞうが 一頭 います。",
             "reading": "どうぶつえんに ぞうが いっとう います。",
-            "meaning": "En el zoo hay un elefante."
+            "meaning": "En el zoo hay un elefante.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2479,7 +2601,8 @@
           "sentence": {
             "written": "川べりに 馬が 二頭 います。",
             "reading": "かわべりに うまが にとう います。",
-            "meaning": "Hay dos caballos en la orilla del río."
+            "meaning": "Hay dos caballos en la orilla del río.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2497,7 +2620,8 @@
           "sentence": {
             "written": "草はらに 牛が 三頭 います。",
             "reading": "くさはらに うしが さんとう います。",
-            "meaning": "Hay tres vacas en el prado."
+            "meaning": "Hay tres vacas en el prado.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2515,7 +2639,8 @@
           "sentence": {
             "written": "日本の どうぶつえんで キリンを 四頭 見ました。",
             "reading": "にほんの どうぶつえんで キリンを よんとう みました。",
-            "meaning": "Vi cuatro jirafas en un zoo de Japón."
+            "meaning": "Vi cuatro jirafas en un zoo de Japón.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2533,7 +2658,8 @@
           "sentence": {
             "written": "この 山には クマが 五頭 います。",
             "reading": "この やまには クマが ごとう います。",
-            "meaning": "En esta montaña hay cinco osos."
+            "meaning": "En esta montaña hay cinco osos.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2551,7 +2677,8 @@
           "sentence": {
             "written": "トラックに ブタが 六頭 います。",
             "reading": "トラックに ブタが ろくとう います。",
-            "meaning": "Hay seis cerdos en el camión."
+            "meaning": "Hay seis cerdos en el camión.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2569,7 +2696,8 @@
           "sentence": {
             "written": "サファリで ライオンを 七頭 見ました。",
             "reading": "サファリで ライオンを ななとう みました。",
-            "meaning": "En el safari vimos siete leones."
+            "meaning": "En el safari vimos siete leones.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2587,7 +2715,8 @@
           "sentence": {
             "written": "ふねから クジラを 八頭 見ました。",
             "reading": "ふねから クジラを はっとう みました。",
-            "meaning": "Vimos ocho ballenas desde el barco."
+            "meaning": "Vimos ocho ballenas desde el barco.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2605,7 +2734,8 @@
           "sentence": {
             "written": "この 森林には トラが 九頭 います。",
             "reading": "この しんりんには トラが きゅうとう います。",
-            "meaning": "En este bosque hay nueve tigres."
+            "meaning": "En este bosque hay nueve tigres.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2624,7 +2754,8 @@
           "sentence": {
             "written": "山に ひつじが 十頭 います。",
             "reading": "やまに ひつじが じゅっとう います。",
-            "meaning": "Hay diez ovejas en la montaña."
+            "meaning": "Hay diez ovejas en la montaña.",
+            "difficulty": "hard"
           }
         }
       ],
@@ -2641,7 +2772,8 @@
         "sentence": {
           "written": "あの 山村に 馬が 何頭 いますか。",
           "reading": "あの さんそんに うまが なんとう いますか。",
-          "meaning": "¿Cuántos caballos hay en aquel pueblo de montaña?"
+          "meaning": "¿Cuántos caballos hay en aquel pueblo de montaña?",
+          "difficulty": "hard"
         }
       },
       "notes": []
@@ -2675,7 +2807,8 @@
           "sentence": {
             "written": "一日 休みました。",
             "reading": "いちにち やすみました。",
-            "meaning": "Descansé un día."
+            "meaning": "Descansé un día.",
+            "difficulty": "easy"
           }
         },
         {
@@ -2693,7 +2826,8 @@
           "sentence": {
             "written": "二日間 旅行しました。",
             "reading": "ふつかかん りょこうしました。",
-            "meaning": "Estuve dos días de viaje."
+            "meaning": "Estuve dos días de viaje.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2711,7 +2845,8 @@
           "sentence": {
             "written": "三日間 雨ふりでした。",
             "reading": "みっかかん あめふりでした。",
-            "meaning": "Llovió durante tres días."
+            "meaning": "Llovió durante tres días.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2729,7 +2864,8 @@
           "sentence": {
             "written": "試験は 四日間 あります。",
             "reading": "しけんは よっかかん あります。",
-            "meaning": "Los exámenes duran cuatro días."
+            "meaning": "Los exámenes duran cuatro días.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2747,7 +2883,8 @@
           "sentence": {
             "written": "五日間 授業を 休みました。",
             "reading": "いつかかん じゅぎょうを やすみました。",
-            "meaning": "Falté cinco días a clase."
+            "meaning": "Falté cinco días a clase.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2765,7 +2902,8 @@
           "sentence": {
             "written": "六日間 一人で 旅を しました。",
             "reading": "むいかかん ひとりで たびを しました。",
-            "meaning": "Viajé solo durante seis días."
+            "meaning": "Viajé solo durante seis días.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2783,7 +2921,8 @@
           "sentence": {
             "written": "おまつりは 七日間です。",
             "reading": "おまつりは なのかかんです。",
-            "meaning": "El festival dura siete días."
+            "meaning": "El festival dura siete días.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2801,7 +2940,8 @@
           "sentence": {
             "written": "試験の 準備に 八日間 かかりました。",
             "reading": "しけんの じゅんびに ようかかん かかりました。",
-            "meaning": "Preparar el examen me llevó ocho días."
+            "meaning": "Preparar el examen me llevó ocho días.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2819,7 +2959,8 @@
           "sentence": {
             "written": "ゴールデンウィークは 九日間 休みです。",
             "reading": "ゴールデンウィークは ここのかかん やすみです。",
-            "meaning": "En la Golden Week tenemos nueve días libres."
+            "meaning": "En la Golden Week tenemos nueve días libres.",
+            "difficulty": "hard"
           }
         },
         {
@@ -2837,7 +2978,8 @@
           "sentence": {
             "written": "十日間 スペインを 旅行しました。",
             "reading": "とおかかん スペインを りょこうしました。",
-            "meaning": "Viajé diez días por España."
+            "meaning": "Viajé diez días por España.",
+            "difficulty": "hard"
           }
         }
       ],
@@ -2854,7 +2996,8 @@
         "sentence": {
           "written": "何日間 旅行しますか。",
           "reading": "なんにちかん りょこうしますか。",
-          "meaning": "¿Cuántos días vas a estar de viaje?"
+          "meaning": "¿Cuántos días vas a estar de viaje?",
+          "difficulty": "hard"
         }
       },
       "notes": [
@@ -2889,7 +3032,8 @@
           "sentence": {
             "written": "らいしゅう 一週間 休みます。",
             "reading": "らいしゅう いっしゅうかん やすみます。",
-            "meaning": "La semana que viene descanso una semana."
+            "meaning": "La semana que viene descanso una semana.",
+            "difficulty": "easy"
           }
         },
         {
@@ -2907,7 +3051,8 @@
           "sentence": {
             "written": "らい月 二週間 旅行します。",
             "reading": "らいげつ にしゅうかん りょこうします。",
-            "meaning": "El mes que viene me voy de viaje dos semanas."
+            "meaning": "El mes que viene me voy de viaje dos semanas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -2925,7 +3070,8 @@
           "sentence": {
             "written": "三週間 えいごを 勉強しました。",
             "reading": "さんしゅうかん えいごを べんきょうしました。",
-            "meaning": "Estudié inglés durante tres semanas."
+            "meaning": "Estudié inglés durante tres semanas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -2943,7 +3089,8 @@
           "sentence": {
             "written": "この 授業は 四週間です。",
             "reading": "この じゅぎょうは よんしゅうかんです。",
-            "meaning": "Esta clase dura cuatro semanas."
+            "meaning": "Esta clase dura cuatro semanas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -2961,7 +3108,8 @@
           "sentence": {
             "written": "五週間 ちちの かいしゃで しごとを しました。",
             "reading": "ごしゅうかん ちちの かいしゃで しごとを しました。",
-            "meaning": "Trabajé cinco semanas en la empresa de mi padre."
+            "meaning": "Trabajé cinco semanas en la empresa de mi padre.",
+            "difficulty": "medium"
           }
         },
         {
@@ -2979,7 +3127,8 @@
           "sentence": {
             "written": "子どもは 六週間 サッカーを しました。",
             "reading": "こどもは ろくしゅうかん サッカーを しました。",
-            "meaning": "Mi hijo jugó al fútbol durante seis semanas."
+            "meaning": "Mi hijo jugó al fútbol durante seis semanas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -2995,9 +3144,10 @@
             "meaning": "un gato de siete semanas"
           },
           "sentence": {
-            "written": "その ねこは 七週間です。",
-            "reading": "その ねこは ななしゅうかんです。",
-            "meaning": "Ese gatito tiene siete semanas."
+            "written": "その ねこは いえに 七週間 います。",
+            "reading": "その ねこは いえに ななしゅうかん います。",
+            "meaning": "Ese gato lleva siete semanas en casa.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3015,7 +3165,8 @@
           "sentence": {
             "written": "八週間 ともだちと テニスを しました。",
             "reading": "はっしゅうかん ともだちと テニスを しました。",
-            "meaning": "Jugué al tenis con un amigo durante ocho semanas."
+            "meaning": "Jugué al tenis con un amigo durante ocho semanas.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3031,9 +3182,10 @@
             "meaning": "un cachorro de nueve semanas"
           },
           "sentence": {
-            "written": "この 子犬は 九週間です。",
-            "reading": "この こいぬは きゅうしゅうかんです。",
-            "meaning": "Este cachorro tiene nueve semanas."
+            "written": "この 子犬は いえに 九週間 います。",
+            "reading": "この こいぬは いえに きゅうしゅうかん います。",
+            "meaning": "Este cachorro lleva nueve semanas en casa.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3052,7 +3204,8 @@
           "sentence": {
             "written": "十週間 まい日 ダンスを しました。",
             "reading": "じゅっしゅうかん まいにち ダンスを しました。",
-            "meaning": "Bailé todos los días durante diez semanas."
+            "meaning": "Bailé todos los días durante diez semanas.",
+            "difficulty": "easy"
           }
         }
       ],
@@ -3069,7 +3222,8 @@
         "sentence": {
           "written": "大学の 休みは 何週間 ありますか。",
           "reading": "だいがくの やすみは なんしゅうかん ありますか。",
-          "meaning": "¿Cuántas semanas de vacaciones tiene la universidad?"
+          "meaning": "¿Cuántas semanas de vacaciones tiene la universidad?",
+          "difficulty": "easy"
         }
       },
       "notes": []
@@ -3102,7 +3256,8 @@
           "sentence": {
             "written": "一か月 日本を 旅行しました。",
             "reading": "いっかげつ にほんを りょこうしました。",
-            "meaning": "Viajé un mes por Japón."
+            "meaning": "Viajé un mes por Japón.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3120,7 +3275,8 @@
           "sentence": {
             "written": "大学の 休みは 二か月 あります。",
             "reading": "だいがくの やすみは にかげつ あります。",
-            "meaning": "Las vacaciones de la universidad duran dos meses."
+            "meaning": "Las vacaciones de la universidad duran dos meses.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3138,7 +3294,8 @@
           "sentence": {
             "written": "ともだちの 赤ちゃんは 三か月です。",
             "reading": "ともだちの あかちゃんは さんかげつです。",
-            "meaning": "El bebé de mi amiga tiene tres meses."
+            "meaning": "El bebé de mi amiga tiene tres meses.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3156,7 +3313,8 @@
           "sentence": {
             "written": "四か月 日本で しごとを しました。",
             "reading": "よんかげつ にほんで しごとを しました。",
-            "meaning": "Trabajé cuatro meses en Japón."
+            "meaning": "Trabajé cuatro meses en Japón.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3174,7 +3332,8 @@
           "sentence": {
             "written": "旅行の 準備に 五か月 かかりました。",
             "reading": "りょこうの じゅんびに ごかげつ かかりました。",
-            "meaning": "Preparar el viaje me llevó cinco meses."
+            "meaning": "Preparar el viaje me llevó cinco meses.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3192,7 +3351,8 @@
           "sentence": {
             "written": "うちの 子犬は 六か月です。",
             "reading": "うちの こいぬは ろっかげつです。",
-            "meaning": "Nuestro cachorro tiene seis meses."
+            "meaning": "Nuestro cachorro tiene seis meses.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3210,7 +3370,8 @@
           "sentence": {
             "written": "七か月 日本ごの 授業に 行きました。",
             "reading": "ななかげつ にほんごの じゅぎょうに いきました。",
-            "meaning": "Fui a clases de japonés durante siete meses."
+            "meaning": "Fui a clases de japonés durante siete meses.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3228,7 +3389,8 @@
           "sentence": {
             "written": "八か月 運動を しました。",
             "reading": "はっかげつ うんどうを しました。",
-            "meaning": "Hice ejercicio durante ocho meses."
+            "meaning": "Hice ejercicio durante ocho meses.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3246,7 +3408,8 @@
           "sentence": {
             "written": "九か月 日本ごを 勉強しました。",
             "reading": "きゅうかげつ にほんごを べんきょうしました。",
-            "meaning": "Estudié japonés durante nueve meses."
+            "meaning": "Estudié japonés durante nueve meses.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3265,7 +3428,8 @@
           "sentence": {
             "written": "十か月 アルバイトを しました。",
             "reading": "じゅっかげつ アルバイトを しました。",
-            "meaning": "Trabajé diez meses a tiempo parcial."
+            "meaning": "Trabajé diez meses a tiempo parcial.",
+            "difficulty": "medium"
           }
         }
       ],
@@ -3282,7 +3446,8 @@
         "sentence": {
           "written": "先生の 赤ちゃんは 何か月ですか。",
           "reading": "せんせいの あかちゃんは なんかげつですか。",
-          "meaning": "¿Cuántos meses tiene el bebé de la profesora?"
+          "meaning": "¿Cuántos meses tiene el bebé de la profesora?",
+          "difficulty": "medium"
         }
       },
       "notes": [
@@ -3317,7 +3482,8 @@
           "sentence": {
             "written": "あの 白い犬は 一歳です。",
             "reading": "あの しろいいぬは いっさいです。",
-            "meaning": "Aquel perro blanco tiene un año."
+            "meaning": "Aquel perro blanco tiene un año.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3335,7 +3501,8 @@
           "sentence": {
             "written": "その 男の子は 二歳です。",
             "reading": "その おとこのこは にさいです。",
-            "meaning": "Ese niño tiene dos años."
+            "meaning": "Ese niño tiene dos años.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3351,9 +3518,10 @@
             "meaning": "un gato de tres años"
           },
           "sentence": {
-            "written": "うちの ねこは 三歳です。",
-            "reading": "うちの ねこは さんさいです。",
-            "meaning": "Nuestro gato tiene tres años."
+            "written": "わたしの ねこは 三歳です。",
+            "reading": "わたしの ねこは さんさいです。",
+            "meaning": "Mi gato tiene tres años.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3371,7 +3539,8 @@
           "sentence": {
             "written": "その うさぎは 四歳です。",
             "reading": "その うさぎは よんさいです。",
-            "meaning": "Ese conejo tiene cuatro años."
+            "meaning": "Ese conejo tiene cuatro años.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3389,7 +3558,8 @@
           "sentence": {
             "written": "ともだちの 子どもは 五歳です。",
             "reading": "ともだちの こどもは ごさいです。",
-            "meaning": "El hijo de mi amigo tiene cinco años."
+            "meaning": "El hijo de mi amigo tiene cinco años.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3407,7 +3577,8 @@
           "sentence": {
             "written": "あの 一年生は 六歳です。",
             "reading": "あの いちねんせいは ろくさいです。",
-            "meaning": "Aquel alumno de primer curso tiene seis años."
+            "meaning": "Aquel alumno de primer curso tiene seis años.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3425,7 +3596,8 @@
           "sentence": {
             "written": "いもうとは らい月 七歳です。",
             "reading": "いもうとは らいげつ ななさいです。",
-            "meaning": "Mi hermana pequeña cumple siete años el mes que viene."
+            "meaning": "Mi hermana pequeña cumple siete años el mes que viene.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3443,7 +3615,8 @@
           "sentence": {
             "written": "この かめは 八歳です。",
             "reading": "この かめは はっさいです。",
-            "meaning": "Esta tortuga tiene ocho años."
+            "meaning": "Esta tortuga tiene ocho años.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3461,7 +3634,8 @@
           "sentence": {
             "written": "おとうとは 今年 九歳です。",
             "reading": "おとうとは ことし きゅうさいです。",
-            "meaning": "Mi hermano menor cumple nueve años este año."
+            "meaning": "Mi hermano menor cumple nueve años este año.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3480,7 +3654,8 @@
           "sentence": {
             "written": "わたしの いもうとは 十歳です。",
             "reading": "わたしの いもうとは じゅっさいです。",
-            "meaning": "Mi hermana menor tiene diez años."
+            "meaning": "Mi hermana menor tiene diez años.",
+            "difficulty": "easy"
           }
         }
       ],
@@ -3497,7 +3672,8 @@
         "sentence": {
           "written": "おこさんは 何歳から 日本ごを 勉強しましたか。",
           "reading": "おこさんは なんさいから にほんごを べんきょうしましたか。",
-          "meaning": "¿Desde qué edad estudió japonés su hijo?"
+          "meaning": "¿Desde qué edad estudió japonés su hijo?",
+          "difficulty": "medium"
         }
       },
       "notes": [
@@ -3533,7 +3709,8 @@
           "sentence": {
             "written": "一月 一日に 家族と 会います。",
             "reading": "いちがつ ついたちに かぞくと あいます。",
-            "meaning": "El 1 de enero veo a mi familia."
+            "meaning": "El 1 de enero veo a mi familia.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3551,7 +3728,8 @@
           "sentence": {
             "written": "二月 二日に 会いましょう。",
             "reading": "にがつ ふつかに あいましょう。",
-            "meaning": "Quedemos el 2 de febrero."
+            "meaning": "Quedemos el 2 de febrero.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3569,7 +3747,8 @@
           "sentence": {
             "written": "三月 三日は ひなまつりです。",
             "reading": "さんがつ みっかは ひなまつりです。",
-            "meaning": "El 3 de marzo es la fiesta de las niñas."
+            "meaning": "El 3 de marzo es la fiesta de las niñas.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3587,7 +3766,8 @@
           "sentence": {
             "written": "四月 四日は ひまです。",
             "reading": "しがつ よっかは ひまです。",
-            "meaning": "El 4 de abril estoy libre."
+            "meaning": "El 4 de abril estoy libre.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3605,7 +3785,8 @@
           "sentence": {
             "written": "五月 五日は こどもの ひです。",
             "reading": "ごがつ いつかは こどもの ひです。",
-            "meaning": "El 5 de mayo es el Día de los Niños."
+            "meaning": "El 5 de mayo es el Día de los Niños.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3623,7 +3804,8 @@
           "sentence": {
             "written": "六月 六日に 試験が あります。",
             "reading": "ろくがつ むいかに しけんが あります。",
-            "meaning": "El 6 de junio tengo un examen."
+            "meaning": "El 6 de junio tengo un examen.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3641,7 +3823,8 @@
           "sentence": {
             "written": "七月 七日は たなばたです。",
             "reading": "しちがつ なのかは たなばたです。",
-            "meaning": "El 7 de julio es Tanabata."
+            "meaning": "El 7 de julio es Tanabata.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3659,7 +3842,8 @@
           "sentence": {
             "written": "八月 八日の よるに でんわを かけます。",
             "reading": "はちがつ ようかの よるに でんわを かけます。",
-            "meaning": "Te llamo la noche del 8 de agosto."
+            "meaning": "Te llamo la noche del 8 de agosto.",
+            "difficulty": "medium"
           }
         },
         {
@@ -3677,7 +3861,8 @@
           "sentence": {
             "written": "九月 九日に ともだちと 会います。",
             "reading": "くがつ ここのかに ともだちと あいます。",
-            "meaning": "El 9 de septiembre quedo con un amigo."
+            "meaning": "El 9 de septiembre quedo con un amigo.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3695,7 +3880,8 @@
           "sentence": {
             "written": "十月 十日から 休みです。",
             "reading": "じゅうがつ とおかから やすみです。",
-            "meaning": "Las vacaciones empiezan el 10 de octubre."
+            "meaning": "Las vacaciones empiezan el 10 de octubre.",
+            "difficulty": "easy"
           }
         },
         {
@@ -3713,7 +3899,8 @@
           "sentence": {
             "written": "十一月 十一日に ともだちの うちへ 行きます。",
             "reading": "じゅういちがつ じゅういちにちに ともだちの うちへ いきます。",
-            "meaning": "El 11 de noviembre voy a casa de un amigo."
+            "meaning": "El 11 de noviembre voy a casa de un amigo.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3731,7 +3918,8 @@
           "sentence": {
             "written": "十二月 十二日は ははの たん生日です。",
             "reading": "じゅうにがつ じゅうににちは ははの たんじょうびです。",
-            "meaning": "El 12 de diciembre es el cumpleaños de mi madre."
+            "meaning": "El 12 de diciembre es el cumpleaños de mi madre.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3749,7 +3937,8 @@
           "sentence": {
             "written": "一月 十三日は 金よう日です。",
             "reading": "いちがつ じゅうさんにちは きんようびです。",
-            "meaning": "El 13 de enero es viernes."
+            "meaning": "El 13 de enero es viernes.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3767,7 +3956,8 @@
           "sentence": {
             "written": "二月 十四日に チョコレートを あげます。",
             "reading": "にがつ じゅうよっかに チョコレートを あげます。",
-            "meaning": "El 14 de febrero se regala chocolate."
+            "meaning": "El 14 de febrero se regala chocolate.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3785,7 +3975,8 @@
           "sentence": {
             "written": "三月 十五日に 日本へ 行きます。",
             "reading": "さんがつ じゅうごにちに にほんへ いきます。",
-            "meaning": "El 15 de marzo me voy a Japón."
+            "meaning": "El 15 de marzo me voy a Japón.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3803,7 +3994,8 @@
           "sentence": {
             "written": "試験は 四月 十六日に 終わります。",
             "reading": "しけんは しがつ じゅうろくにちに おわります。",
-            "meaning": "Los exámenes terminan el 16 de abril."
+            "meaning": "Los exámenes terminan el 16 de abril.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3821,7 +4013,8 @@
           "sentence": {
             "written": "五月 十七日に パーティーを します。",
             "reading": "ごがつ じゅうしちにちに パーティーを します。",
-            "meaning": "El 17 de mayo hacemos una fiesta."
+            "meaning": "El 17 de mayo hacemos una fiesta.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3839,7 +4032,8 @@
           "sentence": {
             "written": "六月 十八日は 休みです。",
             "reading": "ろくがつ じゅうはちにちは やすみです。",
-            "meaning": "El 18 de junio es fiesta."
+            "meaning": "El 18 de junio es fiesta.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3857,7 +4051,8 @@
           "sentence": {
             "written": "七月 十九日に 先生と 会います。",
             "reading": "しちがつ じゅうくにちに せんせいと あいます。",
-            "meaning": "El 19 de julio quedo con la profesora."
+            "meaning": "El 19 de julio quedo con la profesora.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3875,7 +4070,8 @@
           "sentence": {
             "written": "八月 二十日は わたしの たん生日です。",
             "reading": "はちがつ はつかは わたしの たんじょうびです。",
-            "meaning": "El 20 de agosto es mi cumpleaños."
+            "meaning": "El 20 de agosto es mi cumpleaños.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3893,7 +4089,8 @@
           "sentence": {
             "written": "九月 二十一日に 旅行から 帰ります。",
             "reading": "くがつ にじゅういちにちに りょこうから かえります。",
-            "meaning": "Vuelvo del viaje el 21 de septiembre."
+            "meaning": "Vuelvo del viaje el 21 de septiembre.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3911,7 +4108,8 @@
           "sentence": {
             "written": "十月 二十二日まで 日本に います。",
             "reading": "じゅうがつ にじゅうににちまで にほんに います。",
-            "meaning": "Estoy en Japón hasta el 22 de octubre."
+            "meaning": "Estoy en Japón hasta el 22 de octubre.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3929,7 +4127,8 @@
           "sentence": {
             "written": "十一月 二十三日は 休日です。",
             "reading": "じゅういちがつ にじゅうさんにちは きゅうじつです。",
-            "meaning": "El 23 de noviembre es festivo."
+            "meaning": "El 23 de noviembre es festivo.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3947,7 +4146,8 @@
           "sentence": {
             "written": "十二月 二十四日に ケーキを 買います。",
             "reading": "じゅうにがつ にじゅうよっかに ケーキを かいます。",
-            "meaning": "El 24 de diciembre compro un pastel."
+            "meaning": "El 24 de diciembre compro un pastel.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3965,7 +4165,8 @@
           "sentence": {
             "written": "十二月 二十五日は クリスマスです。",
             "reading": "じゅうにがつ にじゅうごにちは クリスマスです。",
-            "meaning": "El 25 de diciembre es Navidad."
+            "meaning": "El 25 de diciembre es Navidad.",
+            "difficulty": "hard"
           }
         },
         {
@@ -3983,7 +4184,8 @@
           "sentence": {
             "written": "二月 二十六日に くにへ 帰ります。",
             "reading": "にがつ にじゅうろくにちに くにへ かえります。",
-            "meaning": "El 26 de febrero vuelvo a mi país."
+            "meaning": "El 26 de febrero vuelvo a mi país.",
+            "difficulty": "hard"
           }
         },
         {
@@ -4001,7 +4203,8 @@
           "sentence": {
             "written": "三月 二十七日に 図書館で 本を かります。",
             "reading": "さんがつ にじゅうしちにちに としょかんで ほんを かります。",
-            "meaning": "El 27 de marzo saco un libro de la biblioteca."
+            "meaning": "El 27 de marzo saco un libro de la biblioteca.",
+            "difficulty": "hard"
           }
         },
         {
@@ -4019,7 +4222,8 @@
           "sentence": {
             "written": "二月は 二十八日まで あります。",
             "reading": "にがつは にじゅうはちにちまで あります。",
-            "meaning": "Febrero tiene 28 días."
+            "meaning": "Febrero tiene 28 días.",
+            "difficulty": "hard"
           }
         },
         {
@@ -4037,7 +4241,8 @@
           "sentence": {
             "written": "五月 二十九日に コンサートへ 行きます。",
             "reading": "ごがつ にじゅうくにちに コンサートへ いきます。",
-            "meaning": "El 29 de mayo voy a un concierto."
+            "meaning": "El 29 de mayo voy a un concierto.",
+            "difficulty": "hard"
           }
         },
         {
@@ -4055,7 +4260,8 @@
           "sentence": {
             "written": "六月 三十日に 宿題を 出します。",
             "reading": "ろくがつ さんじゅうにちに しゅくだいを だします。",
-            "meaning": "El 30 de junio entrego los deberes."
+            "meaning": "El 30 de junio entrego los deberes.",
+            "difficulty": "hard"
           }
         },
         {
@@ -4073,7 +4279,8 @@
           "sentence": {
             "written": "十二月 三十一日は おおみそかです。",
             "reading": "じゅうにがつ さんじゅういちにちは おおみそかです。",
-            "meaning": "El 31 de diciembre es Nochevieja."
+            "meaning": "El 31 de diciembre es Nochevieja.",
+            "difficulty": "hard"
           }
         }
       ],
@@ -4090,7 +4297,8 @@
         "sentence": {
           "written": "今日は 何月 何日ですか。",
           "reading": "きょうは なんがつ なんにちですか。",
-          "meaning": "¿Qué día es hoy?"
+          "meaning": "¿Qué día es hoy?",
+          "difficulty": "hard"
         }
       },
       "notes": [
@@ -4125,7 +4333,8 @@
           "sentence": {
             "written": "ごご 一時に 会いましょう。",
             "reading": "ごご いちじに あいましょう。",
-            "meaning": "Quedemos a la una de la tarde."
+            "meaning": "Quedemos a la una de la tarde.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4143,7 +4352,8 @@
           "sentence": {
             "written": "二時の でん車は 速いです。",
             "reading": "にじの でんしゃは はやいです。",
-            "meaning": "El tren de las dos es rápido."
+            "meaning": "El tren de las dos es rápido.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4161,7 +4371,8 @@
           "sentence": {
             "written": "三時の バスで 帰ります。",
             "reading": "さんじの バスで かえります。",
-            "meaning": "Vuelvo en el autobús de las tres."
+            "meaning": "Vuelvo en el autobús de las tres.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4179,7 +4390,8 @@
           "sentence": {
             "written": "四時の 授業は 日本ごです。",
             "reading": "よじの じゅぎょうは にほんごです。",
-            "meaning": "La clase de las cuatro es de japonés."
+            "meaning": "La clase de las cuatro es de japonés.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4197,7 +4409,8 @@
           "sentence": {
             "written": "あさ 五時に 起きました。",
             "reading": "あさ ごじに おきました。",
-            "meaning": "Me levanté a las cinco de la mañana."
+            "meaning": "Me levanté a las cinco de la mañana.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4215,7 +4428,8 @@
           "sentence": {
             "written": "うちは いつも 六時に 晩ご飯を 食べます。",
             "reading": "うちは いつも ろくじに ばんごはんを たべます。",
-            "meaning": "En casa siempre cenamos a las seis."
+            "meaning": "En casa siempre cenamos a las seis.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4233,7 +4447,8 @@
           "sentence": {
             "written": "あさごはんは 七時からです。",
             "reading": "あさごはんは しちじからです。",
-            "meaning": "El desayuno es a partir de las siete."
+            "meaning": "El desayuno es a partir de las siete.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4251,7 +4466,8 @@
           "sentence": {
             "written": "よる 八時に うちへ 帰ります。",
             "reading": "よる はちじに うちへ かえります。",
-            "meaning": "Vuelvo a casa a las ocho de la noche."
+            "meaning": "Vuelvo a casa a las ocho de la noche.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4269,7 +4485,8 @@
           "sentence": {
             "written": "九時の ひこうきで 日本へ 行きます。",
             "reading": "くじの ひこうきで にほんへ いきます。",
-            "meaning": "Voy a Japón en el avión de las nueve."
+            "meaning": "Voy a Japón en el avión de las nueve.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4287,7 +4504,8 @@
           "sentence": {
             "written": "休憩は 十時からです。",
             "reading": "きゅうけいは じゅうじからです。",
-            "meaning": "La pausa es a partir de las diez."
+            "meaning": "La pausa es a partir de las diez.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4305,7 +4523,8 @@
           "sentence": {
             "written": "ごぜん 十一時に 銀行へ 行きます。",
             "reading": "ごぜん じゅういちじに ぎんこうへ いきます。",
-            "meaning": "Voy al banco a las once de la mañana."
+            "meaning": "Voy al banco a las once de la mañana.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4323,7 +4542,8 @@
           "sentence": {
             "written": "よる 十二時に 寝ました。",
             "reading": "よる じゅうにじに ねました。",
-            "meaning": "Me acosté a las doce de la noche."
+            "meaning": "Me acosté a las doce de la noche.",
+            "difficulty": "medium"
           }
         }
       ],
@@ -4340,7 +4560,8 @@
         "sentence": {
           "written": "日本は 今 何時ですか。",
           "reading": "にほんは いま なんじですか。",
-          "meaning": "¿Qué hora es ahora en Japón?"
+          "meaning": "¿Qué hora es ahora en Japón?",
+          "difficulty": "medium"
         }
       },
       "notes": [
@@ -4376,7 +4597,8 @@
           "sentence": {
             "written": "でんわは 一分で 終わりました。",
             "reading": "でんわは いっぷんで おわりました。",
-            "meaning": "La llamada duró un minuto."
+            "meaning": "La llamada duró un minuto.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4394,7 +4616,8 @@
           "sentence": {
             "written": "二分 休みましょう。",
             "reading": "にふん やすみましょう。",
-            "meaning": "Descansemos dos minutos."
+            "meaning": "Descansemos dos minutos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4412,7 +4635,8 @@
           "sentence": {
             "written": "その ダンスは 三分です。",
             "reading": "その ダンスは さんぷんです。",
-            "meaning": "Ese baile dura tres minutos."
+            "meaning": "Ese baile dura tres minutos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4430,7 +4654,8 @@
           "sentence": {
             "written": "この うたは 四分です。",
             "reading": "この うたは よんぷんです。",
-            "meaning": "Esta canción dura cuatro minutos."
+            "meaning": "Esta canción dura cuatro minutos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4448,7 +4673,8 @@
           "sentence": {
             "written": "授業の 休憩は 五分です。",
             "reading": "じゅぎょうの きゅうけいは ごふんです。",
-            "meaning": "La pausa de la clase es de cinco minutos."
+            "meaning": "La pausa de la clase es de cinco minutos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4466,7 +4692,8 @@
           "sentence": {
             "written": "でん車は 十時 六分に 来ます。",
             "reading": "でんしゃは じゅうじ ろっぷんに きます。",
-            "meaning": "El tren llega a las diez y seis."
+            "meaning": "El tren llega a las diez y seis.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4484,7 +4711,8 @@
           "sentence": {
             "written": "書き取りは 七分です。",
             "reading": "かきとりは ななふんです。",
-            "meaning": "El dictado dura siete minutos."
+            "meaning": "El dictado dura siete minutos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4503,7 +4731,8 @@
           "sentence": {
             "written": "子どもと 八分の えいがを 見ました。",
             "reading": "こどもと はっぷんの えいがを みました。",
-            "meaning": "Vi una película de ocho minutos con mi hijo."
+            "meaning": "Vi una película de ocho minutos con mi hijo.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4521,7 +4750,8 @@
           "sentence": {
             "written": "今 ごご 一時 九分です。",
             "reading": "いま ごご いちじ きゅうふんです。",
-            "meaning": "Ahora es la una y nueve de la tarde."
+            "meaning": "Ahora es la una y nueve de la tarde.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4540,7 +4770,8 @@
           "sentence": {
             "written": "まい日 十分 宿題を します。",
             "reading": "まいにち じゅっぷん しゅくだいを します。",
-            "meaning": "Cada día hago diez minutos de deberes."
+            "meaning": "Cada día hago diez minutos de deberes.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4558,7 +4789,8 @@
           "sentence": {
             "written": "三時 十五分に えきで 会いましょう。",
             "reading": "さんじ じゅうごふんに えきで あいましょう。",
-            "meaning": "Quedemos en la estación a las tres y cuarto."
+            "meaning": "Quedemos en la estación a las tres y cuarto.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4577,7 +4809,8 @@
           "sentence": {
             "written": "試験は 二十分でした。",
             "reading": "しけんは にじゅっぷんでした。",
-            "meaning": "El examen duró veinte minutos."
+            "meaning": "El examen duró veinte minutos.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4596,7 +4829,8 @@
           "sentence": {
             "written": "ひる休みは 三十分です。",
             "reading": "ひるやすみは さんじゅっぷんです。",
-            "meaning": "La pausa del mediodía es de media hora."
+            "meaning": "La pausa del mediodía es de media hora.",
+            "difficulty": "medium"
           }
         }
       ],
@@ -4613,7 +4847,8 @@
         "sentence": {
           "written": "うちから えきまで 何分ですか。",
           "reading": "うちから えきまで なんぷんですか。",
-          "meaning": "¿Cuántos minutos hay de casa a la estación?"
+          "meaning": "¿Cuántos minutos hay de casa a la estación?",
+          "difficulty": "medium"
         }
       },
       "notes": [
@@ -4650,7 +4885,8 @@
           "sentence": {
             "written": "この ペンは 百円です。",
             "reading": "この ペンは ひゃくえんです。",
-            "meaning": "Este bolígrafo cuesta cien yenes."
+            "meaning": "Este bolígrafo cuesta cien yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -4668,7 +4904,8 @@
           "sentence": {
             "written": "コーヒーは 二百円です。",
             "reading": "コーヒーは にひゃくえんです。",
-            "meaning": "El café cuesta doscientos yenes."
+            "meaning": "El café cuesta doscientos yenes.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4686,7 +4923,8 @@
           "sentence": {
             "written": "パンを 三百円で 買いました。",
             "reading": "パンを さんびゃくえんで かいました。",
-            "meaning": "Compré pan por trescientos yenes."
+            "meaning": "Compré pan por trescientos yenes.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4704,7 +4942,8 @@
           "sentence": {
             "written": "でん車で 四百円 かかります。",
             "reading": "でんしゃで よんひゃくえん かかります。",
-            "meaning": "En tren cuesta cuatrocientos yenes."
+            "meaning": "En tren cuesta cuatrocientos yenes.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4722,7 +4961,8 @@
           "sentence": {
             "written": "五百円 ありますか。",
             "reading": "ごひゃくえん ありますか。",
-            "meaning": "¿Tienes quinientos yenes?"
+            "meaning": "¿Tienes quinientos yenes?",
+            "difficulty": "medium"
           }
         },
         {
@@ -4740,7 +4980,8 @@
           "sentence": {
             "written": "この 本は 六百円でした。",
             "reading": "この ほんは ろっぴゃくえんでした。",
-            "meaning": "Este libro costó seiscientos yenes."
+            "meaning": "Este libro costó seiscientos yenes.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4758,7 +4999,8 @@
           "sentence": {
             "written": "ケーキは 七百円です。",
             "reading": "ケーキは ななひゃくえんです。",
-            "meaning": "El pastel cuesta setecientos yenes."
+            "meaning": "El pastel cuesta setecientos yenes.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4776,7 +5018,8 @@
           "sentence": {
             "written": "ぜんぶで 八百円です。",
             "reading": "ぜんぶで はっぴゃくえんです。",
-            "meaning": "Son ochocientos yenes en total."
+            "meaning": "Son ochocientos yenes en total.",
+            "difficulty": "medium"
           }
         },
         {
@@ -4794,7 +5037,8 @@
           "sentence": {
             "written": "ランチは 九百円です。",
             "reading": "ランチは きゅうひゃくえんです。",
-            "meaning": "El menú del mediodía cuesta novecientos yenes."
+            "meaning": "El menú del mediodía cuesta novecientos yenes.",
+            "difficulty": "medium"
           }
         }
       ],
@@ -4811,7 +5055,8 @@
         "sentence": {
           "written": "その ボールペンは 何百円でしたか。",
           "reading": "その ボールペンは なんびゃくえんでしたか。",
-          "meaning": "¿Cuántos cientos de yenes costó ese bolígrafo?"
+          "meaning": "¿Cuántos cientos de yenes costó ese bolígrafo?",
+          "difficulty": "medium"
         }
       },
       "notes": [
@@ -4847,7 +5092,8 @@
           "sentence": {
             "written": "この かさは 千円です。",
             "reading": "この かさは せんえんです。",
-            "meaning": "Este paraguas cuesta mil yenes."
+            "meaning": "Este paraguas cuesta mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -4865,7 +5111,8 @@
           "sentence": {
             "written": "この シャツは 二千円です。",
             "reading": "この シャツは にせんえんです。",
-            "meaning": "Esta camisa cuesta dos mil yenes."
+            "meaning": "Esta camisa cuesta dos mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -4883,7 +5130,8 @@
           "sentence": {
             "written": "この とけいは 三千円です。",
             "reading": "この とけいは さんぜんえんです。",
-            "meaning": "Este reloj cuesta tres mil yenes."
+            "meaning": "Este reloj cuesta tres mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -4901,7 +5149,8 @@
           "sentence": {
             "written": "コンサートは 四千円でした。",
             "reading": "コンサートは よんせんえんでした。",
-            "meaning": "El concierto costó cuatro mil yenes."
+            "meaning": "El concierto costó cuatro mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -4919,7 +5168,8 @@
           "sentence": {
             "written": "この ワインは 五千円でした。",
             "reading": "この ワインは ごせんえんでした。",
-            "meaning": "Este vino costó cinco mil yenes."
+            "meaning": "Este vino costó cinco mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -4937,7 +5187,8 @@
           "sentence": {
             "written": "靴は 六千円でした。",
             "reading": "くつは ろくせんえんでした。",
-            "meaning": "Los zapatos costaron seis mil yenes."
+            "meaning": "Los zapatos costaron seis mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -4955,7 +5206,8 @@
           "sentence": {
             "written": "晩ご飯は 七千円でした。",
             "reading": "ばんごはんは ななせんえんでした。",
-            "meaning": "La cena costó siete mil yenes."
+            "meaning": "La cena costó siete mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -4973,7 +5225,8 @@
           "sentence": {
             "written": "ジャケットは 八千円でした。",
             "reading": "ジャケットは はっせんえんでした。",
-            "meaning": "La chaqueta costó ocho mil yenes."
+            "meaning": "La chaqueta costó ocho mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -4991,7 +5244,8 @@
           "sentence": {
             "written": "かばんを 九千円で 買いました。",
             "reading": "かばんを きゅうせんえんで かいました。",
-            "meaning": "Compré un bolso por nueve mil yenes."
+            "meaning": "Compré un bolso por nueve mil yenes.",
+            "difficulty": "easy"
           }
         }
       ],
@@ -5008,7 +5262,8 @@
         "sentence": {
           "written": "あたらしい 辞書は 何千円ですか。",
           "reading": "あたらしい じしょは なんぜんえんですか。",
-          "meaning": "¿Cuántos miles de yenes cuesta el diccionario nuevo?"
+          "meaning": "¿Cuántos miles de yenes cuesta el diccionario nuevo?",
+          "difficulty": "easy"
         }
       },
       "notes": [
@@ -5043,7 +5298,8 @@
           "sentence": {
             "written": "銀行で 一万円 おろしました。",
             "reading": "ぎんこうで いちまんえん おろしました。",
-            "meaning": "Saqué diez mil yenes en el banco."
+            "meaning": "Saqué diez mil yenes en el banco.",
+            "difficulty": "medium"
           }
         },
         {
@@ -5061,7 +5317,8 @@
           "sentence": {
             "written": "コートは 二万円でした。",
             "reading": "コートは にまんえんでした。",
-            "meaning": "El abrigo costó veinte mil yenes."
+            "meaning": "El abrigo costó veinte mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -5079,7 +5336,8 @@
           "sentence": {
             "written": "あたらしい じてん車は 三万円です。",
             "reading": "あたらしい じてんしゃは さんまんえんです。",
-            "meaning": "La bicicleta nueva cuesta treinta mil yenes."
+            "meaning": "La bicicleta nueva cuesta treinta mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -5097,7 +5355,8 @@
           "sentence": {
             "written": "スマホは 四万円でした。",
             "reading": "スマホは よんまんえんでした。",
-            "meaning": "El móvil costó cuarenta mil yenes."
+            "meaning": "El móvil costó cuarenta mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -5115,7 +5374,8 @@
           "sentence": {
             "written": "カメラは 五万円でした。",
             "reading": "カメラは ごまんえんでした。",
-            "meaning": "La cámara costó cincuenta mil yenes."
+            "meaning": "La cámara costó cincuenta mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -5133,7 +5393,8 @@
           "sentence": {
             "written": "この 机は 六万円です。",
             "reading": "この つくえは ろくまんえんです。",
-            "meaning": "Este escritorio cuesta sesenta mil yenes."
+            "meaning": "Este escritorio cuesta sesenta mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -5151,7 +5412,8 @@
           "sentence": {
             "written": "あたらしい とけいは 七万円でした。",
             "reading": "あたらしい とけいは ななまんえんでした。",
-            "meaning": "El reloj nuevo costó setenta mil yenes."
+            "meaning": "El reloj nuevo costó setenta mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -5169,7 +5431,8 @@
           "sentence": {
             "written": "日本の 旅行は 八万円でした。",
             "reading": "にほんの りょこうは はちまんえんでした。",
-            "meaning": "El viaje a Japón costó ochenta mil yenes."
+            "meaning": "El viaje a Japón costó ochenta mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -5187,7 +5450,8 @@
           "sentence": {
             "written": "テレビは 九万円です。",
             "reading": "テレビは きゅうまんえんです。",
-            "meaning": "La televisión cuesta noventa mil yenes."
+            "meaning": "La televisión cuesta noventa mil yenes.",
+            "difficulty": "easy"
           }
         },
         {
@@ -5205,7 +5469,8 @@
           "sentence": {
             "written": "日本までの ひこうきは 十万円です。",
             "reading": "にほんまでの ひこうきは じゅうまんえんです。",
-            "meaning": "El vuelo a Japón cuesta cien mil yenes."
+            "meaning": "El vuelo a Japón cuesta cien mil yenes.",
+            "difficulty": "easy"
           }
         }
       ],
@@ -5222,7 +5487,8 @@
         "sentence": {
           "written": "その じてん車は 何万円でしたか。",
           "reading": "その じてんしゃは なんまんえんでしたか。",
-          "meaning": "¿Cuántas decenas de miles de yenes costó esa bicicleta?"
+          "meaning": "¿Cuántas decenas de miles de yenes costó esa bicicleta?",
+          "difficulty": "easy"
         }
       },
       "notes": [

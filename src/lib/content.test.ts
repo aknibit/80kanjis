@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { exampleForms, filterByGroupAndDifficulty, parseNavigation, parseStudyDocument, politeForm, resolveSection, sectionHref, searchContent, shuffled, loadNavigation, loadStudyDocument } from './content.ts';
-import type { StudyDocument, CounterDocument, KanaDocument, LexiconDocument } from '../content-types.ts';
+import { loadNavigation, loadStudyDocument } from './load.ts';
+import { parseNavigation, parseStudyDocument } from './validate.ts';
+import { entryBlocks, exampleForms, filterByGroupAndDifficulty, politeForm, resolveSection, sectionHref, searchContent, shuffled } from './content.ts';
+import type { StudyDocument, CounterDocument, ExampleForm, Inflection, KanaDocument, LexiconDocument } from '../content-types.ts';
 
 const root = new URL('../../public/', import.meta.url);
 const navigation = parseNavigation(await readFile(new URL('content/navigation.json', root), 'utf8'));
@@ -149,7 +151,7 @@ test('each counter form and question has a Japanese example and an everyday sent
   // 十 in the general series is read とお, and the 1st of the month ついたち, not いちにち.
   assert.equal(counters.entries.find((entry) => entry.id === 'tsu')!.forms[9].example.reading, 'とおまで かぞえる');
   assert.equal(counters.entries.find((entry) => entry.id === 'dates')!.forms[0].example.reading, 'いちがつ ついたち');
-  assert.deepEqual(hon.forms[0].sentence, { written: '鉛筆を 一本 ください。', reading: 'えんぴつを いっぽん ください。', meaning: 'Un lápiz, por favor.' });
+  assert.deepEqual(hon.forms[0].sentence, { written: '鉛筆を 一本 ください。', reading: 'えんぴつを いっぽん ください。', meaning: 'Un lápiz, por favor.', difficulty: 'medium' });
   for (const entry of counters.entries) {
     for (const item of [...entry.forms, entry.question]) {
       for (const sample of [item.example, item.sentence]) {
@@ -174,7 +176,11 @@ test('each counter form and question has a Japanese example and an everyday sent
     (data) => { delete data.entries[6].question.sentence; },
     (data) => { data.entries[6].forms[0].sentence.written = '鉛筆を 二本 貸して ください。'; },
     (data) => { data.entries[6].forms[0].sentence.reading = 'えんぴつを いっぽん ください'; },
-    (data) => { data.entries[6].forms[0].sentence = { ...data.entries[6].forms[0].example }; },
+    (data) => { data.entries[6].forms[0].sentence = { ...data.entries[6].forms[0].example, difficulty: 'medium' }; },
+    // The sentence says how hard it is; the example, which is not one, does not.
+    (data) => { delete data.entries[6].forms[0].sentence.difficulty; },
+    (data) => { data.entries[6].question.sentence.difficulty = 'fácil'; },
+    (data) => { data.entries[6].forms[0].example.difficulty = 'medium'; },
   ];
   for (const change of changes) {
     const data = structuredClone(counters); change(data);
@@ -340,6 +346,23 @@ test('verbs open with the 20 essential verbs, in study order', () => {
   assert.throws(() => parseStudyDocument(JSON.stringify(wrongForm)), /no termina con su forma/);
 });
 
+test('the blocks of an example that say its entry are the form that closes it, or the word itself', () => {
+  const said = (written: string, sentence: string, ...rest: [ExampleForm, Inflection] | []) => [...entryBlocks(written, { written: sentence, form: rest[0] }, rest[1])].reverse();
+  assert.deepEqual(said('起きます', '日よう日は ひるに 起きました。', 'past-affirmative', 'verb'), ['起きました。']);
+  assert.deepEqual(said('写真を撮ります', '教室で 写真を 撮りません。', 'present-negative', 'verb'), ['写真を', '撮りません。']);
+  assert.deepEqual(said('静か', 'あの レストランは 静かでは ありません。', 'present-negative', 'na-adjective'), ['静かでは', 'ありません。']);
+  assert.deepEqual(said('いい／よい', '天気は よくなかったです。', 'past-negative', 'i-adjective'), ['よくなかったです。']);
+  assert.deepEqual(said('とても', 'きのうの パイは とても おいしかったです。'), ['とても']);
+  // Every example of the site shows its entry.
+  for (const id of ['verbs', 'modifiers']) {
+    const data = documents.get(id) as LexiconDocument;
+    const inflections = new Map(data.groups.map((group) => [group.id, group.inflection]));
+    for (const entry of data.entries) {
+      for (const example of entry.examples!) assert.ok(entryBlocks(entry.written, example, inflections.get(entry.group)).size > 0, example.written);
+    }
+  }
+});
+
 test('polite forms follow the course: く/かった for い adjectives, ではありません/でした for な, and いい from よい', () => {
   assert.deepEqual(exampleForms.map((form) => politeForm('楽しい', 'i-adjective', form)),
     ['楽しいです', '楽しかったです', '楽しくないです', '楽しくなかったです']);
@@ -429,6 +452,9 @@ test('malformed study data, broken references and inconsistent readings fail bef
     (data) => { data.entries[0].examples[0].reading = data.entries[0].examples[0].written; },
     (data) => { data.entries[0].examples[0].meaning = ' '; },
     (data) => { data.entries[0].examples[0].romaji = 'kyuujitsu'; },
+    (data) => { delete data.entries[0].examples[0].difficulty; },
+    (data) => { data.entries[0].examples[0].difficulty = null; },
+    (data) => { data.guides[0].examples[0].difficulty = 'easy'; },
     (data) => { data.entries[0].examples[0] = { ...data.entries[1].examples[0] }; },
   ];
   for (const change of changes) {
@@ -462,5 +488,5 @@ test('loaders request only relative canonical files and reject missing or wrong 
   fetch.mock.mockImplementation(async () => new Response('', { status: 404 }));
   await assert.rejects(() => loadNavigation(), /cargar el contenido/);
   fetch.mock.mockImplementation(async () => new Response(JSON.stringify(kana)));
-  await assert.rejects(() => loadStudyDocument(verbsSection), /tipo de sección/);
+  await assert.rejects(() => loadStudyDocument(verbsSection), /esta versión/);
 });

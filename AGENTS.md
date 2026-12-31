@@ -1,8 +1,22 @@
 # AGENTS.md
 
-Reglas para modificar este repositorio. 80kanjis es una web estática (TypeScript y Vite, sin framework) publicada en GitHub Pages. Qué hace cada función está en [README.md](README.md); el formato del contenido, en [CONTENIDO.md](CONTENIDO.md). `CLAUDE.md` es un enlace a este archivo.
+Reglas para modificar 80kanjis, una web estática (TypeScript y Vite, sin framework) publicada en GitHub Pages. `CLAUDE.md` es un enlace a este archivo.
 
-**Cómo se escribe este archivo.** Cada regla dice qué hacer, dónde y con qué valor, en una o dos frases. Aquí solo va lo que hay que cumplir y no se deduce del código: nada de fechas, historia, alternativas descartadas ni descripciones de funciones. Al cambiar algo, edita su regla en lugar de añadir otra, y borra la que ya no se aplique. Tamaño máximo: 16 KB.
+## Dónde se escribe cada cosa
+
+| Qué | Dónde |
+| --- | --- |
+| Qué hace cada función | [README.md](README.md) |
+| Formato, nivel y dificultad del contenido | [CONTENIDO.md](CONTENIDO.md) |
+| De dónde salió el contenido y qué se decidió en cada revisión, con su fecha | [CONTENIDO-HISTORIAL.md](CONTENIDO-HISTORIAL.md) |
+| Cómo se usa y se corrige un generador | La cabecera de su script, en `scripts/` |
+| Por qué una línea es como es | Un comentario a su lado |
+| Lo que se puede comprobar | Un test o `scripts/check-*` |
+| Una decisión que hay que respetar y que nada de lo anterior recoge | Este archivo |
+
+- Una regla dice qué hacer y con qué valor, en una o dos frases. Lleva el motivo solo si sin él parece un error. Sin fechas, historia ni descripciones.
+- Al cambiar algo, edita su regla en lugar de añadir otra. Bórrala si ya no se aplica o si pasa a vigilarla una comprobación.
+- Tamaño máximo: 12 KB. Si no cabe, lleva reglas a su sitio de la tabla; no aprietes las frases.
 
 ## Antes de dar un cambio por terminado
 
@@ -11,9 +25,10 @@ npm run check:content
 npm test
 npm run build
 npm run check:build
+npm run test:e2e
 ```
 
-- Las cuatro tienen que pasar. Si una falla, corrige la causa, no la comprobación. Si no puedes ejecutar alguna, dilo.
+- Las cinco tienen que pasar. Si una falla, corrige la causa, no la comprobación. Si no puedes ejecutar alguna, dilo.
 - Si el cambio se ve, míralo en el navegador: escritorio y 320, 375 y 430 px con emulación táctil, en claro y en oscuro, con teclado y con movimiento reducido.
 - Actualiza README.md si cambia una función, y la ventana de ayuda (`src/about-dialog.ts`) si la explica.
 
@@ -24,151 +39,89 @@ npm run check:build
 
 ## Contenido
 
-- **Nivel (lo pide la profesora):** frases y ejemplos solo usan estructuras de las lecciones 1 a 10 de *Minna no Nihongo*. Se permite además lo que ya trae el material importado, el pasado de adjetivos y nombres, には, にも, に de finalidad y de lugar, まだ con negativa y の sencillo. No uses あなた. La lista completa está en el punto 11 de «Editar o añadir entradas» de CONTENIDO.md. Ningún chequeo lo comprueba: revisa a mano cada frase nueva.
+- **Frases y ejemplos:** solo estructuras de las lecciones 1 a 10 de *Minna no Nihongo*, con las excepciones del punto 11 de «Editar o añadir entradas» de CONTENIDO.md, y sin あなた. Lo pide la profesora y ningún chequeo lo comprueba: revisa a mano cada frase nueva.
+- **Bloques:** 12 caracteres como máximo, con el punto; con más, las casillas miden menos de 20 px a 320 px de ancho. Los adjetivos な se escriben `では ありません`, con espacio.
 - No inventes caracteres ni escribas de memoria un orden de trazos o una lectura.
-- Confirma los archivos generados junto con lo que los cambia:
+- Entrega los archivos generados junto con lo que los cambia. Antes de usar o modificar un generador, lee la cabecera de su script:
 
 | Si cambias | Ejecuta |
 | --- | --- |
-| Una palabra o frase con audio, su lectura, el `id` de su entrada o el `value` o `form` que le da nombre | `npm run audio` |
+| Una palabra o frase con audio, su lectura, el `id` de su entrada o el `value` o `form` que le da nombre | `npm run audio` y `npm run audio:listen -- --fix` |
 | Una palabra, un contador o un kana nuevo | `npm run strokes` |
-| Los kanji de `collection.json` | `npm run strokes`, y añade sus seis frases |
+| Los kanji de `collection.json` | `npm run strokes`; añade sus seis frases y revisa `total` en `src/home-intro.ts` |
 | Texto con un carácter nuevo, en `public/` o en `src/` | `npm run fonts` |
 | El sello, sus colores o las fuentes | `npm run icons` |
-
-- Los textos de la portada (80, 240, tres palabras, seis frases) están escritos a mano en `src/home-intro.ts`: cámbialos si cambia la colección.
 
 ## Arquitectura
 
 | Archivo | Qué contiene |
 | --- | --- |
-| `src/main.ts` | Lo que permanece toda la visita: cabecera, menú, buscador, dificultad, reproductor y ventanas de los kanji. También el cambio de sección |
-| `src/view.ts` | El contrato `View` que cumple cada sección |
-| `src/kanji-page.ts`, `src/content-ui.ts` | La portada y las demás secciones |
-| `src/search-bar.ts`, `src/home-intro.ts` | El panel del buscador y la presentación que muestra vacío en la portada |
-| `src/lib/related.ts`, `src/search-related.ts` | La hoja de resultados: qué sale y cómo se dibuja |
-| `src/kanji-ui.ts`, `src/kanji-writing.ts` | La ventana y la vista a pantalla completa de un kanji, y su escritura trazo a trazo |
+| `src/main.ts` | Lo que permanece toda la visita (cabecera, menú, buscador, dificultad, reproductor, ventanas de los kanji) y el cambio de sección |
+| `src/view.ts` | El contrato que cumple cada sección: `src/kanji-page.ts` es la portada y `src/content-ui.ts`, las demás |
+| `src/lib/related.ts`, `src/search-related.ts` | La hoja de resultados del buscador: qué sale y cómo se dibuja |
+| `src/lib/sentence-words.ts` | Qué palabras usa una frase, leída con su lectura |
+| `src/lib/word-guide.ts`, `src/word-card.ts` | La tarjeta de una palabra, al señalar sus casillas, y su ventana táctil: qué dice y cómo se dibuja |
+| `src/paper.ts`, `src/sentence-ui.ts` | Cómo se dibujan una palabra y una frase en toda la web |
+| `src/drop-down.ts` | El desplegable: el de dificultad y el de categoría de cada sección |
+| `src/view-bar.ts`, `src/view-stack.ts` | Las dos vistas a pantalla completa, la del kanji y la de la palabra: su barra, y cuál va sobre cuál |
 | `src/lib/` | Lógica sin DOM, con sus tests al lado (añade los nuevos a `test` en `package.json`) |
 
-- Usa lo que ya existe: un solo buscador, un desplegable de dificultad, un reproductor y una ventana de kanji para toda la web. No crees otros en una sección.
-- Una sección no escucha eventos de `window` ni de `document`, y en `hide()` cancela sus temporizadores: si no, siguen vivos al salir de ella.
-- Todo lo que cambia lo que se ve va en la dirección: `section`, `q`, `difficulty`, `group`, `mode`, `kanji`, `word`. Abrir una vista añade una entrada al historial; moverse dentro de ella la sustituye.
-- El navegador solo guarda `80kanjis-theme`, `80kanjis-difficulty` y `80kanjis-flashcards`; `check:build` lo vigila. Guardar algo más es una decisión de producto: pregunta.
+- Hay un solo buscador, un desplegable de dificultad, un reproductor y una ventana de kanji para toda la web. No crees otros en una sección.
+- `check:content`, el buscador y la tarjeta de una palabra leen las frases con la misma lógica, `readSentence()`. No busques una palabra en una frase por sus caracteres: 今 no está en 今日.
+- Lo que distingue a una sección (su audio, su presentación) se declara en `navigation.json`, no con su `id` en el código.
+- Una sección no escucha eventos de `window` ni de `document`, y en `hide()` cancela sus temporizadores.
+- Todo lo que cambia lo que se ve va en la dirección: `section`, `q`, `difficulty`, `group`, `mode`, `kanji`, `word`. Abrir una vista añade una entrada al historial, también desde otra igual; pasar con sus flechas la sustituye. `kanji` y `word` van en el orden en que se abrieron, y «Volver a…» nombra siempre lo que hay debajo; el 八 de la barra va directo a la página.
+- El navegador solo guarda `80kanjis-theme`, `80kanjis-difficulty`, `80kanjis-flashcards` y `80kanjis-help`. El tema y las ayudas no van en la dirección. Guardar algo más es una decisión de producto: pregunta.
+- Los tests de `related.ts` usan el contenido real: si cambias el orden de los resultados, revisa qué búsquedas cambian antes de tocar un test.
 
 ## Rendimiento
 
-- **Sin dependencias en el navegador:** `package.json` solo tiene `devDependencies`.
-- **Nada de terceros:** ni CDN, ni Google Fonts, ni `@import` en el CSS. Las fuentes viven en `src/fonts/` y los iconos en `src/icons/`, nunca en `public/`, para que lleven hash.
-- **`index.html` precarga solo** `content/navigation.json`, `collection.json` y DM Sans. Si cambia una ruta, cámbiala también en `scripts/check-build.mjs`.
-- **Cada `fetch` coincide con su preload:** URL relativa a `document.baseURI`, sin parámetros y sin opciones `cache`, `mode` ni `credentials`. Si no, se descarga dos veces.
-- **Sin peticiones en cadena:** lo que hace falta al cargar se pide a la vez en `boot()`. Lo demás, al usarlo: una sección al señalarla, las frases y los trazos al abrir un kanji, la hoja del buscador al enfocar la caja y el audio al pulsarlo.
-- Si un cambio aumenta de forma apreciable estos tamaños, dilo y justifícalo:
-
-| Archivo | Tamaño |
-| --- | --- |
-| JS inicial (gzip) | 34 KB |
-| CSS (gzip) | 20 KB |
-| Hoja del buscador (gzip, aparte) | 14 KB |
-| `dm-sans.woff2`, `noto-sans-jp.woff2`, `noto-serif-jp.woff2` | 21, 84 y 196 KB |
-
-- GitHub Pages guarda los archivos 10 minutos: tras publicar, puede verse el contenido anterior ese tiempo.
+- Sin dependencias en el navegador (`package.json` solo tiene `devDependencies`) y sin nada de terceros.
+- Las fuentes van en `src/fonts/` y los iconos en `src/icons/`, nunca en `public/`, para que lleven hash.
+- `index.html` precarga solo `content/navigation.json`, `collection.json` y DM Sans. El `fetch` de cada uno usa una URL relativa a `document.baseURI`, sin parámetros ni opciones `cache`, `mode` o `credentials`: si no coincide con su preload, se descarga dos veces.
+- Lo que hace falta al cargar se pide a la vez en `boot()`. Lo demás, al usarlo: una sección y su código al señalarla, las frases y los trazos al abrir un kanji, la hoja del buscador al enfocar la caja, la tarjeta de una palabra al pararse en sus casillas y el audio al pulsarlo.
+- Una fila se llena al abrirse (`fillOnOpen()`): cada letra del buscador las dibuja todas otra vez.
+- Tamaños de referencia, con gzip: JS inicial, 33 KB; CSS, 24; secciones, 6; hoja del buscador, 17; tarjeta de una palabra, 9. Fuentes: 21, 87 y 202 KB. Si un cambio los aumenta de forma apreciable, dilo y justifícalo.
 
 ## Colores y temas
 
-- Usa siempre variables de `src/style.css`, cada una con valor claro y oscuro. Al retocar un tema, no cambies el otro. Solo `::selection` y `dialog::backdrop` llevan colores literales por tema.
-- `--accent` es para texto; `--accent-fill`, para fondos con `--on-accent` encima.
-- Contraste mínimo en los dos temas: 4,5:1 en el texto y 3:1 en los bordes de la caja y del desplegable. Si cambias `--search-panel` o `--well`, vuelve a medir lo que va encima.
-- El contenido de estudio (kanji, palabras, lecturas, significados) usa `--text`, `--reading`, `--meaning` o sus variantes, que en oscuro son blanco puro. Las traducciones que se adivinan van en amarillo (`--translation-*`).
-- Toda superficie de estudio lleva `--card-shadow`.
-- Colores de los kanji: verde, el propio; azul, otro de los 80; rojo, de apoyo. Los que no tienen ficha quedan en el color del texto y no se pulsan.
-- El tema se aplica en un script en línea de `index.html`, mínimo y síncrono, y se cambia en `src/theme.ts`: los dos comparten clave y valores. `index.html` repite los dos valores de `--page`.
-- La ficha de madera es la marca: solo el 八 (cabecera y ayuda) y el 見 (buscador), con el mismo peso y tamaño de trazo. El favicon, el `apple-touch-icon` y la portada del audio son planos.
-- La casilla de papel cuadriculado es solo para kanji grandes: la presentación, el resultado elegido, la ventana y la pantalla completa. No la uses en listas.
+- Usa variables de `src/style.css`, con valor claro y oscuro. Al retocar un tema, no cambies el otro.
+- **Texto, en cuatro tonos y sin más variantes:** `--text` para kanji y palabras; `--reading` y `--meaning` para lecturas y significados; `--text-soft` para explicaciones y controles; `--muted` para lo auxiliar, nunca sobre las olas del buscador. En oscuro no hay blanco puro.
+- **Contraste mínimo:** 7:1 en lo que se estudia, 4,5:1 en el resto y 3:1 en foco, puntos de dificultad, caja y desplegable. `contrast.test.ts` mide los pares que conoce: añade los nuevos, y mide a mano lo que va sobre `--well`.
+- **Acento:** `--accent` es para texto; `--accent-fill`, para fondos con `--on-accent` encima.
+- **Bordes:** `--control-border` en lo que se pulsa; `--line` en lo que solo separa. Un listado nuevo va sobre `--list`, sin caja en cada fila: las separa `--list-line`, y `--list-lead` marca la primera columna. Toda superficie de estudio lleva `--card-shadow`.
+- **Lo que se despliega en `--list`** no lleva caja, solo un fondo más claro, `--list-open`: la banda baja con las formas de un contador, y las frases de una palabra ocupan todo el ancho. Una línea entera separa las entradas; una más corta, sus partes.
+- **Colores de los kanji:** verde, el propio; azul, otro de los 80; rojo, de apoyo. Los que no tienen ficha llevan el color del texto y no se pulsan. El amarillo es de los significados que se adivinan.
+- **Marca:** solo el 八 y el 見 son fichas de madera, con el mismo peso y tamaño de trazo. El favicon, el `apple-touch-icon` y la portada del audio son planos. La flashcard es una sola cartulina, sin fondos verdes.
+
+## Papel y texto japonés
+
+- Toda palabra y todo kana va en papel cuadriculado, con `squaredWord()` o `layPaper()`; toda frase, con `renderSentence()`. Solo van sin él los 80 kanji de la portada, la lista de resultados del buscador, las líneas de la tarjeta de una palabra, las notas y las lecturas.
+- La lectura de una palabra va sobre sus casillas y la reparte `src/lib/furigana.ts`: no repartas ninguna a mano. Mide 11 px o más; si falta sitio, da a la palabra una línea propia antes que encoger la casilla.
+- Una frase solo se parte entre bloques. Su lectura va debajo, con espacios.
+- La guía discontinua es solo de las casillas grandes: en una pequeña, 二 parece 三.
+- **Trazo a trazo** solo se escriben la presentación, el kanji grande de su ventana, la palabra elegida en el buscador y la de la ventana táctil de una palabra, con `writtenKanji()`, `writeWord()` o `writtenWord()`. Al aparecer, en 3 segundos como mucho (la presentación, en uno); al pulsarlos, despacio. Pulsar una de esas casillas nunca abre otra cosa.
+- El japonés dentro de texto en DM Sans necesita `font-family: var(--japanese)` o `var(--japanese-reading)`; si no, sale con la fuente del sistema.
 
 ## Interacción y accesibilidad
 
-- **Foco:** los anillos son solo para el teclado (`src/input-modality.ts`). Un indicador que no sea un `outline` lleva `:where(:root:not([data-input='pointer']))` en su regla. Si redibujas algo que tenía el foco, dáselo a un elemento cercano.
-- **Táctil:** con puntero táctil, toda zona pulsable mide al menos 44 px; si el botón es más pequeño a la vista, amplíala con `::after`. Los campos de texto usan 16 px o más, o iOS amplía la página.
+- **Foco:** los anillos son solo para el teclado. Un indicador que no sea un `outline` lleva `:where(:root:not([data-input='pointer']))` en su regla. Si redibujas algo que tenía el foco, dáselo a un elemento cercano.
+- **Táctil:** toda zona pulsable mide al menos 44 px; si el botón es más pequeño a la vista, amplíala con `::after`. Los campos de texto usan 16 px o más, o iOS amplía la página.
+- **Tarjeta de una palabra:** solo con «Mostrar ayudas», que empieza desactivado; sin él no se descarga nada y las casillas funcionan igual que si no existiera. Sale al parar el puntero o llegar con el teclado, y se va en cuanto se deja la palabra o la tarjeta. Con el dedo es una ventana. Un kanji con ventana propia abre siempre la suya. La palabra que encabeza un verbo, un adjetivo o un adverbio no la tiene.
 - **Movimiento:** toda animación tiene su versión quieta con `prefers-reduced-motion`.
-- **Lectores de pantalla:** el japonés lleva `lang="ja"`; lo decorativo y lo tapado, `aria-hidden`; lo que solo cambia a la vista se anuncia en un `role="status"`. Una tabla convertida en rejilla conserva sus roles ARIA explícitos.
+- **Lectores de pantalla:** el japonés lleva `lang="ja"`; lo decorativo y lo tapado, `aria-hidden`; un botón de icono, su nombre también en `title`; lo que solo cambia a la vista se anuncia en un `role="status"`. Una tabla convertida en rejilla conserva sus roles ARIA explícitos.
+- **Teclado:** pestañas, desplegable y lista de resultados siguen los patrones de WAI-ARIA. Escape borra la búsqueda o cierra la ventana abierta. En el buscador el foco se queda en la caja, e Intro no hace nada hasta que se elige un resultado. Ningún atajo responde mientras se compone texto en japonés (`isComposing`).
 - Dentro de un `summary` no pongas botones ni elementos de bloque.
-- Mientras se compone texto en japonés (`isComposing`), ningún atajo responde.
-- Las pestañas, el desplegable y la lista de resultados siguen los patrones de WAI-ARIA. Escape borra la búsqueda o cierra la ventana abierta.
-- **Todo lo que va en una casilla se escribe trazo a trazo:** al aparecer, en 3 segundos como mucho; al pulsarlo, despacio y sin límite, para seguir el orden y la dirección (`strokeTimes(…, true)`). Con el teclado se repite la palabra entera. Usa `writtenKanji()` para un kanji y `writeWord()` para una palabra. Pulsar una casilla nunca abre otra cosa.
-- Solo el 見 del buscador se hunde como un botón; el 八 de la cabecera, no.
-
-## Texto japonés
-
-- Las frases solo se parten en los espacios entre bloques: `word-break: keep-all`, y cada bloque con botones en un `.kanji-sentence-block`. No uses `overflow-wrap: anywhere` en las tablas de contadores.
-- Un bloque de una forma verbal o de adjetivo mide como máximo 228 px a 320 px de ancho. Los adjetivos な se escriben `では ありません`, con espacio.
-- Las cuatro formas van en el orden de clase: afirmativo arriba y negativo abajo, presente a la izquierda y pasado a la derecha.
-- Una palabra escrita solo en hiragana no repite su lectura (`lexiconTerm()`).
-- El japonés dentro de texto en DM Sans necesita `font-family: var(--japanese)` o `var(--japanese-reading)`; si no, sale con la fuente del sistema.
 
 ## Medidas que hay que conservar
 
 - **Cabecera:** cabe entre 320 y 1000 px.
 - **Menú:** dos líneas como mucho entre 320 y 430 px, con cualquier sección activa. Si cambia de alto, actualiza `.section-nav:empty`, que reserva su sitio.
-- **Buscador:** está en el mismo sitio en todas las secciones. La caja y el desplegable comparten `--search-height`. El texto de ayuda más corto cabe en 124 px y todos empiezan por «Busca».
-- **Portada:** la primera fila de kanji se ve sin desplazarse a 1280 × 800 y a 375 × 667. Hasta 720 px la presentación no se ve, y queda solo para los lectores de pantalla.
-- **Hoja del buscador:** mide lo mismo con cualquier búsqueda, así que nada salta al escribir. En escritorio, `--body-height` es 8 × `--row-height` y la cabecera del elegido mide 96 px. Compruébala con かい力, 高校／高等学校, 召し上がります e いえ de 320 a 1280 px.
+- **Buscador:** está en el mismo sitio en todas las secciones. El texto de ayuda más corto cabe en 124 px y todos empiezan por «Busca».
+- **Portada:** la primera fila de kanji se ve sin desplazarse a 1280 × 800 y a 375 × 667.
+- **Hoja del buscador:** mide lo mismo con cualquier búsqueda, para que nada salte al escribir. Compruébala con かい力, 高校／高等学校, 召し上がります e いえ de 320 a 1280 px.
 - **Ventana de un kanji:** se ancla arriba, para que las pestañas no se muevan al cambiar de contenido. A 320 px ningún significado parte una palabra.
-
-## Buscador
-
-- La lista de la sección es exacta; solo la hoja perdona letras y erratas (`src/lib/fuzzy.ts`).
-- En la hoja, una coincidencia peor nunca adelanta a una mejor (igual, empieza así, lo contiene, letras en orden). Los desempates solo ordenan dentro de cada clase.
-- El foco se queda en la caja. Intro no hace nada hasta que se elige un resultado.
-- Los tests de `related.ts` usan el contenido real: si cambias el orden, revisa qué búsquedas cambian antes de tocar un test.
-
-## Significados tapados
-
-- La arena es un filtro SVG (`#meaning-gravel`) que tiene que estar en la página antes que cualquier significado: llama a `setupMeaningFilter()`.
-- La máscara `meaning-gravel-in` va sincronizada con `smokeStagger` y `smokeLetter` (`src/meaning-ui.ts`): si cambias uno, ajusta la otra.
-- El texto tapado lleva `aria-hidden` y vuelve a taparse al cambiar de kanji.
-
-## Audio
-
-```sh
-python3 -m pip install lameenc
-npm run audio            # solo lo nuevo o cambiado
-```
-
-- Necesita macOS con Apple Silicon. El script descarga el motor AivisSpeech y la voz morioki en versiones fijas.
-- La síntesis no es determinista: `--all` cambia todos los archivos. Úsalo solo para renovar todo el audio.
-- Los nombres de los archivos se calculan en `src/lib/audio.ts` y en `scripts/generate-audio.py`: cambia los dos.
-- **Si el motor lee mal algo,** corrígelo en el script, por este orden: `DICTIONARY` (palabras y frases), `WORD_SPELLINGS` (solo palabras, nunca un homófono) y `REPLACEMENTS` (solo frases, con el contexto justo para no tocar otras). Los números con contador se corrigen con cifras: 8本.
-- El script comprueba la lectura, pero no el acento ni las pausas. Tras una corrección, compara el campo `kana` de los `generation.json` antes y después: solo debe cambiar lo que querías, y ningún grupo (`/`) debe empezar en mitad de un bloque.
-- No uses `tempoDynamicsScale` ni `pitchScale`. La velocidad es 0,89.
-- Toda la página usa un único elemento de audio, que conserva el último archivo: si se vacía, el botón de la pantalla de bloqueo del iPhone deja de funcionar.
-- Ningún nativo ha revisado el audio. Dudosos: きゅうふん en 「今 ごご 一時 九分です。」, ななにん, さんば, じゅっぱ, なんば y なんぞく.
-
-## Trazos
-
-```sh
-python3 -m pip install fonttools brotli numpy
-npm run strokes            # todos; npm run strokes -- 水火, solo esos
-```
-
-- La forma sale de Noto Serif JP 500 y el orden, de KanjiVG, en una versión fija. No edites los JSON de `public/strokes/` a mano.
-- Hay un archivo por cada carácter que puede salir en una casilla, kanji o kana. `squareCharacters()` (`src/lib/site-vocabulary.ts`) y `written_characters()` (`scripts/build-strokes.py`) los reúnen: cambia los dos.
-- Mira cómo se escribe cada carácter nuevo o cambiado: el script detecta tinta sin destapar y trazos en otra dirección, pero no si un trazo se lleva un contorno de otro. Si Noto dibuja un trazo lejos de su sitio en KanjiVG, corrígelo en `MOVED`.
-- Los números de la portada llevan sus trazos en `src/home-intro.ts`, para no esperar a la red. Si cambias una máscara, comprueba que el kanji terminado queda entero.
-
-## Fuentes
-
-```sh
-python3 -m pip install fonttools brotli
-npm run fonts
-```
-
-- Cada fuente contiene solo los caracteres de `public/collection.json`, `public/content/*.json`, `index.html`, `src/style.css` y `src/**/*.ts` sin tests. Lo que falte sale con la fuente del sistema. `check:content` falla si falta alguno; no edites `characters.txt` a mano.
-- El script no ve el texto generado al ejecutarse ni los escapes en TypeScript: escribe el carácter tal cual.
-- `scripts/subset-fonts.py` y `scripts/check-content.ts` tienen que leer los mismos archivos.
-- Si los `.woff2` cambian sin caracteres nuevos, han cambiado las fuentes o las herramientas: averigua por qué antes de confirmarlos.
-- Pesos disponibles: DM Sans, de 400 a 700; Noto Sans JP, 400; Noto Serif JP, de 400 a 600. No hay cursivas. Para añadir un peso, cambia `FONTS` en el script y el `@font-face`; para una función OpenType, añádela a `options.layout_features`.
-- Para mostrar japonés que no está en el contenido (texto del usuario o datos externos), añade otro `@font-face` con `unicode-range`: no amplíes las fuentes actuales.
 
 ## Créditos
 
-Los exigen las licencias: KANJIDIC2 (CC BY-SA 4.0) y KanjiVG (CC BY-SA 3.0). No los quites de la ventana de ayuda ni de `public/data/CREDITS.txt`, `public/strokes/CREDITS.txt` y `public/audio/CREDITS.txt`.
+Los exigen las licencias de KANJIDIC2 (CC BY-SA 4.0) y KanjiVG (CC BY-SA 3.0). No los quites de la ventana de ayuda ni de los `CREDITS.txt` de `public/data/`, `public/strokes/` y `public/audio/`.

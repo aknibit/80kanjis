@@ -2,12 +2,14 @@
  * The kanji page, where the site opens: the 80 kanji with their words. Its introduction is in the search panel
  * (home-intro.ts).
  */
+import { node } from './dom.ts';
 import { collectionRows } from './lib/collection.ts';
 import { collectionDifficulties, difficultyIcon, difficultyLabels } from './lib/difficulty.ts';
 import { createKanjiSearch } from './lib/search.ts';
 import { createStudyCatalog } from './lib/study-catalog.ts';
 import { getRowDifficulty, getRowFilterState, matchesRowDifficulty, type RowDifficultyFilter } from './lib/row-difficulty.ts';
 import type { DifficultySelector } from './difficulty-selector.ts';
+import type { HomeIntro } from './home-intro.ts';
 import type { KanjiDetails, KanjiPage } from './kanji-ui.ts';
 import type { PronunciationControls } from './pronunciation-ui.ts';
 import type { SearchBar } from './search-bar.ts';
@@ -21,16 +23,9 @@ export const kanjiSearchLabel = 'Buscar en japonés o español por kanji, lectur
 export const kanjiSearchHints: SearchHints = ['Busca en japonés o español: kanji, lectura o significado…',
   'Busca kanji, lectura o significado…', 'Busca kanji o significado…', 'Busca kanji o palabra…', 'Busca un kanji…'];
 
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
-  const node = document.createElement(tag);
-  node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
 /** The page before its collection arrives: an empty list. */
 export function kanjiPageShell(): HTMLElement {
-  const page = element('div', 'kanji-page');
+  const page = node('div', 'kanji-page');
   page.innerHTML = `
     <section class="collection" id="collection" aria-label="Colección de kanji" tabindex="-1">
       <div class="collection-toolbar collection-toolbar--count">
@@ -65,8 +60,8 @@ export function showKanjiPageError(page: HTMLElement) {
  * The kanji page, once its collection is here. `page` is what `kanjiPageShell` put on the page to wait for it, and
  * `onDrawn` runs every time the rows change.
  */
-export function createKanjiPage(page: HTMLElement, source: CollectionDocument, searchBar: SearchBar, difficulty: DifficultySelector,
-  pronunciation: PronunciationControls, kanjiDetails: KanjiDetails, title: string, onDrawn: () => void): View {
+export function createKanjiPage(page: HTMLElement, source: CollectionDocument, searchBar: SearchBar, intro: HomeIntro,
+  difficulty: DifficultySelector, pronunciation: PronunciationControls, kanjiDetails: KanjiDetails, title: string, onDrawn: () => void): View {
   const find = <T extends HTMLElement>(selector: string) => page.querySelector<T>(selector)!;
   const kanji = collectionRows(source);
   const studyCatalog = createStudyCatalog(kanji);
@@ -77,7 +72,6 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
   const collectionEnd = find('#collection-end');
   const audioStatus = find('#audio-status');
   const search = createKanjiSearch(kanji);
-  const positions = new Map<string, number>(kanji.map((entry, index) => [entry.id, index + 1]));
   const difficulties = collectionDifficulties(source);
   const getDifficulty = (id: StudyItemId) => difficulties.get(id) ?? null;
   const rowRatings = new Map(studyCatalog.rows.map((row) => [row.id, getRowDifficulty(row, getDifficulty)]));
@@ -95,58 +89,46 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
   };
 
   function createStudyBlock(item: StudyItem, entry: Kanji, blockIndex: number): HTMLElement {
-    const block = element('article', `study-block study-block--${item.type}`);
+    const block = node('article', `study-block study-block--${item.type}`);
     block.dataset.studyItemId = item.id;
     block.dataset.studyItemType = item.type;
     // A repeated vocabulary item shares its data ID but needs a unique DOM heading ID.
     const headingId = `${entry.id}-item-${blockIndex}`;
     block.setAttribute('aria-labelledby', headingId);
 
-    const meta = element('div', 'study-meta');
-    const identity = element('div', 'study-identity');
-    // The kanji's Info button already reads «Info kanji 01», so only words carry a type label.
-    if (item.type === 'kanji') identity.append(kanjiDetails.createInfoButton(item.character, positions.get(entry.id)!));
-    else identity.append(element('span', 'study-type', 'Vocabulario'));
-    meta.append(identity);
-
-    const content = element('div', 'study-content');
-    if (item.type === 'kanji') {
-      // Not a button of its own: the Info button covers the whole column, the large kanji included.
-      const character = element('h3', 'kanji-character', item.character);
-      character.id = headingId;
-      character.lang = 'ja';
-      const meanings = element('ul', 'kanji-meanings');
-      meanings.setAttribute('aria-label', `Significados de ${item.character}`);
-      meanings.append(...item.meanings.map((meaning) => element('li', 'meaning-chip', meaning)));
-      content.append(character, meanings);
-    } else {
-      const japanese = element('div', 'word-japanese');
-      japanese.lang = 'ja';
-      const written = element('h3', 'word-written');
-      written.id = headingId;
-      written.append(kanjiDetails.renderWord(item.written, entry.character));
-      const reading = element('span', 'word-reading', item.reading);
-      japanese.append(written, reading);
-      content.append(japanese, element('p', 'study-meaning', item.meanings.join(' · ')));
-    }
-    const controls = element('div', 'study-controls');
     const value = getDifficulty(item.id);
     const label = value === null ? 'Sin marcar' : difficultyLabels[value];
-    const badge = element('span', 'difficulty-badge');
+    const badge = node('span', 'difficulty-badge');
     badge.innerHTML = difficultyIcon(value);
     badge.dataset.difficulty = value ?? '';
     badge.title = label;
     badge.setAttribute('role', 'img');
     badge.setAttribute('aria-label', `Dificultad de ${item.type === 'kanji' ? item.character : item.written}: ${label}`);
-    controls.append(badge);
-    if (item.type === 'vocabulary') identity.prepend(pronunciation.createButton(item, audioStatus));
-    meta.append(controls);
-    block.append(meta, content);
+
+    if (item.type === 'vocabulary') {
+      // The word leads its column; at its right, its difficulty and, under it, its audio, which is only an icon.
+      const written = node('h3', 'word-written');
+      written.id = headingId;
+      written.append(kanjiDetails.renderWord(item, entry.character));
+      const side = node('div', 'study-side');
+      side.append(badge, pronunciation.createButton(item, audioStatus));
+      block.append(written, node('p', 'study-meaning', item.meanings.join(' · ')), side);
+      return block;
+    }
+
+    // The button of the whole row: a press anywhere else on it is passed on to this one (below).
+    const character = node('h3', 'kanji-character');
+    character.id = headingId;
+    character.append(kanjiDetails.createRowButton(item.character));
+    const meanings = node('ul', 'kanji-meanings');
+    meanings.setAttribute('aria-label', `Significados de ${item.character}`);
+    meanings.append(...item.meanings.map((meaning) => node('li', 'meaning-chip', meaning)));
+    block.append(character, meanings, badge);
     return block;
   }
 
   function createRow(entry: Kanji): HTMLElement {
-    const row = element('section', 'study-row');
+    const row = node('section', 'study-row');
     row.dataset.studyRowId = entry.id;
     row.setAttribute('aria-label', `Kanji ${entry.character} y tres ejemplos de vocabulario`);
     const source = studyRows.get(entry.id)!;
@@ -155,6 +137,14 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
     });
     return row;
   }
+
+  // The whole row opens its kanji, except its audio and the other kanji of its words, which do their own. Not a button
+  // stretched over the row, which would leave its words without selection and its dots without their tooltip.
+  grid.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (target.closest('button') || !window.getSelection()?.isCollapsed) return;
+    target.closest('.study-row')?.querySelector<HTMLElement>('.kanji-focus-trigger')?.click();
+  });
 
   // What the rows on the page were drawn from, to draw them again only when it changes.
   let drawn = '';
@@ -169,7 +159,10 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
     const filters = getRowFilterState(candidates.map((entry) => rowRatings.get(entry.id) ?? null), difficulty.value);
     counts = Object.fromEntries(filters.available.map((filter) => [filter, filters.counts[filter]]));
     difficulty.showCounts(counts);
-    const results = candidates.filter((entry) => matchesRowDifficulty(rowRatings.get(entry.id) ?? null, difficulty.value));
+    const atLevel = (entry: Kanji) => matchesRowDifficulty(rowRatings.get(entry.id) ?? null, difficulty.value);
+    const results = candidates.filter(atLevel);
+    // All of the level: the introduction shows without a search.
+    intro.show(kanji.filter(atLevel).length);
     visible = results;
     grid.replaceChildren(...results.map(createRow));
     count.textContent = `${results.length} de ${kanji.length} kanji`;
@@ -208,7 +201,7 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
   return {
     element: page,
     title,
-    kanji: { page: rows },
+    kanji: rows,
     show() {
       searchBar.connect(grid.id, updateSearch);
       difficulty.connect(render, 'row-filter-hint');
@@ -225,10 +218,6 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
       pronunciation.stop();
       searchBar.disconnect();
       difficulty.disconnect();
-    },
-    otherLevels() {
-      const { easy, medium, hard } = counts;
-      return difficulty.value === 'all' ? {} : { easy, medium, hard, [difficulty.value]: 0 };
     },
     reveal(id) {
       const item = grid.querySelector<HTMLElement>(`[data-study-item-id="${CSS.escape(id)}"]`);

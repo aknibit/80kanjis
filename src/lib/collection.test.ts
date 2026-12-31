@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { loadCollection } from './load.ts';
+import { parseCollection } from './validate.ts';
 import { collectionDocument } from '../../tests/collection-fixture.ts';
-import { collectionRows, loadCollection, parseCollection } from './collection.ts';
+import { collectionRows } from './collection.ts';
 import { collectionDifficulties } from './difficulty.ts';
 import { createKanjiSearch } from './search.ts';
 
@@ -100,7 +102,7 @@ test('loading fails clearly for missing or invalid JSON instead of using a stale
   Object.defineProperty(globalThis, 'document', { value: { baseURI: 'https://cdn.example/' }, configurable: true });
   t.after(() => { Reflect.deleteProperty(globalThis, 'document'); });
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 404 }));
-  await assert.rejects(loadCollection(), /cargar la colección/);
+  await assert.rejects(loadCollection(), /cargar el contenido/);
   fetch.mock.mockImplementation(async () => new Response('{invalid'));
   await assert.rejects(loadCollection(), /JSON válido/);
 });

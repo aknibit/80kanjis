@@ -1,4 +1,4 @@
-import type { Difficulty } from './types.ts';
+import type { Difficulty, VocabularyItemId } from './types.ts';
 
 export type ContentKind = 'counters' | 'kana' | 'lexicon';
 
@@ -10,6 +10,8 @@ export interface NavigationSection {
   readonly placement?: 'primary' | 'support';
   /** Lexicon only: compact cards in as many columns as fit, one list per group, with wrapping filters. */
   readonly layout?: 'cards';
+  /** The folder of public/audio/ with the recordings of its sentences. Every section with sentences has one. */
+  readonly audio?: string;
 }
 
 export interface NavigationDocument {
@@ -33,6 +35,8 @@ export interface ContentGroup {
   readonly id: string;
   readonly label: string;
   readonly inflection?: Inflection;
+  /** Its entries are adverbs, which the advanced sentences of a kanji have to use. */
+  readonly use?: 'adverb';
 }
 
 /** Polite affirmative or negative, present or past, in the order of the course: たのしいです, たのしかったです, たのしくないです, たのしくなかったです. */
@@ -45,6 +49,14 @@ export interface ContentExample {
   readonly meaning: string;
   /** Only in groups with an inflection: the form the sentence ends with. */
   readonly form?: ExampleForm;
+}
+
+/**
+ * A sentence of an entry, a counter form or a kanji, with how hard it is to understand: never easier than its hardest
+ * word (site-vocabulary.ts). The samples of the guides and of the counters, which are not, have none.
+ */
+export interface StudySentence extends ContentExample {
+  readonly difficulty: Difficulty;
 }
 
 export interface ContentGuide {
@@ -75,6 +87,8 @@ interface EntryBase {
  * un lápiz. It writes the form, and its reading uses one of the form's readings.
  */
 export type CounterExample = Omit<ContentExample, 'form'>;
+/** A complete everyday sentence with the form: 鉛筆を 一本 貸して ください。 */
+export type CounterSentence = Omit<StudySentence, 'form'>;
 
 export interface CounterEntry extends EntryBase {
   readonly type: 'counter' | 'number';
@@ -92,14 +106,13 @@ export interface CounterEntry extends EntryBase {
     readonly readings: readonly string[];
     readonly special: boolean;
     readonly example: CounterExample;
-    /** A complete everyday sentence with the form: 鉛筆を 一本 貸して ください。 */
-    readonly sentence: CounterExample;
+    readonly sentence: CounterSentence;
   }[];
   readonly question: {
     readonly written: string;
     readonly readings: readonly string[];
     readonly example: CounterExample;
-    readonly sentence: CounterExample;
+    readonly sentence: CounterSentence;
   };
 }
 
@@ -130,8 +143,10 @@ export interface LexiconEntry extends EntryBase {
   /** How hard the word is to learn: its own traps, raised by its JLPT level. The page filters by it alongside the group. */
   readonly difficulty: Difficulty;
   readonly note?: string;
+  /** The word of the collection that is this same one, also when it writes it in another way: 元気 and げん気. */
+  readonly sameAs?: VocabularyItemId;
   /** Simple sentences that use the entry with vocabulary from the site; the row opens to show them. */
-  readonly examples?: readonly ContentExample[];
+  readonly examples?: readonly StudySentence[];
 }
 
 export interface LexiconDocument extends DocumentBase {
@@ -144,8 +159,8 @@ export type StudyDocument = CounterDocument | KanaDocument | LexiconDocument;
 /** Sentences for one of the 80 kanji: two simple ones, then four with adjectives, adverbs and counters. */
 export interface KanjiSentences {
   readonly kanji: string;
-  readonly simple: readonly ContentExample[];
-  readonly advanced: readonly ContentExample[];
+  readonly simple: readonly StudySentence[];
+  readonly advanced: readonly StudySentence[];
 }
 
 /** Loaded when a kanji dialog first opens, so the collection that loads with the page stays small. */

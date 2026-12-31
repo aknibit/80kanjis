@@ -920,7 +920,8 @@
       "meaning": "escuela primaria",
       "group": "topic-2",
       "difficulty": "medium",
-      "sourceId": "vocabulary-note"
+      "sourceId": "vocabulary-note",
+      "sameAs": "word:小学校"
     },
     {
       "id": "vocab-chuugakkou",
@@ -930,7 +931,8 @@
       "meaning": "secundaria obligatoria",
       "group": "topic-2",
       "difficulty": "medium",
-      "sourceId": "vocabulary-note"
+      "sourceId": "vocabulary-note",
+      "sameAs": "word:中学校"
     },
     {
       "id": "vocab-koukou-koutou-gakkou",
@@ -1074,6 +1076,7 @@
       "group": "topic-2",
       "difficulty": "medium",
       "sourceId": "vocabulary-note",
+      "sameAs": "word:休日",
       "note": "no necesariamente «vacaciones» largas"
     },
     {
@@ -3641,8 +3644,9 @@
       "romaji": "mangetsu",
       "meaning": "luna llena",
       "group": "topic-6",
-      "difficulty": "hard",
-      "sourceId": "vocabulary-note"
+      "difficulty": "medium",
+      "sourceId": "vocabulary-note",
+      "sameAs": "word:まん月"
     },
     {
       "id": "vocab-hi",
@@ -3662,8 +3666,9 @@
       "romaji": "kaji",
       "meaning": "incendio",
       "group": "topic-6",
-      "difficulty": "medium",
-      "sourceId": "vocabulary-note"
+      "difficulty": "easy",
+      "sourceId": "vocabulary-note",
+      "sameAs": "word:火じ"
     },
     {
       "id": "vocab-kisetsu",
@@ -5337,7 +5342,8 @@
       "meaning": "febrero",
       "group": "topic-10",
       "difficulty": "easy",
-      "sourceId": "class-handouts"
+      "sourceId": "class-handouts",
+      "sameAs": "word:二月"
     },
     {
       "id": "vocab-sangatsu",
@@ -5357,7 +5363,8 @@
       "meaning": "abril",
       "group": "topic-10",
       "difficulty": "easy",
-      "sourceId": "class-handouts"
+      "sourceId": "class-handouts",
+      "sameAs": "word:四月"
     },
     {
       "id": "vocab-gogatsu",
@@ -5387,7 +5394,8 @@
       "meaning": "julio",
       "group": "topic-10",
       "difficulty": "easy",
-      "sourceId": "class-handouts"
+      "sourceId": "class-handouts",
+      "sameAs": "word:七月"
     },
     {
       "id": "vocab-hachigatsu",
@@ -5397,7 +5405,8 @@
       "meaning": "agosto",
       "group": "topic-10",
       "difficulty": "easy",
-      "sourceId": "class-handouts"
+      "sourceId": "class-handouts",
+      "sameAs": "word:八月"
     },
     {
       "id": "vocab-kugatsu",
@@ -5407,7 +5416,8 @@
       "meaning": "septiembre",
       "group": "topic-10",
       "difficulty": "easy",
-      "sourceId": "class-handouts"
+      "sourceId": "class-handouts",
+      "sameAs": "word:九月"
     },
     {
       "id": "vocab-juugatsu",
@@ -5417,7 +5427,8 @@
       "meaning": "octubre",
       "group": "topic-10",
       "difficulty": "easy",
-      "sourceId": "class-handouts"
+      "sourceId": "class-handouts",
+      "sameAs": "word:十月"
     },
     {
       "id": "vocab-juuichigatsu",

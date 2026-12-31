@@ -3,7 +3,8 @@
  * (search-related.ts): in squares of the paper to practise writing (genkou youshi), where they are written stroke by stroke, in its order, each time that it opens or is pressed. Each stroke is a mask over
  * its shapes of the glyph, uncovered along its line (lib/strokes.ts), so at the end it is the same kanji as in the text.
  */
-import { fetchFile } from './lib/content.ts';
+import { fetchFile } from './lib/load.ts';
+import { layPaper } from './paper.ts';
 import { parseStrokes, strokesDirectory, strokesFile, strokeTimes, type KanjiStrokes } from './lib/strokes.ts';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,7 +12,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const patience = 700;
 
 const requests = new Map<string, Promise<KanjiStrokes>>();
-function strokesOf(character: string): Promise<KanjiStrokes> {
+export function strokesOf(character: string): Promise<KanjiStrokes> {
   let request = requests.get(character);
   if (!request) {
     request = fetchFile(`${strokesDirectory}/${strokesFile(character)}`).then((text) => parseStrokes(text, character));
@@ -135,5 +136,26 @@ export function writeWord(word: HTMLElement, squares: readonly { readonly elemen
   void ask().then((found) => { if (stop()) writeAll(found); });
 }
 
-/** Whether the squares can be written: then a word in them is a button. */
-export const canWrite = () => !reducedMotion.matches;
+/**
+ * A word in large that writes itself (writeWord), without its reading. `kindOf` says which kanji have a window, for their
+ * colour.
+ */
+export function writtenWord(written: string, kindOf: (character: string) => string | undefined): HTMLElement {
+  const word = document.createElement(reducedMotion.matches ? 'p' : 'button');
+  word.className = 'related-star-written';
+  if (word instanceof HTMLButtonElement) {
+    word.type = 'button';
+    word.title = 'Volver a escribirlo';
+    word.setAttribute('aria-label', `Volver a escribir ${written}`);
+  } else word.lang = 'ja';
+  const filled: { element: HTMLElement; character: string }[] = [];
+  layPaper(word, written, (character) => {
+    const square = document.createElement('span');
+    const kind = kindOf(character);
+    if (kind) square.dataset.kind = kind;
+    filled.push({ element: square, character });
+    return square;
+  });
+  writeWord(word, filled);
+  return word;
+}
