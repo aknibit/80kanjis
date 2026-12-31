@@ -175,6 +175,7 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
 
   let urlTimer: ReturnType<typeof setTimeout> | undefined;
   function updateUrl() {
+    clearTimeout(urlTimer);
     const url = new URL(window.location.href);
     if (input.value.trim()) url.searchParams.set('q', input.value.trim());
     else url.searchParams.delete('q');
@@ -203,7 +204,7 @@ export function createKanjiPage(page: HTMLElement, source: CollectionDocument, s
     title,
     kanji: rows,
     show() {
-      searchBar.connect(grid.id, updateSearch);
+      searchBar.connect(grid.id, updateSearch, updateUrl);
       difficulty.connect(render, 'row-filter-hint');
       draw();
       // Typed before the collection arrived.

@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "siteUrl": "https://aknibit.github.io/80kanjis/",
+  "issuer": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_zEgLNfC7l",
+  "cognitoDomain": "https://sb-41cb644dcac68b04d033-621714668655-pool.auth.us-east-1.amazoncognito.com",
+  "clientId": "6b9isgtpmi6t1ompcg2mq24ne7"
+}

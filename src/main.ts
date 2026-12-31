@@ -20,6 +20,7 @@ import { createSearchBar, type SearchSetup } from './search-bar.ts';
 import { studySearchHints } from './search-placeholder.ts';
 import { createThemeButton, setupTheme } from './theme.ts';
 import { lastPointer, trackInputModality } from './input-modality.ts';
+import { setupAccount } from './account-ui.ts';
 import type { RelatedSheet } from './search-related.ts';
 import type { WordCard } from './word-card.ts';
 import { queryInUrl, type View } from './view.ts';
@@ -58,6 +59,9 @@ document.querySelector('#app')!.append(createAboutDialog(document.querySelector(
 
 const home: NavigationSection = { id: 'kanji', label: 'Kanjis', kind: 'kanji', file: 'collection.json' };
 const requestedSection = new URL(window.location.href).searchParams.get('section') || 'kanji';
+// The account is a page of its own (?view=account), not a section: links to it and from it load the page again.
+const isAccount = (url: URL) => url.searchParams.get('view') === 'account';
+const isAccountPage = isAccount(new URL(window.location.href));
 const homeTitle = document.title;
 const host = document.querySelector<HTMLElement>('#view')!;
 const menu = document.querySelector<HTMLElement>('#section-nav')!;
@@ -80,8 +84,16 @@ const pronunciation = setupPronunciation(kanjiPage.querySelector('#audio-status'
 const anySection: SearchSetup = { label: 'Buscar', hints: ['Busca…'], leveled: requestedSection !== 'kana' };
 searchBar.use(requestedSection === 'kanji' ? searchSetup(home) : anySection);
 searchBar.input.value = queryInUrl();
-host.before(searchBar.element);
-host.append(requestedSection === 'kanji' ? kanjiPage : node('p', 'collection-status', 'Cargando la sección…'));
+const accountPage = node('div', 'account-page');
+accountPage.id = 'account-page';
+if (isAccountPage) {
+  document.title = 'Tu cuenta · 80kanjis';
+  host.append(accountPage);
+} else {
+  host.before(searchBar.element);
+  host.append(requestedSection === 'kanji' ? kanjiPage : node('p', 'collection-status', 'Cargando la sección…'));
+}
+setupAccount(document.querySelector<HTMLElement>('.site-header')!, accountPage, isAccountPage);
 
 function searchSetup({ kind, label }: NavigationSection): SearchSetup {
   return kind === 'kanji' ? { label: kanjiSearchLabel, hints: kanjiSearchHints, leveled: true, intro: true }
@@ -426,7 +438,7 @@ async function go(section: NavigationSection | undefined,
 /** The address of another view of this page, if that is what a link opens. */
 function viewAddress(link: HTMLAnchorElement): URL | null {
   const url = new URL(link.href);
-  return url.origin === window.location.origin && url.pathname === new URL(document.baseURI).pathname && !url.hash
+  return url.origin === window.location.origin && url.pathname === new URL(document.baseURI).pathname && !url.hash && !isAccount(url)
     && !link.target && !link.hasAttribute('download') ? url : null;
 }
 
@@ -499,6 +511,11 @@ window.addEventListener('popstate', () => {
 window.addEventListener('pagehide', () => { window.history.scrollRestoration = 'auto'; });
 
 async function boot() {
+  if (isAccountPage) {
+    // Only the menu, whose links are like any other: `navigation` stays empty, and with it everything of the sections.
+    await loadNavigation().then(buildMenu, () => {});
+    return;
+  }
   // Request the collection alongside the navigation instead of after it; index.html preloads both.
   if (requestedSection !== 'kana') void collection().catch(() => {});
   try {

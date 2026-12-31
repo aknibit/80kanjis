@@ -156,7 +156,7 @@ function renderCounter(entry: CounterEntry, tools: SentenceTools): HTMLElement {
 
 /**
  * Whether the vocabulary cards were left as flashcards. The browser keeps it (`80kanjis-flashcards`), as it keeps the
- * theme and the difficulty; keep the key in sync with scripts/check-build.mjs and AGENTS.md.
+ * theme and the difficulty; keep the key in sync with scripts/check-storage.mjs.
  */
 function savedFlashcards(): boolean {
   try {
@@ -593,7 +593,7 @@ export function createStudyPage(data: StudyDocument, section: NavigationSection,
     element: page,
     title: `${section.label} · 80kanjis`,
     show() {
-      searchBar.connect(results.id, onSearch);
+      searchBar.connect(results.id, onSearch, updateUrl);
       if (leveled) difficulty.connect(render);
       draw();
       // The width may have changed while the cards were away.

@@ -36,9 +36,9 @@ export interface SearchBar {
   use(setup: SearchSetup): void;
   /**
    * Call `onSearch` every time the text changes: typing, finishing a composition or clearing it. `controls` is the id
-   * of the results it filters.
+   * of the results it filters. `onLeave` runs when the box loses the focus: whatever waits to be written, now.
    */
-  connect(controls: string, onSearch: () => void): void;
+  connect(controls: string, onSearch: () => void, onLeave: () => void): void;
   disconnect(): void;
   /** Fold the introduction, or bring it back: with the results, so that the panel goes from one height to the other. */
   foldIntro(folded: boolean): void;
@@ -103,6 +103,7 @@ export function createSearchBar(difficulty: HTMLElement, intro: HTMLElement): Se
   iconLabel.addEventListener('mousedown', (event) => event.preventDefault());
 
   let listener: (() => void) | undefined;
+  let leaving: (() => void) | undefined;
   let searching = false;
   /** The text changed. The tile clicks by itself when a search starts, not with every letter. */
   function changed() {
@@ -129,6 +130,7 @@ export function createSearchBar(difficulty: HTMLElement, intro: HTMLElement): Se
     if (!(event instanceof InputEvent) || !event.isComposing) changed();
   });
   input.addEventListener('compositionend', changed);
+  input.addEventListener('blur', () => leaving?.());
   input.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || event.isComposing) return;
     event.preventDefault();
@@ -156,11 +158,12 @@ export function createSearchBar(difficulty: HTMLElement, intro: HTMLElement): Se
       introFold.hidden = !introduced;
       showHints(hints);
     },
-    connect(controls, onSearch) {
+    connect(controls, onSearch, onLeave) {
       input.setAttribute('aria-controls', `${controls} related-results`);
       listener = onSearch;
+      leaving = onLeave;
     },
-    disconnect() { listener = undefined; },
+    disconnect() { listener = leaving = undefined; },
     foldIntro(folded) { introFold.classList.toggle('is-folded', folded); },
     disable: () => disable(true),
   };

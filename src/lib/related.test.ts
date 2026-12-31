@@ -13,6 +13,7 @@ import { createKanjiSearch, normalizeSearch } from './search.ts';
 import { createStudyCatalog } from './study-catalog.ts';
 import type { Difficulty } from '../types.ts';
 
+// The real content: when the order of the results changes, look at which searches change before touching a test.
 const root = new URL('../../public/', import.meta.url);
 const read = (file: string) => readFile(new URL(file, root), 'utf8');
 const navigation = parseNavigation(await read('content/navigation.json'));

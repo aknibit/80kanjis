@@ -1,17 +1,18 @@
 # 80kanjis
 
-A Japanese study site in Spanish: 80 kanji with their words and sentences, plus the counters, verbs, adjectives, adverbs, vocabulary and kana of a first course. It is a static site in **TypeScript + Vite**, with no UI framework, database, server or runtime API, published at [aknibit.github.io/80kanjis](https://aknibit.github.io/80kanjis/).
+A Japanese study site in Spanish: 80 kanji with their words and sentences, plus the counters, verbs, adjectives, adverbs, vocabulary and kana of a first course. It is a static site in **TypeScript + Vite**, with no UI framework, database or server of its own, published at [aknibit.github.io/80kanjis](https://aknibit.github.io/80kanjis/). An optional account with Google is built in, and still turned off.
 
 | Document | What is in it |
 | --- | --- |
 | This file | What the site does, and how to run and publish it |
 | [CONTENIDO.md](CONTENIDO.md) | The content: files, format, sources, level, and how to add or review entries (in Spanish) |
 | [CONTENIDO-HISTORIAL.md](CONTENIDO-HISTORIAL.md) | Where the content comes from and what each review decided (in Spanish) |
+| [docs/LOGIN.md](docs/LOGIN.md) | The account: how it works, how to try it locally and what is missing to turn it on (in Spanish) |
 | [AGENTS.md](AGENTS.md) | The rules for changing the code (in Spanish) |
 
 ## Run it
 
-Requires Node.js 22.13 or later.
+Requires Node.js 22.13 or later, and OpenSSL for the local HTTPS certificate.
 
 ```sh
 npm ci
@@ -20,13 +21,14 @@ npm run dev
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Local server with live reload |
+| `npm run dev` | Local server with live reload, at `https://127.0.0.1:5173/` |
+| `npm run dev:cert` | Create the certificate of the local server, or say where it is and how to trust it |
 | `npm run build` | Type-check and build into `dist/` |
-| `npm run preview` | Serve the production build |
+| `npm run preview` | Serve the production build, also over HTTPS |
 | `npm run check:content` | Validate the content, its audio, its strokes and the characters in the fonts |
 | `npm test` | Run the tests |
 | `npm run check:build` | Validate `dist/`, after a build |
-| `npm run test:e2e` | Build, and use the site in Chrome, Safari and an iPhone (once: `npx playwright install chromium webkit`) |
+| `npm run test:e2e` | Build, and use the site and the account in Chrome, Safari and an iPhone (once: `npx playwright install chromium webkit`). Port 5173 has to be free |
 | `npm run audio`, `strokes`, `fonts`, `icons` | Regenerate those files. `npm run audio:listen` listens to the recordings and redoes the unclear ones. Each script in `scripts/` explains in its header what it needs and how to correct its output |
 
 ## What it does
@@ -76,6 +78,11 @@ npm run dev
 - `/` goes to the search, ↑ and ↓ go through its results, Enter opens the one picked, ← and → step between kanji in full screen, and Escape clears the search or closes what is open.
 - The «?» button opens a help window with all of this, the sources and the credits.
 
+### Account
+
+- «Acceder», in the header, opens a page of its own to sign up or in with Google, see the profile and sign out. The way back returns to the same view.
+- It is optional: everything else works the same without it, and the code that signs in is only downloaded to use it. In production it is off (`src/auth/public-config.json`) until the list in [docs/LOGIN.md](docs/LOGIN.md) is complete.
+
 ### Addresses and storage
 
 Everything that changes the view is in the address, so any view can be shared or bookmarked:
@@ -90,7 +97,9 @@ Everything that changes the view is in the address, so any view can be shared or
 | `kanji` | `?kanji=水` | The kanji open in full screen |
 | `word` | `?word=verb-tabemasu` | The view with everything about an entry. With `kanji` too, the last one is on top |
 
-The browser stores only the theme, the difficulty, the flashcard mode and whether the help with the words is on.
+`?view=account` is the account, with the address to go back to in `returnTo`.
+
+The browser stores only the theme, the difficulty, the flashcard mode and whether the help with the words is on; with an account, also its session, for up to seven days.
 
 ## How it is built
 
@@ -104,7 +113,7 @@ Pushing to `main` runs every check and publishes the site on GitHub Pages ([depl
 
 GitHub Pages caches files for 10 minutes, so a visitor may see the previous version for that long.
 
-Any other static host works too, at the root of a domain or in a subdirectory: upload the contents of `dist/`, with no routes or rewrite rules. Serve `index.html`, `collection.json` and `content/` with `Cache-Control: no-cache`; the files in `assets/` have a hash in their name and can be cached forever.
+Any other static host works too, at the root of a domain or in a subdirectory, though the account only works at the address in `src/auth/public-config.json`: upload the contents of `dist/`, with no routes or rewrite rules. Serve `index.html`, `collection.json` and `content/` with `Cache-Control: no-cache`; the files in `assets/` have a hash in their name and can be cached forever.
 
 ## Credits
 

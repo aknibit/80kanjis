@@ -7,7 +7,7 @@
  * redraws when the choice changes; Kana hides it.
  * Under its options, «Mostrar ayudas» turns on the card of the words (word-card.ts). It is off until someone wants it, and
  * the browser keeps it (`80kanjis-help`); like the theme, it is not in the address.
- * Keep the storage keys in sync with scripts/check-build.mjs and AGENTS.md.
+ * Keep the storage keys in sync with scripts/check-storage.mjs.
  */
 import { createDropDown } from './drop-down.ts';
 import { difficultyIcon } from './lib/difficulty.ts';

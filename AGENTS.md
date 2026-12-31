@@ -9,6 +9,7 @@ Reglas para modificar 80kanjis, una web estática (TypeScript y Vite, sin framew
 | Qué hace cada función | [README.md](README.md) |
 | Formato, nivel y dificultad del contenido | [CONTENIDO.md](CONTENIDO.md) |
 | De dónde salió el contenido y qué se decidió en cada revisión, con su fecha | [CONTENIDO-HISTORIAL.md](CONTENIDO-HISTORIAL.md) |
+| La cuenta y qué falta para activarla | [docs/LOGIN.md](docs/LOGIN.md) |
 | Cómo se usa y se corrige un generador | La cabecera de su script, en `scripts/` |
 | Por qué una línea es como es | Un comentario a su lado |
 | Lo que se puede comprobar | Un test o `scripts/check-*` |
@@ -71,17 +72,16 @@ npm run test:e2e
 - Lo que distingue a una sección (su audio, su presentación) se declara en `navigation.json`, no con su `id` en el código.
 - Una sección no escucha eventos de `window` ni de `document`, y en `hide()` cancela sus temporizadores.
 - Todo lo que cambia lo que se ve va en la dirección: `section`, `q`, `difficulty`, `group`, `mode`, `kanji`, `word`. Abrir una vista añade una entrada al historial, también desde otra igual; pasar con sus flechas la sustituye. `kanji` y `word` van en el orden en que se abrieron, y «Volver a…» nombra siempre lo que hay debajo; el 八 de la barra va directo a la página.
-- El navegador solo guarda `80kanjis-theme`, `80kanjis-difficulty`, `80kanjis-flashcards` y `80kanjis-help`. El tema y las ayudas no van en la dirección. Guardar algo más es una decisión de producto: pregunta.
-- Los tests de `related.ts` usan el contenido real: si cambias el orden de los resultados, revisa qué búsquedas cambian antes de tocar un test.
+- `check:build` vigila lo que guarda el navegador. Guardar algo más es una decisión de producto: pregunta. El tema y las ayudas no van en la dirección.
+- La cuenta (`?view=account`) es una página aparte y el estudio funciona igual sin ella. No la actives en producción sin completar la lista de docs/LOGIN.md. Un parámetro nuevo del estudio se añade a `safeReturnTo()`, o se pierde al volver de ella.
 
 ## Rendimiento
 
-- Sin dependencias en el navegador (`package.json` solo tiene `devDependencies`) y sin nada de terceros.
+- Sin nada de terceros ni dependencias en el navegador, salvo las dos de la cuenta, que se piden al usarla.
 - Las fuentes van en `src/fonts/` y los iconos en `src/icons/`, nunca en `public/`, para que lleven hash.
 - `index.html` precarga solo `content/navigation.json`, `collection.json` y DM Sans. El `fetch` de cada uno usa una URL relativa a `document.baseURI`, sin parámetros ni opciones `cache`, `mode` o `credentials`: si no coincide con su preload, se descarga dos veces.
 - Lo que hace falta al cargar se pide a la vez en `boot()`. Lo demás, al usarlo: una sección y su código al señalarla, las frases y los trazos al abrir un kanji, la hoja del buscador al enfocar la caja, la tarjeta de una palabra al pararse en sus casillas y el audio al pulsarlo.
-- Una fila se llena al abrirse (`fillOnOpen()`): cada letra del buscador las dibuja todas otra vez.
-- Tamaños de referencia, con gzip: JS inicial, 33 KB; CSS, 24; secciones, 6; hoja del buscador, 17; tarjeta de una palabra, 9. Fuentes: 21, 87 y 202 KB. Si un cambio los aumenta de forma apreciable, dilo y justifícalo.
+- Tamaños de referencia, con gzip: JS inicial, 37 KB; CSS, 22; secciones, 6; hoja del buscador, 17; tarjeta de una palabra, 9; acceso a la cuenta, 27. Fuentes: 21, 87 y 202 KB. Si un cambio los aumenta de forma apreciable, dilo y justifícalo.
 
 ## Colores y temas
 

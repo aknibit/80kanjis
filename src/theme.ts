@@ -2,7 +2,7 @@
  * Light/dark toggle. The inline script in index.html applies the saved or system theme
  * before the first paint; keep its storage key and values in sync with this module.
  * The header has its button, and so do the full-screen views, which cover it (view-bar.ts); all of them say the same.
- * With the shared difficulty (difficulty-selector.ts), it is the only thing this site stores in the browser (see AGENTS.md).
+ * The browser keeps the choice; scripts/check-storage.mjs has the list of everything that it may keep.
  */
 type Theme = 'light' | 'dark';
 
