@@ -2144,12 +2144,12 @@
           ],
           "special": false,
           "example": {
-            "written": "二足の 靴下",
+            "written": "二足の くつした",
             "reading": "にそくの くつした",
             "meaning": "dos pares de calcetines"
           },
           "sentence": {
-            "written": "靴下を 二足 買いました。",
+            "written": "くつしたを 二足 買いました。",
             "reading": "くつしたを にそく かいました。",
             "meaning": "Compré dos pares de calcetines.",
             "difficulty": "medium"
@@ -3144,9 +3144,9 @@
             "meaning": "un gato de siete semanas"
           },
           "sentence": {
-            "written": "その ねこは 七週間です。",
-            "reading": "その ねこは ななしゅうかんです。",
-            "meaning": "Ese gatito tiene siete semanas.",
+            "written": "その ねこは いえに 七週間 います。",
+            "reading": "その ねこは いえに ななしゅうかん います。",
+            "meaning": "Ese gato lleva siete semanas en casa.",
             "difficulty": "easy"
           }
         },
@@ -3182,9 +3182,9 @@
             "meaning": "un cachorro de nueve semanas"
           },
           "sentence": {
-            "written": "この 子犬は 九週間です。",
-            "reading": "この こいぬは きゅうしゅうかんです。",
-            "meaning": "Este cachorro tiene nueve semanas.",
+            "written": "この 子犬は いえに 九週間 います。",
+            "reading": "この こいぬは いえに きゅうしゅうかん います。",
+            "meaning": "Este cachorro lleva nueve semanas en casa.",
             "difficulty": "easy"
           }
         },
@@ -3518,9 +3518,9 @@
             "meaning": "un gato de tres años"
           },
           "sentence": {
-            "written": "うちの ねこは 三歳です。",
-            "reading": "うちの ねこは さんさいです。",
-            "meaning": "Nuestro gato tiene tres años.",
+            "written": "わたしの ねこは 三歳です。",
+            "reading": "わたしの ねこは さんさいです。",
+            "meaning": "Mi gato tiene tres años.",
             "difficulty": "easy"
           }
         },

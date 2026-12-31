@@ -1212,7 +1212,7 @@
         {
           "written": "赤ちゃんは まだ 生まれません。",
           "reading": "あかちゃんは まだ うまれません。",
-          "meaning": "El bebé todavía no ha nacido.",
+          "meaning": "El bebé todavía no nace.",
           "form": "present-negative",
           "difficulty": "medium"
         },
@@ -2974,7 +2974,7 @@
         {
           "written": "むすめは 高校の 試験に ごうかくしました。",
           "reading": "むすめは こうこうの しけんに ごうかくしました。",
-          "meaning": "Mi hija aprobó el examen de bachillerato.",
+          "meaning": "Mi hija aprobó el examen de acceso al instituto.",
           "form": "past-affirmative",
           "difficulty": "hard"
         },

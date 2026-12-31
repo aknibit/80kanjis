@@ -209,6 +209,13 @@ export function createSiteVocabulary(collection: CollectionDocument | undefined,
         reading: known?.reading ?? word.reading, inflection: known ? known.inflection : word.inflection, parts: [...known?.parts ?? [], ...parts] });
     }
   }
+  // A noun with kanji that a sentence writes in kana, unless it is also the kana of another entry: うち is 家／内.
+  const taken = new Set([...kanaWords.values()].map(({ form }) => form));
+  for (const { written, reading, use, inflection, owner } of words) {
+    if (!han.test(written) || inflection || use || reading.length < 2 || taken.has(reading)) continue;
+    const known = kanaWords.get(`word:${reading}`);
+    if (!known?.owners.includes(owner)) kanaWords.set(`word:${reading}`, { form: reading, kind: 'word', owners: [...known?.owners ?? [], owner], name: known?.name ?? written, reading });
+  }
   // 勉強 on its own is 勉強します, unless the noun is another entry, as 準備 is.
   for (const { written, reading, inflection, owner } of words) {
     const noun = inflection === 'verb' && !owner.object ? /^(\p{Script=Han}{2,})します$/u.exec(written)?.[1] : undefined;

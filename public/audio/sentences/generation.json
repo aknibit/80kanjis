@@ -296,6 +296,153 @@
       "accentType": 1,
       "wordType": "COMMON_NOUN",
       "reason": "Acento [1] de 電気; el motor lo parte en でん / き."
+    },
+    {
+      "surface": "えき",
+      "pronunciation": "エキ",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 駅; el motor dice エキ'ワ."
+    },
+    {
+      "surface": "みせ",
+      "pronunciation": "ミセ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 店; el motor dice ミ'セ."
+    },
+    {
+      "surface": "かみ",
+      "pronunciation": "カミ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 紙; el motor dice カ'ミ, o sin caída."
+    },
+    {
+      "surface": "しんかんせん",
+      "pronunciation": "シンカンセン",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 新幹線; el motor lo dice sin caída."
+    },
+    {
+      "surface": "しんせつ",
+      "pronunciation": "シンセツ",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 親切; el motor lo dice sin caída."
+    },
+    {
+      "surface": "さとう",
+      "pronunciation": "サトー",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 砂糖; el motor dice サ'トー, como el apellido."
+    },
+    {
+      "surface": "つる",
+      "pronunciation": "ツル",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 鶴; el motor dice ツル'."
+    },
+    {
+      "surface": "とり",
+      "pronunciation": "トリ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 鳥; el motor dice ト'リ."
+    },
+    {
+      "surface": "ち下てつ",
+      "pronunciation": "チカテツ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 地下鉄; el motor dice チカ'テツ."
+    },
+    {
+      "surface": "円けい",
+      "pronunciation": "エンケー",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 円形; el motor dice エ'ンケイ."
+    },
+    {
+      "surface": "てん校",
+      "pronunciation": "テンコー",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 転校; el motor dice テ'ンコー."
+    },
+    {
+      "surface": "おさら",
+      "pronunciation": "オサラ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de お皿; el motor dice オサ'ラ."
+    },
+    {
+      "surface": "田うえ",
+      "pronunciation": "タウエ",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 田植え; el motor dice タ'ウエ."
+    },
+    {
+      "surface": "白ぐみ",
+      "pronunciation": "シログミ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 白組; el motor dice シロ'グミ."
+    },
+    {
+      "surface": "あさって",
+      "pronunciation": "アサッテ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 明後日; el motor lo dice sin caída."
+    },
+    {
+      "surface": "機械",
+      "pronunciation": "キカイ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 機械; el motor dice キ'カイ."
+    },
+    {
+      "surface": "ジャケット",
+      "pronunciation": "ジャケット",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de ジャケット; el motor lo dice sin caída."
+    },
+    {
+      "surface": "木目",
+      "pronunciation": "モクメ",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 木目; el motor dice モク'メ."
+    },
+    {
+      "surface": "き立",
+      "pronunciation": "キリツ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 起立; el motor dice キリ'ツ."
+    },
+    {
+      "surface": "虫かご",
+      "pronunciation": "ムシカゴ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 虫籠; el motor dice ムシ'カゴ."
+    },
+    {
+      "surface": "ヤスミ",
+      "pronunciation": "ヤスミ",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 休み; el motor lo dice sin caída."
     }
   ],
   "wordSpellings": {
@@ -586,6 +733,11 @@
       "reason": "El motor dice オサ'ケ. お酒 suena igual, sin caída."
     },
     {
+      "from": "くつした",
+      "to": "靴下",
+      "reason": "Con la palabra 靴下 del diccionario, y su acento [2]."
+    },
+    {
       "from": "ひこうき",
       "to": "飛行機",
       "reason": "En hiragana, el motor lo dice sin caída. 飛行機 suena igual, con su acento [2]."
@@ -594,6 +746,101 @@
       "from": "ふゆは",
       "to": "冬は",
       "reason": "El motor dice フ'ユ. 冬 suena igual, con su acento [2]."
+    },
+    {
+      "from": "きれいな",
+      "to": "綺麗な",
+      "reason": "El motor lo une a la palabra siguiente, con un acento que no es suyo. 綺麗 suena igual, con su acento [1]."
+    },
+    {
+      "from": "が すき",
+      "to": "が 好き",
+      "reason": "El motor lo dice sin caída. 好き suena igual, con su acento [2]."
+    },
+    {
+      "from": "が きらいです",
+      "to": "が 嫌いです",
+      "reason": "El motor dice キ'ライ. 嫌い suena igual, sin caída. En las negativas ya acierta."
+    },
+    {
+      "from": "が きらいでした",
+      "to": "が 嫌いでした",
+      "reason": "Como en が きらいです."
+    },
+    {
+      "from": "ひまでした",
+      "to": "暇でした",
+      "reason": "El motor dice ヒマデシ'タ. 暇 suena igual, sin caída."
+    },
+    {
+      "from": "水を 一杯",
+      "to": "水を 1杯",
+      "reason": "El motor lo dice como «lleno», sin caída; con la cifra, como cantidad, con su acento [1]."
+    },
+    {
+      "from": " いいです",
+      "to": " イイです",
+      "reason": "El motor lo dice sin caída. En katakana suena igual, con su acento [1]."
+    },
+    {
+      "from": "の 休みは",
+      "to": "の ヤスミは",
+      "reason": "El motor lo dice sin caída. ヤスミ está en el diccionario; una palabra 休み allí partiría 休みます."
+    },
+    {
+      "from": " 休みです",
+      "to": " ヤスミです",
+      "reason": "Como en の 休みは."
+    },
+    {
+      "from": "は あさ ",
+      "to": "は 朝 ",
+      "reason": "El motor lo une a は y lo dice sin caída. 朝 suena igual, con su acento [1]."
+    },
+    {
+      "from": "あさ ともだち",
+      "to": "朝 ともだち",
+      "reason": "El motor lo dice sin caída. 朝 suena igual."
+    },
+    {
+      "from": "あさ 水",
+      "to": "朝、水",
+      "reason": "Como en あさ ともだち; con la coma, porque 朝 水 se lee あさみ."
+    },
+    {
+      "from": "ひるに",
+      "to": "昼に",
+      "reason": "El motor dice ヒ'ル (sanguijuela). 昼 suena igual, con su acento [2]."
+    },
+    {
+      "from": "ひるまで",
+      "to": "昼まで",
+      "reason": "Como en ひるに."
+    },
+    {
+      "from": "よる ",
+      "to": "夜 ",
+      "reason": "El motor lo dice sin caída. 夜 suena igual, con su acento [1]."
+    },
+    {
+      "from": "ごぜん",
+      "to": "午前",
+      "reason": "El motor lo dice sin caída. 午前 suena igual, con su acento [1]."
+    },
+    {
+      "from": "ごご",
+      "to": "午後",
+      "reason": "Como en ごぜん."
+    },
+    {
+      "from": "あさって ",
+      "to": "あさって、",
+      "reason": "Sin la coma, el motor lo une a la palabra siguiente. Su acento [2] está en el diccionario."
+    },
+    {
+      "from": "らい月 家族",
+      "to": "来月 家族",
+      "reason": "El motor los une. 来月 suena igual, con su acento [1]."
     },
     {
       "from": "から ほしが",
@@ -726,7 +973,7 @@
       "reading": "にがつに りょこうします。",
       "sourceText": "二月に 旅行します。",
       "kana": "ニガツ'ニ/リョコオシマ'ス",
-      "sha256": "70f73648cfeccff1109e0eb66e3962657d969fb5c10c2a1238d8f9e904fec559"
+      "sha256": "88b72641a810890fbcb40d655e36ef3cc08b6f99e5c346faccd7fb29a01b731c"
     },
     {
       "file": "4e8c-s2.mp3",
@@ -742,7 +989,7 @@
       "reading": "へやに いすが ふたつ あります。",
       "sourceText": "へやに いすが 二つ あります。",
       "kana": "ヘヤ'ニ/イスガ'/フタツ'/アリマ'ス",
-      "sha256": "3c91903eb203b2fc9df3a8c323cbb4e65cfed8c206dcb96b7f78089d9e293aae"
+      "sha256": "1a24cb2083cd512cfdc6322ce4968101d5beef3c936f03f82b8e2124045fbefc"
     },
     {
       "file": "4e8c-a2.mp3",
@@ -845,8 +1092,8 @@
       "written": "机の 上に 白い かみが 四枚 あります。",
       "reading": "つくえの うえに しろい かみが よんまい あります。",
       "sourceText": "机の 上に 白い かみが 四枚 あります。",
-      "kana": "ツクエノウエ'ニ/シロ'イ/カミガヨ'ンマイ/アリマ'ス",
-      "sha256": "8feb97feeac9525bf3e8e9f3aacf6ecbb0680320483e96867fa2cee298887ba6"
+      "kana": "ツクエノウエ'ニ/シロ'イ/カミ'ガ/ヨ'ンマイ/アリマ'ス",
+      "sha256": "5f99c9a680c78b0f7da9369ce8b5e7039fc7e1918926b5cf20e9ccd39597fb74"
     },
     {
       "file": "56db-a3.mp3",
@@ -886,7 +1133,7 @@
       "reading": "ごさいの こどもは ローマじが すこし わかります。",
       "sourceText": "五歳の 子どもは ローマ字が すこし 分かります。",
       "kana": "ゴ'サイノ/コドモワ'/ロオマ'ジガ/スコ'シ/ワカリマ'ス",
-      "sha256": "948b12a8c6657764bfe36d00edd3c89563abbcd39b648953aae7eef9e7ea7cfe"
+      "sha256": "21433c666fa55df6c0f20a405201dc01f25950d4cb520295ada8867bd5be9330"
     },
     {
       "file": "4e94-a2.mp3",
@@ -918,7 +1165,7 @@
       "reading": "ビールを ろっぽん かいました。",
       "sourceText": "ビールを 六本 買いました。",
       "kana": "ビ'イルオ/ロ'ッポン/カイマ'シタ",
-      "sha256": "74f14d8975aee183d91cb760f291edd5730958fccca8783bb90dad91828420f5"
+      "sha256": "e1db3eef430d45861d8a58ca411ac87602f76179dd91ed2759e01b1bdcf24836"
     },
     {
       "file": "516d-s2.mp3",
@@ -990,7 +1237,7 @@
       "reading": "なないろの かさは とても おもしろいです。",
       "sourceText": "七色の かさは とても 面白いです。",
       "kana": "ナナ'イロノ/カ'サワ/トテモ'/オモシロ'イデス",
-      "sha256": "203da180f76fd4b2fbc26a5557bab0f55cc5d1a2c39d3629cbc0b9cecc8ec998"
+      "sha256": "617839a39b6774869637868d8e73bf69955e4ed71158bdd6ccec144aa67f752a"
     },
     {
       "file": "4e03-a3.mp3",
@@ -998,7 +1245,7 @@
       "reading": "しゅくだいに しつもんが ななつ あります。",
       "sourceText": "宿題に 質問が 七つ あります。",
       "kana": "シュクダイニ'/シツモンガ'/ナナ'ツ/アリマ'ス",
-      "sha256": "39d6dc161521464a1f726b3159de0cf603dc61b1ce86a7df24f1057e43e7b119"
+      "sha256": "fb251d4c5f34ddc7707418b7213e206b04c4bc7190c774a16fbce70891fb6809"
     },
     {
       "file": "4e03-a4.mp3",
@@ -1070,7 +1317,7 @@
       "reading": "りんごを きゅうこ かいました。",
       "sourceText": "林檎を 九個 買いました。",
       "kana": "リンゴオキュ'ウコ/カイマ'シタ",
-      "sha256": "6b04c04868265634d871ec6a7cc393745047e948981212fefa99e558ef5a74e1"
+      "sha256": "07ccb05aa8415ee70ae4288203ed5ea95b1b0889d4fe94caeff3f2e44041c37c"
     },
     {
       "file": "4e5d-a1.mp3",
@@ -1118,7 +1365,7 @@
       "reading": "ぎんこうで じゅうねん はたらきました。",
       "sourceText": "銀行で 十年 働きました。",
       "kana": "ギンコオデジュ'ウネン/ハタラキマ'シタ",
-      "sha256": "4c1e475efc4a2f798dc18d8d9815cc70ea650c79fe799d04a7bb059da64e745a"
+      "sha256": "4f36d647639a7c18b48ca52c50d8d0e711ce46e67be039dfce0d34ec8f560081"
     },
     {
       "file": "5341-a1.mp3",
@@ -1198,7 +1445,7 @@
       "reading": "ひゃくえんの ボールペンが たくさん あります。",
       "sourceText": "百円の ボールペンが たくさん あります。",
       "kana": "ヒャク'エンノ/ボオルペンガ'/タクサン'/アリマ'ス",
-      "sha256": "79fc856c75c198a529d09c0e9a3c9c87e296915f6de1d354737186382d0690c5"
+      "sha256": "7a9c09d63ff76cba57ae5ad7d5eae9ce30fb91eca174d2ec853edbbef3471cab"
     },
     {
       "file": "5343-s1.mp3",
@@ -1340,9 +1587,9 @@
       "file": "6708-a4.mp3",
       "written": "らい月 家族と 二週間 旅行します。",
       "reading": "らいげつ かぞくと にしゅうかん りょこうします。",
-      "sourceText": "らい月 家族と 二週間 旅行します。",
-      "kana": "ライゲツカ'ゾクト/ニシュ'ウカン/リョコオシマ'ス",
-      "sha256": "11d3d49cd1c9a5f2baf042bc4877daaba2a30d11d57323130a032fb41578533d"
+      "sourceText": "来月 家族と 二週間 旅行します。",
+      "kana": "ラ'イゲツ/カ'ゾクト/ニシュ'ウカン/リョコオシマ'ス",
+      "sha256": "ddac5050d02f6d22a59967693020d71a8d19fe2c3e84c0db5e92b2526801dea8"
     },
     {
       "file": "706b-s1.mp3",
@@ -1366,7 +1613,7 @@
       "reading": "ひのこは とても あかいです。",
       "sourceText": "火の粉は とても 赤いです。",
       "kana": "ヒ'ノコワ/トテモ'/アカイ'デス",
-      "sha256": "2ac1be3a7cdc8ff81be27a0d823969350b5adeee1ef211ed4e1f23d18e2d033d"
+      "sha256": "3c10d4abd3164967ff563a4a7f423c2c925ba97ff4497faaf8096793c7326f32"
     },
     {
       "file": "706b-a2.mp3",
@@ -1420,9 +1667,9 @@
       "file": "6c34-a2.mp3",
       "written": "あさ 水を たくさん 飲みました。",
       "reading": "あさ みずを たくさん のみました。",
-      "sourceText": "あさ 水を たくさん 飲みました。",
-      "kana": "アサ'/ミズオ'/タクサン'/ノミマ'シタ",
-      "sha256": "0d5b8c6fd11a5b378a7a12625bf5288499757c14bd6db61408880ff6c6132b72"
+      "sourceText": "朝、水を たくさん 飲みました。",
+      "kana": "ア'サ/ミズオ'/タクサン'/ノミマ'シタ",
+      "sha256": "1638bfd0142829e0b05a9c824d6e31e07675bfeaf7309d771935cf64108d859a"
     },
     {
       "file": "6c34-a3.mp3",
@@ -1454,15 +1701,15 @@
       "reading": "こかげで やすみます。",
       "sourceText": "木かげで 休みます。",
       "kana": "コカゲデ'/ヤスミマ'ス",
-      "sha256": "e6c142ae13e548fb222ee013e152f423e3e04d529166b7dcf240d9a80ae54bf5"
+      "sha256": "beb2adc22d2adc961285485bb227ca049c63cb9bab18b670087bb833f7e9337b"
     },
     {
       "file": "6728-a1.mp3",
       "written": "この 机の 木目は とても 面白いです。",
       "reading": "この つくえの もくめは とても おもしろいです。",
       "sourceText": "この 机の 木目は とても 面白いです。",
-      "kana": "コノ'/ツクエノ'/モク'メワ/トテモ'/オモシロ'イデス",
-      "sha256": "fde2f7851a5b1b10d08b255da3781612bb4e4aaf9e8c1436560f363c6cdd1d8e"
+      "kana": "コノ'/ツクエノ'/モクメ'ワ/トテモ'/オモシロ'イデス",
+      "sha256": "263b8352f8728be3d2a6c5e83798b10ff3bd3166ce2da5055b3e0521339944d5"
     },
     {
       "file": "6728-a2.mp3",
@@ -1494,7 +1741,7 @@
       "reading": "きんようびに カラオケへ いきます。",
       "sourceText": "金よう日に カラオケへ 行きます。",
       "kana": "キンヨ'オビニ/カラオケエ'/イキマ'ス",
-      "sha256": "41d5c71dca77918045b3514c24cfdf1d2f7845c43807dd257cde4d580d418e57"
+      "sha256": "daa14b0f2d9b894ad2ebdb84c8fb45552f28e2b9a0308faf21e59f217a41e917"
     },
     {
       "file": "91d1-s2.mp3",
@@ -1526,7 +1773,7 @@
       "reading": "きんいろの とけいが ひとつ あります。",
       "sourceText": "金色の とけいが 一つ あります。",
       "kana": "キンイロノ'/トケイガ'/ヒト'ツ/アリマ'ス",
-      "sha256": "1d5dfc765d2b38b52aa9253f62ef8e61b23ad20605ee9852008b45c34855bb0a"
+      "sha256": "6df43c2862f3ff6c7e50aea2697012c6cdb54c6435a16edd7a91b33f42588242"
     },
     {
       "file": "91d1-a4.mp3",
@@ -1774,7 +2021,7 @@
       "reading": "あおもりには りんごが たくさん あります。",
       "sourceText": "青森には 林檎が たくさん あります。",
       "kana": "アオ'モリニワ/リンゴガ'/タクサン'/アリマ'ス",
-      "sha256": "ca779690ebde74c10dd9ac72223440fa46258a1d4507755dbfd1fd391cfc6f11"
+      "sha256": "a0acb9dc8fd836ab31ab09f1565e578c88b0b80a792640c9cfec395f158e5798"
     },
     {
       "file": "7af9-s1.mp3",
@@ -1814,7 +2061,7 @@
       "reading": "たけやぶに こいぬが にひき いました。",
       "sourceText": "竹やぶに 子犬が 二匹 いました。",
       "kana": "タケヤブニ'/コイヌガニ'ヒキ/イマ'シタ",
-      "sha256": "9df8fe977aed57b02268cebff36c799c70c69371a95c4873e8e86692a98fc596"
+      "sha256": "14934502f0df3bd60b4fce258cf753ffd5b0d23d03ade2b5576a02f84a306291"
     },
     {
       "file": "7af9-a4.mp3",
@@ -1822,7 +2069,7 @@
       "reading": "ちくわは すこし あまいです。",
       "sourceText": "竹わは すこし あまいです。",
       "kana": "チクワワ'/スコ'シ/アマイ'デス",
-      "sha256": "eed3b18b8f8ea4bb99afa612e88bc5624295a94ad0c8f28eb9608cba81a89076"
+      "sha256": "d6fb19a745b1582b4dabb3534745bd3fad45a40b0f3cef6b29de8b3ec1d40b32"
     },
     {
       "file": "82b1-s1.mp3",
@@ -1902,7 +2149,7 @@
       "reading": "なかにわに ざっそうが たくさん あります。",
       "sourceText": "中庭に ざっ草が たくさん あります。",
       "kana": "ナカニワニ'/ザッソオガ'/タクサン'/アリマ'ス",
-      "sha256": "ece144b8dcbada1f43f24317ea88201e5e204a209a8bd6cfe762935d1896c48a"
+      "sha256": "904d2d853230637dd12cd27db563e39ce2a9c468afa6aba834b64c7ccc20d7d5"
     },
     {
       "file": "8349-a3.mp3",
@@ -2012,9 +2259,9 @@
       "file": "8c9d-a4.mp3",
       "written": "きれいな 貝がらが 三つ あります。",
       "reading": "きれいな かいがらが みっつ あります。",
-      "sourceText": "きれいな 貝がらが 三つ あります。",
-      "kana": "キレエナカ'イガラガ/ミッツ'/アリマ'ス",
-      "sha256": "f279d97be59e80669f60e631e4005c4209f3ad5e31809e03a596c795a7e88e01"
+      "sourceText": "綺麗な 貝がらが 三つ あります。",
+      "kana": "キ'レエナ/カイガラガ'/ミッツ'/アリマ'ス",
+      "sha256": "b0b92337bbbef539e5765311f30e58ea717d618cfc2233856d95124a4c12596f"
     },
     {
       "file": "866b-s1.mp3",
@@ -2022,7 +2269,7 @@
       "reading": "こんちゅうが だいすきです。",
       "sourceText": "こん虫が 大すきです。",
       "kana": "コンチュウガダ'イスキデス",
-      "sha256": "1397bf9a69d92e8c12ca1cca77fd399326047128ecccd5441f51704574593230"
+      "sha256": "c2805209957ab8f39bbe4e3b5b174d3dbfb2ed7ca688dbf8b1a3271265b050f7"
     },
     {
       "file": "866b-s2.mp3",
@@ -2054,7 +2301,7 @@
       "reading": "こんちゅうの ほんが にさつ あります。",
       "sourceText": "こん虫の 本が 二冊 あります。",
       "kana": "コンチュウノホ'ンガ/ニ'サツ/アリマ'ス",
-      "sha256": "9766453039df4ec0532cdbfbcc6effe61dda68d70d3e4a6dbd9044bac7636339"
+      "sha256": "fb7e0638a0773c4349d4b4739ea7326b8dd5a22ef42fd3c68c2478f7ad89cddf"
     },
     {
       "file": "866b-a4.mp3",
@@ -2110,15 +2357,15 @@
       "reading": "こいぬと いっしょに ねます。",
       "sourceText": "子犬と いっしょに 寝ます。",
       "kana": "コイヌト'/イッショニ'/ネマ'ス",
-      "sha256": "774e318350e4e0743af49bbbbb9049777e46675220f626b351e7d9012eb6a4a3"
+      "sha256": "f9a39662bba4e4cffe34b870185793be56dfa00dd52c8723353f3374a0ee91f5"
     },
     {
       "file": "7530-s1.mp3",
       "written": "田うえを します。",
       "reading": "たうえを します。",
       "sourceText": "田うえを します。",
-      "kana": "タ'ウエオシマス",
-      "sha256": "2e0d5308c37973f348083ff1f924eaad864c3165ba6d08046c3103bad5de5335"
+      "kana": "タウエ'オシマス",
+      "sha256": "338db362488da8f20e3b944203ccc639cbae91d1ed5b369f1096760aec28e17b"
     },
     {
       "file": "7530-s2.mp3",
@@ -2133,8 +2380,8 @@
       "written": "田うえは とても 大へんです。",
       "reading": "たうえは とても たいへんです。",
       "sourceText": "田うえは とても 大へんです。",
-      "kana": "タ'ウエワ/トテモ'/タイヘンデ'ス",
-      "sha256": "19d4fe6a789f053f15d8203a2c211f4df191a4632a88f20363b6951d40bda570"
+      "kana": "タウエ'ワ/トテモ'/タイヘンデ'ス",
+      "sha256": "40139eba7972819b699e1b6de8af5917112da02717e90afe0319c6c46dfbb3e7"
     },
     {
       "file": "7530-a2.mp3",
@@ -2157,8 +2404,8 @@
       "written": "田うえを 三日 しました。",
       "reading": "たうえを みっか しました。",
       "sourceText": "田うえを 三日 しました。",
-      "kana": "タ'ウエオ/ミッカ'/シマ'シタ",
-      "sha256": "34b55ac3fc4dafa1ed17c941b8e49513852e748f39ea415c56c208fd56ae962f"
+      "kana": "タウエ'オ/ミッカ'/シマ'シタ",
+      "sha256": "ab048f16a80f802abe163897bd86c89e9e8e005f6d6bbfc2d7c2a55afd0c5b4d"
     },
     {
       "file": "5e74-s1.mp3",
@@ -2260,9 +2507,9 @@
       "file": "5929-s1.mp3",
       "written": "あしたの 天気は いいです。",
       "reading": "あしたの てんきは いいです。",
-      "sourceText": "あしたの 天気は いいです。",
-      "kana": "アシタ'ノ/テ'ンキワ/イイデス'",
-      "sha256": "bf2056b2c6211964ccf53047c86fa79aad294fc7b1e5b400c6fb2864a9c130bd"
+      "sourceText": "あしたの 天気は イイです。",
+      "kana": "アシタ'ノ/テ'ンキワ/イ'イデス",
+      "sha256": "2624ace0a65b92431fe0b168c5cf7aab274ad500af70be237810fea705e484b0"
     },
     {
       "file": "5929-s2.mp3",
@@ -2334,7 +2581,7 @@
       "reading": "げんきな こどもが ごにん います。",
       "sourceText": "げん気な 子どもが 五人 います。",
       "kana": "ゲ'ンキナ/コドモガ'/ゴニ'ン/イマ'ス",
-      "sha256": "d4218a8f95c26accfaf2c354de461496de8998dbe695c602002a6cbd2f1e4694"
+      "sha256": "be67b2787ffc1e3ab17c107fce716bb20f558e78f01d280d16153aeb10447684"
     },
     {
       "file": "6c17-a3.mp3",
@@ -2406,7 +2653,7 @@
       "reading": "ゆうがた えきで あいましょう。",
       "sourceText": "夕がた えきで 会いましょう。",
       "kana": "ユウガタエ'キデ/アイマ'ショオ",
-      "sha256": "12701eee1803f2d8a729e1c43720dc30aeaf9e4ba6213cc5943f8fd5c7dc4b5e"
+      "sha256": "426c2ef5bcb660a7cedd65a53424e94cebb92fa0a4e48286cd3d47e71176d186"
     },
     {
       "file": "5915-s2.mp3",
@@ -2461,8 +2708,8 @@
       "written": "わたしは 白ぐみです。",
       "reading": "わたしは しろぐみです。",
       "sourceText": "わたしは 白ぐみです。",
-      "kana": "ワタシワ'/シロ'グミデス",
-      "sha256": "330ec57bb7a3919073c8c4642d7662a9f7aaf1df92cc97676780c871519e4847"
+      "kana": "ワタシワ'/シログミデ'ス",
+      "sha256": "ca9ee0e361edcdb6c433f842203770619f13e92bc0d854bd2b8b5462ee18840e"
     },
     {
       "file": "767d-a1.mp3",
@@ -2477,8 +2724,8 @@
       "written": "白い かみを 三枚 ください。",
       "reading": "しろい かみを さんまい ください。",
       "sourceText": "白い かみを 三枚 ください。",
-      "kana": "シロ'イ/カ'ミオ/サ'ンマイ/クダサ'イ",
-      "sha256": "8059601440b2b53325e809fa1ed214ff8bd0294aa1f86805243e555c2ca90fd5"
+      "kana": "シロ'イ/カミ'オ/サ'ンマイ/クダサ'イ",
+      "sha256": "c9b12e71b5e98dded7afe420e7e666a913b951b33e26bebff241f87cd06197a8"
     },
     {
       "file": "767d-a3.mp3",
@@ -2493,8 +2740,8 @@
       "written": "白ぐみは とても 元気でした。",
       "reading": "しろぐみは とても げんきでした。",
       "sourceText": "白ぐみは とても 元気でした。",
-      "kana": "シロ'グミワ/トテモゲ'ンキデシタ",
-      "sha256": "74d26226c38c13c004f00606af913c920b29f91ecf5cde5095b4b67810e8a7e8"
+      "kana": "シログミワ'/トテモゲ'ンキデシタ",
+      "sha256": "c8135b016c50a4c76e8c06d490eaaea5b258e85257025610d56381cf23da82bf"
     },
     {
       "file": "9752-s1.mp3",
@@ -2518,7 +2765,7 @@
       "reading": "その せいねんは サッカーが とても じょうずです。",
       "sourceText": "その 青年は サッカーが とても 上手です。",
       "kana": "ソノ'/セエネンワサ'ッカアガ/トテモ'/ジョオズ'デス",
-      "sha256": "ac015146b3a060590ad970320a06169c8849c20d4ff7069c4dc8db77c559a8b5"
+      "sha256": "b2c0e11785545a42c887ed97549973f812bb535c78d2777f8ae5fded56718c43"
     },
     {
       "file": "9752-a2.mp3",
@@ -2582,7 +2829,7 @@
       "reading": "せきはんは とても おいしかったです。",
       "sourceText": "赤はんは とても おいしかったです。",
       "kana": "セキハ'ンワ/トテモ'/オイシ'カッタデス",
-      "sha256": "a0681d140c31ae5f55b51ed46d5a3e3ac88274b679f1b94dd7a62287d030820a"
+      "sha256": "c0203d47b5a572c748b82f7ca3b1fd400f121ecbe1020d63f7c7e64cbe232e08"
     },
     {
       "file": "8d64-a4.mp3",
@@ -2596,9 +2843,9 @@
       "file": "5927-s1.mp3",
       "written": "あさって 大学へ 行きます。",
       "reading": "あさって だいがくへ いきます。",
-      "sourceText": "あさって 大学へ 行きます。",
-      "kana": "アサッテ'/ダイガクエ'/イキマ'ス",
-      "sha256": "1f6ab1136c74ae688e688f29d67905dd984004087c3fb8ac4a9e81154bd5692b"
+      "sourceText": "あさって、大学へ 行きます。",
+      "kana": "アサ'ッテ/ダイガクエ'/イキマ'ス",
+      "sha256": "912db0ecd05f5d15a1701c3581f4c25e6c2b7b82cdd9b86e1c06b9b73a553172"
     },
     {
       "file": "5927-s2.mp3",
@@ -2742,7 +2989,7 @@
       "reading": "かばんは いすの うえに あります。",
       "sourceText": "かばんは いすの 上に あります。",
       "kana": "カバンワ'/イスノウエ'ニ/アリマ'ス",
-      "sha256": "532f6e410d86bd1561e074908cfcff126140a80b4221ad51446e4b7815db492b"
+      "sha256": "dad99272704a995a235a4a024972ac16315faca39aef6d5ae6f77ddc78a78a9c"
     },
     {
       "file": "4e0a-s2.mp3",
@@ -2797,8 +3044,8 @@
       "written": "ち下てつで 行きます。",
       "reading": "ちかてつで いきます。",
       "sourceText": "ち下てつで 行きます。",
-      "kana": "チカ'テツデ/イキマ'ス",
-      "sha256": "7b2283af7c88c291ef36cb461118963d986f1fc43127f8e5c51aebc80400fe49"
+      "kana": "チカテツデ'/イキマ'ス",
+      "sha256": "3942569a979b17bec843f67cea3830a718e28cc4655ebadcea9f1bd22e498186"
     },
     {
       "file": "4e0b-a1.mp3",
@@ -2813,8 +3060,8 @@
       "written": "ち下てつで 本を 一冊 読みました。",
       "reading": "ちかてつで ほんを いっさつ よみました。",
       "sourceText": "ち下てつで 本を 一冊 読みました。",
-      "kana": "チカ'テツデ/ホ'ンオ/イ'ッサツ/ヨミマ'シタ",
-      "sha256": "5acfdaeb9d4e4fdb2b86f1619e043b723c1f821d479d5da6d77c564dced71393"
+      "kana": "チカテツデホ'ンオ/イ'ッサツ/ヨミマ'シタ",
+      "sha256": "89fe2fb8527ff5585746df91f2ce5a7df78873f232736d66d6404ad2a1cbc081"
     },
     {
       "file": "4e0b-a3.mp3",
@@ -2837,8 +3084,8 @@
       "written": "えきは 左がわです。",
       "reading": "えきは ひだりがわです。",
       "sourceText": "えきは 左がわです。",
-      "kana": "エキ'ワ/ヒダリガワデ'ス",
-      "sha256": "17410b796f5ed6c93f621e89c415aa05da1a5040929286bb960ce808e1a78f97"
+      "kana": "エ'キワ/ヒダリガワデ'ス",
+      "sha256": "3189762f6d6ce274c3c7d7cc5ca7a79e78a94f39832ccf0d7fe969aae0051dad"
     },
     {
       "file": "5de6-s2.mp3",
@@ -2957,8 +3204,8 @@
       "written": "円けいの 机は とても 大きいです。",
       "reading": "えんけいの つくえは とても おおきいです。",
       "sourceText": "円けいの 机は とても 大きいです。",
-      "kana": "エ'ンケイノ/ツクエワ'/トテモ'/オオキ'イデス",
-      "sha256": "ded8788a7e8913de7a34dbb9fa700f187b484379fd2ac1b5143f922c82b1c88e"
+      "kana": "エンケエノ'/ツクエワ'/トテモ'/オオキ'イデス",
+      "sha256": "01be1f9f5462500afc4478862eebbe49f066519bf42b889fe776c967b64f86f2"
     },
     {
       "file": "5186-a3.mp3",
@@ -3046,7 +3293,7 @@
       "reading": "ははは くちべにが さんぼん あります。",
       "sourceText": "ははは 口べにが 三本 あります。",
       "kana": "ハ'ハワ/クチベニガサ'ンボン/アリマ'ス",
-      "sha256": "85ac76cb7d019ef04dcb5810da0ca552614bb2cb94224e326e4f17cdf4c0fe96"
+      "sha256": "c870686a8bc85a9d53346e4c1d8a09411cdd96c7626dd38084ab4ebcd1e2cf65"
     },
     {
       "file": "53e3-a2.mp3",
@@ -3061,8 +3308,8 @@
       "written": "えきの 入り口は いつも にぎやかです。",
       "reading": "えきの いりぐちは いつも にぎやかです。",
       "sourceText": "えきの 入り口は いつも にぎやかです。",
-      "kana": "エキ'ノ/イリグチワイ'ツモ/ニギ'ヤカデス",
-      "sha256": "c9d5bf4e0ac2afb8cf46bb9be40984f128a3efadeb6a31af07066e09c3e496a3"
+      "kana": "エ'キノ/イリグチワイ'ツモ/ニギ'ヤカデス",
+      "sha256": "a652ef60159f8f3968faf6197839b22e554c725d7ca26706539b8b06689a2221"
     },
     {
       "file": "53e3-a4.mp3",
@@ -3094,7 +3341,7 @@
       "reading": "その てんいんの めつきは ちょっと わるいです。",
       "sourceText": "その 店員の 目つきは ちょっと 悪いです。",
       "kana": "ソノ'/テンインノメ'ツキワ/チョ'ット/ワル'イデス",
-      "sha256": "6caff530ca81ee5a55adb5feed3a7af1848d5b1a31c45ba8d1538d0e42f274f7"
+      "sha256": "4bc04b0470afa7faf7e8a8ff284ed2a33dd5cb96a4d3629870155cb45bb90c24"
     },
     {
       "file": "76ee-a2.mp3",
@@ -3118,7 +3365,7 @@
       "reading": "この じゅぎょうの もくてきが あまり わかりません。",
       "sourceText": "この 授業の 目てきが あまり 分かりません。",
       "kana": "コノジュ'ギョオノ/モクテキガ'/アマリ'/ワカリマセ'ン",
-      "sha256": "ff84a903d6f64588bcd058bfbba2352ec31cd2afe927093870a5d3d00f9e158e"
+      "sha256": "88427079ec43ede92cb7434f84da6628c66b7e471c74a0897dbbc2b832f1ad25"
     },
     {
       "file": "624b-s1.mp3",
@@ -3134,7 +3381,7 @@
       "reading": "みぎてで えを かきます。",
       "sourceText": "右手で えを 書きます。",
       "kana": "ミギテデエ'オ/カキマ'ス",
-      "sha256": "0bff682088b73cc38133cd1f554f457067f972d3196978b0175190754aaf1e14"
+      "sha256": "5ce7eda395a6be41005c9e758b323fe1428ffe372daa6b1b41e8cc1261902770"
     },
     {
       "file": "624b-a1.mp3",
@@ -3158,7 +3405,7 @@
       "reading": "ははは うたが とても じょうずです。",
       "sourceText": "ははは うたが とても 上手です。",
       "kana": "ハ'ハワ/ウタ'ガ/トテモ'/ジョオズ'デス",
-      "sha256": "a7e2b15b5df97eb08fb1b69ec700d15341dca10e327feb3f649c68b1827439dd"
+      "sha256": "e3a72b09ba463f5a912cbd89b2ab6a75b29f457d05aa2271223380647ceb81fd"
     },
     {
       "file": "624b-a4.mp3",
@@ -3204,9 +3451,9 @@
       "file": "8db3-a3.mp3",
       "written": "きれいな 靴を 二足 買いました。",
       "reading": "きれいな くつを にそく かいました。",
-      "sourceText": "きれいな 靴を 二足 買いました。",
-      "kana": "キレ'エナクツオ/ニ'ソク/カイマ'シタ",
-      "sha256": "6d8596ac904a3cbd9afda14c08245f173508df560a1ee76e753f57400d064d74"
+      "sourceText": "綺麗な 靴を 二足 買いました。",
+      "kana": "キ'レエナ/クツ'オ/ニ'ソク/カイマ'シタ",
+      "sha256": "57f462e182097016995cb2b1c39e383b78ca37a763fce08e267bc2427006069e"
     },
     {
       "file": "8db3-a4.mp3",
@@ -3236,9 +3483,9 @@
       "file": "8033-a1.mp3",
       "written": "この 子犬の 目と耳は とても いいです。",
       "reading": "この こいぬの めとみみは とても いいです。",
-      "sourceText": "この 子犬の 目と耳は とても いいです。",
-      "kana": "コノ'/コイヌノメ'ト/ミミ'ワ/トテモイイデス'",
-      "sha256": "1e3df7b637191c577023b0378ed3f3d4d0154c2867b4ce78efacdd955dd945d7"
+      "sourceText": "この 子犬の 目と耳は とても イイです。",
+      "kana": "コノ'/コイヌノメ'ト/ミミ'ワ/トテモイ'イデス",
+      "sha256": "15c07a5ecab0e86c1cadfaf07e9710a2125f5f197f3d08fcd67da7bd8cc246bc"
     },
     {
       "file": "8033-a2.mp3",
@@ -3268,9 +3515,9 @@
       "file": "97f3-s1.mp3",
       "written": "この 音色が すきです。",
       "reading": "この ねいろが すきです。",
-      "sourceText": "この 音色が すきです。",
-      "kana": "コノ'/ネイロガ'/スキデ'ス",
-      "sha256": "9074f33264898690515a785b208a104b18b276d71429aebd94845db4338d56d6"
+      "sourceText": "この 音色が 好きです。",
+      "kana": "コノ'/ネイロガ'/スキ'デス",
+      "sha256": "5b8dd149b80943a3e9e8ebb56ad9f293957259561bc9a82f1d2bf9e4cba8c386"
     },
     {
       "file": "97f3-s2.mp3",
@@ -3326,7 +3573,7 @@
       "reading": "だいがくを けんがくします。",
       "sourceText": "大学を 見学します。",
       "kana": "ダイガクオ'/ケンガクシマ'ス",
-      "sha256": "8c03899f5a67f30de40dbba2ecb77aed55b20c092f97f0132d1287575a059f30"
+      "sha256": "e78f2fa968319e81d3f3bacb8bcbe22e9638352ab027d366dcdeaf845a4734dc"
     },
     {
       "file": "898b-a1.mp3",
@@ -3358,7 +3605,7 @@
       "reading": "かざんが ふたつ みえます。",
       "sourceText": "火山が 二つ 見えます。",
       "kana": "カ'ザンガ/フタツ'/ミエマ'ス",
-      "sha256": "2f720078c36a9cf81158d3177736b2467d9bfe8da74f7685d37279e364522d95"
+      "sha256": "2b7ee945aff1133c23115f9fb9922e9f4cae5728f388869fe88efed1f9f555c2"
     },
     {
       "file": "7acb-s1.mp3",
@@ -3493,8 +3740,8 @@
       "written": "宿題の かみを 八枚 出しました。",
       "reading": "しゅくだいの かみを はちまい だしました。",
       "sourceText": "宿題の かみを 八枚 出しました。",
-      "kana": "シュクダイノ'/カミオ'/ハチ'マイ/ダシマ'シタ",
-      "sha256": "e8af58cd947d0d7ae08fb38885fcdfb76ef12ed89024327c6a97eaebc58e3066"
+      "kana": "シュクダイノ'/カミ'オ/ハチ'マイ/ダシマ'シタ",
+      "sha256": "48e6395e4a490fd7b16c1584684ec8c01bbfa1e5f53cff398b9d9df076b4acea"
     },
     {
       "file": "51fa-a4.mp3",
@@ -3670,7 +3917,7 @@
       "reading": "こどもに えほんを にさつ かいました。",
       "sourceText": "子どもに え本を 二冊 買いました。",
       "kana": "コドモニ'/エホ'ンオ/ニ'サツ/カイマ'シタ",
-      "sha256": "e00025c0fe4a2ccfe073137730952f93b25b96f7426ba8e70e5a2a799153ced4"
+      "sha256": "de316c69db46510be55f252c88b180572c7623962b1d4cd2945739153e554460"
     },
     {
       "file": "5b50-a2.mp3",
@@ -3692,9 +3939,9 @@
       "file": "5b50-a4.mp3",
       "written": "その 子どもは あさ とても 早いです。",
       "reading": "その こどもは あさ とても はやいです。",
-      "sourceText": "その 子どもは あさ とても 早いです。",
-      "kana": "ソノ'/コドモワ'アサ/トテモ'/ハヤ'イデス",
-      "sha256": "0da5b059e7bde2007b78307065bf136e7c3ed45c4177c63ed7a5ec447975f8e9"
+      "sourceText": "その 子どもは 朝 とても 早いです。",
+      "kana": "ソノ'/コドモワア'サ/トテモ'/ハヤ'イデス",
+      "sha256": "2e9aea324e9430dbbb09da217faea1486f2a8a2dbecd382d13a7f275a48e766a"
     },
     {
       "file": "4eba-s1.mp3",
@@ -3710,7 +3957,7 @@
       "reading": "なんにん いますか。",
       "sourceText": "何人 いますか。",
       "kana": "ナンニ'ン/イマ'スカ",
-      "sha256": "60538a1bf85713f8676a6501291247dc219fe78ffa3c29fb38459b4308a9acc5"
+      "sha256": "1928b45d1cb9b5fa60587718dd25de2ce269e3eb1d38fb823c3d1bf6a9d1246b"
     },
     {
       "file": "4eba-a1.mp3",
@@ -3733,8 +3980,8 @@
       "written": "えきに 人が 三人 います。",
       "reading": "えきに ひとが さんにん います。",
       "sourceText": "えきに 人が 三人 います。",
-      "kana": "エキ'ニ/ヒトガ'/サンニ'ン/イマ'ス",
-      "sha256": "f1fb51dc8182c27b7c71060fae466c457c43f24842a4a053802f35f4c027c847"
+      "kana": "エ'キニ/ヒトガ'/サンニ'ン/イマ'ス",
+      "sha256": "f5215fcb9d2f6c10ffbae6478670fb1010326ca353558e6eb4dc0a1b034d5253"
     },
     {
       "file": "4eba-a4.mp3",
@@ -3758,7 +4005,7 @@
       "reading": "ほんみょうを いいます。",
       "sourceText": "本名を 言います。",
       "kana": "ホ'ンミョオオイイマス",
-      "sha256": "b855cb01aedd4c940611d6a656a0c932acc3bd5e122526e7461050fa74a002da"
+      "sha256": "93380f84d68d6961f11cb684491bc3d59c2fcb3bed3a34609b8b6fd4ea2d5f2a"
     },
     {
       "file": "540d-a1.mp3",
@@ -3878,7 +4125,7 @@
       "reading": "さくぶんを さんまい かきました。",
       "sourceText": "さく文を 三枚 書きました。",
       "kana": "サクブンオサ'ンマイ/カキマ'シタ",
-      "sha256": "04cd132ff09e3694151d0d359b7a3c6803a5f31ed12c6fa464746ad3b32626ec"
+      "sha256": "f56a4cebe32b5e1cb4f566428a791a7a41d450b8e7e753362ee4891b01915df7"
     },
     {
       "file": "6587-a4.mp3",
@@ -3902,7 +4149,7 @@
       "reading": "ほんだなが あります。",
       "sourceText": "本だなが あります。",
       "kana": "ホ'ンダナガ/アリマ'ス",
-      "sha256": "1b31c9f34d00abca9ebe962501544b8d0be0918814537e3f6009cc7de48adb0d"
+      "sha256": "e73480b2c3a21df57f069c84da89f86c3eaf802c66edf45bfd620dfc18ed300a"
     },
     {
       "file": "672c-a1.mp3",
@@ -4005,8 +4252,8 @@
       "written": "てん校は ちょっと 大変でした。",
       "reading": "てんこうは ちょっと たいへんでした。",
       "sourceText": "てん校は ちょっと 大変でした。",
-      "kana": "テ'ンコオワ/チョ'ット/タイヘンデ'シタ",
-      "sha256": "4b7c6a078994192ab72eac81884ed641ac46dd8f08b465df0df1ee3238c1298c"
+      "kana": "テンコオワチョ'ット/タイヘンデ'シタ",
+      "sha256": "ad2995137dac32f326933a880baa466172c29382095429283c60614a0122aa7b"
     },
     {
       "file": "6821-a2.mp3",
@@ -4014,7 +4261,7 @@
       "reading": "こうていに こどもが たくさん います。",
       "sourceText": "校庭に 子どもが たくさん います。",
       "kana": "コオテエニ'/コドモガ'/タクサン'/イマ'ス",
-      "sha256": "8e788145cfcb3592a239d2dc00e6c85f78517bd34d5a155e7fb4ef35b4fd38e3"
+      "sha256": "ec3c50995ce3b9a29f8ada012fa0daa117f4427603f4c598ba796e1a0ec94301"
     },
     {
       "file": "6821-a3.mp3",
@@ -4110,7 +4357,7 @@
       "reading": "たんじょうびの パイは とても おいしかったです。",
       "sourceText": "たん生日の パイは とても おいしかったです。",
       "kana": "タンジョ'オビノ/パ'イワ/トテモ'/オイシ'カッタデス",
-      "sha256": "a2ab2de36ea0fae7f31c9012f86676757a38b72694cde0221a3bc268f2f0b9e0"
+      "sha256": "6bcbdee1e7350b8faa0f258bb0e47c7139f8057b51d1e49cc48b8bbde88652fd"
     },
     {
       "file": "751f-a3.mp3",
@@ -4206,7 +4453,7 @@
       "reading": "その てんいんは とても しょうじきです。",
       "sourceText": "その 店員は とても 正じきです。",
       "kana": "ソノ'/テンインワ'/トテモ'/ショウジ'キデス",
-      "sha256": "e37447e8bdccfe734c7897372cad907bbcae809abc56e7ce8f8b9b5ffebe6dc9"
+      "sha256": "642337f75e2dce7369226d59e4b12a11d239cd87f2e16f6c802b4bc78f562c1f"
     },
     {
       "file": "6b63-a3.mp3",
@@ -4238,7 +4485,7 @@
       "reading": "おうかんを つくります。",
       "sourceText": "王かんを 作ります。",
       "kana": "オオカンオ'/ツクリマ'ス",
-      "sha256": "274d9b83ac936997affbf7a307b035d6415582ed362018f8b4ecb31ce856184f"
+      "sha256": "b00d110a2536aa9c234b31c61f8c8ceba41c174e518797daec7e99a9e3ed4989"
     },
     {
       "file": "738b-a1.mp3",
@@ -4246,7 +4493,7 @@
       "reading": "きんいろの おうかんは とても きれいです。",
       "sourceText": "金色の 王かんは とても きれいです。",
       "kana": "キンイロノ'/オオカンワ'/トテモキ'レイデス",
-      "sha256": "3237dd0f9262a8def105ed34fbd7b80aa87ce6e2b5a27f727e0c56b6fbc17650"
+      "sha256": "53af678e6bde5230bc23c375b823a4b2f69d6ca3b27a1807570f35fdf075fe4d"
     },
     {
       "file": "738b-a2.mp3",
@@ -4286,7 +4533,7 @@
       "reading": "ひゃくえんだまを だします。",
       "sourceText": "百円玉を 出します。",
       "kana": "ヒャクエンダマオ'/ダシマ'ス",
-      "sha256": "5efc8dfac032a10fdefeef72fa87f2532bbfcb63b5249d1e558a3be47ff30afc"
+      "sha256": "a673426f0a40ae62362760ac0db804fba793e40a0a51493f0d1bc78237934621"
     },
     {
       "file": "7389-a1.mp3",
@@ -4342,7 +4589,7 @@
       "reading": "しろいいとが さんぼん あります。",
       "sourceText": "白い糸が 三本 あります。",
       "kana": "シロ'イ/イ'トガ/サ'ンボン/アリマ'ス",
-      "sha256": "2182beaab105d3e8d227c2da533c61048c1267baa04ba278b7241377f0058ef6"
+      "sha256": "f96b82649858076b949c61bbe71b7bed4e7f603b7bf53fe54722a9995fbdec58"
     },
     {
       "file": "7cf8-a2.mp3",
@@ -4430,7 +4677,7 @@
       "reading": "さんそんは しずかな ところです。",
       "sourceText": "山村は 静かな ところです。",
       "kana": "サンソンワシ'ズカナトコロデス",
-      "sha256": "a21d33a010578742d38a2348489fb884c9713ff3e4733585f71f2f414c800895"
+      "sha256": "dbd4deab24ac94e87f77254cefb1ab311946960f6d2e6af6a0d54db41e421e19"
     },
     {
       "file": "6751-a1.mp3",

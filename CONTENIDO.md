@@ -150,6 +150,7 @@ npm run check:content
 npm test
 npm run build
 npm run check:build
+npm run test:e2e
 ```
 
 La validación comprueba versiones, campos obligatorios y desconocidos, IDs únicos, rutas seguras, fuentes, referencias de grupos, lecturas, correspondencias hiragana/katakana, cantidades ordenadas y que las fuentes incluyan todos los caracteres. Una frase se lee palabra a palabra, con su lectura, igual que en el buscador (`src/lib/sentence-words.ts`). La validación rechaza un kanji que no forme parte de una palabra de la web o una lectura distinta de la suya (川 solo, さんほん en lugar de さんぼん). Acepta las formas conjugadas (休みませんでした, 嬉しかった) y el verbo de una expresión aunque haya algo en medio (写真を 三枚 撮りました). También comprueba que haya frases para todos los kanji, en el orden de la colección, y que las cuatro avanzadas usen adjetivos, adverbios y contadores. Una palabra en kana que no es de la web pasa sin aviso: revísala a mano, igual que la naturalidad de la frase y su traducción.

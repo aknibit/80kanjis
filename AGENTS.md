@@ -25,9 +25,10 @@ npm run check:content
 npm test
 npm run build
 npm run check:build
+npm run test:e2e
 ```
 
-- Las cuatro tienen que pasar. Si una falla, corrige la causa, no la comprobación. Si no puedes ejecutar alguna, dilo.
+- Las cinco tienen que pasar. Si una falla, corrige la causa, no la comprobación. Si no puedes ejecutar alguna, dilo.
 - Si el cambio se ve, míralo en el navegador: escritorio y 320, 375 y 430 px con emulación táctil, en claro y en oscuro, con teclado y con movimiento reducido.
 - Actualiza README.md si cambia una función, y la ventana de ayuda (`src/about-dialog.ts`) si la explica.
 
@@ -45,7 +46,7 @@ npm run check:build
 
 | Si cambias | Ejecuta |
 | --- | --- |
-| Una palabra o frase con audio, su lectura, el `id` de su entrada o el `value` o `form` que le da nombre | `npm run audio` |
+| Una palabra o frase con audio, su lectura, el `id` de su entrada o el `value` o `form` que le da nombre | `npm run audio` y `npm run audio:listen -- --fix` |
 | Una palabra, un contador o un kana nuevo | `npm run strokes` |
 | Los kanji de `collection.json` | `npm run strokes`; añade sus seis frases y revisa `total` en `src/home-intro.ts` |
 | Texto con un carácter nuevo, en `public/` o en `src/` | `npm run fonts` |
@@ -61,7 +62,6 @@ npm run check:build
 | `src/lib/sentence-words.ts` | Qué palabras usa una frase, leída con su lectura |
 | `src/lib/word-guide.ts`, `src/word-card.ts` | La tarjeta de una palabra, al señalar sus casillas, y su ventana táctil: qué dice y cómo se dibuja |
 | `src/paper.ts`, `src/sentence-ui.ts` | Cómo se dibujan una palabra y una frase en toda la web |
-| `src/lib/validate.ts` | Las reglas del formato del contenido, solo para `check:content` y los tests |
 | `src/drop-down.ts` | El desplegable: el de dificultad y el de categoría de cada sección |
 | `src/view-bar.ts`, `src/view-stack.ts` | Las dos vistas a pantalla completa, la del kanji y la de la palabra: su barra, y cuál va sobre cuál |
 | `src/lib/` | Lógica sin DOM, con sus tests al lado (añade los nuevos a `test` en `package.json`) |

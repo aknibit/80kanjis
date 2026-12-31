@@ -296,6 +296,153 @@
       "accentType": 1,
       "wordType": "COMMON_NOUN",
       "reason": "Acento [1] de 電気; el motor lo parte en でん / き."
+    },
+    {
+      "surface": "えき",
+      "pronunciation": "エキ",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 駅; el motor dice エキ'ワ."
+    },
+    {
+      "surface": "みせ",
+      "pronunciation": "ミセ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 店; el motor dice ミ'セ."
+    },
+    {
+      "surface": "かみ",
+      "pronunciation": "カミ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 紙; el motor dice カ'ミ, o sin caída."
+    },
+    {
+      "surface": "しんかんせん",
+      "pronunciation": "シンカンセン",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 新幹線; el motor lo dice sin caída."
+    },
+    {
+      "surface": "しんせつ",
+      "pronunciation": "シンセツ",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 親切; el motor lo dice sin caída."
+    },
+    {
+      "surface": "さとう",
+      "pronunciation": "サトー",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 砂糖; el motor dice サ'トー, como el apellido."
+    },
+    {
+      "surface": "つる",
+      "pronunciation": "ツル",
+      "accentType": 1,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [1] de 鶴; el motor dice ツル'."
+    },
+    {
+      "surface": "とり",
+      "pronunciation": "トリ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 鳥; el motor dice ト'リ."
+    },
+    {
+      "surface": "ち下てつ",
+      "pronunciation": "チカテツ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 地下鉄; el motor dice チカ'テツ."
+    },
+    {
+      "surface": "円けい",
+      "pronunciation": "エンケー",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 円形; el motor dice エ'ンケイ."
+    },
+    {
+      "surface": "てん校",
+      "pronunciation": "テンコー",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 転校; el motor dice テ'ンコー."
+    },
+    {
+      "surface": "おさら",
+      "pronunciation": "オサラ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de お皿; el motor dice オサ'ラ."
+    },
+    {
+      "surface": "田うえ",
+      "pronunciation": "タウエ",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 田植え; el motor dice タ'ウエ."
+    },
+    {
+      "surface": "白ぐみ",
+      "pronunciation": "シログミ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 白組; el motor dice シロ'グミ."
+    },
+    {
+      "surface": "あさって",
+      "pronunciation": "アサッテ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 明後日; el motor lo dice sin caída."
+    },
+    {
+      "surface": "機械",
+      "pronunciation": "キカイ",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de 機械; el motor dice キ'カイ."
+    },
+    {
+      "surface": "ジャケット",
+      "pronunciation": "ジャケット",
+      "accentType": 2,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [2] de ジャケット; el motor lo dice sin caída."
+    },
+    {
+      "surface": "木目",
+      "pronunciation": "モクメ",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 木目; el motor dice モク'メ."
+    },
+    {
+      "surface": "き立",
+      "pronunciation": "キリツ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 起立; el motor dice キリ'ツ."
+    },
+    {
+      "surface": "虫かご",
+      "pronunciation": "ムシカゴ",
+      "accentType": 0,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento, sin caída, de 虫籠; el motor dice ムシ'カゴ."
+    },
+    {
+      "surface": "ヤスミ",
+      "pronunciation": "ヤスミ",
+      "accentType": 3,
+      "wordType": "COMMON_NOUN",
+      "reason": "Acento [3] de 休み; el motor lo dice sin caída."
     }
   ],
   "wordSpellings": {
@@ -586,6 +733,11 @@
       "reason": "El motor dice オサ'ケ. お酒 suena igual, sin caída."
     },
     {
+      "from": "くつした",
+      "to": "靴下",
+      "reason": "Con la palabra 靴下 del diccionario, y su acento [2]."
+    },
+    {
       "from": "ひこうき",
       "to": "飛行機",
       "reason": "En hiragana, el motor lo dice sin caída. 飛行機 suena igual, con su acento [2]."
@@ -594,6 +746,101 @@
       "from": "ふゆは",
       "to": "冬は",
       "reason": "El motor dice フ'ユ. 冬 suena igual, con su acento [2]."
+    },
+    {
+      "from": "きれいな",
+      "to": "綺麗な",
+      "reason": "El motor lo une a la palabra siguiente, con un acento que no es suyo. 綺麗 suena igual, con su acento [1]."
+    },
+    {
+      "from": "が すき",
+      "to": "が 好き",
+      "reason": "El motor lo dice sin caída. 好き suena igual, con su acento [2]."
+    },
+    {
+      "from": "が きらいです",
+      "to": "が 嫌いです",
+      "reason": "El motor dice キ'ライ. 嫌い suena igual, sin caída. En las negativas ya acierta."
+    },
+    {
+      "from": "が きらいでした",
+      "to": "が 嫌いでした",
+      "reason": "Como en が きらいです."
+    },
+    {
+      "from": "ひまでした",
+      "to": "暇でした",
+      "reason": "El motor dice ヒマデシ'タ. 暇 suena igual, sin caída."
+    },
+    {
+      "from": "水を 一杯",
+      "to": "水を 1杯",
+      "reason": "El motor lo dice como «lleno», sin caída; con la cifra, como cantidad, con su acento [1]."
+    },
+    {
+      "from": " いいです",
+      "to": " イイです",
+      "reason": "El motor lo dice sin caída. En katakana suena igual, con su acento [1]."
+    },
+    {
+      "from": "の 休みは",
+      "to": "の ヤスミは",
+      "reason": "El motor lo dice sin caída. ヤスミ está en el diccionario; una palabra 休み allí partiría 休みます."
+    },
+    {
+      "from": " 休みです",
+      "to": " ヤスミです",
+      "reason": "Como en の 休みは."
+    },
+    {
+      "from": "は あさ ",
+      "to": "は 朝 ",
+      "reason": "El motor lo une a は y lo dice sin caída. 朝 suena igual, con su acento [1]."
+    },
+    {
+      "from": "あさ ともだち",
+      "to": "朝 ともだち",
+      "reason": "El motor lo dice sin caída. 朝 suena igual."
+    },
+    {
+      "from": "あさ 水",
+      "to": "朝、水",
+      "reason": "Como en あさ ともだち; con la coma, porque 朝 水 se lee あさみ."
+    },
+    {
+      "from": "ひるに",
+      "to": "昼に",
+      "reason": "El motor dice ヒ'ル (sanguijuela). 昼 suena igual, con su acento [2]."
+    },
+    {
+      "from": "ひるまで",
+      "to": "昼まで",
+      "reason": "Como en ひるに."
+    },
+    {
+      "from": "よる ",
+      "to": "夜 ",
+      "reason": "El motor lo dice sin caída. 夜 suena igual, con su acento [1]."
+    },
+    {
+      "from": "ごぜん",
+      "to": "午前",
+      "reason": "El motor lo dice sin caída. 午前 suena igual, con su acento [1]."
+    },
+    {
+      "from": "ごご",
+      "to": "午後",
+      "reason": "Como en ごぜん."
+    },
+    {
+      "from": "あさって ",
+      "to": "あさって、",
+      "reason": "Sin la coma, el motor lo une a la palabra siguiente. Su acento [2] está en el diccionario."
+    },
+    {
+      "from": "らい月 家族",
+      "to": "来月 家族",
+      "reason": "El motor los une. 来月 suena igual, con su acento [1]."
     },
     {
       "from": "から ほしが",
@@ -684,25 +931,25 @@
       "file": "verb-okimasu-past-affirmative.mp3",
       "written": "日よう日は ひるに 起きました。",
       "reading": "にちようびは ひるに おきました。",
-      "sourceText": "日よう日は ひるに 起きました。",
-      "kana": "ニチヨ'オビワ/ヒ'ルニ/オキマ'シタ",
-      "sha256": "dc3f2cc79020a714f06e05a4ce8e320c075f1936d2d6dedd901d0c70b7ece623"
+      "sourceText": "日よう日は 昼に 起きました。",
+      "kana": "ニチヨ'オビワ/ヒル'ニ/オキマ'シタ",
+      "sha256": "548472278eb8a64f21f5a6c7d0f8331d434b272a021f2ba9a8cd7b5217a710e8"
     },
     {
       "file": "verb-okimasu-present-negative.mp3",
       "written": "土よう日は あさ 起きません。",
       "reading": "どようびは あさ おきません。",
-      "sourceText": "土よう日は あさ 起きません。",
-      "kana": "ドヨオビワ'アサ/オキマセ'ン",
-      "sha256": "dea6d3901240adb5a242d5a99aceb645b9a9e3fdf203fd644c9743ceae152f0a"
+      "sourceText": "土よう日は 朝 起きません。",
+      "kana": "ドヨオビワア'サ/オキマセ'ン",
+      "sha256": "7b4eb863dd2b89b66026d1d8df1566e59041a808559cd376b7ef412bf44ddb60"
     },
     {
       "file": "verb-okimasu-past-negative.mp3",
       "written": "おとといは ひるまで 起きませんでした。",
       "reading": "おとといは ひるまで おきませんでした。",
-      "sourceText": "おとといは ひるまで 起きませんでした。",
-      "kana": "オトト'イワ/ヒ'ルマデ/オキマセ'ンデシタ",
-      "sha256": "b4866b9564f9f6817593715076a5e8d4494fe738f9299371d638df9b008d09cd"
+      "sourceText": "おとといは 昼まで 起きませんでした。",
+      "kana": "オトト'イワ/ヒル'マデ/オキマセ'ンデシタ",
+      "sha256": "7aa630e5464c99aeae97b1900ab31b71cec8e0b2b013dfeb462712ecf6858778"
     },
     {
       "file": "verb-tabemasu-present-affirmative.mp3",
@@ -868,9 +1115,9 @@
       "file": "verb-owarimasu-present-affirmative.mp3",
       "written": "今日の 授業は ひるに 終わります。",
       "reading": "きょうの じゅぎょうは ひるに おわります。",
-      "sourceText": "今日の 授業は ひるに 終わります。",
-      "kana": "キョ'オノ/ジュ'ギョオワ/ヒ'ルニ/オワリマ'ス",
-      "sha256": "2d34eebc9aa4fd789e48c104f0fe4a51577441703d8684d05b8c95e81e815d6a"
+      "sourceText": "今日の 授業は 昼に 終わります。",
+      "kana": "キョ'オノ/ジュ'ギョオワ/ヒル'ニ/オワリマ'ス",
+      "sha256": "5dcd7e051b8349874436309b2ad6f6ccf16a3f7cdb53378657e3608c0b1be5fe"
     },
     {
       "file": "verb-owarimasu-past-affirmative.mp3",
@@ -950,7 +1197,7 @@
       "reading": "バスは きません。",
       "sourceText": "バスは 来ません。",
       "kana": "バ'スワ/キマセ'ン",
-      "sha256": "4c35693fc846529ae927646de88cb323dd67c56ccd4486403b4830b4f4cb2812"
+      "sha256": "64886a35721e059b49319d2aa870fdec66133111c1186c84e1042fb11e09e22d"
     },
     {
       "file": "verb-kimasu-past-negative.mp3",
@@ -964,9 +1211,9 @@
       "file": "verb-suimasu-present-affirmative.mp3",
       "written": "森の中で きれいな 空気を 吸います。",
       "reading": "もりのなかで きれいな くうきを すいます。",
-      "sourceText": "森の中で きれいな 空気を 吸います。",
-      "kana": "モリノナ'カデ/キレエナク'ウキオ/スイマ'ス",
-      "sha256": "3b7a4b15618f7bec9a076174be164aba506149a6e42ac5a9add6a5cff0e132a3"
+      "sourceText": "森の中で 綺麗な 空気を 吸います。",
+      "kana": "モリノナ'カデ/キ'レエナ/ク'ウキオ/スイマ'ス",
+      "sha256": "60309eb8d7dca0092af13efabda3ffe824b5af8666ab7d28a3cdcf9ee7474b80"
     },
     {
       "file": "verb-suimasu-past-affirmative.mp3",
@@ -1093,8 +1340,8 @@
       "written": "みせで やさいを 買います。",
       "reading": "みせで やさいを かいます。",
       "sourceText": "みせで やさいを 買います。",
-      "kana": "ミ'セデ/ヤサイオ'/カイマ'ス",
-      "sha256": "5d31f0f5b396461629bdf3c5f68a445b66ecd7dee00b67c4ca9e82229345e133"
+      "kana": "ミセ'デ/ヤサイオ'/カイマ'ス",
+      "sha256": "b52ab49c29b64055abc445e5bfb6911ccc351cfc93d44f36085abec4885483f8"
     },
     {
       "file": "verb-kaimasu-past-affirmative.mp3",
@@ -1125,8 +1372,8 @@
       "written": "えきで ともだちに 会います。",
       "reading": "えきで ともだちに あいます。",
       "sourceText": "えきで ともだちに 会います。",
-      "kana": "エキ'デ/トモダチニ'/アイマ'ス",
-      "sha256": "84d981e79cb21a703a82ed3be8ddfb397f3f3e44b1b83504907b93aa07d6cbd8"
+      "kana": "エ'キデ/トモダチニ'/アイマ'ス",
+      "sha256": "89cf3469b229f44a366047455245e97269255d44036f8fe98a1199fcec651b34"
     },
     {
       "file": "verb-aimasu-past-affirmative.mp3",
@@ -1150,7 +1397,7 @@
       "reading": "きのうは せんせいに あいませんでした。",
       "sourceText": "きのうは 先生に 会いませんでした。",
       "kana": "キノオワ'/センセ'エニ/アイマセ'ンデシタ",
-      "sha256": "588580942a887296a50e550acf8a8e70f11b7b0e773b02efa47533c85cc41da2"
+      "sha256": "80d7e3977e33bb7b13344580fd24079da8e1d3ca40e3307d3c2fe1a450f619b5"
     },
     {
       "file": "verb-yomimasu-present-affirmative.mp3",
@@ -1300,9 +1547,9 @@
       "file": "verb-nemasu-present-negative.mp3",
       "written": "土よう日は ひるに 寝ません。",
       "reading": "どようびは ひるに ねません。",
-      "sourceText": "土よう日は ひるに 寝ません。",
-      "kana": "ドヨオビワヒ'ルニ/ネマセ'ン",
-      "sha256": "6af6c86f32486739d08fe9b21f11bf8c20de8afb5d0ad5189f95f960983ce064"
+      "sourceText": "土よう日は 昼に 寝ません。",
+      "kana": "ドヨオビワ'/ヒル'ニ/ネマセ'ン",
+      "sha256": "0832085f1b99a517a875fea17581ff6bd5f4b0629cc5d7e91f20ff341e0e44be"
     },
     {
       "file": "verb-nemasu-past-negative.mp3",
@@ -1324,9 +1571,9 @@
       "file": "verb-aisatsu-shimasu-past-affirmative.mp3",
       "written": "あさ ともだちに あいさつしました。",
       "reading": "あさ ともだちに あいさつしました。",
-      "sourceText": "あさ ともだちに あいさつしました。",
-      "kana": "アサ'/トモダチニア'イサツシマシタ",
-      "sha256": "b9f256d4cf1a671dd227663b3ce4b1b1917d95f97b0f3e3d26d3c057713f6d0f"
+      "sourceText": "朝 ともだちに あいさつしました。",
+      "kana": "ア'サ/トモダチニア'イサツシマシタ",
+      "sha256": "d2ee3fd94eecc874c1e34708c91fe8993b3cb3a9a1033549f15153daad8293c3"
     },
     {
       "file": "verb-aisatsu-shimasu-present-negative.mp3",
@@ -1438,7 +1685,7 @@
       "reading": "せんしゅうは じゅぎょうが ありませんでした。",
       "sourceText": "先週は 授業が ありませんでした。",
       "kana": "センシュウワジュ'ギョオガ/アリマセ'ンデシタ",
-      "sha256": "9ec24c88c444f95845d51067df23cf118675d1fbaa81cebf7d2294b7c7fa98aa"
+      "sha256": "fa06d226734352597354dffc011ca019ebbcb6d216f51c51d6b6669e93cb57e9"
     },
     {
       "file": "verb-iimasu-present-affirmative.mp3",
@@ -1534,7 +1781,7 @@
       "reading": "せんげつは にほんごの じゅぎょうを うけませんでした。",
       "sourceText": "先月は 日本ごの 授業を 受けませんでした。",
       "kana": "セ'ンゲツワ/ニホンゴノジュ'ギョオオ/ウケマセ'ンデシタ",
-      "sha256": "12de9accc4b61d115b3b55cd3b15bdb66919b787815f16f06054d1af7e7dcdd1"
+      "sha256": "92c5b2bf277c649d2d5016863119764cae7f94d37840565b8484eae69bb39fd5"
     },
     {
       "file": "verb-umaremasu-present-affirmative.mp3",
@@ -1566,7 +1813,7 @@
       "reading": "ちちは スペインで うまれませんでした。",
       "sourceText": "ちちは スペインで 生まれませんでした。",
       "kana": "チ'チワ/スペ'インデ/ウマレマセ'ンデシタ",
-      "sha256": "7442d5f63fc13e8aeb1ab3d99981694864b437bfef17a285a8fbfd83b8a39024"
+      "sha256": "a2bf35f228322707adec01087fa8bdccbccd2b980b82116b6f95d0f54e13c83c"
     },
     {
       "file": "verb-okurimasu-present-affirmative.mp3",
@@ -1662,7 +1909,7 @@
       "reading": "せんげつは えを かきませんでした。",
       "sourceText": "先月は 絵を 書きませんでした。",
       "kana": "セ'ンゲツワ/エ'オ/カキマセ'ンデシタ",
-      "sha256": "f39a146b00e98bf202d08eb6fb25fde20a4fb5e6641cd1f88cce1ac170586d25"
+      "sha256": "615b94295b0fad1c9e908a78ee7f7d7bd7c423bf876a948b6c86ab37e9178c77"
     },
     {
       "file": "verb-kashimasu-present-affirmative.mp3",
@@ -1733,8 +1980,8 @@
       "written": "はさみで かみを きります。",
       "reading": "はさみで かみを きります。",
       "sourceText": "はさみで かみを きります。",
-      "kana": "ハサミ'デ/カミオ'/キリマ'ス",
-      "sha256": "671147fd12f89639b822310a8262a076c970edc4f4834bc8fdf213164f632432"
+      "kana": "ハサミ'デ/カミ'オ/キリマ'ス",
+      "sha256": "256ac7d73dc40e3202eff22eebfc3c5f7f226da742df5e1ea2f3c0b6118178da"
     },
     {
       "file": "verb-kirimasu-past-affirmative.mp3",
@@ -1750,7 +1997,7 @@
       "reading": "はさみで パンを きりません。",
       "sourceText": "はさみで パンを きりません。",
       "kana": "ハサミ'デ/パ'ンオ/キリマセ'ン",
-      "sha256": "874cce692ad1b39784ff38721ac28f22a272ca7e8f9e2866c422ede4f9c6de0e"
+      "sha256": "38a8aee524cdd29d50e5ab78bafa3d3021238fee672c0eb3f79900a0d0ae9e29"
     },
     {
       "file": "verb-kirimasu-past-negative.mp3",
@@ -1774,7 +2021,7 @@
       "reading": "にほんと スペインの りょうりを くらべました。",
       "sourceText": "日本と スペインの りょうりを 比べました。",
       "kana": "ニホ'ント/スペ'インノ/リョ'オリオ/クラベマ'シタ",
-      "sha256": "9c78b8f01ac874651ef66a11e42f175fb8bdc60e95a44843d989e9ff2807f64a"
+      "sha256": "e5367ae69359b69b6789e628c6d54503c9edaeef474de87d30f359fc3ee8cb24"
     },
     {
       "file": "verb-kurabemasu-present-negative.mp3",
@@ -1910,7 +2157,7 @@
       "reading": "わたしは スポーツを しません。",
       "sourceText": "わたしは スポーツを しません。",
       "kana": "ワタシワ'/スポ'オツオシマセン",
-      "sha256": "7a97b08c229b94d8cfc1c8db0dabe410c25406fb72ee700f7fce8f619fdaf142"
+      "sha256": "f970421c20d04316ed2c87acb816372eb6182f60cd111f2c05ac744a823fb853"
     },
     {
       "file": "verb-shimasu-past-negative.mp3",
@@ -2038,7 +2285,7 @@
       "reading": "わたしは えいごを ならいません。",
       "sourceText": "わたしは 英語を 習いません。",
       "kana": "ワタシワ'/エエゴオ'/ナライマセ'ン",
-      "sha256": "c8c9d7e2d027da23aea21f3a27ddc82c3adeeedec72ead4b2fc06f27ef637c95"
+      "sha256": "fe3fdbba944a378582aeae3737c86ca8ca5a1a4e0f1e39fcd3c61948aeec619e"
     },
     {
       "file": "verb-naraimasu-past-negative.mp3",
@@ -2068,9 +2315,9 @@
       "file": "verb-nemurimasu-present-negative.mp3",
       "written": "子犬は よる 眠りません。",
       "reading": "こいぬは よる ねむりません。",
-      "sourceText": "子犬は よる 眠りません。",
-      "kana": "コイヌワヨルネムリマセ'ン",
-      "sha256": "193f48648127b8f103e543e3a9bf9b7ea261861913809268b2a30d89e4d3ef1c"
+      "sourceText": "子犬は 夜 眠りません。",
+      "kana": "コイヌワヨ'ル/ネムリマセ'ン",
+      "sha256": "55a56c754ffd8a6314691ae8dcfc92d62d8177f4b601f8f5037d2da009154cf9"
     },
     {
       "file": "verb-nemurimasu-past-negative.mp3",
@@ -2286,7 +2533,7 @@
       "reading": "しゅくだいの もんだいに ぜんぶ こたえました。",
       "sourceText": "宿題の もんだいに ぜんぶ こたえました。",
       "kana": "シュクダイノ'/モンダイニゼ'ンブ/コタエマ'シタ",
-      "sha256": "7b5aa11d91c8a92f502c7f0dc1a240a1f024981887868acb45a06af6c38e971e"
+      "sha256": "13e238de3a718791457cd16f876cf79e87d2a3487204cab3353f529130b1f7ce"
     },
     {
       "file": "verb-kotaemasu-present-negative.mp3",
@@ -2510,15 +2757,15 @@
       "reading": "せんげつの あめふりは いっしゅうかん つづきました。",
       "sourceText": "先月の 雨ふりは 一週間 つづきました。",
       "kana": "セ'ンゲツノ/アメ'フリワ/イッシュ'ウカン/ツズキマ'シタ",
-      "sha256": "e60bf343ea0e57c9f45a2bd54972da7b86b8b08fd1cfcc15d3e216d56708d640"
+      "sha256": "b51361355c1b486242d4588fded577608c3b2de66b3ed0d6cdd4479bb2cef915"
     },
     {
       "file": "verb-tsuzukimasu-present-negative.mp3",
       "written": "日本の 学校の 休みは 二か月 つづきません。",
       "reading": "にほんの がっこうの やすみは にかげつ つづきません。",
-      "sourceText": "日本の 学校の 休みは 二か月 つづきません。",
-      "kana": "ニホ'ンノ/ガッコオノ'/ヤスミワ'/ニカ'ゲツ/ツズキマセ'ン",
-      "sha256": "b5930b761354a88e2216ddf7b4e8b260a5af7e800194051aa66e212c036b3e0c"
+      "sourceText": "日本の 学校の ヤスミは 二か月 つづきません。",
+      "kana": "ニホ'ンノ/ガッコオノ'/ヤスミ'ワ/ニカ'ゲツ/ツズキマセ'ン",
+      "sha256": "1e0cde00a0acc3ac17b9d31c35ca3d50a3e40030aa066c9d3885a0a9a340dc39"
     },
     {
       "file": "verb-tsuzukimasu-past-negative.mp3",
@@ -2702,7 +2949,7 @@
       "reading": "ばんごはんが できました。",
       "sourceText": "晩ご飯が できました。",
       "kana": "バンゴ'ハンガデキマシタ",
-      "sha256": "a5ec59fa52e8295c9da1ac892584167df88aa090b7942526682ef1755e16a16d"
+      "sha256": "86ecd054621c07e513415780399fc7522df964d665c3ad79790da8389e847469"
     },
     {
       "file": "verb-dekimasu-present-negative.mp3",
@@ -2830,7 +3077,7 @@
       "reading": "ばんごはんを じゅんびしました。",
       "sourceText": "晩ご飯を 準備しました。",
       "kana": "バンゴ'ハンオ/ジュ'ンビシマシタ",
-      "sha256": "01eba146fb661e48e30bc9939a29a113e8542097a655573c477e44ade7bb41da"
+      "sha256": "4badf7a19dfb79c20bfc01d1a432881435377c10af4a44a4a1a9c52eba9ef770"
     },
     {
       "file": "verb-junbi-shimasu-present-negative.mp3",
@@ -2998,7 +3245,7 @@
       "reading": "あには こわい えいがに びっくりしません。",
       "sourceText": "あには こわい えいがに びっくりしません。",
       "kana": "ア'ニワ/コワ'イ/エ'イガニ/ビック'リシマセン",
-      "sha256": "5add99d24456c050d32b2c7bab21873ea2655f887d59dfe219cfbbb032e2fb45"
+      "sha256": "d4744e3f080a2f5ec8e7ff39d8105d27f03faa19c33a0584e2b4e1afffd6ca6d"
     },
     {
       "file": "verb-bikkuri-shimasu-past-negative.mp3",

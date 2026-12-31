@@ -26,7 +26,8 @@ npm run dev
 | `npm run check:content` | Validate the content, its audio, its strokes and the characters in the fonts |
 | `npm test` | Run the tests |
 | `npm run check:build` | Validate `dist/`, after a build |
-| `npm run audio`, `strokes`, `fonts`, `icons` | Regenerate those files. Each script in `scripts/` explains in its header what it needs and how to correct its output |
+| `npm run test:e2e` | Build, and use the site in Chrome, Safari and an iPhone (once: `npx playwright install chromium webkit`) |
+| `npm run audio`, `strokes`, `fonts`, `icons` | Regenerate those files. `npm run audio:listen` listens to the recordings and redoes the unclear ones. Each script in `scripts/` explains in its header what it needs and how to correct its output |
 
 ## What it does
 
@@ -93,7 +94,7 @@ The browser stores only the theme, the difficulty, the flashcard mode and whethe
 
 ## How it is built
 
-- The JSON files in `public/` are the only source of the content: `collection.json` for the 80 kanji and their words, and `content/` for the rest. The browser reads them as they are, and the bundle has no copy of them. Invalid content is rejected with an error.
+- The JSON files in `public/` are the only source of the content: `collection.json` for the 80 kanji and their words, and `content/` for the rest. The browser reads them as they are, and the bundle has no copy of them. `npm run check:content` rejects invalid content before it is published.
 - Each kanji and word of the collection has a stable ID (`kanji:一`, `word:一年生`), whatever rows it is in, and so does every entry of the other sections (`verb-tabemasu`). They are meant for a future quiz, which does not exist yet; `src/lib/study-catalog.ts` lists those of the collection.
 - The fonts are served by the site, and contain only the characters it uses.
 

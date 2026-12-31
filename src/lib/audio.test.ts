@@ -134,7 +134,7 @@ test('the engine reads the counters as their tables do', () => {
   assert.match(kana('ちちの かいしゃには かいしゃいんが 七人 います。')!, /ナナ'ニン/);
   assert.match(kana('えきに ハトが 三羽 います。')!, /サ'ンバ/);
   assert.match(kana('靴を 何足 買いましたか。')!, /ナ'ンゾク/);
-  assert.match(kana('靴下を 二足 買いました。')!, /^クツ'シタオ/);
+  assert.match(kana('くつしたを 二足 買いました。')!, /^クツ'シタオ/);
   // Numerals in figures for the engine: はっぽん, not はちほん; じゅうがつ とおか, not とつきとおか; ふん, not ぶ.
   assert.match(kana('花屋で 花を 八本 買いました。')!, /ハ'ッポン/);
   assert.match(kana('十月 十日から 休みです。')!, /^ジュウガツ'\/トオカカラ/);
